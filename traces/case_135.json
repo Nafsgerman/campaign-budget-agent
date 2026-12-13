@@ -1,0 +1,137 @@
+{
+ "case_id": "case_135",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_384",
+    "scope_385"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 768,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 137,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-12",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine optimal allocation of $135 budget increment to achieve cost_per_outcome objective while maintaining two_channel_publication_failure_rate <= 12%, given discrepancy between scheduled announcements and confirmed results"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_384"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_384",
+     "score": 0.13371734211067682,
+     "blocked": []
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_385",
+     "score": 0.2880065830076116,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_384",
+     "score": 0.17486113968319275,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 4399,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 980,
+    "output_tokens_details": {
+     "thinking_tokens": 621
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Put the $135 on ad_61 in the US Eastern scope. It costs $5.72 per confirmed two-channel post and has a 9.3% publication failure rate, under the 12% limit. Ad_58 in the same scope costs $7.48, and the cheaper Sydney result is blocked because that scope is not eligible. No completed A/B comparison exists, so nothing can be credited to a single creative element. Scheduled posts and the final result disagree because only workspaces confirmed live on both channels count, and a post that never confirms on one channel is excluded.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_61",
+      "element": "third copy line",
+      "reference": "Scheduling checklist",
+      "proposed_change": "Replace it with “Then check that it has gone live on both of your assigned channels.”",
+      "reason": "Only posts confirmed live on both channels count, so the copy should tell users to check both, not just schedule.",
+      "source_id": "ad_62"
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_135",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_384\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_384\"}, \"spend_usd\": 388.88, \"qualifying_outcomes\": 68, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.3, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_384\"}, \"spend_usd\": 388.88, \"qualifying_outcomes\": 52, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.48, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_61\", \"element\": \"third copy line\", \"proposed_change\": \"Replace it with “Then check that it has gone live on both of your assigned channels.”\", \"reference\": \"Scheduling checklist\", \"reason\": \"Only posts confirmed live on both channels count, so the copy should tell users to check both, not just schedule.\", \"source_id\": \"ad_62\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_135\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_384\", \"detail\": \"US Eastern placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_1826\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 52 on $388.88 spend.\"}, {\"source_id\": \"secondary-report_967\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 36 of 384 (9.38%).\"}, {\"source_id\": \"outcome-report_1825\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_61: 68 on $388.88 spend.\"}, {\"source_id\": \"secondary-report_968\", \"detail\": \"ad_61 US Eastern: two_channel_publication_failure_rate 32 of 344 (9.3%).\"}, {\"source_id\": \"ad_62\", \"detail\": \"third copy line: Scheduling checklist\"}]",
+  "rationale": "Put the $135 on ad_61 in the US Eastern scope. It costs $5.72 per confirmed two-channel post and has a 9.3% publication failure rate, under the 12% limit. Ad_58 in the same scope costs $7.48, and the cheaper Sydney result is blocked because that scope is not eligible. No completed A/B comparison exists, so nothing can be credited to a single creative element. Scheduled posts and the final result disagree because only workspaces confirmed live on both channels count, and a post that never confirms on one channel is excluded."
+ }
+}

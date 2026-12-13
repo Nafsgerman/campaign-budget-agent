@@ -1,0 +1,162 @@
+{
+ "case_id": "case_336",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_1245",
+    "scope_1246",
+    "scope_1247"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 809,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-21",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1246"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_1245",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_63",
+     "scope": "scope_1246",
+     "score": 0.23058252427184464,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1246",
+     "score": 0.1820388349514563,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1247",
+     "score": 0.29881504379185986,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5406,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1365,
+    "output_tokens_details": {
+     "thinking_tokens": 810
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_63 in scope_1246 for the full $140: it costs $4.34 per eligible first app open with a 2.56% install rejection rate, under the 5% limit. The delivery_2191 report is not a usable benchmark: it has no confirmed outcomes or rejection data and its scope is ineligible. The $3.35 Android ad_64 result is also not a benchmark, since it is a different OS and region in an ineligible scope, and ad_64 costs $5.49 in the booked scope.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_63",
+      "element": "image below the logo",
+      "reference": "“BATTLE ROYALE” logo under the “INTRODUCING” banner",
+      "proposed_change": "Add one screenshot of a Battle Royale lineup or draft screen under the logo so the image shows the format the copy promises.",
+      "reason": "The current image shows only the logo, while the audience is checking the contest format; this is untested, so measure it before scaling.",
+      "source_id": "ad_63"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2191",
+      "detail": "ad_63 in scope_1245: $700.38 spend, 1,791 clicks, outcomes and rejection rate unavailable, scope not eligible"
+     },
+     {
+      "source_id": "outcome-report_4597",
+      "detail": "ad_63 in scope_1246: 171 eligible first app opens at $4.34 each"
+     },
+     {
+      "source_id": "secondary-report_2224",
+      "detail": "ad_63 in scope_1246: 9 of 351 rejected, 2.56%"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_336",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1246\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1246\"}, \"spend_usd\": 741.6, \"qualifying_outcomes\": 171, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1246\"}, \"spend_usd\": 741.6, \"qualifying_outcomes\": 135, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.49, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_63\", \"element\": \"image below the logo\", \"proposed_change\": \"Add one screenshot of a Battle Royale lineup or draft screen under the logo so the image shows the format the copy promises.\", \"reference\": \"“BATTLE ROYALE” logo under the “INTRODUCING” banner\", \"reason\": \"The current image shows only the logo, while the audience is checking the contest format; this is untested, so measure it before scaling.\", \"source_id\": \"ad_63\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_336\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-19.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_1246\", \"detail\": \"designated area A placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_4597\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 171 on $741.6 spend.\"}, {\"source_id\": \"secondary-report_2224\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 9 of 351 (2.56%).\"}, {\"source_id\": \"outcome-report_4599\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_64: 135 on $741.6 spend.\"}, {\"source_id\": \"secondary-report_2225\", \"detail\": \"ad_64 designated area A: install_eligibility_rejection_rate 9 of 432 (2.08%).\"}, {\"source_id\": \"delivery_2191\", \"detail\": \"ad_63 in scope_1245: $700.38 spend, 1,791 clicks, outcomes and rejection rate unavailable, scope not eligible\"}, {\"source_id\": \"ad_63\", \"detail\": \"image below the logo: “BATTLE ROYALE” logo under the “INTRODUCING” banner\"}]",
+  "rationale": "Book ad_63 in scope_1246 for the full $140: it costs $4.34 per eligible first app open with a 2.56% install rejection rate, under the 5% limit. The delivery_2191 report is not a usable benchmark: it has no confirmed outcomes or rejection data and its scope is ineligible. The $3.35 Android ad_64 result is also not a benchmark, since it is a different OS and region in an ineligible scope, and ad_64 costs $5.49 in the booked scope."
+ }
+}

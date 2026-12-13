@@ -1,0 +1,199 @@
+{
+ "case_id": "case_391",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_1275",
+    "scope_1276"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_391"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 856,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 302,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request asks for analysis of served playback windows and trial measurement, not budget allocation for a new test. Follow-up A/B test proposed but not priced in this request."
+    },
+    "result_needed_by": "2026-07-07",
+    "asks_for": [
+     "analyze_comparison",
+     "video_timestamp",
+     "image_detail",
+     "copy_line",
+     "propose_test"
+    ],
+    "calculation_request": "Inspect served playback windows and latest handoff for campaign_18 (ad_220, ad_221, ad_83). Explain what ran, what the trial measured, and completed arms. Identify what actually changed. Determine what can go live today with specific timestamp, image detail, or line of copy. Propose one follow-up A/B test on rollout-ready creative with single variable change, keeping cue, audience, placement, offer, destination, and CTA fixed."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_220",
+     "scope": {
+      "scope_id": "scope_1275"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_220",
+     "scope": "scope_1275",
+     "score": 0.1656426936513673,
+     "blocked": []
+    },
+    {
+     "ad": "ad_221",
+     "scope": "scope_1275",
+     "score": 0.12347909890374653,
+     "blocked": []
+    },
+    {
+     "ad": "ad_83",
+     "scope": "scope_1276",
+     "score": 0.27262813522355506,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8723,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3728,
+    "output_tokens_details": {
+     "thinking_tokens": 2689
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_220 at $160 as fixed: it costs $6.04 per fulfilled first order against $8.10 for ad_221, and its 7.41% substitution rate is within the 10% limit. The Jul 2 handoff clears only playback windows showing the shared meal table, and the ad_220 frame shows a solo man drinking a green juice at the counter. Confirm with trafficking that its played window meets that clearance before launch.",
+    "analyzed_findings": {
+     "ab-test_391": {
+      "varied": [
+       "full video master",
+       "solo counter versus family table"
+      ],
+      "held_fixed": [
+       "copy",
+       "Shop Now CTA",
+       "offer",
+       "destination",
+       "audience",
+       "placement",
+       "delivery dates"
+      ],
+      "finding": "Each arm spent $664.08. ad_220 (solo kitchen counter) got 110 orders at $6.04 with 7.41% substitution (32/432). ad_221 (family table) got 82 orders at $8.10 with 6.38% substitution (24/376). Both meet the 10% limit. The arms differ in the whole video, so the gap cannot be credited to any single element such as setting, people or food."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ZIP-check line",
+       "B: open delivery slots line"
+      ],
+      "varied": [
+       "copy wording"
+      ],
+      "held_fixed": [
+       "ad_220 video",
+       "Shop Now CTA",
+       "Atlanta slot-checking audience",
+       "iPadOS placement",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch if cost per fulfilled first grocery order improves and substitution rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and no budget is unallocated today. Results must settle by 2026-07-07 to inform the next decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_220",
+      "element": "copy opening line",
+      "reference": "Check delivery for your ZIP code before building your first Amazon Grocery basket.",
+      "proposed_change": "Test replacing it with “Check open delivery slots for your ZIP code before building your first Amazon Grocery basket.”",
+      "reason": "The audience is shoppers checking slots, so naming slots matches their intent. It is a copy-only change, so any lift can be credited to the wording.",
+      "source_id": "ad_220"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_619",
+      "detail": "ad_220 at 00:06.7–00:08.895: 83 CTA clicks on 8,612 starts, 0.96 per 100 starts, versus 0.80 for ad_221 in the same window (video-segment_616). This is engagement only, not orders."
+     },
+     {
+      "source_id": "ad_220",
+      "detail": "Frame shows a man drinking a green juice at a kitchen counter with sliced cucumber and strawberries, and no shared meal table."
+     },
+     {
+      "source_id": "ad_221",
+      "detail": "Frame shows a woman and two kids at a table set with sandwiches, apples and oranges, which is the shared meal table the Jul 2 handoff requires."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_391",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_220\", \"scope\": {\"scope_id\": \"scope_1275\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_220\", \"scope\": {\"scope_id\": \"scope_1275\"}, \"spend_usd\": 664.08, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_221\", \"scope\": {\"scope_id\": \"scope_1275\"}, \"spend_usd\": 664.08, \"qualifying_outcomes\": 82, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 6.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_220\", \"element\": \"copy opening line\", \"proposed_change\": \"Test replacing it with “Check open delivery slots for your ZIP code before building your first Amazon Grocery basket.”\", \"reference\": \"Check delivery for your ZIP code before building your first Amazon Grocery basket.\", \"reason\": \"The audience is shoppers checking slots, so naming slots matches their intent. It is a copy-only change, so any lift can be credited to the wording.\", \"source_id\": \"ad_220\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_391\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"full video master\", \"solo counter versus family table\"], \"held_fixed\": [\"copy\", \"Shop Now CTA\", \"offer\", \"destination\", \"audience\", \"placement\", \"delivery dates\"], \"finding\": \"Each arm spent $664.08. ad_220 (solo kitchen counter) got 110 orders at $6.04 with 7.41% substitution (32/432). ad_221 (family table) got 82 orders at $8.10 with 6.38% substitution (24/376). Both meet the 10% limit. The arms differ in the whole video, so the gap cannot be credited to any single element such as setting, people or food.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2229\"], \"spend_usd\": 664.08, \"qualifying_outcomes\": 82, \"cost_per_outcome\": 8.1, \"secondary_rate_pct\": 6.38, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2230\"], \"spend_usd\": 664.08, \"qualifying_outcomes\": 110, \"cost_per_outcome\": 6.04, \"secondary_rate_pct\": 7.41, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ZIP-check line\", \"B: open delivery slots line\"], \"varied\": [\"copy wording\"], \"held_fixed\": [\"ad_220 video\", \"Shop Now CTA\", \"Atlanta slot-checking audience\", \"iPadOS placement\", \"offer\", \"destination\"], \"decision_rule\": \"Switch if cost per fulfilled first grocery order improves and substitution rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"No test prices were given and no budget is unallocated today. Results must settle by 2026-07-07 to inform the next decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_391\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-03.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_1275\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_5275\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_220: 110 on $664.08 spend.\"}, {\"source_id\": \"secondary-report_2258\", \"detail\": \"ad_220 Atlanta: substitution_rate 32 of 432 (7.41%).\"}, {\"source_id\": \"ad-limit_940\", \"detail\": \"ad_220 limit in scope_1275: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5274\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_221: 82 on $664.08 spend.\"}, {\"source_id\": \"secondary-report_2257\", \"detail\": \"ad_221 Atlanta: substitution_rate 24 of 376 (6.38%).\"}, {\"source_id\": \"ad-limit_939\", \"detail\": \"ad_221 limit in scope_1275: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_391\", \"detail\": \"Completed comparison reported 2026-07-02 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_619\", \"detail\": \"ad_220 at 00:06.7–00:08.895: 83 CTA clicks on 8,612 starts, 0.96 per 100 starts, versus 0.80 for ad_221 in the same window (video-segment_616). This is engagement only, not orders.\"}, {\"source_id\": \"ad_220\", \"detail\": \"Frame shows a man drinking a green juice at a kitchen counter with sliced cucumber and strawberries, and no shared meal table.\"}, {\"source_id\": \"ad_221\", \"detail\": \"Frame shows a woman and two kids at a table set with sandwiches, apples and oranges, which is the shared meal table the Jul 2 handoff requires.\"}]",
+  "rationale": "Book ad_220 at $160 as fixed: it costs $6.04 per fulfilled first order against $8.10 for ad_221, and its 7.41% substitution rate is within the 10% limit. The Jul 2 handoff clears only playback windows showing the shared meal table, and the ad_220 frame shows a solo man drinking a green juice at the counter. Confirm with trafficking that its played window meets that clearance before launch."
+ }
+}

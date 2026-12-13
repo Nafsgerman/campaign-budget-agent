@@ -1,0 +1,130 @@
+{
+ "case_id": "case_367",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_879",
+    "scope_880"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 865,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 151,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-05",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for first fulfilled orders before next operating cutoff, given USD 130 budget allocation to scope_879 and scope_880 combined, with primary metric of cost per first fulfilled attributed app order and secondary constraint of seven-day uninstall rate ≤ 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_880"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_880",
+     "score": 0.12249128427400359,
+     "blocked": []
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_879",
+     "score": 0.17902572316969756,
+     "blocked": [
+      "ad limit is $0"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3675,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 479,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The USD 130 budget is fully allocated: USD 65 to ad_12 (Boston) is booked and confirmed; USD 65 remains unallocated. Ad_13 (Seattle) is blocked by an ad limit of USD 0 effective 2026-06-02, with no capacity until 2026-06-06—after the decision deadline of 2026-06-05. No additional spend can be deployed for first fulfilled orders before the next operating cutoff.",
+    "analyzed_findings": {
+     "allocation_status": {
+      "finding": "Ad_12 in scope_880 (Boston) is allocated USD 65 of the USD 130 combined budget for scopes 879 and 880. It delivered 91 confirmed first fulfilled orders at USD 8.16 per outcome and a 6.45% seven-day uninstall rate, meeting the 10% secondary limit. Ad_13 in scope_879 (Seattle) is blocked by ad limit USD 0 (effective 2026-06-02, reported 2026-06-03) due to local participating store pickup slot constraints. The next ad limit increase to USD 130 takes effect 2026-06-06, one day after the decision deadline. The USD 65 unallocated budget cannot be assigned to ad_13 before the cutoff."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_301",
+      "detail": "Ad_13 (Seattle) ad limit reduced to USD 0 effective 2026-06-02 due to local participating store pickup slot availability constraints."
+     },
+     {
+      "source_id": "ad-limit_302",
+      "detail": "Ad_13 (Seattle) ad limit restored to USD 130 effective 2026-06-06, after the 2026-06-05 decision deadline."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_367",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_880\"}, \"allocation_usd\": 65}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_880\"}, \"spend_usd\": 742.91, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_879\"}, \"spend_usd\": 742.91, \"qualifying_outcomes\": 133, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_367\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-03.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_880\", \"detail\": \"Boston placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_3501\", \"detail\": \"Boston first_fulfilled_attributed_app_order report for ad_12: 91 on $742.91 spend.\"}, {\"source_id\": \"secondary-report_1734\", \"detail\": \"ad_12 Boston: seven_day_uninstall_rate 14 of 217 (6.45%).\"}, {\"source_id\": \"ad-limit_303\", \"detail\": \"ad_12 limit in scope_880: max $65.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"scope_879\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_3499\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 133 on $742.91 spend.\"}, {\"source_id\": \"secondary-report_1733\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 42 of 567 (7.41%).\"}, {\"source_id\": \"ad-limit_301\", \"detail\": \"ad_13 limit in scope_879: max $0.0, capacity 0. Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.\"}, {\"source_id\": \"ad-limit_302\", \"detail\": \"Ad_13 (Seattle) ad limit restored to USD 130 effective 2026-06-06, after the 2026-06-05 decision deadline.\"}]",
+  "rationale": "The USD 130 budget is fully allocated: USD 65 to ad_12 (Boston) is booked and confirmed; USD 65 remains unallocated. Ad_13 (Seattle) is blocked by an ad limit of USD 0 effective 2026-06-02, with no capacity until 2026-06-06—after the decision deadline of 2026-06-05. No additional spend can be deployed for first fulfilled orders before the next operating cutoff."
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "case_id": "case_254",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_454"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 791,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-09",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 160.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_454",
+     "score": null,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "primary pending",
+      "fewer than 11 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_454",
+     "score": 0.15904086126743333,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3210,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 543,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Use ad_128. It has 13 confirmed retained orders at $6.29 per outcome, meets the 10% substitution limit at 8.11%, and exceeds the 11-outcome minimum. ad_127 is blocked: outcomes are still pending and cannot settle by the May 9 deadline. The $160 unallocated budget cannot fund a new test—both eligible ads are already booked within scope and ad limits.",
+    "analyzed_findings": {
+     "ad_128_confirmed": {
+      "varied": [],
+      "held_fixed": [
+       "Northeast audience",
+       "18–24 age band",
+       "iOS",
+       "Chocolate shoppers with store-finder history",
+       "Salted Caramel and Affogato copy",
+       "Shop Now CTA",
+       "6-second video"
+      ],
+      "finding": "ad_128 delivered 13 retained orders at $6.29 per outcome on $81.74 spend. Featured bar substitution rate was 8.11% (6 of 74 orders), meeting the ≤10% limit. Meets the 11-outcome threshold and ad cap of $80."
+     },
+     "ad_127_blocked": {
+      "varied": [],
+      "held_fixed": [
+       "Northeast audience",
+       "18–24 age band",
+       "iOS",
+       "Chocolate shoppers with store-finder history",
+       "Affogato-only copy",
+       "Shop Now CTA",
+       "15-second video"
+      ],
+      "finding": "ad_127 spent $81.74 with 142 clicks but outcomes remain pending in qualification review. Secondary rate is 7.27% (4 of 55), within limit. Cannot confirm by May 9 deadline; blocks allocation decision."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2070",
+      "detail": "ad_127 qualification review still open; results unavailable before May 9 decision deadline."
+     },
+     {
+      "source_id": "ad-limit_97",
+      "detail": "ad_128 approved ceiling is $80.00, effective May 4. Current spend $81.74 is within the ad cap."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_254",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 160,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_454\"}, \"spend_usd\": 81.74, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.27, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_454\"}, \"spend_usd\": 81.74, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_254\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-05.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_454\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2070\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: pending on $81.74 spend.\"}, {\"source_id\": \"secondary-report_1074\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 4 of 55 (7.27%).\"}, {\"source_id\": \"outcome-report_2069\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_128: 13 on $81.74 spend.\"}, {\"source_id\": \"secondary-report_1075\", \"detail\": \"ad_128 Northeast: featured_bar_substitution_rate 6 of 74 (8.11%).\"}, {\"source_id\": \"ad-limit_97\", \"detail\": \"ad_128 limit in scope_454: max $80.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Use ad_128. It has 13 confirmed retained orders at $6.29 per outcome, meets the 10% substitution limit at 8.11%, and exceeds the 11-outcome minimum. ad_127 is blocked: outcomes are still pending and cannot settle by the May 9 deadline. The $160 unallocated budget cannot fund a new test—both eligible ads are already booked within scope and ad limits."
+ }
+}

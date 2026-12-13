@@ -1,0 +1,151 @@
+{
+ "case_id": "case_347",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "apple.md",
+   "scopes": [
+    "scope_158",
+    "scope_159"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_347"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 122,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-11",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which creative edit drove the improvement in first completed eligible trade-in estimates and determine where that edit can be repeated across other scopes or ad placements."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_155",
+     "scope": {
+      "scope_id": "scope_158"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_155",
+     "scope": "scope_158",
+     "score": 0.31517902168431666,
+     "blocked": []
+    },
+    {
+     "ad": "ad_37",
+     "scope": "scope_158",
+     "score": 0.13867876954109934,
+     "blocked": []
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_159",
+     "score": 0.4449718184514981,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7003,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 436,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_155 in California scope_158 for $155. It costs $3.17 per estimate with 6.8% invalid estimates, inside the 8% limit, versus $7.21 for ad_37. ad_38 is blocked because its New York Android scope is not eligible and has no cap.",
+    "analyzed_findings": {
+     "ab-test_347": {
+      "varied": [
+       "opening line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "body copy",
+       "spend",
+       "dates"
+      ],
+      "finding": "At $475.92 per arm, ad_155 got 150 estimates at $3.17 with 6.8% invalid (35/515), versus 66 at $7.21 with 7.02% invalid (28/399) for ad_37; both meet the 8% limit. Two things changed together, the added opening line “Check whether your Android model qualifies before starting an estimate.” and the CTA “Learn More” replacing “Check trade-in value”, so the gain belongs to the full ad and cannot be credited to either edit alone."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_347",
+      "detail": "Arm B changed the opening line and the CTA together; the account team's single-edit claim is not supported"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_347",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_155\", \"scope\": {\"scope_id\": \"scope_158\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_155\", \"scope\": {\"scope_id\": \"scope_158\"}, \"spend_usd\": 475.92, \"qualifying_outcomes\": 150, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 6.8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_158\"}, \"spend_usd\": 475.92, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 7.02, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_347\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\", \"CTA\"], \"held_fixed\": [\"audience\", \"placement\", \"media asset\", \"offer\", \"body copy\", \"spend\", \"dates\"], \"finding\": \"At $475.92 per arm, ad_155 got 150 estimates at $3.17 with 6.8% invalid (35/515), versus 66 at $7.21 with 7.02% invalid (28/399) for ad_37; both meet the 8% limit. Two things changed together, the added opening line “Check whether your Android model qualifies before starting an estimate.” and the CTA “Learn More” replacing “Check trade-in value”, so the gain belongs to the full ad and cannot be credited to either edit alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_570\"], \"spend_usd\": 475.92, \"qualifying_outcomes\": 66, \"cost_per_outcome\": 7.21, \"secondary_rate_pct\": 7.02, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_571\"], \"spend_usd\": 475.92, \"qualifying_outcomes\": 150, \"cost_per_outcome\": 3.17, \"secondary_rate_pct\": 6.8, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_347\", \"detail\": \"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-07.\"}, {\"source_id\": \"campaign_08\", \"detail\": \"Campaign brief (apple.md).\"}, {\"source_id\": \"scope_158\", \"detail\": \"California placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_1198\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_155: 150 on $475.92 spend.\"}, {\"source_id\": \"secondary-report_662\", \"detail\": \"ad_155 California: invalid_estimate_rate 35 of 515 (6.8%).\"}, {\"source_id\": \"outcome-report_1196\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_37: 66 on $475.92 spend.\"}, {\"source_id\": \"secondary-report_661\", \"detail\": \"ad_37 California: invalid_estimate_rate 28 of 399 (7.02%).\"}, {\"source_id\": \"ab-test_347\", \"detail\": \"Completed comparison reported 2026-10-29 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_155 in California scope_158 for $155. It costs $3.17 per estimate with 6.8% invalid estimates, inside the 8% limit, versus $7.21 for ad_37. ad_38 is blocked because its New York Android scope is not eligible and has no cap."
+ }
+}

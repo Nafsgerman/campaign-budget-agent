@@ -1,0 +1,146 @@
+{
+ "case_id": "case_112",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_204",
+    "scope_205"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_112"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 796,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 89,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-23",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_172",
+     "scope": {
+      "scope_id": "scope_204"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_172",
+     "scope": "scope_204",
+     "score": 0.25952358884048565,
+     "blocked": []
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_204",
+     "score": 0.12976179442024283,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_205",
+     "score": 0.35986913849509267,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7873,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 360,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_172 in Hyderabad for the full $120. It costs $3.85 per first order and its 8.85% delivery failure rate is under the 10% limit. ad_85 costs $7.71 and ad_86 is blocked because Pune is not an eligible scope.",
+    "analyzed_findings": {
+     "ab-test_112": {
+      "varied": [
+       "added opening line",
+       "CTA wording"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "body copy",
+       "spend",
+       "dates"
+      ],
+      "finding": "Both arms spent $863.12. ad_172 (treatment) won 224 orders at $3.85 with 8.85% delivery failures (80/904). ad_85 (control) won 112 orders at $7.71 with 9.09% (55/605), so both meet the 10% limit. Two elements changed together (the opening line and CTA “Shop Now” to “Learn More”), so the gain belongs to the full edit and cannot be credited to one element."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_112",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_172\", \"scope\": {\"scope_id\": \"scope_204\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_172\", \"scope\": {\"scope_id\": \"scope_204\"}, \"spend_usd\": 863.12, \"qualifying_outcomes\": 224, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.85, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 8.85, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_204\"}, \"spend_usd\": 863.12, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_112\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"added opening line\", \"CTA wording\"], \"held_fixed\": [\"audience\", \"placement\", \"media asset\", \"offer\", \"body copy\", \"spend\", \"dates\"], \"finding\": \"Both arms spent $863.12. ad_172 (treatment) won 224 orders at $3.85 with 8.85% delivery failures (80/904). ad_85 (control) won 112 orders at $7.71 with 9.09% (55/605), so both meet the 10% limit. Two elements changed together (the opening line and CTA “Shop Now” to “Learn More”), so the gain belongs to the full edit and cannot be credited to one element.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_640\"], \"spend_usd\": 863.12, \"qualifying_outcomes\": 112, \"cost_per_outcome\": 7.71, \"secondary_rate_pct\": 9.09, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_641\"], \"spend_usd\": 863.12, \"qualifying_outcomes\": 224, \"cost_per_outcome\": 3.85, \"secondary_rate_pct\": 8.85, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_112\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_204\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_1338\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_172: 224 on $863.12 spend.\"}, {\"source_id\": \"secondary-report_735\", \"detail\": \"ad_172 Hyderabad: first_order_delivery_failure_rate 80 of 904 (8.85%).\"}, {\"source_id\": \"outcome-report_1336\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 112 on $863.12 spend.\"}, {\"source_id\": \"secondary-report_734\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 55 of 605 (9.09%).\"}, {\"source_id\": \"ab-test_112\", \"detail\": \"Completed comparison reported 2026-08-03 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_172 in Hyderabad for the full $120. It costs $3.85 per first order and its 8.85% delivery failure rate is under the 10% limit. ad_85 costs $7.71 and ad_86 is blocked because Pune is not an eligible scope."
+ }
+}

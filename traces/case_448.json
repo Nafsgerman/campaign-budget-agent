@@ -1,0 +1,158 @@
+{
+ "case_id": "case_448",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_1291",
+    "scope_1292",
+    "scope_1293"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 833,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-22",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1292"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1291",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_1292",
+     "score": 0.17013002794993318,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1292",
+     "score": 0.12152144853566654,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1293",
+     "score": 0.24762690879075525,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5199,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1420,
+    "output_tokens_details": {
+     "thinking_tokens": 925
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_97 in scope_1292 for $130: it costs $5.88 per fulfilled first order and its 8.51% uninstall rate is within the 10% limit. ad_98 also passes at 7.84% but costs $8.23 per order. The delivery_2255 report is not a usable benchmark because it has no confirmed orders or uninstall data and its scope is ineligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "element": "image app cue",
+      "reference": "Image shows two models beside a speaker, with no phone or app screen; copy “Looking for early-access drops?”",
+      "proposed_change": "Add a phone or app-screen visual showing an early-access drop so the image matches the “Install Now” step.",
+      "reason": "The current image gives no sign that the offer lives in the app, so a visible app cue is the clearest edit to try.",
+      "source_id": "ad_97"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2255",
+      "detail": "ad_97 Colorado scope_1291: $777.20 spend, 2,980 clicks, orders and uninstalls unavailable, scope not eligible"
+     },
+     {
+      "source_id": "delivery_2254",
+      "detail": "ad_98 Texas Android scope_1293: $4.04 per order and 7.5% uninstalls, but scope not eligible and a different OS from the booked iOS scope"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_448",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1292\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1292\"}, \"spend_usd\": 822.9, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.51, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_1292\"}, \"spend_usd\": 822.9, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_97\", \"element\": \"image app cue\", \"proposed_change\": \"Add a phone or app-screen visual showing an early-access drop so the image matches the “Install Now” step.\", \"reference\": \"Image shows two models beside a speaker, with no phone or app screen; copy “Looking for early-access drops?”\", \"reason\": \"The current image gives no sign that the offer lives in the app, so a visible app cue is the clearest edit to try.\", \"source_id\": \"ad_97\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_448\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_1292\", \"detail\": \"Colorado placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4733\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 140 on $822.9 spend.\"}, {\"source_id\": \"secondary-report_2278\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 40 of 470 (8.51%).\"}, {\"source_id\": \"outcome-report_4735\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_98: 100 on $822.9 spend.\"}, {\"source_id\": \"secondary-report_2279\", \"detail\": \"ad_98 Colorado: seven_day_uninstall_rate 28 of 357 (7.84%).\"}, {\"source_id\": \"delivery_2255\", \"detail\": \"ad_97 Colorado scope_1291: $777.20 spend, 2,980 clicks, orders and uninstalls unavailable, scope not eligible\"}, {\"source_id\": \"delivery_2254\", \"detail\": \"ad_98 Texas Android scope_1293: $4.04 per order and 7.5% uninstalls, but scope not eligible and a different OS from the booked iOS scope\"}, {\"source_id\": \"ad_97\", \"detail\": \"image app cue: Image shows two models beside a speaker, with no phone or app screen; copy “Looking for early-access drops?”\"}]",
+  "rationale": "Book ad_97 in scope_1292 for $130: it costs $5.88 per fulfilled first order and its 8.51% uninstall rate is within the 10% limit. ad_98 also passes at 7.84% but costs $8.23 per order. The delivery_2255 report is not a usable benchmark because it has no confirmed orders or uninstall data and its scope is ineligible."
+ }
+}

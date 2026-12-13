@@ -1,0 +1,170 @@
+{
+ "case_id": "case_173",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_735",
+    "scope_736",
+    "scope_737"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 787,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 133,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-22",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/breakdown delivers the most efficient cost per fulfilled featured multipack order within the USD 145 case budget, subject to stock_related_cancellation_rate <= 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_736"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_735",
+     "score": 0.18287435456110154,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_736",
+     "score": 0.08605851979345955,
+     "blocked": []
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_737",
+     "score": 0.08067769261799113,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_735",
+     "score": 0.096815834767642,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_736",
+     "score": 0.22590361445783133,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_737",
+     "score": 0.16514806378132119,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6491,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1253,
+    "output_tokens_details": {
+     "thinking_tokens": 779
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the full $145 on ad_68 in scope_736 (Greater London, web). It has the lowest cost per fulfilled multipack order among eligible options at $4.43, with stock-related cancellations at 5.38%, under the 8% limit. The iOS (scope_735) and Android (scope_737) options were blocked because those scopes are not eligible and have no cap. ad_67 on web costs $11.62, so platform breakdown matters: ad_67 does better on iOS and ad_68 does better on web.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_68",
+      "element": "closing frame product cue",
+      "reference": "Frame shows two dancers holding cans beside reindeer, with no multipack visible",
+      "proposed_change": "Add a closing frame showing the featured multipack with the line “Check whether the featured Red Bull multipack is available from your retailer.”",
+      "reason": "The current frame is festive but never shows the pack viewers must look for. A clear product cue supports fulfilled multipack orders.",
+      "source_id": "ad_68"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_68",
+      "detail": "Frame shows dancers with cans and reindeer under festive lights; copy reads “Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_173",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_736\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_736\"}, \"spend_usd\": 929.6, \"qualifying_outcomes\": 210, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_736\"}, \"spend_usd\": 929.6, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_68\", \"element\": \"closing frame product cue\", \"proposed_change\": \"Add a closing frame showing the featured multipack with the line “Check whether the featured Red Bull multipack is available from your retailer.”\", \"reference\": \"Frame shows two dancers holding cans beside reindeer, with no multipack visible\", \"reason\": \"The current frame is festive but never shows the pack viewers must look for. A clear product cue supports fulfilled multipack orders.\", \"source_id\": \"ad_68\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_173\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-19.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_736\", \"detail\": \"Greater London placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_3023\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 80 on $929.6 spend.\"}, {\"source_id\": \"secondary-report_1505\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 34 of 612 (5.56%).\"}, {\"source_id\": \"outcome-report_3025\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_68: 210 on $929.6 spend.\"}, {\"source_id\": \"secondary-report_1506\", \"detail\": \"ad_68 Greater London: stock_related_cancellation_rate 40 of 744 (5.38%).\"}, {\"source_id\": \"ad_68\", \"detail\": \"Frame shows dancers with cans and reindeer under festive lights; copy reads “Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.”\"}]",
+  "rationale": "Put the full $145 on ad_68 in scope_736 (Greater London, web). It has the lowest cost per fulfilled multipack order among eligible options at $4.43, with stock-related cancellations at 5.38%, under the 8% limit. The iOS (scope_735) and Android (scope_737) options were blocked because those scopes are not eligible and have no cap. ad_67 on web costs $11.62, so platform breakdown matters: ad_67 does better on iOS and ad_68 does better on web."
+ }
+}

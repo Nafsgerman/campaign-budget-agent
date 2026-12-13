@@ -1,0 +1,149 @@
+{
+ "case_id": "case_354",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ramp.md",
+   "scopes": [
+    "scope_1251",
+    "scope_1252",
+    "scope_1253"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 814,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 126,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-21",
+    "asks_for": [
+     "peer_benchmark",
+     "allocation"
+    ],
+    "calculation_request": "Determine if past campaign (delivery_2199) provides usable benchmark for cost per attended qualified Token Spend Management demo; recommend spending allocation across eligible scopes"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1252"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_1251",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_1252",
+     "score": 0.20283975659229211,
+     "blocked": []
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_1252",
+     "score": 0.16227180527383367,
+     "blocked": []
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_1253",
+     "score": 0.25833118057349524,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5752,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1179,
+    "output_tokens_details": {
+     "thinking_tokens": 801
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the full $130 on ad_54 in the Northeast scope: it costs $4.93 per attended demo with an 18.42% no-show rate, inside the 20% limit. ad_55 in the same scope also meets the limit but costs $6.16. The past report (delivery_2199) is not a usable benchmark: it shows $372.48 spend and 536 clicks but no attended-demo or no-show data, and its scope is ineligible. The $3.87 West Coast result is also off the table because that scope is ineligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2199",
+      "detail": "Spend $372.48 and 536 clicks, but outcomes and no-show rate unavailable and scope not eligible, so no cost per attended demo can be benchmarked"
+     },
+     {
+      "source_id": "outcome-report_4614",
+      "detail": "80 confirmed attended demos at $4.93 each for ad_54 in the eligible Northeast scope, with 28 of 152 no-shows (18.42%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_354",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1252\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1252\"}, \"spend_usd\": 394.4, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 18.42, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_1252\"}, \"spend_usd\": 394.4, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 15.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_354\", \"detail\": \"Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17.\"}, {\"source_id\": \"campaign_12\", \"detail\": \"Campaign brief (ramp.md).\"}, {\"source_id\": \"scope_1252\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4614\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_54: 80 on $394.4 spend.\"}, {\"source_id\": \"secondary-report_2230\", \"detail\": \"ad_54 Northeast: qualified_demo_no_show_rate 28 of 152 (18.42%).\"}, {\"source_id\": \"outcome-report_4616\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_55: 64 on $394.4 spend.\"}, {\"source_id\": \"secondary-report_2231\", \"detail\": \"ad_55 Northeast: qualified_demo_no_show_rate 32 of 204 (15.69%).\"}, {\"source_id\": \"delivery_2199\", \"detail\": \"Spend $372.48 and 536 clicks, but outcomes and no-show rate unavailable and scope not eligible, so no cost per attended demo can be benchmarked\"}]",
+  "rationale": "Put the full $130 on ad_54 in the Northeast scope: it costs $4.93 per attended demo with an 18.42% no-show rate, inside the 20% limit. ad_55 in the same scope also meets the limit but costs $6.16. The past report (delivery_2199) is not a usable benchmark: it shows $372.48 spend and 536 clicks but no attended-demo or no-show data, and its scope is ineligible. The $3.87 West Coast result is also off the table because that scope is ineligible."
+ }
+}

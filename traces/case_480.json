@@ -1,0 +1,92 @@
+{
+ "case_id": "case_480",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_955",
+    "scope_956"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 770,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 134,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-11",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine additional spend available for first verified two-channel cross-posts before 2026-04-11, given total budget USD 560, testing allowance up to USD 280, and current request budget USD 135"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_955"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_955",
+     "score": 0.19352210226115296,
+     "blocked": []
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_956",
+     "score": 0.1324098594418415,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "template_after_error: Expecting ',' delimiter: line 15 column 122 (char 1086)"
+  }
+ ],
+ "output": {
+  "case_id": "case_480",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_955\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_955\"}, \"spend_usd\": 392.72, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 8.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_956\"}, \"spend_usd\": 392.72, \"qualifying_outcomes\": 52, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.21, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_480\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-08.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_955\", \"detail\": \"US Eastern placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_3726\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 76 on $392.72 spend.\"}, {\"source_id\": \"secondary-report_1842\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 28 of 320 (8.75%).\"}, {\"source_id\": \"ad-limit_379\", \"detail\": \"ad_58 limit in scope_955: max $135.0, capacity None. Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_956\", \"detail\": \"US Pacific placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_3728\", \"detail\": \"US Pacific first_confirmed_two_channel_cross_post report for ad_61: 52 on $392.72 spend.\"}, {\"source_id\": \"secondary-report_1843\", \"detail\": \"ad_61 US Pacific: two_channel_publication_failure_rate 28 of 304 (9.21%).\"}, {\"source_id\": \"ad-limit_381\", \"detail\": \"ad_61 limit in scope_956: max $67.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "Funded only eligible placements with confirmed results that meet the two_channel_publication_failure_rate limit: ad_58 in scope_955 gets $135. $0 stays unallocated because no further eligible, limit-passing option has spend room."
+ }
+}

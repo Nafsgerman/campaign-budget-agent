@@ -1,0 +1,167 @@
+{
+ "case_id": "case_413",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_1283",
+    "scope_1284",
+    "scope_1285"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 874,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 156,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-13",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2244 reference extract as benchmark for cost per retained order with featured Creme Bar; determine optimal spend allocation across eligible scopes (scope_1284 capped at USD 160) subject to featured_bar_substitution_rate <= 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1284"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_1283",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_1284",
+     "score": 0.21440405418575187,
+     "blocked": []
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_1284",
+     "score": 0.17542149887925154,
+     "blocked": []
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_1285",
+     "score": 0.26479106330161356,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6030,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1717,
+    "output_tokens_details": {
+     "thinking_tokens": 1043
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_127 in scope_1284 at $160: it costs $4.66 per retained order and its 8.11% substitution rate is within the 10% limit. ad_128 in the same scope costs $5.70 at 7.81%, so it loses on cost. delivery_2244 has no outcome or substitution data, so it is not a usable benchmark, and the stronger $3.78 Midwest Android report sits in an ineligible scope.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "element": "copy product name",
+      "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.",
+      "proposed_change": "Name both featured bars: “Pick up a Salted Caramel or Affogato HERSHEY’S Creme Bar on your next grocery order.”",
+      "reason": "The frame shows a caramel-filled bar while the copy names only Affogato. Naming both featured bars may reduce substitutions and widen the retained-order pool. Measure it before rollout.",
+      "source_id": "ad_127"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2244",
+      "detail": "ad_127 in scope_1283 (Northeast iOS, not eligible): $872.28 spend, 1,332 clicks, outcomes and substitution rate unavailable"
+     },
+     {
+      "source_id": "outcome-report_4709",
+      "detail": "ad_127 in scope_1284: 198 retained orders on $923.49, $4.66 each"
+     },
+     {
+      "source_id": "secondary-report_2269",
+      "detail": "ad_127 in scope_1284: 27 of 333 featured-bar substitutions, 8.11%"
+     },
+     {
+      "source_id": "outcome-report_4713",
+      "detail": "ad_128 in scope_1285 (Midwest Android): $3.78 per order and 7.69% substitution, but the scope is ineligible with no cap, and its region and OS differ from scope_1284"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_413",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1284\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1284\"}, \"spend_usd\": 923.49, \"qualifying_outcomes\": 198, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_1284\"}, \"spend_usd\": 923.49, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.81, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_127\", \"element\": \"copy product name\", \"proposed_change\": \"Name both featured bars: “Pick up a Salted Caramel or Affogato HERSHEY’S Creme Bar on your next grocery order.”\", \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\", \"reason\": \"The frame shows a caramel-filled bar while the copy names only Affogato. Naming both featured bars may reduce substitutions and widen the retained-order pool. Measure it before rollout.\", \"source_id\": \"ad_127\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_413\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-09.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_1284\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_4709\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 198 on $923.49 spend.\"}, {\"source_id\": \"secondary-report_2269\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 27 of 333 (8.11%).\"}, {\"source_id\": \"outcome-report_4711\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_128: 162 on $923.49 spend.\"}, {\"source_id\": \"secondary-report_2270\", \"detail\": \"ad_128 Northeast: featured_bar_substitution_rate 35 of 448 (7.81%).\"}, {\"source_id\": \"delivery_2244\", \"detail\": \"ad_127 in scope_1283 (Northeast iOS, not eligible): $872.28 spend, 1,332 clicks, outcomes and substitution rate unavailable\"}, {\"source_id\": \"outcome-report_4713\", \"detail\": \"ad_128 in scope_1285 (Midwest Android): $3.78 per order and 7.69% substitution, but the scope is ineligible with no cap, and its region and OS differ from scope_1284\"}, {\"source_id\": \"ad_127\", \"detail\": \"copy product name: Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\"}]",
+  "rationale": "Book ad_127 in scope_1284 at $160: it costs $4.66 per retained order and its 8.11% substitution rate is within the 10% limit. ad_128 in the same scope costs $5.70 at 7.81%, so it loses on cost. delivery_2244 has no outcome or substitution data, so it is not a usable benchmark, and the stronger $3.78 Midwest Android report sits in an ineligible scope."
+ }
+}

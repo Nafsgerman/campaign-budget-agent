@@ -1,0 +1,135 @@
+{
+ "case_id": "case_406",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_534",
+    "scope_535"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 792,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 120,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-07",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to proceed with follow-up creative test for ad_113 conditional on current cohort settled count equals zero"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_534"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_534",
+     "score": null,
+     "blocked": [
+      "primary pending"
+     ]
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_535",
+     "score": 0.05673758865248227,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_534",
+     "score": 0.11947431302270012,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5662,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 931,
+    "output_tokens_details": {
+     "thinking_tokens": 681
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_114 in scope_534 at $72, its approved ceiling. It costs $8.37 per verified project and its 7.48% verification failure rate is under the 10% limit. ad_113 has no settled count because its qualification review is still open, so it can't be booked or called a zero, and its West Coast scope is ineligible. No test is proposed now; revisit ad_113 once the review settles, and only if the settled count is zero.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2350",
+      "detail": "Qualification review still open for the ad_113 Northeast cohort, so no settled count exists yet."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_406",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_534\"}, \"allocation_usd\": 72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_534\"}, \"spend_usd\": 418.5, \"qualifying_outcomes\": 50, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.37, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.48, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_534\"}, \"spend_usd\": 352.45, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_406\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_534\", \"detail\": \"Northeast placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_2350\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: pending on $352.45 spend.\"}, {\"source_id\": \"secondary-report_1196\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 34 of 459 (7.41%).\"}, {\"source_id\": \"outcome-report_2349\", \"detail\": \"Northeast verified_first_published_working_project report for ad_114: 50 on $418.5 spend.\"}, {\"source_id\": \"secondary-report_1197\", \"detail\": \"ad_114 Northeast: post_publish_verification_failure_rate 24 of 321 (7.48%).\"}, {\"source_id\": \"ad-limit_108\", \"detail\": \"ad_114 limit in scope_534: max $72.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Book ad_114 in scope_534 at $72, its approved ceiling. It costs $8.37 per verified project and its 7.48% verification failure rate is under the 10% limit. ad_113 has no settled count because its qualification review is still open, so it can't be booked or called a zero, and its West Coast scope is ineligible. No test is proposed now; revisit ad_113 once the review settles, and only if the settled count is zero."
+ }
+}

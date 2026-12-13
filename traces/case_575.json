@@ -1,0 +1,183 @@
+{
+ "case_id": "case_575",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_1029",
+    "scope_1030"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 152,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-16",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Allocate USD 150 across approved markets (Mumbai scope_1029, Delhi NCR scope_1030) based on delivery-level results supporting eligible Stack Leatherette case orders. Constraint: eligible case return rate must remain ≤10%. Optimize for cost per retained eligible case order."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_1029"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_1030"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_1029",
+     "score": 0.21482277121374865,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1029",
+     "score": 0.3068896731624981,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1030",
+     "score": 0.1588677065280185,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4538,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 942,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Fund ad_34 across both approved markets. It delivers 160 retained eligible orders in Mumbai at USD 3.26 per outcome—33% cheaper than ad_33's USD 4.66—while keeping returns at 8.51%, well below the 10% limit. Delhi NCR allocation of USD 35 to ad_34 yields 88 outcomes at USD 6.29 per order and 7.76% return rate, also compliant. The fixed solver has already locked USD 75 to Mumbai and USD 35 to Delhi NCR; both arms meet their scope caps and secondary limits.",
+    "analyzed_findings": {
+     "ad_34_mumbai": {
+      "varied": [
+       "ad creative (single image versus carousel)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "copy",
+       "CTA",
+       "age band",
+       "language",
+       "region"
+      ],
+      "finding": "Ad_34 (single image) spent USD 521.36 in Mumbai, generated 160 retained eligible orders at USD 3.26 per outcome, and achieved 8.51% return rate (32 returns of 376 total orders). Meets the 10% secondary limit. Ad_33 (carousel of 8 images) spent USD 521.36, generated 112 outcomes at USD 4.66 per order, and achieved 7.55% return rate (80 returns of 1060 total orders). Ad_34 is 33% cheaper per outcome and passes the return constraint."
+     },
+     "ad_34_delhi_ncr": {
+      "varied": [],
+      "held_fixed": [
+       "ad creative",
+       "audience",
+       "placement",
+       "copy",
+       "CTA",
+       "age band",
+       "language",
+       "region"
+      ],
+      "finding": "Ad_34 spent USD 553.92 in Delhi NCR, generated 88 retained eligible orders at USD 6.29 per outcome, and achieved 7.76% return rate (108 returns of 1392 total orders). Meets the 10% secondary limit. This is the only variant tested in this scope."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_34",
+      "element": "media composition",
+      "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+      "proposed_change": "Retain the single hero image (the burgundy case in hand, worn with black blazer) for both markets. The single-image format outperforms the 8-image carousel on cost per retained order.",
+      "reason": "Ad_34's single-image format achieved USD 3.26 per outcome in Mumbai versus ad_33's carousel at USD 4.66—a 33% efficiency gain. The focused visual of the product in lifestyle context drives higher conversion to retained orders while maintaining return compliance."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3946",
+      "detail": "Ad_34 Mumbai: 160 retained eligible Stack Leatherette orders confirmed as of 2026-05-14."
+     },
+     {
+      "source_id": "secondary-report_1946",
+      "detail": "Ad_34 Mumbai: 32 returns of 376 total orders = 8.51% return rate, within 10% limit."
+     },
+     {
+      "source_id": "outcome-report_3950",
+      "detail": "Ad_34 Delhi NCR: 88 retained eligible Stack Leatherette orders confirmed as of 2026-05-14."
+     },
+     {
+      "source_id": "secondary-report_1948",
+      "detail": "Ad_34 Delhi NCR: 108 returns of 1392 total orders = 7.76% return rate, within 10% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_575",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1029\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1030\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1029\"}, \"spend_usd\": 521.36, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 8.51, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1030\"}, \"spend_usd\": 553.92, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1029\"}, \"spend_usd\": 521.36, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_34\", \"element\": \"media composition\", \"proposed_change\": \"Retain the single hero image (the burgundy case in hand, worn with black blazer) for both markets. The single-image format outperforms the 8-image carousel on cost per retained order.\", \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\", \"reason\": \"Ad_34's single-image format achieved USD 3.26 per outcome in Mumbai versus ad_33's carousel at USD 4.66—a 33% efficiency gain. The focused visual of the product in lifestyle context drives higher conversion to retained orders while maintaining return compliance.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_575\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-14.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_1029\", \"detail\": \"Mumbai placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_3948\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 112 on $521.36 spend.\"}, {\"source_id\": \"secondary-report_1947\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 80 of 1060 (7.55%).\"}, {\"source_id\": \"ad-limit_451\", \"detail\": \"ad_33 limit in scope_1029: max $75.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3946\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_34: 160 on $521.36 spend.\"}, {\"source_id\": \"secondary-report_1946\", \"detail\": \"ad_34 Mumbai: eligible_case_return_rate 32 of 376 (8.51%).\"}, {\"source_id\": \"ad-limit_450\", \"detail\": \"ad_34 limit in scope_1029: max $75.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_1030\", \"detail\": \"Delhi NCR placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3950\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_34: 88 on $553.92 spend.\"}, {\"source_id\": \"secondary-report_1948\", \"detail\": \"ad_34 Delhi NCR: eligible_case_return_rate 108 of 1392 (7.76%).\"}]",
+  "rationale": "Fund ad_34 across both approved markets. It delivers 160 retained eligible orders in Mumbai at USD 3.26 per outcome—33% cheaper than ad_33's USD 4.66—while keeping returns at 8.51%, well below the 10% limit. Delhi NCR allocation of USD 35 to ad_34 yields 88 outcomes at USD 6.29 per order and 7.76% return rate, also compliant. The fixed solver has already locked USD 75 to Mumbai and USD 35 to Delhi NCR; both arms meet their scope caps and secondary limits."
+ }
+}

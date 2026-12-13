@@ -1,0 +1,166 @@
+{
+ "case_id": "case_533",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_1442",
+    "scope_1443"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 848,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 171,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-27",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Split $160 across California (scope_1442) and Texas (scope_1443) for retained Fold8 switcher orders. Evaluate whether creative test on workflow visibility timing should affect today's spend allocation. Provide current rollout allocation and recommend comparison approach if it addresses the qualified orders question."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1443"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 70.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_1442",
+     "score": 0.21587675399862624,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_1443",
+     "score": 0.14718869590815425,
+     "blocked": []
+    },
+    {
+     "ad": "ad_45",
+     "scope": "scope_1442",
+     "score": 0.2943773918163085,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6817,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1681,
+    "output_tokens_details": {
+     "thinking_tokens": 1046
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book $90 on ad_42 in Texas, where cost is $6.79 per retained order and the return rate is 6.67%, inside the 10% limit. California is blocked: ad_41 has no scope cap, and ad_45 is cheaper at $3.40 but its 15.0% return rate fails the limit. The workflow test is awaiting approval and cannot change today's booking, so $70 stays unallocated for it.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current opening",
+       "B: Quick Share steps shown first"
+      ],
+      "varied": [
+       "opening scene"
+      ],
+      "held_fixed": [
+       "Texas Android audience",
+       "copy",
+       "CTA",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per retained eligible Fold8 switcher order improves and eligible Fold8 return rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices are in the pack, so keep both arms within the $70 unallocated. Retained orders count only after the return window, and the pack gives no settle date, so results may not arrive by Mar 27."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_42",
+      "element": "video opening",
+      "reference": "Opening frame with the “Samsung presents” overlay",
+      "proposed_change": "Open on the Quick Share send step on the phone, with the line “Share photos with your friends on different phones.”",
+      "reason": "Showing the workflow in the first seconds answers the draft question directly. Measure it by retained orders, not clicks.",
+      "source_id": "ad_42"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_42",
+      "detail": "Opening frame shows a “Samsung presents” overlay over two people on a sofa, with no workflow visible. No video segment timestamps are in the pack."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_533",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_1443\"}, \"allocation_usd\": 90}]",
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_1443\"}, \"spend_usd\": 1121.01, \"qualifying_outcomes\": 165, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1442\"}, \"spend_usd\": 1121.01, \"qualifying_outcomes\": 242, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.63, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_45\", \"scope\": {\"scope_id\": \"scope_1442\"}, \"spend_usd\": 1121.01, \"qualifying_outcomes\": 330, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 15, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_42\", \"element\": \"video opening\", \"proposed_change\": \"Open on the Quick Share send step on the phone, with the line “Share photos with your friends on different phones.”\", \"reference\": \"Opening frame with the “Samsung presents” overlay\", \"reason\": \"Showing the workflow in the first seconds answers the draft question directly. Measure it by retained orders, not clicks.\", \"source_id\": \"ad_42\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current opening\", \"B: Quick Share steps shown first\"], \"varied\": [\"opening scene\"], \"held_fixed\": [\"Texas Android audience\", \"copy\", \"CTA\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per retained eligible Fold8 switcher order improves and eligible Fold8 return rate stays at or below 10% after both arms settle.\", \"timing_note\": \"No test prices are in the pack, so keep both arms within the $70 unallocated. Retained orders count only after the return window, and the pack gives no settle date, so results may not arrive by Mar 27.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_533\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-24.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_1442\", \"detail\": \"California placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_5138\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 242 on $1121.01 spend.\"}, {\"source_id\": \"secondary-report_2462\", \"detail\": \"ad_41 California: eligible_fold8_return_rate 20 of 360 (5.56%).\"}, {\"source_id\": \"ad-limit_606\", \"detail\": \"ad_41 limit in scope_1442: max $60.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1443\", \"detail\": \"Texas placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_5140\", \"detail\": \"Texas retained_eligible_fold8_switcher_order report for ad_42: 165 on $1121.01 spend.\"}, {\"source_id\": \"secondary-report_2463\", \"detail\": \"ad_42 Texas: eligible_fold8_return_rate 39 of 585 (6.67%).\"}, {\"source_id\": \"ad-limit_607\", \"detail\": \"ad_42 limit in scope_1443: max $90.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"outcome-report_5142\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_45: 330 on $1121.01 spend.\"}, {\"source_id\": \"secondary-report_2464\", \"detail\": \"ad_45 California: eligible_fold8_return_rate 105 of 700 (15%).\"}, {\"source_id\": \"ad_42\", \"detail\": \"Opening frame shows a “Samsung presents” overlay over two people on a sofa, with no workflow visible. No video segment timestamps are in the pack.\"}]",
+  "rationale": "Book $90 on ad_42 in Texas, where cost is $6.79 per retained order and the return rate is 6.67%, inside the 10% limit. California is blocked: ad_41 has no scope cap, and ad_45 is cheaper at $3.40 but its 15.0% return rate fails the limit. The workflow test is awaiting approval and cannot change today's booking, so $70 stays unallocated for it."
+ }
+}

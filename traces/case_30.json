@@ -1,0 +1,281 @@
+{
+ "case_id": "case_30",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_03",
+    "scope_27",
+    "scope_71",
+    "scope_116"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 860,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 161,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-24",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Identify contrasting pair of clearing ads at market level for Northeast (scope_27) and West Coast (scope_71) regions; specify testable condition for running starter tests and qualifying review result to justify copy switch; credit one review per eligible developer upon passing assigned change and review submission"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_71"
+     },
+     "allocation_usd": 71
+    },
+    {
+     "ad_variant_id": "ad_137",
+     "scope": {
+      "scope_id": "scope_27"
+     },
+     "allocation_usd": 81
+    }
+   ],
+   "unallocated": 36.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_03",
+     "score": 0.4727272727272727,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_116",
+     "score": 0.509090909090909,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_27",
+     "score": 0.25757575757575757,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_71",
+     "score": 0.27586206896551724,
+     "blocked": []
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_03",
+     "score": 0.28,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_116",
+     "score": 0.2702702702702703,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_27",
+     "score": 0.13924050632911392,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_71",
+     "score": 0.32075471698113206,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_137",
+     "scope": "scope_03",
+     "score": 0.5471698113207547,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_137",
+     "scope": "scope_116",
+     "score": 0.2804878048780488,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_137",
+     "scope": "scope_27",
+     "score": 0.2545454545454545,
+     "blocked": []
+    },
+    {
+     "ad": "ad_137",
+     "scope": "scope_71",
+     "score": 0.17857142857142858,
+     "blocked": []
+    },
+    {
+     "ad": "ad_138",
+     "scope": "scope_03",
+     "score": 0.36538461538461536,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_138",
+     "scope": "scope_116",
+     "score": 0.39344262295081966,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_138",
+     "scope": "scope_27",
+     "score": 0.1509433962264151,
+     "blocked": []
+    },
+    {
+     "ad": "ad_138",
+     "scope": "scope_71",
+     "score": 0.14285714285714285,
+     "blocked": [
+      "secondary pending"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 13973,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2511,
+    "output_tokens_details": {
+     "thinking_tokens": 1839
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_137 in the Northeast at $3.93 per review and 6.67% test failures, and ad_135 on the West Coast at $3.62 and 5.88%. Cheaper West Coast ad_136 ($3.12) fails the 16% limit at 19.05%, Northeast ad_135 fails at 19.05%, and ad_136 Northeast and ad_138 West Coast are still pending. No completed A/B comparison exists, so the two bookings are market-level results from different ads.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_137 copy",
+       "B: run the tests, then submit copy"
+      ],
+      "varied": [
+       "copy"
+      ],
+      "held_fixed": [
+       "demo-first-review video",
+       "Sign Up CTA",
+       "Northeast audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per first verified agent-change review improves and starter review test failure rate stays <= 16% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices or settle dates are in the pack, so cost and the Oct 24 fit cannot be confirmed; the test must come from the $36 unallocated."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_137",
+      "element": "copy telling developers when to run tests",
+      "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.",
+      "proposed_change": "Replace it with “Open the assigned starter repository, run the tests, then submit your first review.” so developers run the tests before submitting.",
+      "reason": "Failures are measured on the starter tests, and the current copy never tells developers to run them first.",
+      "source_id": "ad_207"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_207",
+      "detail": "Copy “Open the assigned starter repository, run the tests, then submit your first review.” with Sign Up CTA and the same video as ad_137"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_30",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"allocation_usd\": 71}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"allocation_usd\": 81}]",
+  "unallocated_budget_usd": 36,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_27\"}, \"spend_usd\": 55, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_71\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_27\"}, \"spend_usd\": 66, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 19.05, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_27\"}, \"spend_usd\": 79, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 16, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_138\", \"scope\": {\"scope_id\": \"scope_27\"}, \"spend_usd\": 53, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 11.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_71\"}, \"spend_usd\": 53, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 19.05, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_137\", \"scope\": {\"scope_id\": \"scope_71\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 16, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_138\", \"scope\": {\"scope_id\": \"scope_71\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 16, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_137\", \"element\": \"copy telling developers when to run tests\", \"proposed_change\": \"Replace it with “Open the assigned starter repository, run the tests, then submit your first review.” so developers run the tests before submitting.\", \"reference\": \"Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.\", \"reason\": \"Failures are measured on the starter tests, and the current copy never tells developers to run them first.\", \"source_id\": \"ad_207\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_137 copy\", \"B: run the tests, then submit copy\"], \"varied\": [\"copy\"], \"held_fixed\": [\"demo-first-review video\", \"Sign Up CTA\", \"Northeast audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per first verified agent-change review improves and starter review test failure rate stays <= 16% after both arms settle.\", \"timing_note\": \"No test prices or settle dates are in the pack, so cost and the Oct 24 fit cannot be confirmed; the test must come from the $36 unallocated.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_30\", \"detail\": \"Budget $188, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, starter_review_test_failure_rate <= 16%, cutoff 2026-10-21.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_27\", \"detail\": \"Northeast placement, eligible=True, cap $81.\"}, {\"source_id\": \"outcome-report_970\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 17 on $66 spend.\"}, {\"source_id\": \"secondary-report_542\", \"detail\": \"ad_135 Northeast: starter_review_test_failure_rate 4 of 21 (19.05%).\"}, {\"source_id\": \"scope_71\", \"detail\": \"West Coast placement, eligible=True, cap $71.\"}, {\"source_id\": \"outcome-report_988\", \"detail\": \"West Coast first_submitted_review_of_passing_agent_change report for ad_135: 16 on $58 spend.\"}, {\"source_id\": \"secondary-report_552\", \"detail\": \"ad_135 West Coast: starter_review_test_failure_rate 1 of 17 (5.88%).\"}, {\"source_id\": \"outcome-report_974\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_136: 11 on $79 spend.\"}, {\"source_id\": \"secondary-report_544\", \"detail\": \"ad_136 Northeast: starter_review_test_failure_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_986\", \"detail\": \"West Coast first_submitted_review_of_passing_agent_change report for ad_136: 17 on $53 spend.\"}, {\"source_id\": \"secondary-report_551\", \"detail\": \"ad_136 West Coast: starter_review_test_failure_rate 4 of 21 (19.05%).\"}, {\"source_id\": \"outcome-report_972\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_137: 14 on $55 spend.\"}, {\"source_id\": \"secondary-report_543\", \"detail\": \"ad_137 Northeast: starter_review_test_failure_rate 1 of 15 (6.67%).\"}, {\"source_id\": \"outcome-report_992\", \"detail\": \"West Coast first_submitted_review_of_passing_agent_change report for ad_137: 10 on $56 spend.\"}, {\"source_id\": \"secondary-report_555\", \"detail\": \"ad_137 West Coast: starter_review_test_failure_rate 1 of 11 (9.09%).\"}, {\"source_id\": \"outcome-report_976\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_138: 8 on $53 spend.\"}, {\"source_id\": \"secondary-report_546\", \"detail\": \"ad_138 Northeast: starter_review_test_failure_rate 1 of 9 (11.11%).\"}, {\"source_id\": \"outcome-report_990\", \"detail\": \"West Coast first_submitted_review_of_passing_agent_change report for ad_138: 11 on $77 spend.\"}, {\"source_id\": \"secondary-report_553\", \"detail\": \"ad_138 West Coast: starter_review_test_failure_rate pending at cutoff.\"}, {\"source_id\": \"ad_207\", \"detail\": \"Copy “Open the assigned starter repository, run the tests, then submit your first review.” with Sign Up CTA and the same video as ad_137\"}]",
+  "rationale": "Book ad_137 in the Northeast at $3.93 per review and 6.67% test failures, and ad_135 on the West Coast at $3.62 and 5.88%. Cheaper West Coast ad_136 ($3.12) fails the 16% limit at 19.05%, Northeast ad_135 fails at 19.05%, and ad_136 Northeast and ad_138 West Coast are still pending. No completed A/B comparison exists, so the two bookings are market-level results from different ads."
+ }
+}

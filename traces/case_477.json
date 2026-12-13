@@ -1,0 +1,180 @@
+{
+ "case_id": "case_477",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_568",
+    "scope_569"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 3,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 937,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 276,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 130,
+     "fees_usd": null,
+     "arms": 1,
+     "notes": "Request specifies selecting one complete block (Starbucks pickup booking) at its signed amount within USD 130 budget. No partial blocks allowed. Selection criterion: maximize projected first fulfilled attributed app orders, subject to seven_day_uninstall_rate <= 10%."
+    },
+    "result_needed_by": "2026-06-06",
+    "asks_for": [
+     "allocation",
+     "calculation"
+    ],
+    "calculation_request": "For each available Starbucks pickup booking block: divide quoted budget by historical spend on that ad, multiply by qualifying outcomes from that same delivery, round down to whole number. Select the block with highest projected outcome count that meets uninstall ceiling (<=10% seven_day_uninstall_rate). Book one block only at its signed amount, within USD 130 budget constraint."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_568"
+     },
+     "allocation_usd": 116
+    }
+   ],
+   "unallocated": 14.0,
+   "fixed_booking": {
+    "mode": "block",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_719",
+      "ad_id": "ad_12",
+      "scope_id": "scope_568",
+      "price_usd": 116.0,
+      "projected_outcomes": 18,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_721",
+      "ad_id": "ad_13",
+      "scope_id": "scope_568",
+      "price_usd": 57.0,
+      "projected_outcomes": 12,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_568",
+     "score": 0.15800724974440003,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_568",
+     "score": 0.21377451436007064,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_569",
+     "score": 0.26024723487312945,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4244,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 469,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Book ad_12 at USD 116. It projects 18 fulfilled first app orders versus ad_13's 12, and both meet the 10% uninstall ceiling (ad_12 at 7.14%, ad_13 at 7.89%). The USD 116 block exhausts the available budget and maximizes the primary outcome within the secondary limit.",
+    "analyzed_findings": {
+     "block_selection": {
+      "ad_12_block": {
+       "price_usd": 116.0,
+       "historical_spend_usd": 1183.49,
+       "historical_outcomes": 187,
+       "historical_secondary_rate_pct": 7.14,
+       "projected_outcomes": 18,
+       "meets_secondary_limit": true,
+       "calculation_note": "(116 ÷ 1183.49) × 187 = 18.35 → 18 outcomes"
+      },
+      "ad_13_block": {
+       "price_usd": 57.0,
+       "historical_spend_usd": 1183.49,
+       "historical_outcomes": 253,
+       "historical_secondary_rate_pct": 7.89,
+       "projected_outcomes": 12,
+       "meets_secondary_limit": true,
+       "calculation_note": "(57 ÷ 1183.49) × 253 = 12.16 → 12 outcomes"
+      },
+      "finding": "Ad_12 projects 18 fulfilled orders at 7.14% uninstalls; ad_13 projects 12 at 7.89%. Both pass the 10% uninstall ceiling. Ad_12 delivers 6 more outcomes and uses the full USD 116 budget allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_477",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"allocation_usd\": 116}]",
+  "unallocated_budget_usd": 14,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"spend_usd\": 1183.49, \"qualifying_outcomes\": 187, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 187, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_568\"}, \"spend_usd\": 1183.49, \"qualifying_outcomes\": 253, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 253, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_477\", \"detail\": \"Budget $130, objective max_confirmed_outcomes on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-04.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_568\", \"detail\": \"Seattle placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2464\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 187 on $1183.49 spend.\"}, {\"source_id\": \"secondary-report_1248\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 55 of 770 (7.14%).\"}, {\"source_id\": \"ad-limit_719\", \"detail\": \"ad_12 limit in scope_568: max $116.0, capacity None. Signed indivisible booking for the next flight: $116 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, {\"source_id\": \"outcome-report_2462\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 253 on $1183.49 spend.\"}, {\"source_id\": \"secondary-report_1247\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 99 of 1254 (7.89%).\"}, {\"source_id\": \"ad-limit_721\", \"detail\": \"ad_13 limit in scope_568: max $57.0, capacity None. Signed indivisible booking for the next flight: $57 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}]",
+  "rationale": "Book ad_12 at USD 116. It projects 18 fulfilled first app orders versus ad_13's 12, and both meet the 10% uninstall ceiling (ad_12 at 7.14%, ad_13 at 7.89%). The USD 116 block exhausts the available budget and maximizes the primary outcome within the secondary limit."
+ }
+}

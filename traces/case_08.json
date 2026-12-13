@@ -1,0 +1,314 @@
+{
+ "case_id": "case_08",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_05",
+    "scope_24",
+    "scope_51",
+    "scope_119"
+   ],
+   "deliveries": 20,
+   "outcome_reports": 40,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 20,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 16
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 875,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 155,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-08",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Count eligible Stack Leatherette orders (paid, fulfilled, retained after return window) in Mumbai cohort; stress-test reviewed return rate by adding one additional return; determine impact on release approval; identify unused budget dollars as of 2026-05-07"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_36",
+     "scope": {
+      "scope_id": "scope_119"
+     },
+     "allocation_usd": 82
+    }
+   ],
+   "unallocated": 49.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_32",
+     "scope": "scope_05",
+     "score": 0.4307692307692308,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_32",
+     "scope": "scope_119",
+     "score": 0.15584415584415584,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_32",
+     "scope": "scope_24",
+     "score": 0.14285714285714285,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_32",
+     "scope": "scope_51",
+     "score": 0.2898550724637681,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_05",
+     "score": 0.3787878787878788,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_119",
+     "score": 0.16393442622950818,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_24",
+     "score": 0.11864406779661017,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_51",
+     "score": 0.3424657534246575,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_05",
+     "score": 0.2682926829268293,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_119",
+     "score": 0.11428571428571428,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_24",
+     "score": 0.1875,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_51",
+     "score": 0.2727272727272727,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_35",
+     "scope": "scope_05",
+     "score": 0.23880597014925373,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_35",
+     "scope": "scope_119",
+     "score": 0.3125,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_35",
+     "scope": "scope_24",
+     "score": 0.21428571428571427,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_35",
+     "scope": "scope_51",
+     "score": 0.4225352112676056,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_36",
+     "scope": "scope_05",
+     "score": 0.2564102564102564,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_36",
+     "scope": "scope_119",
+     "score": 0.29411764705882354,
+     "blocked": []
+    },
+    {
+     "ad": "ad_36",
+     "scope": "scope_24",
+     "score": 0.4,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_36",
+     "scope": "scope_51",
+     "score": 0.4423076923076923,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 14468,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2198,
+    "output_tokens_details": {
+     "thinking_tokens": 1425
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_36 in Mumbai scope_119 at $82. It is the only eligible option under the 9% return limit, at 6.25% (1 of 16) and $3.40 per retained order. ad_32 is still pending on returns, and ad_33, ad_34 and ad_35 fail at 9.09%, 11.11% and 20.0%. One more return makes 2 of 16, or 12.5%, which breaks the limit and would block release approval; the other $49 is unbooked because scope_119 is capped at $82 and the Delhi NCR scope_24 cap is $0.",
+    "analyzed_findings": {
+     "stress_test_ad_36_scope_119": {
+      "varied": [
+       "one added return"
+      ],
+      "held_fixed": [
+       "16 reviewed orders",
+       "Mumbai audience",
+       "spend",
+       "creative"
+      ],
+      "finding": "As reported, ad_36 spent $51, got 15 retained eligible orders at $3.40 each, and had 1 return in 16 reviewed orders (6.25%), which meets the 9% limit. With one more return in the same cohort the rate becomes 2 of 16, or 12.5%, which fails, so release approval would be withheld. This is a calculation on the existing cohort, not an A/B test, so it credits no creative element."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_36",
+      "element": "missing copy line",
+      "reference": "ad_36 has no copy or CTA; ad_34 copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
+      "proposed_change": "Add that phone-model compatibility line above the image set so shoppers confirm fit before buying.",
+      "reason": "ad_36 runs with no copy, and a single extra return would break the return limit, so a fit check is a cheap safeguard; it is untested.",
+      "source_id": "ad_36"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_236",
+      "detail": "ad_36 scope_119: 15 confirmed retained orders on $51 spend, $3.40 each"
+     },
+     {
+      "source_id": "secondary-report_131",
+      "detail": "ad_36 scope_119: 1 return in 16 reviewed orders (6.25%); one more gives 2 of 16 = 12.5%, above the 9% limit"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_08",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_36\", \"scope\": {\"scope_id\": \"scope_119\"}, \"allocation_usd\": 82}]",
+  "unallocated_budget_usd": 49,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_36\", \"scope\": {\"scope_id\": \"scope_119\"}, \"spend_usd\": 51, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_32\", \"scope\": {\"scope_id\": \"scope_119\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.42, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_119\"}, \"spend_usd\": 61, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_119\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 11.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_35\", \"scope\": {\"scope_id\": \"scope_119\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 20, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_32\", \"scope\": {\"scope_id\": \"scope_24\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_24\"}, \"spend_usd\": 59, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 12.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_24\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_35\", \"scope\": {\"scope_id\": \"scope_24\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_36\", \"scope\": {\"scope_id\": \"scope_24\"}, \"spend_usd\": 50, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"compatible_case_return_rate\", \"value\": 20, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_36\", \"element\": \"missing copy line\", \"proposed_change\": \"Add that phone-model compatibility line above the image set so shoppers confirm fit before buying.\", \"reference\": \"ad_36 has no copy or CTA; ad_34 copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”\", \"reason\": \"ad_36 runs with no copy, and a single extra return would break the return limit, so a fit check is a cheap safeguard; it is untested.\", \"source_id\": \"ad_36\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_08\", \"detail\": \"Budget $131, objective cost_per_outcome on retained_eligible_stack_case_order, compatible_case_return_rate <= 9%, cutoff 2026-05-07.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_119\", \"detail\": \"Mumbai placement, eligible=True, cap $82.\"}, {\"source_id\": \"outcome-report_238\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_32: 12 on $77 spend.\"}, {\"source_id\": \"secondary-report_132\", \"detail\": \"ad_32 Mumbai: compatible_case_return_rate pending at cutoff.\"}, {\"source_id\": \"scope_24\", \"detail\": \"Delhi NCR placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_260\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_32: 10 on $70 spend.\"}, {\"source_id\": \"secondary-report_145\", \"detail\": \"ad_32 Delhi NCR: compatible_case_return_rate 1 of 11 (9.09%).\"}, {\"source_id\": \"outcome-report_240\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 10 on $61 spend.\"}, {\"source_id\": \"secondary-report_134\", \"detail\": \"ad_33 Mumbai: compatible_case_return_rate 1 of 11 (9.09%).\"}, {\"source_id\": \"outcome-report_262\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_33: 7 on $59 spend.\"}, {\"source_id\": \"secondary-report_146\", \"detail\": \"ad_33 Delhi NCR: compatible_case_return_rate 1 of 8 (12.5%).\"}, {\"source_id\": \"outcome-report_242\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_34: 8 on $70 spend.\"}, {\"source_id\": \"secondary-report_135\", \"detail\": \"ad_34 Mumbai: compatible_case_return_rate 1 of 9 (11.11%).\"}, {\"source_id\": \"outcome-report_258\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_34: 12 on $64 spend.\"}, {\"source_id\": \"secondary-report_143\", \"detail\": \"ad_34 Delhi NCR: compatible_case_return_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_234\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_35: 20 on $64 spend.\"}, {\"source_id\": \"secondary-report_130\", \"detail\": \"ad_35 Mumbai: compatible_case_return_rate 5 of 25 (20%).\"}, {\"source_id\": \"outcome-report_256\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_35: 15 on $70 spend.\"}, {\"source_id\": \"secondary-report_142\", \"detail\": \"ad_35 Delhi NCR: compatible_case_return_rate 1 of 16 (6.25%).\"}, {\"source_id\": \"outcome-report_236\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_36: 15 on $51 spend.\"}, {\"source_id\": \"secondary-report_131\", \"detail\": \"ad_36 Mumbai: compatible_case_return_rate 1 of 16 (6.25%).\"}, {\"source_id\": \"outcome-report_254\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_36: 20 on $50 spend.\"}, {\"source_id\": \"secondary-report_141\", \"detail\": \"ad_36 Delhi NCR: compatible_case_return_rate 5 of 25 (20%).\"}, {\"source_id\": \"ad_36\", \"detail\": \"missing copy line: ad_36 has no copy or CTA; ad_34 copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”\"}]",
+  "rationale": "Book ad_36 in Mumbai scope_119 at $82. It is the only eligible option under the 9% return limit, at 6.25% (1 of 16) and $3.40 per retained order. ad_32 is still pending on returns, and ad_33, ad_34 and ad_35 fail at 9.09%, 11.11% and 20.0%. One more return makes 2 of 16, or 12.5%, which breaks the limit and would block release approval; the other $49 is unbooked because scope_119 is capped at $82 and the Delhi NCR scope_24 cap is $0."
+ }
+}

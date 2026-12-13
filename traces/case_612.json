@@ -1,0 +1,200 @@
+{
+ "case_id": "case_612",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_1371",
+    "scope_1372"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_612"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 955,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 282,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request asks to compare two delivered cuts and propose one follow-up A/B test on rollout-ready creative; no per-arm budget stated in request"
+    },
+    "result_needed_by": "2026-03-17",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "video_timestamp",
+     "image_detail",
+     "copy_line",
+     "calculation"
+    ],
+    "calculation_request": "Reconcile account terms between two delivered cuts; calculate cost per outcome (primary metric) for cohorts with closed seven-day activation windows; report transfer failure rate against 10% secondary limit; determine what can go live today with specific timestamp, image detail, or copy line; propose one follow-up A/B test keeping cue, audience, placement, offer, destination, and CTA fixed"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_197",
+     "scope": {
+      "scope_id": "scope_1371"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_151",
+     "scope": "scope_1372",
+     "score": 0.13736263736263735,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_196",
+     "scope": "scope_1371",
+     "score": 0.031679338402027475,
+     "blocked": []
+    },
+    {
+     "ad": "ad_197",
+     "scope": "scope_1371",
+     "score": 0.04335067360277444,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8652,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3371,
+    "output_tokens_details": {
+     "thinking_tokens": 2314
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_197 in Dallas–Fort Worth for $145. It cost $23.07 per four-line household against $31.57 for ad_196, with 6.45% transfer failures under the 10% limit, and its footage shows “$25 mo per line for 4 lines”. ad_196's played footage shows phones with no price, so it fails the signed price-legibility condition, and ad_151 sits in an ineligible Houston scope.",
+    "analyzed_findings": {
+     "ab-test_612": {
+      "varied": [
+       "CTA (Shop Now vs Learn More)",
+       "played footage window"
+      ],
+      "held_fixed": [
+       "copy",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "delivery dates",
+       "spend"
+      ],
+      "finding": "ad_197 (Shop Now) spent $599.76 for 26 households, $23.07 each, with transfer failures of 24/372 (6.45%). ad_196 (Learn More) spent $599.76 for 19 households, $31.57 each, with failures of 25/340 (7.35%). Both are under the 10% limit. The arms differ in CTA and in the footage played (ad_196 00:01.7–00:05.4, ad_197 00:07.2–00:11.6), so the gap belongs to the full ads and cannot be credited to the CTA alone."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current caption",
+       "B: unlocked-phone check caption"
+      ],
+      "varied": [
+       "caption wording"
+      ],
+      "held_fixed": [
+       "video cue",
+       "Shop Now CTA",
+       "Dallas–Fort Worth audience",
+       "placement",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch if cost per four-line household improves and number transfer failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "No test prices were given and $0 is unallocated, so funding is needed separately. The seven-day activation window means a test started after Mar 13 cannot settle by the Mar 17 deadline."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_197",
+      "element": "caption copy",
+      "reference": "Check which of your household’s unlocked phones qualify before transferring four lines.",
+      "proposed_change": "Test the caption “Check that all four phones are unlocked before you transfer four lines.”",
+      "reason": "A more specific unlocked-phone check may screen out households likely to fail number transfers. Measure it on cost per household and transfer failures.",
+      "source_id": "ad_197"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_802",
+      "detail": "Price-led slot cleared only if the starting monthly price and four-line qualifier are legible on the footage that played"
+     },
+     {
+      "source_id": "video-segment_539",
+      "detail": "ad_197 at 00:10.323–00:11.6: 0.68 CTA clicks per 100 starts, the highest rate among ad_197's reported windows"
+     },
+     {
+      "source_id": "video-segment_540",
+      "detail": "ad_196 reported footage begins at 00:01.7 with phones in cases and no price shown; the ad_197 frame shows “$25 mo per line for 4 lines”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_612",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_197\", \"scope\": {\"scope_id\": \"scope_1371\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_197\", \"scope\": {\"scope_id\": \"scope_1371\"}, \"spend_usd\": 599.76, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 23.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_196\", \"scope\": {\"scope_id\": \"scope_1371\"}, \"spend_usd\": 599.76, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 31.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_197\", \"element\": \"caption copy\", \"proposed_change\": \"Test the caption “Check that all four phones are unlocked before you transfer four lines.”\", \"reference\": \"Check which of your household’s unlocked phones qualify before transferring four lines.\", \"reason\": \"A more specific unlocked-phone check may screen out households likely to fail number transfers. Measure it on cost per household and transfer failures.\", \"source_id\": \"ad_197\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_612\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"CTA (Shop Now vs Learn More)\", \"played footage window\"], \"held_fixed\": [\"copy\", \"audience\", \"placement\", \"offer\", \"destination\", \"delivery dates\", \"spend\"], \"finding\": \"ad_197 (Shop Now) spent $599.76 for 26 households, $23.07 each, with transfer failures of 24/372 (6.45%). ad_196 (Learn More) spent $599.76 for 19 households, $31.57 each, with failures of 25/340 (7.35%). Both are under the 10% limit. The arms differ in CTA and in the footage played (ad_196 00:01.7–00:05.4, ad_197 00:07.2–00:11.6), so the gap belongs to the full ads and cannot be credited to the CTA alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2361\"], \"spend_usd\": 599.76, \"qualifying_outcomes\": 26, \"cost_per_outcome\": 23.07, \"secondary_rate_pct\": 6.45, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2360\"], \"spend_usd\": 599.76, \"qualifying_outcomes\": 19, \"cost_per_outcome\": 31.57, \"secondary_rate_pct\": 7.35, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current caption\", \"B: unlocked-phone check caption\"], \"varied\": [\"caption wording\"], \"held_fixed\": [\"video cue\", \"Shop Now CTA\", \"Dallas–Fort Worth audience\", \"placement\", \"offer\", \"destination\"], \"decision_rule\": \"Switch if cost per four-line household improves and number transfer failure rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"fits_deadline\": false, \"timing_note\": \"No test prices were given and $0 is unallocated, so funding is needed separately. The seven-day activation window means a test started after Mar 13 cannot settle by the Mar 17 deadline.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_612\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-13.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_1371\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_5228\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_196: 19 on $599.76 spend.\"}, {\"source_id\": \"secondary-report_2371\", \"detail\": \"ad_196 Dallas–Fort Worth: number_transfer_failure_rate 25 of 340 (7.35%).\"}, {\"source_id\": \"ad-limit_801\", \"detail\": \"ad_196 limit in scope_1371: max $145.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5229\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_197: 26 on $599.76 spend.\"}, {\"source_id\": \"secondary-report_2372\", \"detail\": \"ad_197 Dallas–Fort Worth: number_transfer_failure_rate 24 of 372 (6.45%).\"}, {\"source_id\": \"ad-limit_802\", \"detail\": \"ad_197 limit in scope_1371: max $145.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_612\", \"detail\": \"Completed comparison reported 2026-03-12 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_539\", \"detail\": \"ad_197 at 00:10.323–00:11.6: 0.68 CTA clicks per 100 starts, the highest rate among ad_197's reported windows\"}, {\"source_id\": \"video-segment_540\", \"detail\": \"ad_196 reported footage begins at 00:01.7 with phones in cases and no price shown; the ad_197 frame shows “$25 mo per line for 4 lines”\"}, {\"source_id\": \"ad_197\", \"detail\": \"caption copy: Check which of your household’s unlocked phones qualify before transferring four lines.\"}]",
+  "rationale": "Book ad_197 in Dallas–Fort Worth for $145. It cost $23.07 per four-line household against $31.57 for ad_196, with 6.45% transfer failures under the 10% limit, and its footage shows “$25 mo per line for 4 lines”. ad_196's played footage shows phones with no price, so it fails the signed price-legibility condition, and ad_151 sits in an ineligible Houston scope."
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "case_id": "case_217",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_1171",
+    "scope_1172",
+    "scope_1173"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 804,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-01",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Evaluate past campaign report as benchmark for this client; determine spending allocation for verified first sandbox campaigns published; count each eligible organization once when first campaign verified as published in sandbox"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1172"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_1171",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_1172",
+     "score": 0.13929732239591394,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1172",
+     "score": 0.10834236186348863,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1173",
+     "score": 0.1839805506275051,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5374,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1283,
+    "output_tokens_details": {
+     "thinking_tokens": 885
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_131 in Texas scope_1172 for $120: it costs $7.18 per verified first campaign with 8.33% publish failures, under the 10% limit. The past report (delivery_2089) is not a usable benchmark, because its scope is ineligible and it has no outcome or failure data, only 1,012 clicks on $488.16. ad_132 in the same scope costs more at $9.23, and its $5.44 in New York is ineligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "element": "call-to-action label",
+      "reference": "Learn More",
+      "proposed_change": "Replace it with “Try the campaign exercise” so the button names the sandbox publish action.",
+      "reason": "The button should match the verified-publish outcome; this is untested, so measure it before crediting any change.",
+      "source_id": "ad_131"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2089",
+      "detail": "ad_131, Texas scope_1171 (ineligible): $488.16 spend, 1,012 clicks, outcomes and failure rate unavailable"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_217",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"spend_usd\": 516.88, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"spend_usd\": 516.88, \"qualifying_outcomes\": 56, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_131\", \"element\": \"call-to-action label\", \"proposed_change\": \"Replace it with “Try the campaign exercise” so the button names the sandbox publish action.\", \"reference\": \"Learn More\", \"reason\": \"The button should match the verified-publish outcome; this is untested, so measure it before crediting any change.\", \"source_id\": \"ad_131\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_217\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_1172\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4383\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 72 on $516.88 spend.\"}, {\"source_id\": \"secondary-report_2137\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 16 of 192 (8.33%).\"}, {\"source_id\": \"outcome-report_4385\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 56 on $516.88 spend.\"}, {\"source_id\": \"secondary-report_2138\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 16 of 208 (7.69%).\"}, {\"source_id\": \"delivery_2089\", \"detail\": \"ad_131, Texas scope_1171 (ineligible): $488.16 spend, 1,012 clicks, outcomes and failure rate unavailable\"}, {\"source_id\": \"ad_131\", \"detail\": \"call-to-action label: Learn More\"}]",
+  "rationale": "Book ad_131 in Texas scope_1172 for $120: it costs $7.18 per verified first campaign with 8.33% publish failures, under the 10% limit. The past report (delivery_2089) is not a usable benchmark, because its scope is ineligible and it has no outcome or failure data, only 1,012 clicks on $488.16. ad_132 in the same scope costs more at $9.23, and its $5.44 in New York is ineligible."
+ }
+}

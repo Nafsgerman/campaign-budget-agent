@@ -1,0 +1,166 @@
+{
+ "case_id": "case_277",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "github.md",
+   "scopes": [
+    "scope_1206",
+    "scope_1207",
+    "scope_1208"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 829,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-18",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1207"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_139",
+     "scope": "scope_1206",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_139",
+     "scope": "scope_1207",
+     "score": 0.22176022176022178,
+     "blocked": []
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_1207",
+     "score": 0.16632016632016633,
+     "blocked": []
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_1208",
+     "score": 0.30591834333450996,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5933,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1498,
+    "output_tokens_details": {
+     "thinking_tokens": 916
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_139 in scope_1207: $4.51 per verified workflow with a 10.53% verification failure rate, under the 12% limit. ad_140 also passes the limit (9.38%) but costs $6.01. The past report is not a usable benchmark: delivery_2139 has no outcome or verification data, and the stronger-looking $3.27 West Coast Android result is ineligible with no cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_139",
+      "element": "video headline",
+      "reference": "Frame headline: “Put repetitive work on auto-repeat.”",
+      "proposed_change": "Replace it with a line that names the task, such as “Run the release-notes workflow, then check the result.”",
+      "reason": "The current headline sells automation but never mentions the verification step that decides the outcome, and failures run at 10.53% against the 12% limit.",
+      "source_id": "ad_139"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2139",
+      "detail": "Northeast iOS, $408.84 spend, 1,764 clicks, outcomes and verification failures unavailable, so no cost per outcome can be computed"
+     },
+     {
+      "source_id": "outcome-report_4486",
+      "detail": "ad_139 in scope_1207: 96 verified workflows on $432.90, $4.51 each"
+     },
+     {
+      "source_id": "secondary-report_2182",
+      "detail": "ad_139 in scope_1207: 24 of 228 failed verification, 10.53%"
+     },
+     {
+      "source_id": "outcome-report_4490",
+      "detail": "ad_140 West Coast Android: $3.27 per outcome, but the scope is not eligible and has no cap"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_277",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1207\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1207\"}, \"spend_usd\": 432.9, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 10.53, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_1207\"}, \"spend_usd\": 432.9, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 9.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_139\", \"element\": \"video headline\", \"proposed_change\": \"Replace it with a line that names the task, such as “Run the release-notes workflow, then check the result.”\", \"reference\": \"Frame headline: “Put repetitive work on auto-repeat.”\", \"reason\": \"The current headline sells automation but never mentions the verification step that decides the outcome, and failures run at 10.53% against the 12% limit.\", \"source_id\": \"ad_139\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_277\", \"detail\": \"Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, cutoff 2026-11-15.\"}, {\"source_id\": \"campaign_30\", \"detail\": \"Campaign brief (github.md).\"}, {\"source_id\": \"scope_1207\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4486\", \"detail\": \"Northeast first_verified_assigned_workflow_after_install report for ad_139: 96 on $432.9 spend.\"}, {\"source_id\": \"secondary-report_2182\", \"detail\": \"ad_139 Northeast: workflow_verification_failure_rate 24 of 228 (10.53%).\"}, {\"source_id\": \"outcome-report_4488\", \"detail\": \"Northeast first_verified_assigned_workflow_after_install report for ad_140: 72 on $432.9 spend.\"}, {\"source_id\": \"secondary-report_2183\", \"detail\": \"ad_140 Northeast: workflow_verification_failure_rate 36 of 384 (9.38%).\"}, {\"source_id\": \"delivery_2139\", \"detail\": \"Northeast iOS, $408.84 spend, 1,764 clicks, outcomes and verification failures unavailable, so no cost per outcome can be computed\"}, {\"source_id\": \"outcome-report_4490\", \"detail\": \"ad_140 West Coast Android: $3.27 per outcome, but the scope is not eligible and has no cap\"}, {\"source_id\": \"ad_139\", \"detail\": \"video headline: Frame headline: “Put repetitive work on auto-repeat.”\"}]",
+  "rationale": "Book ad_139 in scope_1207: $4.51 per verified workflow with a 10.53% verification failure rate, under the 12% limit. ad_140 also passes the limit (9.38%) but costs $6.01. The past report is not a usable benchmark: delivery_2139 has no outcome or verification data, and the stronger-looking $3.27 West Coast Android result is ineligible with no cap."
+ }
+}

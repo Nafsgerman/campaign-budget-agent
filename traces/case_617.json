@@ -1,0 +1,115 @@
+{
+ "case_id": "case_617",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nike.md",
+   "scopes": [
+    "scope_1066",
+    "scope_1067"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 771,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 130,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-27",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Calculate additional spend available for retained eligible Air Monarch IV orders before next operating cutoff, given USD 125 budget allocation, USD 540 total campaign budget, and USD 270 testing allowance"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_1066"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_1066",
+     "score": 0.2522421524663677,
+     "blocked": []
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_1067",
+     "score": 0.16816143497757846,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3446,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 171,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 125 to ad_92 (California, iOS), which meets the 10% return-rate limit at 7.41% and costs USD 3.96 per retained order. No additional spend is available: the USD 125 allocation exhausts the scope_1066 cap, and unallocated_budget_usd is 0.0. The next operating cutoff (2026-09-28) falls after the decision deadline (2026-09-27), so no new test can settle in time.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_617",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1066\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1066\"}, \"spend_usd\": 642.24, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.96, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_1067\"}, \"spend_usd\": 642.24, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.64, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_617\", \"detail\": \"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24.\"}, {\"source_id\": \"campaign_20\", \"detail\": \"Campaign brief (nike.md).\"}, {\"source_id\": \"scope_1066\", \"detail\": \"California placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4078\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_92: 162 on $642.24 spend.\"}, {\"source_id\": \"secondary-report_2009\", \"detail\": \"ad_92 California: eligible_air_monarch_iv_return_rate 46 of 621 (7.41%).\"}, {\"source_id\": \"ad-limit_470\", \"detail\": \"ad_92 limit in scope_1066: max $125.0, capacity None. Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_1067\", \"detail\": \"New York placement, eligible=True, cap $80.\"}, {\"source_id\": \"outcome-report_4080\", \"detail\": \"New York retained_eligible_air_monarch_iv_order report for ad_93: 108 on $642.24 spend.\"}, {\"source_id\": \"secondary-report_2010\", \"detail\": \"ad_93 New York: eligible_air_monarch_iv_return_rate 48 of 628 (7.64%).\"}, {\"source_id\": \"ad-limit_472\", \"detail\": \"ad_93 limit in scope_1067: max $62.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "The deterministic solver has allocated USD 125 to ad_92 (California, iOS), which meets the 10% return-rate limit at 7.41% and costs USD 3.96 per retained order. No additional spend is available: the USD 125 allocation exhausts the scope_1066 cap, and unallocated_budget_usd is 0.0. The next operating cutoff (2026-09-28) falls after the decision deadline (2026-09-27), so no new test can settle in time."
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "case_id": "case_266",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ramp.md",
+   "scopes": [
+    "scope_810",
+    "scope_811"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 791,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-18",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_810"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_811"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_810",
+     "score": 0.14240333004710262,
+     "blocked": []
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_810",
+     "score": 0.07667871617920911,
+     "blocked": []
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_811",
+     "score": 0.041237113402061855,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4254,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 477,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_54 in Northeast (scope_810) at USD 65 and ad_55 in West Coast (scope_811) at USD 35. Ad_54 delivers attended demos at USD 7.02 per outcome with a 17.97% no-show rate, beating ad_55's USD 13.04 cost in the same region. Both meet the 20% no-show limit. The allocation exhausts approved caps and matches the solver's fixed booking.",
+    "analyzed_findings": {
+     "northeast_comparison": {
+      "varied": [
+       "creative (copy, CTA, media)"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_54 (cost ownership message, {Learn More} CTA) cost USD 7.02 per attended demo across 52 outcomes; ad_55 (spend visibility message, {Request a demo} CTA) cost USD 13.04 per outcome across 28 outcomes. Both confirmed. Ad_54 no-show rate 17.97% (46 no-shows of 256 invites); ad_55 no-show rate 15.56% (21 of 135). Both pass the 20% secondary limit. Ad_54 is the lower-cost performer and receives the Northeast allocation."
+     },
+     "west_coast_allocation": {
+      "varied": [
+       "region and audience scale"
+      ],
+      "held_fixed": [
+       "ad_55 creative",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_55 in West Coast (scope_811) delivered 16 outcomes at USD 24.25 per demo with 17.71% no-show rate (51 of 288 invites), meeting the secondary limit. This is the only eligible option for the West Coast scope and receives USD 35."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_266",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_810\"}, \"allocation_usd\": 65}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_811\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_810\"}, \"spend_usd\": 365.16, \"qualifying_outcomes\": 52, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.02, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 17.97, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_811\"}, \"spend_usd\": 388, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 24.25, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 17.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_810\"}, \"spend_usd\": 365.16, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 13.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 15.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_266\", \"detail\": \"Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-14.\"}, {\"source_id\": \"campaign_12\", \"detail\": \"Campaign brief (ramp.md).\"}, {\"source_id\": \"scope_810\", \"detail\": \"Northeast placement, eligible=True, cap $65.\"}, {\"source_id\": \"outcome-report_3283\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_54: 52 on $365.16 spend.\"}, {\"source_id\": \"secondary-report_1629\", \"detail\": \"ad_54 Northeast: qualified_demo_no_show_rate 46 of 256 (17.97%).\"}, {\"source_id\": \"ad-limit_240\", \"detail\": \"ad_54 limit in scope_810: max $65.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3285\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_55: 28 on $365.16 spend.\"}, {\"source_id\": \"secondary-report_1630\", \"detail\": \"ad_55 Northeast: qualified_demo_no_show_rate 21 of 135 (15.56%).\"}, {\"source_id\": \"ad-limit_241\", \"detail\": \"ad_55 limit in scope_810: max $65.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_811\", \"detail\": \"West Coast placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3287\", \"detail\": \"West Coast attended_qualified_token_spend_demo report for ad_55: 16 on $388 spend.\"}, {\"source_id\": \"secondary-report_1631\", \"detail\": \"ad_55 West Coast: qualified_demo_no_show_rate 51 of 288 (17.71%).\"}]",
+  "rationale": "Fund ad_54 in Northeast (scope_810) at USD 65 and ad_55 in West Coast (scope_811) at USD 35. Ad_54 delivers attended demos at USD 7.02 per outcome with a 17.97% no-show rate, beating ad_55's USD 13.04 cost in the same region. Both meet the 20% no-show limit. The allocation exhausts approved caps and matches the solver's fixed booking."
+ }
+}

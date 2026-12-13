@@ -1,0 +1,170 @@
+{
+ "case_id": "case_628",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_1449",
+    "scope_1450"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 797,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 171,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-05",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Split $160 across Atlanta (scope_1449, cap $160) and Chicago (scope_1450, cap $100) for two approved markets. Evaluate whether creative comparison on ZIP availability check placement should affect today's spend. Provide current rollout allocation and recommend comparison if it addresses the question."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1449"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_1450"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_1449",
+     "score": 0.25586828345755924,
+     "blocked": []
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_1450",
+     "score": 0.1779953276226499,
+     "blocked": []
+    },
+    {
+     "ad": "ad_84",
+     "scope": "scope_1449",
+     "score": 0.3448659472688842,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6745,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1504,
+    "output_tokens_details": {
+     "thinking_tokens": 881
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_81 in Atlanta at $60 and ad_82 in Chicago at $90, which leaves $10 unallocated. ad_84 is cheapest at $2.90 per order but its 14.95% substitution rate misses the 10% limit. The ZIP-check comparison is awaiting approval and has no results, so it does not change today's spend.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "current copy (ad_81)",
+       "ZIP check first (ad_170)"
+      ],
+      "varied": [
+       "opening ZIP check line"
+      ],
+      "held_fixed": [
+       "video",
+       "Shop Now CTA",
+       "Atlanta audience",
+       "placement",
+       "spend"
+      ],
+      "decision_rule": "Switch if cost per fulfilled first grocery order improves and substitution rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "Awaiting approval and no test prices given; results cannot change today's booking. Orders must settle before the Jul 5 decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_81",
+      "element": "opening line of the copy",
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "proposed_change": "Put “Check grocery delivery for your ZIP code before building a basket.” ahead of the basket line, as in ad_170, and test it only in Atlanta.",
+      "reason": "ad_170 matches ad_81 except for this added first line, so the test isolates the ZIP-check-first order.",
+      "source_id": "ad_170"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_170",
+      "detail": "Same video and CTA as ad_81, with “Check grocery delivery for your ZIP code before building a basket.” added as the first line"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_628",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1449\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_1450\"}, \"allocation_usd\": 90}]",
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1449\"}, \"spend_usd\": 898.9, \"qualifying_outcomes\": 230, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.91, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_1450\"}, \"spend_usd\": 898.9, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_84\", \"scope\": {\"scope_id\": \"scope_1449\"}, \"spend_usd\": 898.9, \"qualifying_outcomes\": 310, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 14.95, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_81\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Put “Check grocery delivery for your ZIP code before building a basket.” ahead of the basket line, as in ad_170, and test it only in Atlanta.\", \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"reason\": \"ad_170 matches ad_81 except for this added first line, so the test isolates the ZIP-check-first order.\", \"source_id\": \"ad_170\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current copy (ad_81)\", \"ZIP check first (ad_170)\"], \"varied\": [\"opening ZIP check line\"], \"held_fixed\": [\"video\", \"Shop Now CTA\", \"Atlanta audience\", \"placement\", \"spend\"], \"decision_rule\": \"Switch if cost per fulfilled first grocery order improves and substitution rate stays <= 10% after both arms settle.\", \"timing_note\": \"Awaiting approval and no test prices given; results cannot change today's booking. Orders must settle before the Jul 5 decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_628\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-01.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_1449\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_5160\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 230 on $898.9 spend.\"}, {\"source_id\": \"secondary-report_2473\", \"detail\": \"ad_81 Atlanta: substitution_rate 35 of 525 (6.67%).\"}, {\"source_id\": \"ad-limit_618\", \"detail\": \"ad_81 limit in scope_1449: max $60.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1450\", \"detail\": \"Chicago placement, eligible=True, cap $100.\"}, {\"source_id\": \"outcome-report_5162\", \"detail\": \"Chicago fulfilled_eligible_first_grocery_order report for ad_82: 160 on $898.9 spend.\"}, {\"source_id\": \"secondary-report_2474\", \"detail\": \"ad_82 Chicago: substitution_rate 48 of 608 (7.89%).\"}, {\"source_id\": \"ad-limit_619\", \"detail\": \"ad_82 limit in scope_1450: max $90.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"outcome-report_5164\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_84: 310 on $898.9 spend.\"}, {\"source_id\": \"secondary-report_2475\", \"detail\": \"ad_84 Atlanta: substitution_rate 80 of 535 (14.95%).\"}, {\"source_id\": \"ad_170\", \"detail\": \"Same video and CTA as ad_81, with “Check grocery delivery for your ZIP code before building a basket.” added as the first line\"}]",
+  "rationale": "Book ad_81 in Atlanta at $60 and ad_82 in Chicago at $90, which leaves $10 unallocated. ad_84 is cheapest at $2.90 per order but its 14.95% substitution rate misses the 10% limit. The ZIP-check comparison is awaiting approval and has no results, so it does not change today's spend."
+ }
+}

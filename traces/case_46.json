@@ -1,0 +1,158 @@
+{
+ "case_id": "case_46",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_1081",
+    "scope_1082",
+    "scope_1083"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 823,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 92,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-14",
+    "asks_for": [
+     "peer_benchmark",
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1082"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1081",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_1082",
+     "score": 0.24181847493148478,
+     "blocked": []
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_1082",
+     "score": 0.17733354828308884,
+     "blocked": []
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_1083",
+     "score": 0.34223134839151265,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 4617,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1462,
+    "output_tokens_details": {
+     "thinking_tokens": 917
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Book ad_58 in scope_1082 for $135: it costs $4.14 per confirmed cross-post, and its 10.42% publication failure rate is under the 12% limit. ad_61 in the same scope also passes at 9.8% but costs $5.64. The delivery_1963 extract is not a usable benchmark because it has no confirmed outcomes or failure rate. The stronger $2.92 report is a Pacific ad_61 scope that is not eligible and does not match this Eastern audience.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "element": "copy verification line",
+      "reference": "Open the preview and check both publishing destinations.",
+      "proposed_change": "Add the line “Open the preview and check both publishing destinations.” above the current copy in a future ad, and track it separately from today's booking.",
+      "reason": "Outcomes count only when a post is live on both channels, and ad_58 copy never mentions checking both. This line appears in ad_162 and ad_163, which have no results yet, so its effect is untested.",
+      "source_id": "ad_162"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_1963",
+      "detail": "ad_58 in scope_1081: $292.90 spend, 1,415 clicks, outcomes and secondary unavailable, scope not eligible"
+     },
+     {
+      "source_id": "delivery_1962",
+      "detail": "ad_61 in US Pacific scope_1083: $2.92 per outcome, 9.45% failure rate, scope not eligible, different region from the booked Eastern scope"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_46",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1082\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1082\"}, \"spend_usd\": 310.15, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 10.42, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_1082\"}, \"spend_usd\": 310.15, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_58\", \"element\": \"copy verification line\", \"proposed_change\": \"Add the line “Open the preview and check both publishing destinations.” above the current copy in a future ad, and track it separately from today's booking.\", \"reference\": \"Open the preview and check both publishing destinations.\", \"reason\": \"Outcomes count only when a post is live on both channels, and ad_58 copy never mentions checking both. This line appears in ad_162 and ad_163, which have no results yet, so its effect is untested.\", \"source_id\": \"ad_162\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_46\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-11.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_1082\", \"detail\": \"US Eastern placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_4120\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 75 on $310.15 spend.\"}, {\"source_id\": \"secondary-report_2029\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 25 of 240 (10.42%).\"}, {\"source_id\": \"outcome-report_4122\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_61: 55 on $310.15 spend.\"}, {\"source_id\": \"secondary-report_2030\", \"detail\": \"ad_61 US Eastern: two_channel_publication_failure_rate 25 of 255 (9.8%).\"}, {\"source_id\": \"delivery_1963\", \"detail\": \"ad_58 in scope_1081: $292.90 spend, 1,415 clicks, outcomes and secondary unavailable, scope not eligible\"}, {\"source_id\": \"delivery_1962\", \"detail\": \"ad_61 in US Pacific scope_1083: $2.92 per outcome, 9.45% failure rate, scope not eligible, different region from the booked Eastern scope\"}, {\"source_id\": \"ad_162\", \"detail\": \"copy verification line: Open the preview and check both publishing destinations.\"}]",
+  "rationale": "Book ad_58 in scope_1082 for $135: it costs $4.14 per confirmed cross-post, and its 10.42% publication failure rate is under the 12% limit. ad_61 in the same scope also passes at 9.8% but costs $5.64. The delivery_1963 extract is not a usable benchmark because it has no confirmed outcomes or failure rate. The stronger $2.92 report is a Pacific ad_61 scope that is not eligible and does not match this Eastern audience."
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "case_id": "case_306",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_1231",
+    "scope_1232",
+    "scope_1233"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 809,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-21",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1232"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_1231",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_63",
+     "scope": "scope_1232",
+     "score": 0.20585048754062837,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1232",
+     "score": 0.16251354279523292,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1233",
+     "score": 0.26676478704810963,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5410,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1370,
+    "output_tokens_details": {
+     "thinking_tokens": 879
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_63 in scope_1232: it costs $4.86 per eligible first app open and has a 2.56% install rejection rate, within the 5% limit. ad_64 passes the limit too but costs $6.15. The delivery_2172 extract is not a usable benchmark because it has no confirmed outcomes or rejection rate and its scope is ineligible, and the $3.75 Android area B figure is also ineligible and a different OS and region.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_63",
+      "element": "image call to action",
+      "reference": "Orange banner “INTRODUCING” above the Battle Royale logo",
+      "proposed_change": "Add a short line under the logo such as “Open the app to see how Battle Royale works” to match the copy.",
+      "reason": "The image names the format but never says what to do or what the first session shows. This is untested, so it should not change today’s booking.",
+      "source_id": "ad_63"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2172",
+      "detail": "ad_63 in scope_1231: $1,220.52 spend, 4,900 clicks, outcomes and rejection rate unavailable, scope not eligible"
+     },
+     {
+      "source_id": "delivery_2171",
+      "detail": "ad_64 in scope_1233: Android, designated area B, $3.75 per outcome, 2.88% rejection rate, scope not eligible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_306",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1232\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1232\"}, \"spend_usd\": 1292.2, \"qualifying_outcomes\": 266, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1232\"}, \"spend_usd\": 1292.2, \"qualifying_outcomes\": 210, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_63\", \"element\": \"image call to action\", \"proposed_change\": \"Add a short line under the logo such as “Open the app to see how Battle Royale works” to match the copy.\", \"reference\": \"Orange banner “INTRODUCING” above the Battle Royale logo\", \"reason\": \"The image names the format but never says what to do or what the first session shows. This is untested, so it should not change today’s booking.\", \"source_id\": \"ad_63\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_306\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-19.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_1232\", \"detail\": \"designated area A placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_4556\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 266 on $1292.2 spend.\"}, {\"source_id\": \"secondary-report_2209\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 14 of 546 (2.56%).\"}, {\"source_id\": \"outcome-report_4558\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_64: 210 on $1292.2 spend.\"}, {\"source_id\": \"secondary-report_2210\", \"detail\": \"ad_64 designated area A: install_eligibility_rejection_rate 14 of 672 (2.08%).\"}, {\"source_id\": \"delivery_2172\", \"detail\": \"ad_63 in scope_1231: $1,220.52 spend, 4,900 clicks, outcomes and rejection rate unavailable, scope not eligible\"}, {\"source_id\": \"delivery_2171\", \"detail\": \"ad_64 in scope_1233: Android, designated area B, $3.75 per outcome, 2.88% rejection rate, scope not eligible\"}, {\"source_id\": \"ad_63\", \"detail\": \"image call to action: Orange banner “INTRODUCING” above the Battle Royale logo\"}]",
+  "rationale": "Book ad_63 in scope_1232: it costs $4.86 per eligible first app open and has a 2.56% install rejection rate, within the 5% limit. ad_64 passes the limit too but costs $6.15. The delivery_2172 extract is not a usable benchmark because it has no confirmed outcomes or rejection rate and its scope is ineligible, and the $3.75 Android area B figure is also ineligible and a different OS and region."
+ }
+}

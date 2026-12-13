@@ -1,0 +1,170 @@
+{
+ "case_id": "case_176",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_1154",
+    "scope_1155"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 827,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 256,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request mentions testing allowance of USD 310 from brief, but no specific test structure is defined in the request itself."
+    },
+    "result_needed_by": "2026-03-31",
+    "asks_for": [
+     "propose_test",
+     "peer_benchmark",
+     "calculation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which client spend level makes sense for retained Fold8 switcher orders given scope_1154 budget cap of USD 160 and primary objective of cost_per_outcome. Count one paid and fulfilled Fold8 switcher order per eligible household if order is kept through return window, with secondary constraint of eligible_fold8_return_rate <= 10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1154"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_1154",
+     "score": 0.16177739430543572,
+     "blocked": []
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_1154",
+     "score": 0.11863675582398621,
+     "blocked": []
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_1155",
+     "score": 0.22893772893772896,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5926,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2262,
+    "output_tokens_details": {
+     "thinking_tokens": 1565
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_41 at the full $160 in scope_1154: it costs $6.18 per retained order against $8.43 for ad_42, and its 7.69% return rate is under the 10% limit. At $6.18, $160 buys about 25 retained orders (about $154.50). The Texas ad_42 result at $4.37 is blocked because the scope is ineligible with no cap. Google Pixel cannot set an engagement target because the pack has no Pixel results, and delivery_2064 is not in the pack.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current opening copy",
+       "B: inner-circle opening copy"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "video",
+       "Learn More CTA",
+       "California iOS audience",
+       "spend per arm",
+       "placement"
+      ],
+      "decision_rule": "Switch if cost per retained Fold8 switcher order improves on $6.18 and eligible Fold8 return rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No money is left in this booking, so the test needs the brief’s $310 testing allowance, and no test prices are given. The return-window settle date is not in the pack, so results cannot change the Mar 31 booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "element": "opening copy line",
+      "reference": "Curious what happens to your group chats when you switch?",
+      "proposed_change": "Replace it with “Keep your inner circle in the same chat when you switch to the Galaxy Z Fold8.”",
+      "reason": "The Pixel ad leads with a named group (“Your inner circle just got brighter”), so test a group-first opener. Pixel gives no results, so this is an idea, not a benchmark.",
+      "source_id": "ad_44"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_44",
+      "detail": "Pixel copy: “Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_176",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1154\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1154\"}, \"spend_usd\": 1205.36, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_1154\"}, \"spend_usd\": 1205.36, \"qualifying_outcomes\": 143, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_41\", \"element\": \"opening copy line\", \"proposed_change\": \"Replace it with “Keep your inner circle in the same chat when you switch to the Galaxy Z Fold8.”\", \"reference\": \"Curious what happens to your group chats when you switch?\", \"reason\": \"The Pixel ad leads with a named group (“Your inner circle just got brighter”), so test a group-first opener. Pixel gives no results, so this is an idea, not a benchmark.\", \"source_id\": \"ad_44\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current opening copy\", \"B: inner-circle opening copy\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"video\", \"Learn More CTA\", \"California iOS audience\", \"spend per arm\", \"placement\"], \"decision_rule\": \"Switch if cost per retained Fold8 switcher order improves on $6.18 and eligible Fold8 return rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"No money is left in this booking, so the test needs the brief’s $310 testing allowance, and no test prices are given. The return-window settle date is not in the pack, so results cannot change the Mar 31 booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_176\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-28.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_1154\", \"detail\": \"California placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_4331\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 195 on $1205.36 spend.\"}, {\"source_id\": \"secondary-report_2116\", \"detail\": \"ad_41 California: eligible_fold8_return_rate 39 of 507 (7.69%).\"}, {\"source_id\": \"outcome-report_4333\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_42: 143 on $1205.36 spend.\"}, {\"source_id\": \"secondary-report_2117\", \"detail\": \"ad_42 California: eligible_fold8_return_rate 55 of 693 (7.94%).\"}, {\"source_id\": \"ad_44\", \"detail\": \"Pixel copy: “Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦”\"}]",
+  "rationale": "Book ad_41 at the full $160 in scope_1154: it costs $6.18 per retained order against $8.43 for ad_42, and its 7.69% return rate is under the 10% limit. At $6.18, $160 buys about 25 retained orders (about $154.50). The Texas ad_42 result at $4.37 is blocked because the scope is ineligible with no cap. Google Pixel cannot set an engagement target because the pack has no Pixel results, and delivery_2064 is not in the pack."
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "case_id": "case_149",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_393"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 740,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 8,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-28",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_393"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_393",
+     "score": 0.17193014206859106,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_393",
+     "score": 0.0904895484571532,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 2884,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 339,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the final $120 to ad_131. It delivers 19 confirmed outcomes at $5.82 per outcome, well below ad_132's $11.05, and meets the 10% failure limit at 7.28%. Ad_132 has only 10 outcomes—below the 8-outcome minimum for unproven options—and its ad cap of $60 blocks full deployment. No budget remains for a follow-up test.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_131",
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "Texas audience",
+       "Agency buyers with first Campaign Manager draft",
+       "web platform",
+       "18+ age band",
+       "en-US language"
+      ],
+      "finding": "Ad_131 spent $110.51 and confirmed 19 first-campaign outcomes at $5.82 per outcome, with a 7.28% publish failure rate (11 failures of 151 attempts), meeting the ≤10% secondary limit. Ad_132 spent $110.51 but confirmed only 10 outcomes at $11.05 per outcome and is capped at $60 spend, blocking full $120 allocation. Ad_131 is the only eligible choice."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_149",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_393\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_393\"}, \"spend_usd\": 110.51, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.82, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.28, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_393\"}, \"spend_usd\": 110.51, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_149\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-25.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_393\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_1857\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 19 on $110.51 spend.\"}, {\"source_id\": \"secondary-report_981\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 11 of 151 (7.28%).\"}, {\"source_id\": \"outcome-report_1855\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 10 on $110.51 spend.\"}, {\"source_id\": \"secondary-report_982\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 7 of 86 (8.14%).\"}, {\"source_id\": \"ad-limit_86\", \"detail\": \"ad_132 limit in scope_393: max $60.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Allocate the final $120 to ad_131. It delivers 19 confirmed outcomes at $5.82 per outcome, well below ad_132's $11.05, and meets the 10% failure limit at 7.28%. Ad_132 has only 10 outcomes—below the 8-outcome minimum for unproven options—and its ad cap of $60 blocks full deployment. No budget remains for a follow-up test."
+ }
+}

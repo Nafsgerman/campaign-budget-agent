@@ -1,0 +1,165 @@
+{
+ "case_id": "case_626",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_649",
+    "scope_650"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 852,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 184,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-07",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "For each full placement reservation: project qualifying outcomes by multiplying reservation price by historical outcomes per historical ad dollar (rounded down); calculate signed contribution per qualifying order minus $1.25 per-order incentive; subtract reservation price from total contribution to determine net value. Select at most one placement if net value is positive, otherwise leave budget unallocated. Verify substitution_rate <= 10% for eligibility using settled historical secondary rate."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_649"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": {
+    "mode": "reservation",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_758",
+      "ad_id": "ad_81",
+      "scope_id": "scope_649",
+      "price_usd": 160.0,
+      "projected_outcomes": 26,
+      "net_value_usd": 109.1,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_760",
+      "ad_id": "ad_82",
+      "scope_id": "scope_649",
+      "price_usd": 160.0,
+      "projected_outcomes": 34,
+      "net_value_usd": 27.0,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_649",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_650",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_649",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6505,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1182,
+    "output_tokens_details": {
+     "thinking_tokens": 790
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_81 in Atlanta for the full $160. It projects 26 qualifying orders and $109.10 net value after the $1.25 incentive and the reservation price, with substitution at 8.0% against the 10% limit. ad_82 also passes the limit at 7.23% but nets only $27.00, because its contribution is $6.75 per order against $11.60.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_81",
+      "element": "copy opening line",
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "proposed_change": "Lead with “Check delivery for your ZIP code” and follow with the basket prompt, so shoppers confirm they are serviceable before they build a basket.",
+      "reason": "Orders from unserviceable ZIPs do not qualify, so an earlier ZIP check should cut wasted clicks. There is no comparison evidence yet, so treat this as an untested idea rather than a booked change.",
+      "source_id": "outcome-report_2748"
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_626",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_649\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_649\"}, \"spend_usd\": 589.6, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_649\"}, \"spend_usd\": 589.6, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.23, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_81\", \"element\": \"copy opening line\", \"proposed_change\": \"Lead with “Check delivery for your ZIP code” and follow with the basket prompt, so shoppers confirm they are serviceable before they build a basket.\", \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"reason\": \"Orders from unserviceable ZIPs do not qualify, so an earlier ZIP check should cut wasted clicks. There is no comparison evidence yet, so treat this as an untested idea rather than a booked change.\", \"source_id\": \"outcome-report_2748\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_626\", \"detail\": \"Budget $160, objective net_value on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-03.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_649\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_2748\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 96 on $589.6 spend.\"}, {\"source_id\": \"secondary-report_1373\", \"detail\": \"ad_81 Atlanta: substitution_rate 64 of 800 (8%).\"}, {\"source_id\": \"ad-limit_758\", \"detail\": \"ad_81 limit in scope_649: max $160.0, capacity None. Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, {\"source_id\": \"outcome-report_2747\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_82: 128 on $589.6 spend.\"}, {\"source_id\": \"secondary-report_1374\", \"detail\": \"ad_82 Atlanta: substitution_rate 48 of 664 (7.23%).\"}, {\"source_id\": \"ad-limit_760\", \"detail\": \"ad_82 limit in scope_649: max $160.0, capacity None. Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+  "rationale": "Book ad_81 in Atlanta for the full $160. It projects 26 qualifying orders and $109.10 net value after the $1.25 incentive and the reservation price, with substitution at 8.0% against the 10% limit. ad_82 also passes the limit at 7.23% but nets only $27.00, because its contribution is $6.75 per order against $11.60."
+ }
+}

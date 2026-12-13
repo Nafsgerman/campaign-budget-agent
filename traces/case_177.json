@@ -1,0 +1,124 @@
+{
+ "case_id": "case_177",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_408"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 788,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 89,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": null,
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-19",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_408"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_408",
+     "score": 3.7794117647058822,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_408",
+     "score": 1.8241978609625664,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3045,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 394,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the final $125 to ad_50. It delivered 22 confirmed retained playset orders at $5.44 per outcome, well above the 11-outcome minimum, and its 6.06% late delivery rate meets the 8% limit. Ad_51 cost nearly twice as much per outcome ($9.21) despite meeting the secondary limit, making it inferior for net contribution.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_50",
+      "primary_metric": "cost_per_outcome_usd",
+      "chosen_value": 5.44,
+      "rejected_ad": "ad_51",
+      "rejected_value": 9.21,
+      "reason": "Ad_50 is 40% cheaper per retained order and exceeds the 11-outcome threshold with 22 confirmed outcomes. Ad_51 meets the secondary limit but delivers lower net contribution per dollar spent.",
+      "finding": "Ad_50 spent $119.68 and generated 22 confirmed retained eligible playset orders at $5.44 per outcome, with a 6.06% late delivery rate (6 of 99 orders). Ad_51 spent $119.68 and generated 13 confirmed outcomes at $9.21 per outcome, with a 5.68% late delivery rate (5 of 88 orders). Both meet the 8% secondary limit. Ad_50 exceeds the 11-outcome minimum and delivers superior cost efficiency."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_177",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_408\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_408\"}, \"spend_usd\": 119.68, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"net_value\", \"value\": 452.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_408\"}, \"spend_usd\": 119.68, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"net_value\", \"value\": 218.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.68, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_177\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-16.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_408\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_1911\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 22 on $119.68 spend.\"}, {\"source_id\": \"secondary-report_1004\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 6 of 99 (6.06%).\"}, {\"source_id\": \"outcome-report_1909\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 13 on $119.68 spend.\"}, {\"source_id\": \"secondary-report_1005\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 5 of 88 (5.68%).\"}, {\"source_id\": \"ad-limit_89\", \"detail\": \"ad_51 limit in scope_408: max $62.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Allocate the final $125 to ad_50. It delivered 22 confirmed retained playset orders at $5.44 per outcome, well above the 11-outcome minimum, and its 6.06% late delivery rate meets the 8% limit. Ad_51 cost nearly twice as much per outcome ($9.21) despite meeting the secondary limit, making it inferior for net contribution."
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "case_id": "case_370",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_883",
+    "scope_884"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 784,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 147,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-28",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for retained Fold8 switcher orders before next operating cutoff, given USD 160 budget, USD 620 total campaign budget, USD 310 testing allowance, and constraint that eligible Fold8 return rate must remain <= 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 160.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_883",
+     "score": 0.2471169686985173,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_884",
+     "score": 0.1765121204989409,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3529,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 500,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "No additional spend can be deployed before the 2026-03-28 cutoff. Ad_41 (California) has a USD 0 cap effective 2026-03-24 until the next release on 2026-03-29, which falls after the decision deadline. Ad_42 (Texas) has USD 80 remaining capacity and meets the 10% return-rate limit at 4.88%, but allocating it would consume the entire unallocated budget and leave no room for testing or contingency within the USD 160 available.",
+    "analyzed_findings": {
+     "current_allocation_status": {
+      "ad_41_california": "Cost per retained order USD 4.05, return rate 7.94% (meets limit). Ad cap USD 0 effective 2026-03-24; next capacity USD 160 arrives 2026-03-29, after decision deadline.",
+      "ad_42_texas": "Cost per retained order USD 5.67, return rate 4.88% (meets limit). Ad cap USD 80 available; spending it now leaves no testing budget and no buffer before cutoff."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_309",
+      "detail": "California (ad_41) cap set to USD 0 effective 2026-03-24 with note: {Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_310",
+      "detail": "California (ad_41) next release of USD 160 capacity effective 2026-03-29, which is one day after the 2026-03-28 decision deadline."
+     },
+     {
+      "source_id": "ad-limit_311",
+      "detail": "Texas (ad_42) approved backup capacity of USD 80 effective 2026-03-24."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_370",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 160,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_883\"}, \"spend_usd\": 679.84, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_884\"}, \"spend_usd\": 679.84, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 4.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_370\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-25.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_883\", \"detail\": \"California placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3507\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 168 on $679.84 spend.\"}, {\"source_id\": \"secondary-report_1737\", \"detail\": \"ad_41 California: eligible_fold8_return_rate 25 of 315 (7.94%).\"}, {\"source_id\": \"ad-limit_309\", \"detail\": \"ad_41 limit in scope_883: max $0.0, capacity 0. Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_884\", \"detail\": \"Texas placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3509\", \"detail\": \"Texas retained_eligible_fold8_switcher_order report for ad_42: 120 on $679.84 spend.\"}, {\"source_id\": \"secondary-report_1738\", \"detail\": \"ad_42 Texas: eligible_fold8_return_rate 16 of 328 (4.88%).\"}, {\"source_id\": \"ad-limit_311\", \"detail\": \"ad_42 limit in scope_884: max $80.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_310\", \"detail\": \"California (ad_41) next release of USD 160 capacity effective 2026-03-29, which is one day after the 2026-03-28 decision deadline.\"}]",
+  "rationale": "No additional spend can be deployed before the 2026-03-28 cutoff. Ad_41 (California) has a USD 0 cap effective 2026-03-24 until the next release on 2026-03-29, which falls after the decision deadline. Ad_42 (Texas) has USD 80 remaining capacity and meets the 10% return-rate limit at 4.88%, but allocating it would consume the entire unallocated budget and leave no room for testing or contingency within the USD 160 available."
+ }
+}

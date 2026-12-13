@@ -1,0 +1,187 @@
+{
+ "case_id": "case_486",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_183",
+    "scope_184"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_486"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 766,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-20",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Identify which creative edit drove the improvement in eligible attributed first app opens and determine where that edit can be repeated across other ads or scopes."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_165",
+     "scope": {
+      "scope_id": "scope_183"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_165",
+     "scope": "scope_183",
+     "score": 0.30772737633918396,
+     "blocked": []
+    },
+    {
+     "ad": "ad_63",
+     "scope": "scope_183",
+     "score": 0.1481650330521997,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_184",
+     "score": 0.4290694556181282,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6300,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2215,
+    "output_tokens_details": {
+     "thinking_tokens": 1312
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_165 in scope_183 with the full $140. It costs $3.25 per eligible first app open against $6.75 for ad_63, and its 4.35% rejection rate is under the 5% limit. ad_64 is blocked because scope_184 is not eligible. The lift cannot be credited to one edit, because the test changed the opening line and the CTA together.",
+    "analyzed_findings": {
+     "ab-test_486": {
+      "varied": [
+       "opening line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "arm spend"
+      ],
+      "finding": "ad_165 spent $614.18 for 189 eligible first opens ($3.25 each, 4.35% rejections, 24/552), and ad_63 spent $614.18 for 91 ($6.75 each, 3.66%, 15/410). Both arms meet the 5% limit. The treatment added an opening line and changed the CTA from “Install Now” to “Learn More”, so the lift belongs to the full ad and cannot be credited to either edit, or repeated elsewhere on that basis."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: Learn More CTA (ad_165)",
+       "B: Install Now CTA (ad_164)"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "held_fixed": [
+       "added opening line",
+       "body copy",
+       "Battle Royale image",
+       "designated area A audience",
+       "iOS Facebook feed",
+       "spend"
+      ],
+      "decision_rule": "Switch if cost per eligible first app open improves and install eligibility rejection rate stays <= 5% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains after the $140 booking, so this test cannot be funded or settled before the Sep 20 deadline."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_164",
+      "element": "CTA button",
+      "reference": "“Install Now”",
+      "proposed_change": "Test “Learn More” on this ad, which already carries the new opening line, to isolate the CTA effect.",
+      "reason": "ad_164 and ad_165 have identical copy and image and differ only in the CTA, so this is the cleanest way to separate the CTA from the opening line.",
+      "source_id": "ab-test_486"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_486",
+      "detail": "Treatment added an opening line and changed the CTA from “Install Now” to “Learn More”; both arms spent $614.18"
+     },
+     {
+      "source_id": "ad_164",
+      "detail": "Same two-line copy and image as ad_165 but with the “Install Now” CTA; no results in the pack"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_486",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_165\", \"scope\": {\"scope_id\": \"scope_183\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_165\", \"scope\": {\"scope_id\": \"scope_183\"}, \"spend_usd\": 614.18, \"qualifying_outcomes\": 189, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.25, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 4.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_183\"}, \"spend_usd\": 614.18, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 3.66, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_164\", \"element\": \"CTA button\", \"proposed_change\": \"Test “Learn More” on this ad, which already carries the new opening line, to isolate the CTA effect.\", \"reference\": \"“Install Now”\", \"reason\": \"ad_164 and ad_165 have identical copy and image and differ only in the CTA, so this is the cleanest way to separate the CTA from the opening line.\", \"source_id\": \"ab-test_486\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_486\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\", \"CTA\"], \"held_fixed\": [\"audience\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"arm spend\"], \"finding\": \"ad_165 spent $614.18 for 189 eligible first opens ($3.25 each, 4.35% rejections, 24/552), and ad_63 spent $614.18 for 91 ($6.75 each, 3.66%, 15/410). Both arms meet the 5% limit. The treatment added an opening line and changed the CTA from “Install Now” to “Learn More”, so the lift belongs to the full ad and cannot be credited to either edit, or repeated elsewhere on that basis.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_608\"], \"spend_usd\": 614.18, \"qualifying_outcomes\": 91, \"cost_per_outcome\": 6.75, \"secondary_rate_pct\": 3.66, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_609\"], \"spend_usd\": 614.18, \"qualifying_outcomes\": 189, \"cost_per_outcome\": 3.25, \"secondary_rate_pct\": 4.35, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: Learn More CTA (ad_165)\", \"B: Install Now CTA (ad_164)\"], \"varied\": [\"CTA\"], \"held_fixed\": [\"added opening line\", \"body copy\", \"Battle Royale image\", \"designated area A audience\", \"iOS Facebook feed\", \"spend\"], \"decision_rule\": \"Switch if cost per eligible first app open improves and install eligibility rejection rate stays <= 5% after both arms settle.\", \"timing_note\": \"No unallocated budget remains after the $140 booking, so this test cannot be funded or settled before the Sep 20 deadline.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_486\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-18.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_183\", \"detail\": \"designated area A placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_1274\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_165: 189 on $614.18 spend.\"}, {\"source_id\": \"secondary-report_701\", \"detail\": \"ad_165 designated area A: install_eligibility_rejection_rate 24 of 552 (4.35%).\"}, {\"source_id\": \"outcome-report_1272\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 91 on $614.18 spend.\"}, {\"source_id\": \"secondary-report_700\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 15 of 410 (3.66%).\"}, {\"source_id\": \"ab-test_486\", \"detail\": \"Completed comparison reported 2026-09-13 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_164\", \"detail\": \"Same two-line copy and image as ad_165 but with the “Install Now” CTA; no results in the pack\"}]",
+  "rationale": "Book ad_165 in scope_183 with the full $140. It costs $3.25 per eligible first app open against $6.75 for ad_63, and its 4.35% rejection rate is under the 5% limit. ad_64 is blocked because scope_184 is not eligible. The lift cannot be credited to one edit, because the test changed the opening line and the CTA together."
+ }
+}

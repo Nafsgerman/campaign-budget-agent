@@ -1,0 +1,164 @@
+{
+ "case_id": "case_300",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "stripe.md",
+   "scopes": [
+    "scope_1223",
+    "scope_1224"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 795,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 140,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-28",
+    "asks_for": [
+     "propose_test",
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which client spend level makes sense for first completed assigned test-mode checkouts given USD 140 budget and cost_per_outcome objective"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_1223"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_107",
+     "scope": "scope_1223",
+     "score": 0.2296504210257719,
+     "blocked": []
+    },
+    {
+     "ad": "ad_108",
+     "scope": "scope_1223",
+     "score": 0.17861699413115592,
+     "blocked": []
+    },
+    {
+     "ad": "ad_108",
+     "scope": "scope_1224",
+     "score": 0.3032928942807626,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6418,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2052,
+    "output_tokens_details": {
+     "thinking_tokens": 1414
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Spend the full $140 on ad_107 in US Eastern: it costs $4.35 per completed test checkout, which is about 32 checkouts, and live-mode misrouting is 0% against the 2% limit. ad_108 costs $5.60 in the same scope, and its cheaper $3.30 Pacific result is blocked because that scope is not eligible. Square cannot set an engagement target because its ads have no results in the pack and a different goal.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_107 copy",
+       "B: copy adds a get-paid-faster payoff"
+      ],
+      "varied": [
+       "copy payoff line"
+      ],
+      "held_fixed": [
+       "video",
+       "Sign Up CTA",
+       "US Eastern audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per completed test checkout improves and live-mode misrouting stays at or below 2% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains, so this test needs separate funding. Results would be needed by 2026-10-28 to inform the next decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_107",
+      "element": "closing line of the copy",
+      "reference": "Share your link, open it as a customer, and complete your first test checkout.",
+      "proposed_change": "Add the payoff: “Share your link, open it as a customer, and complete your first test checkout to see how you get paid faster.”",
+      "reason": "Square’s stored-card ad leads with the payoff of getting paid faster, an idea worth testing here. It is an idea only, not a benchmark.",
+      "source_id": "ad_109"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_109",
+      "detail": "Square copy: “Automate billing by storing customer cards on file — which means you get paid faster.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_300",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1223\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1223\"}, \"spend_usd\": 470.28, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_1223\"}, \"spend_usd\": 470.28, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_107\", \"element\": \"closing line of the copy\", \"proposed_change\": \"Add the payoff: “Share your link, open it as a customer, and complete your first test checkout to see how you get paid faster.”\", \"reference\": \"Share your link, open it as a customer, and complete your first test checkout.\", \"reason\": \"Square’s stored-card ad leads with the payoff of getting paid faster, an idea worth testing here. It is an idea only, not a benchmark.\", \"source_id\": \"ad_109\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_107 copy\", \"B: copy adds a get-paid-faster payoff\"], \"varied\": [\"copy payoff line\"], \"held_fixed\": [\"video\", \"Sign Up CTA\", \"US Eastern audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per completed test checkout improves and live-mode misrouting stays at or below 2% after both arms settle.\", \"timing_note\": \"No unallocated budget remains, so this test needs separate funding. Results would be needed by 2026-10-28 to inform the next decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_300\", \"detail\": \"Budget $140, objective cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-25.\"}, {\"source_id\": \"campaign_23\", \"detail\": \"Campaign brief (stripe.md).\"}, {\"source_id\": \"scope_1223\", \"detail\": \"US Eastern placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_4529\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_107: 108 on $470.28 spend.\"}, {\"source_id\": \"secondary-report_2197\", \"detail\": \"ad_107 US Eastern: live_mode_misrouting_rate 0 of 210 (0%).\"}, {\"source_id\": \"outcome-report_4531\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_108: 84 on $470.28 spend.\"}, {\"source_id\": \"secondary-report_2198\", \"detail\": \"ad_108 US Eastern: live_mode_misrouting_rate 0 of 276 (0%).\"}, {\"source_id\": \"ad_109\", \"detail\": \"Square copy: “Automate billing by storing customer cards on file — which means you get paid faster.”\"}]",
+  "rationale": "Spend the full $140 on ad_107 in US Eastern: it costs $4.35 per completed test checkout, which is about 32 checkouts, and live-mode misrouting is 0% against the 2% limit. ad_108 costs $5.60 in the same scope, and its cheaper $3.30 Pacific result is blocked because that scope is not eligible. Square cannot set an engagement target because its ads have no results in the pack and a different goal."
+ }
+}

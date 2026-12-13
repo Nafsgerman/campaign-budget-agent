@@ -1,0 +1,169 @@
+{
+ "case_id": "case_282",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_471",
+    "scope_472"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 883,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 229,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-17",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Compare two signed reservations for DailyObjects Stack Leatherette ads (ad_33, ad_34) in Mumbai scope. For each reservation: multiply reservation price by historical outcomes per historical ad dollar, round down to get projected qualifying outcomes. Calculate net contribution as (signed contribution per qualifying order × projected outcomes) minus (incentive cost USD 0.65 × projected outcomes) minus reservation price. Select the reservation with positive net value if available; leave budget unallocated if neither is positive. Verify eligible_case_return_rate <= 10% for selected ad. Only count paid, fulfilled eligible Stack Leatherette orders retained after return window."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_471"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": {
+    "mode": "reservation",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_746",
+      "ad_id": "ad_33",
+      "scope_id": "scope_471",
+      "price_usd": 150.0,
+      "projected_outcomes": 32,
+      "net_value_usd": 21.2,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_748",
+      "ad_id": "ad_34",
+      "scope_id": "scope_471",
+      "price_usd": 150.0,
+      "projected_outcomes": 25,
+      "net_value_usd": 68.75,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_471",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_472",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_471",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6717,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1460,
+    "output_tokens_details": {
+     "thinking_tokens": 1077
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Book ad_34 for the full $150 in Mumbai. It projects 25 retained orders and $68.75 net after the $0.65 incentive, against $21.20 for ad_33 (32 orders). Its 7.25% return rate is within the 10% ceiling, so cheaper-per-order ad_33 loses on its lower $6.00 contribution.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_34",
+      "element": "call to action",
+      "reference": "Copy line “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” under the single burgundy-case image",
+      "proposed_change": "Add a “Shop now” button under the current copy so the burgundy-case image leads to a clear next step.",
+      "reason": "The ad has no CTA today, so shoppers get no direct prompt to choose their phone model.",
+      "source_id": "ad_34"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_34",
+      "detail": "Single image of a burgundy case with a camera cutout held in one hand; copy has no CTA"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_282",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_471\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_471\"}, \"spend_usd\": 904.12, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_471\"}, \"spend_usd\": 904.12, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.63, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_34\", \"element\": \"call to action\", \"proposed_change\": \"Add a “Shop now” button under the current copy so the burgundy-case image leads to a clear next step.\", \"reference\": \"Copy line “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” under the single burgundy-case image\", \"reason\": \"The ad has no CTA today, so shoppers get no direct prompt to choose their phone model.\", \"source_id\": \"ad_34\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_282\", \"detail\": \"Budget $150, objective net_value on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-15.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_471\", \"detail\": \"Mumbai placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2130\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 196 on $904.12 spend.\"}, {\"source_id\": \"secondary-report_1100\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 63 of 826 (7.63%).\"}, {\"source_id\": \"ad-limit_746\", \"detail\": \"ad_33 limit in scope_471: max $150.0, capacity None. Signed account finance terms for this full $150 booking. Contribution is $6.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, {\"source_id\": \"outcome-report_2132\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_34: 154 on $904.12 spend.\"}, {\"source_id\": \"secondary-report_1101\", \"detail\": \"ad_34 Mumbai: eligible_case_return_rate 35 of 483 (7.25%).\"}, {\"source_id\": \"ad-limit_748\", \"detail\": \"ad_34 limit in scope_471: max $150.0, capacity None. Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, {\"source_id\": \"ad_34\", \"detail\": \"Single image of a burgundy case with a camera cutout held in one hand; copy has no CTA\"}]",
+  "rationale": "Book ad_34 for the full $150 in Mumbai. It projects 25 retained orders and $68.75 net after the $0.65 incentive, against $21.20 for ad_33 (32 orders). Its 7.25% return rate is within the 10% ceiling, so cheaper-per-order ad_33 loses on its lower $6.00 contribution."
+ }
+}

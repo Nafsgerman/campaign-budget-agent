@@ -1,0 +1,178 @@
+{
+ "case_id": "case_351",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "apple.md",
+   "scopes": [
+    "scope_864",
+    "scope_865",
+    "scope_866"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 806,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 141,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-11",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine optimal spend allocation across scope_865 (California, web, iOS, eligible, cap: $155) to maximize cost per completed eligible trade-in estimate, with secondary constraint that invalid_estimate_rate <= 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_865"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_37",
+     "scope": "scope_864",
+     "score": 0.20180277142472758,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_37",
+     "scope": "scope_865",
+     "score": 0.08072110856989104,
+     "blocked": []
+    },
+    {
+     "ad": "ad_37",
+     "scope": "scope_866",
+     "score": 0.09080819291696095,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_864",
+     "score": 0.09417462666487288,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_865",
+     "score": 0.25561684380465494,
+     "blocked": []
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_866",
+     "score": 0.1922939961541201,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6661,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1059,
+    "output_tokens_details": {
+     "thinking_tokens": 532
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book all $155 on ad_38 in California web (scope_865), where it costs $3.91 per completed estimate and invalid estimates run 6.06%, under the 8% limit. ad_37 in the same scope costs $12.39, so the ad matters more than the audience. The cheaper iOS and Android rows are blocked because those scopes are not eligible and have no cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_38",
+      "element": "call to action",
+      "reference": "CTA “Shop Now”",
+      "proposed_change": "Change the CTA to “Check trade-in value” so it matches the trade-in estimate the campaign is counting.",
+      "reason": "The copy asks people to “Check the trade-in estimate”, but “Shop Now” points to a purchase. No completed A/B test isolates the CTA, so treat this as an untested edit.",
+      "source_id": "ad_38"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3454",
+      "detail": "ad_38 in scope_865: 190 confirmed outcomes on $743.30 spend, $3.91 per outcome"
+     },
+     {
+      "source_id": "secondary-report_1711",
+      "detail": "ad_38 in scope_865: 28 invalid of 462 estimates, 6.06%, within the 8% limit"
+     },
+     {
+      "source_id": "outcome-report_3452",
+      "detail": "ad_37 in scope_865: 60 confirmed outcomes on $743.30 spend, $12.39 per outcome"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_351",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_865\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_865\"}, \"spend_usd\": 743.3, \"qualifying_outcomes\": 190, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.91, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_865\"}, \"spend_usd\": 743.3, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.39, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 5.3, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_38\", \"element\": \"call to action\", \"proposed_change\": \"Change the CTA to “Check trade-in value” so it matches the trade-in estimate the campaign is counting.\", \"reference\": \"CTA “Shop Now”\", \"reason\": \"The copy asks people to “Check the trade-in estimate”, but “Shop Now” points to a purchase. No completed A/B test isolates the CTA, so treat this as an untested edit.\", \"source_id\": \"ad_38\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_351\", \"detail\": \"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-07.\"}, {\"source_id\": \"campaign_08\", \"detail\": \"Campaign brief (apple.md).\"}, {\"source_id\": \"scope_865\", \"detail\": \"California placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_3452\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_37: 60 on $743.3 spend.\"}, {\"source_id\": \"secondary-report_1710\", \"detail\": \"ad_37 California: invalid_estimate_rate 49 of 924 (5.3%).\"}, {\"source_id\": \"outcome-report_3454\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_38: 190 on $743.3 spend.\"}, {\"source_id\": \"secondary-report_1711\", \"detail\": \"ad_38 California: invalid_estimate_rate 28 of 462 (6.06%).\"}, {\"source_id\": \"ad_38\", \"detail\": \"call to action: CTA “Shop Now”\"}]",
+  "rationale": "Book all $155 on ad_38 in California web (scope_865), where it costs $3.91 per completed estimate and invalid estimates run 6.06%, under the 8% limit. ad_37 in the same scope costs $12.39, so the ad matters more than the audience. The cheaper iOS and Android rows are blocked because those scopes are not eligible and have no cap."
+ }
+}

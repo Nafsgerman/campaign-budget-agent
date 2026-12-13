@@ -1,0 +1,177 @@
+{
+ "case_id": "case_543",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_1003",
+    "scope_1004",
+    "scope_1005"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 821,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 146,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-23",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/breakdown (region, audience, age, OS, eligibility) would deliver the next USD 120 spend with the most efficient cost per first paid delivered eligible app order, given secondary constraint that first order delivery failure rate must remain ≤10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1003"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_1003",
+     "score": 0.19968470835522859,
+     "blocked": []
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_1004",
+     "score": 0.10509721492380451,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_1005",
+     "score": 0.08670634138651323,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1003",
+     "score": 0.11560693641618497,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1004",
+     "score": 0.24172359432475038,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1005",
+     "score": 0.17248094363767874,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7544,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1264,
+    "output_tokens_details": {
+     "thinking_tokens": 731
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_85 in Hyderabad iOS (scope_1003), the only eligible scope, at $5.01 per first order with 7.38% delivery failures against the 10% limit. Ad_86 costs more there at $8.65. Its cheaper Android results ($4.14 in Hyderabad, $5.80 in Pune) can't be booked because those scopes are ineligible with no cap. Region and OS decided this, since eligibility sits at that level.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "element": "image delivery cue",
+      "reference": "Black polo with white Nike logo on a plain white background",
+      "proposed_change": "Add an overlay reading “Check delivery to your PIN code” so the image carries the serviceability message the copy already makes.",
+      "reason": "The image has no offer or delivery cue. The pack has no comparison isolating image effects, so treat this as an untested edit.",
+      "source_id": "ad_85"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3870",
+      "detail": "ad_85, Hyderabad iOS: 152 outcomes on $761.20 spend, $5.01 per order"
+     },
+     {
+      "source_id": "secondary-report_1910",
+      "detail": "ad_85, Hyderabad iOS: 72 of 976 first-order delivery failures, 7.38%"
+     },
+     {
+      "source_id": "outcome-report_3872",
+      "detail": "ad_86, Hyderabad iOS: 88 outcomes, $8.65 per order"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_543",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1003\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1003\"}, \"spend_usd\": 761.2, \"qualifying_outcomes\": 152, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1003\"}, \"spend_usd\": 761.2, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.65, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.32, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_85\", \"element\": \"image delivery cue\", \"proposed_change\": \"Add an overlay reading “Check delivery to your PIN code” so the image carries the serviceability message the copy already makes.\", \"reference\": \"Black polo with white Nike logo on a plain white background\", \"reason\": \"The image has no offer or delivery cue. The pack has no comparison isolating image effects, so treat this as an untested edit.\", \"source_id\": \"ad_85\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_543\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_1003\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_3870\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 152 on $761.2 spend.\"}, {\"source_id\": \"secondary-report_1910\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 72 of 976 (7.38%).\"}, {\"source_id\": \"outcome-report_3872\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 88 on $761.2 spend.\"}, {\"source_id\": \"secondary-report_1911\", \"detail\": \"ad_86 Hyderabad: first_order_delivery_failure_rate 39 of 533 (7.32%).\"}, {\"source_id\": \"ad_85\", \"detail\": \"image delivery cue: Black polo with white Nike logo on a plain white background\"}]",
+  "rationale": "Book ad_85 in Hyderabad iOS (scope_1003), the only eligible scope, at $5.01 per first order with 7.38% delivery failures against the 10% limit. Ad_86 costs more there at $8.65. Its cheaper Android results ($4.14 in Hyderabad, $5.80 in Pune) can't be booked because those scopes are ineligible with no cap. Region and OS decided this, since eligibility sits at that level."
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "case_id": "case_407",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_1279",
+    "scope_1280"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 826,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 197,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_50": 26.0,
+     "ad_51": 26.0,
+     "ad_53": 26.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-21",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Count paid, fulfilled orders for eligible playsets that customers keep through the return window; evaluate late gift delivery rate against 8% threshold; determine which existing ad can be funded under placement review with Country Home play-focused creative requirement"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1279"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1279",
+     "score": 1.9162842867339656,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1279",
+     "score": 1.9162842867339656,
+     "blocked": []
+    },
+    {
+     "ad": "ad_53",
+     "scope": "scope_1280",
+     "score": 3.080125542324379,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6244,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1837,
+    "output_tokens_details": {
+     "thinking_tokens": 1297
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Funded ad_50 at $125 in scope_1279: it cost $8.92 per retained order (77 orders) and its late-delivery rate is 5.77%, under the 8% limit. ad_53 is out because its Midwest scope is ineligible with no cap. Flag: ad_50 shows the Cozy Cottage, not Country Home, so it may fail placement approval; ad_51 has the same $8.92 cost and a 4.92% late rate with Country Home creative.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "element": "delivery promise callout",
+      "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+      "proposed_change": "Replace “check delivery before you order” with a callout that states the confirmed last gift-delivery date, once the client verifies it.",
+      "reason": "No completed test or delivery-callout result exists, so the benefit for late gift shoppers is unproven. The callout is a hypothesis, and it should be measured against the 8% late-delivery limit.",
+      "source_id": "ad_50"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "secondary-report_2263",
+      "detail": "ad_50 late gift delivery 21 of 364 (5.77%), within the 8% limit"
+     },
+     {
+      "source_id": "secondary-report_2264",
+      "detail": "ad_51 (Country Home) late gift delivery 21 of 427 (4.92%), $8.92 per outcome"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_407",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1279\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1279\"}, \"spend_usd\": 686.49, \"qualifying_outcomes\": 77, \"primary\": {\"name\": \"net_value\", \"value\": 1315.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.77, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1279\"}, \"spend_usd\": 686.49, \"qualifying_outcomes\": 77, \"primary\": {\"name\": \"net_value\", \"value\": 1315.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 4.92, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_50\", \"element\": \"delivery promise callout\", \"proposed_change\": \"Replace “check delivery before you order” with a callout that states the confirmed last gift-delivery date, once the client verifies it.\", \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\", \"reason\": \"No completed test or delivery-callout result exists, so the benefit for late gift shoppers is unproven. The callout is a hypothesis, and it should be measured against the 8% late-delivery limit.\", \"source_id\": \"ad_50\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_407\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-18.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_1279\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4697\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 77 on $686.49 spend.\"}, {\"source_id\": \"secondary-report_2263\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 21 of 364 (5.77%).\"}, {\"source_id\": \"outcome-report_4699\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 77 on $686.49 spend.\"}, {\"source_id\": \"secondary-report_2264\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 21 of 427 (4.92%).\"}, {\"source_id\": \"ad_50\", \"detail\": \"delivery promise callout: Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"}]",
+  "rationale": "Funded ad_50 at $125 in scope_1279: it cost $8.92 per retained order (77 orders) and its late-delivery rate is 5.77%, under the 8% limit. ad_53 is out because its Midwest scope is ineligible with no cap. Flag: ad_50 shows the Cozy Cottage, not Country Home, so it may fail placement approval; ad_51 has the same $8.92 cost and a 4.92% late rate with Country Home creative."
+ }
+}

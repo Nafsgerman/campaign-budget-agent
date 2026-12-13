@@ -1,0 +1,143 @@
+{
+ "case_id": "case_398",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_900",
+    "scope_901"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 762,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 140,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-10",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for first submitted reviews of passing agent changes, given total budget USD 660, testing allowance up to USD 330, and current request budget USD 125, before the next operating cutoff on 2026-10-10."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_901"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_900",
+     "score": 0.24611254055263454,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_901",
+     "score": 0.17899093858373422,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4582,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 555,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 62 to ad_136 (West Coast scope). Ad_135 is blocked because scope_900 has no cap; ad_136 meets the 12% test-failure limit at 10.34% and costs USD 5.59 per review. The unallocated budget of USD 63 is available for testing, but no completed A/B comparison exists and no test prices are provided. The decision deadline is 2026-10-10; ad_136's confirmed metrics settle today (2026-10-07), so the allocation stands.",
+    "analyzed_findings": {
+     "ad_136_west_coast": {
+      "varied": [
+       "ad_136 versus ad_135"
+      ],
+      "held_fixed": [
+       "audience",
+       "age band",
+       "language",
+       "success event definition"
+      ],
+      "finding": "Ad_136 (West Coast, USD 62 allocated) delivered 80 confirmed reviews at USD 5.59 per outcome and 10.34% test-failure rate, meeting the 12% secondary limit. Ad_135 (Northeast, scope_900) is blocked because its scope cap is missing or zero; it cannot receive additional spend. Ad_136's metrics are confirmed as of 2026-10-07."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_321",
+      "detail": "Ad_136 scope_901 approved capacity USD 62.0, effective 2026-10-06. Worker slots are local and non-transferable."
+     },
+     {
+      "source_id": "ad-limit_320",
+      "detail": "Ad_135 scope_900 provisional limit USD 125.0 effective 2026-10-01, but scope_900 has no cap in the allocation table, blocking eligibility."
+     },
+     {
+      "source_id": "budget_summary",
+      "detail": "Total budget USD 660, testing allowance up to USD 330, current request USD 125, unallocated USD 63. Ad_136 allocation USD 62 leaves USD 63 available; no test arms or pricing provided to deploy it before 2026-10-10 cutoff."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_398",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_901\"}, \"allocation_usd\": 62}]",
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_901\"}, \"spend_usd\": 446.95, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.34, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_900\"}, \"spend_usd\": 446.95, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.06, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 9.72, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_398\", \"detail\": \"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-07.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_900\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3565\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 110 on $446.95 spend.\"}, {\"source_id\": \"secondary-report_1765\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 49 of 504 (9.72%).\"}, {\"source_id\": \"ad-limit_321\", \"detail\": \"ad_135 limit in scope_900: max $125.0, capacity None. Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_901\", \"detail\": \"West Coast placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_3567\", \"detail\": \"West Coast first_submitted_review_of_passing_agent_change report for ad_136: 80 on $446.95 spend.\"}, {\"source_id\": \"secondary-report_1766\", \"detail\": \"ad_136 West Coast: first_exercise_test_failure_rate 39 of 377 (10.34%).\"}, {\"source_id\": \"ad-limit_323\", \"detail\": \"ad_136 limit in scope_901: max $62.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_320\", \"detail\": \"Ad_135 scope_900 provisional limit USD 125.0 effective 2026-10-01, but scope_900 has no cap in the allocation table, blocking eligibility.\"}]",
+  "rationale": "The deterministic solver has allocated USD 62 to ad_136 (West Coast scope). Ad_135 is blocked because scope_900 has no cap; ad_136 meets the 12% test-failure limit at 10.34% and costs USD 5.59 per review. The unallocated budget of USD 63 is available for testing, but no completed A/B comparison exists and no test prices are provided. The decision deadline is 2026-10-10; ad_136's confirmed metrics settle today (2026-10-07), so the allocation stands."
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "case_id": "case_446",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_323",
+    "scope_324"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 870,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 280,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 27,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request specifies 'at least $27 of media per arm' for comparison test in Los Angeles using balance after rollout allocations to Los Angeles (cap $86) and Orange County (cap $71)"
+    },
+    "result_needed_by": "2026-07-24",
+    "asks_for": [
+     "propose_test",
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Allocate $176 total budget: fund rollout placements in Los Angeles (up to $86 cap) and Orange County (up to $71 cap) using mature evidence; assess remaining balance for separate two-arm test in Los Angeles with minimum $27 media per arm; specify test comparison design, switching criteria, and whether budget and 2026-07-24 deadline support execution"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_323"
+     },
+     "allocation_usd": 51
+    },
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_324"
+     },
+     "allocation_usd": 71
+    }
+   ],
+   "unallocated": 54.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_323",
+     "score": 0.2641509433962264,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_324",
+     "score": 0.14150943396226415,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_323",
+     "score": 0.19811320754716982,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6538,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2293,
+    "output_tokens_details": {
+     "thinking_tokens": 1558
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_102 in Los Angeles at $51, its signed cap, and ad_101 in Orange County at $71. ad_101 in Los Angeles is cheaper at $3.79 per order but its 10.71% cancellations miss the 8% limit. The remaining $54 covers two $27 test arms exactly, but no evidence shows results can settle by Jul 24.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_102 image",
+       "B: tighter, larger cup crop"
+      ],
+      "varied": [
+       "product crop size"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "drink shown",
+       "Los Angeles audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per fulfilled featured-drink order improves and paid pickup cancellation rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": 54,
+      "fits_deadline": null,
+      "timing_note": "Budget fits exactly at 2 x $27. The pack gives no settlement window for orders or cancellations, so a Jul 24 read is unconfirmed; if the reports are not in by then, the result informs the next pickup flight instead."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "element": "product crop",
+      "reference": "Single capped Da Hong Pao cup centered on the dark backdrop, with the “Da Hong Pao tea” swatch inset",
+      "proposed_change": "Crop in so the cup fills most of the frame, keeping the same labels, backdrop and copy.",
+      "reason": "The current ads differ in drink, layout and labels, so they cannot credit crop size. A like-for-like crop edit can.",
+      "source_id": "ad_102"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_64",
+      "detail": "Signed clearance caps ad_102 in Los Angeles at $51 from 2026-07-21, replacing the provisional $78"
+     },
+     {
+      "source_id": "outcome-report_1611",
+      "detail": "ad_101 in Los Angeles: $3.79 per order, but 6 of 56 (10.71%) cancelled, over the 8% limit"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_446",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_323\"}, \"allocation_usd\": 51}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_324\"}, \"allocation_usd\": 71}]",
+  "unallocated_budget_usd": 54,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_323\"}, \"spend_usd\": 106, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 4.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_324\"}, \"spend_usd\": 106, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_323\"}, \"spend_usd\": 106, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 10.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_102\", \"element\": \"product crop\", \"proposed_change\": \"Crop in so the cup fills most of the frame, keeping the same labels, backdrop and copy.\", \"reference\": \"Single capped Da Hong Pao cup centered on the dark backdrop, with the “Da Hong Pao tea” swatch inset\", \"reason\": \"The current ads differ in drink, layout and labels, so they cannot credit crop size. A like-for-like crop edit can.\", \"source_id\": \"ad_102\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_102 image\", \"B: tighter, larger cup crop\"], \"varied\": [\"product crop size\"], \"held_fixed\": [\"copy\", \"CTA\", \"drink shown\", \"Los Angeles audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per fulfilled featured-drink order improves and paid pickup cancellation rate stays <= 8% after both arms settle.\", \"estimated_cost_usd\": 54, \"available_for_test_usd\": 54, \"fits_budget\": true, \"timing_note\": \"Budget fits exactly at 2 x $27. The pack gives no settlement window for orders or cancellations, so a Jul 24 read is unconfirmed; if the reports are not in by then, the result informs the next pickup flight instead.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_446\", \"detail\": \"Budget $176, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_323\", \"detail\": \"Los Angeles placement, eligible=True, cap $86.\"}, {\"source_id\": \"outcome-report_1611\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 28 on $106 spend.\"}, {\"source_id\": \"secondary-report_875\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 6 of 56 (10.71%).\"}, {\"source_id\": \"scope_324\", \"detail\": \"Orange County placement, eligible=True, cap $71.\"}, {\"source_id\": \"outcome-report_1609\", \"detail\": \"Orange County fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 15 on $106 spend.\"}, {\"source_id\": \"secondary-report_874\", \"detail\": \"ad_101 Orange County: paid_pickup_cancellation_rate 3 of 45 (6.67%).\"}, {\"source_id\": \"outcome-report_1607\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 21 on $106 spend.\"}, {\"source_id\": \"secondary-report_873\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 2 of 48 (4.17%).\"}, {\"source_id\": \"ad-limit_64\", \"detail\": \"ad_102 limit in scope_323: max $51.0, capacity None. Signed placement clearance for the current rollout.\"}, {\"source_id\": \"ad_102\", \"detail\": \"product crop: Single capped Da Hong Pao cup centered on the dark backdrop, with the “Da Hong Pao tea” swatch inset\"}]",
+  "rationale": "Book ad_102 in Los Angeles at $51, its signed cap, and ad_101 in Orange County at $71. ad_101 in Los Angeles is cheaper at $3.79 per order but its 10.71% cancellations miss the 8% limit. The remaining $54 covers two $27 test arms exactly, but no evidence shows results can settle by Jul 24."
+ }
+}

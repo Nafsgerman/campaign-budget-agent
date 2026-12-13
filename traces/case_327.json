@@ -1,0 +1,146 @@
+{
+ "case_id": "case_327",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_492"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 768,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-20",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_492"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_492",
+     "score": null,
+     "blocked": [
+      "primary pending",
+      "fewer than 11 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_492",
+     "score": 0.15809315335035876,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4053,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 438,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the full $120 to ad_86. It has 13 confirmed first paid delivered eligible app orders at $6.33 per outcome, meets the 10% delivery failure limit at 8.22%, and exceeds the 11-outcome minimum. ad_85 is blocked: its outcomes are still pending and it has zero confirmed results. The $60 unallocated budget fits within ad_86's $60 ad cap, bringing total spend to the scope cap of $120.",
+    "analyzed_findings": {
+     "ad_86_confirmed": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "ad_86 delivered 13 confirmed first paid delivered eligible app orders from 363 clicks on $82.23 spend, yielding $6.33 cost per outcome. Delivery failure rate is 8.22% (6 failures of 73 tracked orders), meeting the ≤10% limit. This ad qualifies for full allocation."
+     },
+     "ad_85_blocked": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "ad_85 spent $82.23 on 406 clicks but has zero confirmed outcomes; the qualification review remains open in outcome-report_2206. Secondary rate is 7.08% (8 failures of 113 tracked), which passes the limit, but the primary metric cannot be calculated. The ad does not meet the 11-outcome minimum and cannot be funded today."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_327",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_492\"}, \"allocation_usd\": 60}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_492\"}, \"spend_usd\": 82.23, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 8.22, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_492\"}, \"spend_usd\": 82.23, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_327\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_492\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_2206\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: pending on $82.23 spend.\"}, {\"source_id\": \"secondary-report_1133\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 8 of 113 (7.08%).\"}, {\"source_id\": \"outcome-report_2205\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 13 on $82.23 spend.\"}, {\"source_id\": \"secondary-report_1134\", \"detail\": \"ad_86 Hyderabad: first_order_delivery_failure_rate 6 of 73 (8.22%).\"}, {\"source_id\": \"ad-limit_104\", \"detail\": \"ad_86 limit in scope_492: max $60.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit the full $120 to ad_86. It has 13 confirmed first paid delivered eligible app orders at $6.33 per outcome, meets the 10% delivery failure limit at 8.22%, and exceeds the 11-outcome minimum. ad_85 is blocked: its outcomes are still pending and it has zero confirmed results. The $60 unallocated budget fits within ad_86's $60 ad cap, bringing total spend to the scope cap of $120."
+ }
+}

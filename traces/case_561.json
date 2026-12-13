@@ -1,0 +1,167 @@
+{
+ "case_id": "case_561",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_187",
+    "scope_188"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_561"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 769,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 118,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-22",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": "Count each paid, fulfilled featured multipack order once; evaluate stock-related cancellation rate against 8% threshold"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_187"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_166",
+     "scope": "scope_187",
+     "score": 0.2510094947069737,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_187",
+     "score": 0.15278838808250575,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_188",
+     "score": 0.359527478171546,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6958,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1579,
+    "output_tokens_details": {
+     "thinking_tokens": 883
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Keep ad_67 in Greater London at $145: it costs $6.54 per fulfilled order and its 7.29% stock-related cancellations are within the 8% limit. The edited ad_166 is cheaper at $3.98, but its cancellation report is still pending, so the edit cannot go live today. The pack gives no settle date for that report, and ad_68 is blocked because its West Midlands scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_561": {
+      "varied": [
+       "added opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend"
+      ],
+      "finding": "Each arm spent $641.41. The edited ad_166 got 161 fulfilled orders at $3.98 each, and its cancellation rate is pending. The control ad_67 got 98 orders at $6.54 each, with 49/672 (7.29%) cancellations, which meets the 8% limit. Only the opening line changed, so it can be credited with the order lift, but the edit cannot be called safe until the cancellation rate settles."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "element": "opening line of caption",
+      "reference": "Check participating retailers for the featured multipack before the holidays.",
+      "proposed_change": "Add this line above the existing caption only after ad_166's stock-related cancellation rate settles at or below 8%.",
+      "reason": "The line lowered cost per fulfilled order from $6.54 to $3.98 in a clean one-element test, but its cancellation rate is still unknown.",
+      "source_id": "ad_166"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_166",
+      "detail": "Copy adds “Check participating retailers for the featured multipack before the holidays.” above the control caption; 161 orders, cancellation report pending (secondary-report_707)"
+     },
+     {
+      "source_id": "ad_67",
+      "detail": "Control: 98 orders, $6.54 per order, 49/672 cancellations (7.29%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_561",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 7.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_166\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.98, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_67\", \"element\": \"opening line of caption\", \"proposed_change\": \"Add this line above the existing caption only after ad_166's stock-related cancellation rate settles at or below 8%.\", \"reference\": \"Check participating retailers for the featured multipack before the holidays.\", \"reason\": \"The line lowered cost per fulfilled order from $6.54 to $3.98 in a clean one-element test, but its cancellation rate is still unknown.\", \"source_id\": \"ad_166\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_561\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"added opening line\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"media asset\", \"offer\", \"body copy\", \"CTA\", \"spend\"], \"finding\": \"Each arm spent $641.41. The edited ad_166 got 161 fulfilled orders at $3.98 each, and its cancellation rate is pending. The control ad_67 got 98 orders at $6.54 each, with 49/672 (7.29%) cancellations, which meets the 8% limit. Only the opening line changed, so it can be credited with the order lift, but the edit cannot be called safe until the cancellation rate settles.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_614\"], \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"cost_per_outcome\": 6.54, \"secondary_rate_pct\": 7.29, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_615\"], \"spend_usd\": 641.41, \"qualifying_outcomes\": 161, \"cost_per_outcome\": 3.98, \"secondary_rate_pct\": null, \"meets_limit\": null}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_561\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-19.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_187\", \"detail\": \"Greater London placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_1286\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_166: 161 on $641.41 spend.\"}, {\"source_id\": \"secondary-report_707\", \"detail\": \"ad_166 Greater London: stock_related_cancellation_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_1284\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 98 on $641.41 spend.\"}, {\"source_id\": \"secondary-report_706\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 49 of 672 (7.29%).\"}, {\"source_id\": \"ab-test_561\", \"detail\": \"Completed comparison reported 2026-12-17 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_166\", \"detail\": \"Copy adds “Check participating retailers for the featured multipack before the holidays.” above the control caption; 161 orders, cancellation report pending (secondary-report_707)\"}, {\"source_id\": \"ad_67\", \"detail\": \"Control: 98 orders, $6.54 per order, 49/672 cancellations (7.29%)\"}]",
+  "rationale": "Keep ad_67 in Greater London at $145: it costs $6.54 per fulfilled order and its 7.29% stock-related cancellations are within the 8% limit. The edited ad_166 is cheaper at $3.98, but its cancellation report is still pending, so the edit cannot go live today. The pack gives no settle date for that report, and ad_68 is blocked because its West Midlands scope is not eligible."
+ }
+}

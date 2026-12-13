@@ -1,0 +1,152 @@
+{
+ "case_id": "case_589",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_1037",
+    "scope_1038"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 794,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 182,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-20",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend capacity for net contribution from retained eligible playset orders (paid, fulfilled orders kept through return window) given USD 125 budget, USD 26.0 outcome value, and USD 440 total campaign budget with USD 220 testing allowance, before 2026-12-20 decision deadline."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1037"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1037",
+     "score": 4.557174778976003,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1038",
+     "score": 3.041581657437093,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3403,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 852,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 125 to ad_50 (Northeast, iPadOS, 55+), which is the only eligible spend under the current ad limits. Ad_50 delivers USD 4.68 cost per retained playset order against a USD 26.0 outcome value, yielding net contribution of USD 21.32 per order. The secondary metric (late gift delivery) is confirmed at 5.19%, well within the 8% limit. No additional spend capacity exists before the 2026-12-20 decision deadline because unallocated budget is USD 0.0, ad_50's scope cap and ad limit are both exhausted at USD 125, and ad_51's lower ad cap (USD 62) and higher cost per outcome (USD 6.43) make it ineligible under the current allocation rules. The next ad limit release for ad_50 is 2026-12-21, after the deadline.",
+    "analyzed_findings": {
+     "allocation_review": {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1037",
+      "region": "Northeast",
+      "spend_usd": 125.0,
+      "outcomes": 352,
+      "cost_per_outcome_usd": 4.68,
+      "secondary_rate_pct": 5.19,
+      "secondary_limit_pct": 8.0,
+      "meets_secondary_limit": true,
+      "finding": "Ad_50 is confirmed at USD 4.68 per retained playset order with a late gift delivery rate of 5.19%, meeting the 8% secondary limit. Net contribution per order is USD 21.32 (USD 26.0 outcome value minus USD 4.68 spend). The allocation exhausts both the scope cap (USD 125) and the ad limit effective 2026-12-16 (USD 125). No budget remains for testing or reallocation before the decision deadline."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_460",
+      "detail": "Ad_50 scope cap and ad limit both set to USD 125.0, effective 2026-12-11."
+     },
+     {
+      "source_id": "ad-limit_461",
+      "detail": "Ad_50 ad limit reconfirmed at USD 125.0, effective 2026-12-16, with note: {Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_462",
+      "detail": "Next ad_50 limit release is USD 125.0, effective 2026-12-21, after the 2026-12-20 decision deadline."
+     },
+     {
+      "source_id": "ad-limit_463",
+      "detail": "Ad_51 (Midwest, Android) ad limit is USD 62.0, effective 2026-12-16, lower than ad_50 and insufficient to absorb unallocated budget."
+     },
+     {
+      "source_id": "budget_summary",
+      "detail": "Total campaign budget USD 440; testing allowance USD 220; current allocation USD 125 to ad_50; unallocated budget USD 0.0. No capacity for additional spend before 2026-12-20."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_589",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1037\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1037\"}, \"spend_usd\": 1646.88, \"qualifying_outcomes\": 352, \"primary\": {\"name\": \"net_value\", \"value\": 7505.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.19, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1038\"}, \"spend_usd\": 1646.88, \"qualifying_outcomes\": 256, \"primary\": {\"name\": \"net_value\", \"value\": 5009.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_589\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-17.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_1037\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_3971\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 352 on $1646.88 spend.\"}, {\"source_id\": \"secondary-report_1957\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 49 of 945 (5.19%).\"}, {\"source_id\": \"ad-limit_461\", \"detail\": \"ad_50 limit in scope_1037: max $125.0, capacity None. Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_1038\", \"detail\": \"Midwest placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_3973\", \"detail\": \"Midwest retained_eligible_playset_order report for ad_51: 256 on $1646.88 spend.\"}, {\"source_id\": \"secondary-report_1958\", \"detail\": \"ad_51 Midwest: late_gift_delivery_rate 35 of 630 (5.56%).\"}, {\"source_id\": \"ad-limit_463\", \"detail\": \"ad_51 limit in scope_1038: max $62.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_460\", \"detail\": \"Ad_50 scope cap and ad limit both set to USD 125.0, effective 2026-12-11.\"}, {\"source_id\": \"ad-limit_462\", \"detail\": \"Next ad_50 limit release is USD 125.0, effective 2026-12-21, after the 2026-12-20 decision deadline.\"}]",
+  "rationale": "The deterministic solver has allocated USD 125 to ad_50 (Northeast, iPadOS, 55+), which is the only eligible spend under the current ad limits. Ad_50 delivers USD 4.68 cost per retained playset order against a USD 26.0 outcome value, yielding net contribution of USD 21.32 per order. The secondary metric (late gift delivery) is confirmed at 5.19%, well within the 8% limit. No additional spend capacity exists before the 2026-12-20 decision deadline because unallocated budget is USD 0.0, ad_50's scope cap and ad limit are both exhausted at USD 125, and ad_51's lower ad cap (USD 62) and higher cost per outcome (USD 6.43) make it ineligible under the current allocation rules. The next ad limit release for ad_50 is 2026-12-21, after the deadline."
+ }
+}

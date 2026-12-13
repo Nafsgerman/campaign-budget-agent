@@ -1,0 +1,131 @@
+{
+ "case_id": "case_514",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nike.md",
+   "scopes": [
+    "scope_982",
+    "scope_983"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 766,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-27",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Calculate additional spend available for retained eligible Air Monarch IV orders before next operating cutoff, given USD 125 budget allocation and USD 540 total campaign budget with USD 270 testing allowance"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_983"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_982",
+     "score": 0.2440677966101695,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_983",
+     "score": 0.16271186440677965,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3452,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 399,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The USD 125 total budget is fully allocated: USD 62 to ad_93 (New York, Android) is booked and meets the 10% return limit at 7.64%. The remaining USD 63 unallocated cannot be deployed before the 2026-09-27 deadline because ad_92 (California, iOS) is blocked by an ad limit of USD 0 effective 2026-09-23, and that limit does not lift until 2026-09-28, after the operating cutoff. No additional spend can be used for retained Air Monarch IV orders before the next cutoff.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_401",
+      "detail": "ad_92 (California, iOS) ad limit set to USD 0 effective 2026-09-23, reason: {Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_402",
+      "detail": "ad_92 ad limit of USD 125 does not become effective until 2026-09-28, which is after the decision deadline of 2026-09-27."
+     },
+     {
+      "source_id": "ad-limit_403",
+      "detail": "ad_93 (New York, Android) is allocated USD 62 of its USD 62 ad limit, secondary return rate 7.64% meets the 10% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_514",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_983\"}, \"allocation_usd\": 62}]",
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_983\"}, \"spend_usd\": 811.25, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.64, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_982\"}, \"spend_usd\": 811.25, \"qualifying_outcomes\": 198, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_514\", \"detail\": \"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24.\"}, {\"source_id\": \"campaign_20\", \"detail\": \"Campaign brief (nike.md).\"}, {\"source_id\": \"scope_982\", \"detail\": \"California placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3807\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_92: 198 on $811.25 spend.\"}, {\"source_id\": \"secondary-report_1881\", \"detail\": \"ad_92 California: eligible_air_monarch_iv_return_rate 66 of 891 (7.41%).\"}, {\"source_id\": \"ad-limit_401\", \"detail\": \"ad_92 limit in scope_982: max $0.0, capacity 0. Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_983\", \"detail\": \"New York placement, eligible=True, cap $80.\"}, {\"source_id\": \"outcome-report_3809\", \"detail\": \"New York retained_eligible_air_monarch_iv_order report for ad_93: 132 on $811.25 spend.\"}, {\"source_id\": \"secondary-report_1882\", \"detail\": \"ad_93 New York: eligible_air_monarch_iv_return_rate 72 of 942 (7.64%).\"}, {\"source_id\": \"ad-limit_403\", \"detail\": \"ad_93 limit in scope_983: max $62.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_402\", \"detail\": \"ad_92 ad limit of USD 125 does not become effective until 2026-09-28, which is after the decision deadline of 2026-09-27.\"}]",
+  "rationale": "The USD 125 total budget is fully allocated: USD 62 to ad_93 (New York, Android) is booked and meets the 10% return limit at 7.64%. The remaining USD 63 unallocated cannot be deployed before the 2026-09-27 deadline because ad_92 (California, iOS) is blocked by an ad limit of USD 0 effective 2026-09-23, and that limit does not lift until 2026-09-28, after the operating cutoff. No additional spend can be used for retained Air Monarch IV orders before the next cutoff."
+ }
+}

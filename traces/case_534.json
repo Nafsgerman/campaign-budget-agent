@@ -1,0 +1,158 @@
+{
+ "case_id": "case_534",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_1330",
+    "scope_1331",
+    "scope_1332"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 804,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-01",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Evaluate whether past campaign report provides usable benchmark for this client; determine spending allocation for verified first sandbox campaigns published, counting each eligible organization once at first verified published campaign"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1331"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_1330",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_1331",
+     "score": 0.13256738842244808,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1331",
+     "score": 0.10310796877301517,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1332",
+     "score": 0.17508754377188593,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5375,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1464,
+    "output_tokens_details": {
+     "thinking_tokens": 935
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_131 in Texas at $120: it costs $7.54 per verified first campaign with 8.33% publish failures, within the 10% limit. ad_132 in the same scope costs $9.70. The reference extract delivery_2308 has no outcome or failure data and its scope is ineligible, and ad_132's $5.71 in New York is also ineligible, so neither is a usable benchmark.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "element": "copy next step",
+      "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+      "proposed_change": "Add the line “Create a draft in the sandbox, then publish your first test campaign.” before the existing sentence, so the copy names the exact action that counts as the outcome.",
+      "reason": "The creative shows only “Cut the bull$pend.”, so the copy has to carry the publish step. Measure the change against verified publishes and keep failures at or below 10%.",
+      "source_id": "ad_131"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2308",
+      "detail": "ad_131, Texas scope_1330: scope not eligible, $641.20 spend, 1,090 clicks, outcomes and failure rate unavailable"
+     },
+     {
+      "source_id": "delivery_2307",
+      "detail": "ad_132, New York scope_1332: $5.71 per outcome, 8.0% failures, but scope not eligible with no cap"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_534",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1331\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1331\"}, \"spend_usd\": 678.9, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1331\"}, \"spend_usd\": 678.9, \"qualifying_outcomes\": 70, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_131\", \"element\": \"copy next step\", \"proposed_change\": \"Add the line “Create a draft in the sandbox, then publish your first test campaign.” before the existing sentence, so the copy names the exact action that counts as the outcome.\", \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\", \"reason\": \"The creative shows only “Cut the bull$pend.”, so the copy has to carry the publish step. Measure the change against verified publishes and keep failures at or below 10%.\", \"source_id\": \"ad_131\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_534\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_1331\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4842\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 90 on $678.9 spend.\"}, {\"source_id\": \"secondary-report_2323\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 20 of 240 (8.33%).\"}, {\"source_id\": \"outcome-report_4844\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 70 on $678.9 spend.\"}, {\"source_id\": \"secondary-report_2324\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 20 of 260 (7.69%).\"}, {\"source_id\": \"delivery_2308\", \"detail\": \"ad_131, Texas scope_1330: scope not eligible, $641.20 spend, 1,090 clicks, outcomes and failure rate unavailable\"}, {\"source_id\": \"delivery_2307\", \"detail\": \"ad_132, New York scope_1332: $5.71 per outcome, 8.0% failures, but scope not eligible with no cap\"}, {\"source_id\": \"ad_131\", \"detail\": \"copy next step: New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"}]",
+  "rationale": "Book ad_131 in Texas at $120: it costs $7.54 per verified first campaign with 8.33% publish failures, within the 10% limit. ad_132 in the same scope costs $9.70. The reference extract delivery_2308 has no outcome or failure data and its scope is ineligible, and ad_132's $5.71 in New York is also ineligible, so neither is a usable benchmark."
+ }
+}

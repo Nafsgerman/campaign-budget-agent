@@ -1,0 +1,173 @@
+{
+ "case_id": "case_214",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_777",
+    "scope_778",
+    "scope_779"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 818,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 131,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-23",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/breakdown delivers the most efficient cost per first paid delivered eligible app order, and explain which dimension (region, audience, age, OS, eligibility) matters most for next spend allocation."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_778"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_777",
+     "score": 0.19868242183415247,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_778",
+     "score": 0.10456969570218551,
+     "blocked": []
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_779",
+     "score": 0.0862778932507157,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_777",
+     "score": 0.11502666527240406,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_778",
+     "score": 0.24051030011502667,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_779",
+     "score": 0.17163104861034215,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7519,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1565,
+    "output_tokens_details": {
+     "thinking_tokens": 1079
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_86 in scope_778 (Hyderabad, Android): it costs $4.16 per first order with 7.73% delivery failure, inside the 10% limit. ad_85 in the same scope costs $9.56, and the other scopes (iOS Hyderabad, Pune) are ineligible with no cap, so they cannot take spend. Scope eligibility is the breakdown that matters most, and with no completed A/B test the ad gap cannot be credited to any one creative element.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_86",
+      "element": "opening copy line",
+      "reference": "Start with something for your home.",
+      "proposed_change": "Replace it with a line that names the red twist-disc product shown, then keep “Check delivery to your PIN code” as the next line.",
+      "reason": "The current line does not describe the product in the image, so a clearer match may help shoppers; confirm with a test before rolling out.",
+      "source_id": "ad_86"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_86",
+      "detail": "scope_778: $956.30 spend, 230 first orders, $4.16 each, 7.73% delivery failure (150/1,940)"
+     },
+     {
+      "source_id": "ad_85",
+      "detail": "scope_778: 100 first orders, $9.56 each, 6.9% delivery failure; scope_777 and scope_779 not eligible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_214",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_778\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_778\"}, \"spend_usd\": 956.3, \"qualifying_outcomes\": 230, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.73, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_778\"}, \"spend_usd\": 956.3, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.56, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 6.9, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_86\", \"element\": \"opening copy line\", \"proposed_change\": \"Replace it with a line that names the red twist-disc product shown, then keep “Check delivery to your PIN code” as the next line.\", \"reference\": \"Start with something for your home.\", \"reason\": \"The current line does not describe the product in the image, so a clearer match may help shoppers; confirm with a test before rolling out.\", \"source_id\": \"ad_86\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_214\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_778\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_3170\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 100 on $956.3 spend.\"}, {\"source_id\": \"secondary-report_1576\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 40 of 580 (6.9%).\"}, {\"source_id\": \"outcome-report_3172\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 230 on $956.3 spend.\"}, {\"source_id\": \"secondary-report_1577\", \"detail\": \"ad_86 Hyderabad: first_order_delivery_failure_rate 150 of 1940 (7.73%).\"}, {\"source_id\": \"ad_86\", \"detail\": \"scope_778: $956.30 spend, 230 first orders, $4.16 each, 7.73% delivery failure (150/1,940)\"}, {\"source_id\": \"ad_85\", \"detail\": \"scope_778: 100 first orders, $9.56 each, 6.9% delivery failure; scope_777 and scope_779 not eligible\"}]",
+  "rationale": "Book ad_86 in scope_778 (Hyderabad, Android): it costs $4.16 per first order with 7.73% delivery failure, inside the 10% limit. ad_85 in the same scope costs $9.56, and the other scopes (iOS Hyderabad, Pune) are ineligible with no cap, so they cannot take spend. Scope eligibility is the breakdown that matters most, and with no completed A/B test the ad gap cannot be credited to any one creative element."
+ }
+}

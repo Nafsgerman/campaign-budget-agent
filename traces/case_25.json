@@ -1,0 +1,262 @@
+{
+ "case_id": "case_25",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_15",
+    "scope_53",
+    "scope_85",
+    "scope_94"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 846,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 139,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-18",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Calculate cost per verified first published project if one currently verified project fails review, holding cohort size fixed. Apply quality floor operator (treating results exactly at floor as rejection) for West Coast reviewer. Reserve supported spend from USD 171.0 budget allocation."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_94"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 106.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_15",
+     "score": 0.44,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_53",
+     "score": 0.296875,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_85",
+     "score": 0.38571428571428573,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_94",
+     "score": 0.3,
+     "blocked": []
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_15",
+     "score": 0.37333333333333335,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_53",
+     "score": 0.13157894736842105,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_85",
+     "score": 0.46153846153846156,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_94",
+     "score": 0.22807017543859648,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_115",
+     "scope": "scope_15",
+     "score": 0.2222222222222222,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_115",
+     "scope": "scope_53",
+     "score": 0.25,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_115",
+     "scope": "scope_85",
+     "score": 0.3898305084745763,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_115",
+     "scope": "scope_94",
+     "score": 0.24285714285714285,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_116",
+     "scope": "scope_15",
+     "score": 0.352112676056338,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_116",
+     "scope": "scope_53",
+     "score": 0.24074074074074073,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_116",
+     "scope": "scope_85",
+     "score": 0.3584905660377358,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_116",
+     "scope": "scope_94",
+     "score": 0.16981132075471697,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 13943,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2547,
+    "output_tokens_details": {
+     "thinking_tokens": 2033
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Keep ad_113 on the West Coast at $65: it is the only West Coast ad with a confirmed verification rate at or above 94%, but 94.00% (47 of 50) sits exactly on the floor, so the reviewer's strict reading would reject it. If one of its 15 verified projects failed with the cohort held at 50, cost per verified project would rise from $3.33 to $3.57 ($50 over 14) and the rate would fall to 92.00% (46 of 50). ad_114 is still pending, and ad_115 (80.95%) and ad_116 (90.00%) miss the limit.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_113",
+      "element": "opening on-screen line",
+      "reference": "“Still sorting shifts in the group chat?”",
+      "proposed_change": "Replace it with “Ready to share your first Lovable project?” so the opener matches the publish-and-verify brief.",
+      "reason": "The shift-sorting line does not mention publishing a project, and 220 of 589 West Coast viewers dropped off between 00:01 and 00:05.733 with only 4 CTA clicks.",
+      "source_id": "video-segment_286"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_286",
+      "detail": "West Coast ad_113, 00:01–00:05.733: 589 playbacks at start, 369 at end, 4 CTA clicks (0.68 per 100 starts)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_25",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_94\"}, \"allocation_usd\": 65}]",
+  "unallocated_budget_usd": 106,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_94\"}, \"spend_usd\": 50, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"published_workflow_verification_rate\", \"value\": 94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 94, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_53\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.37, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"published_workflow_verification_rate\", \"value\": 82.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 94, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_53\"}, \"spend_usd\": 76, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"published_workflow_verification_rate\", \"value\": 90.91, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 94, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_115\", \"scope\": {\"scope_id\": \"scope_53\"}, \"spend_usd\": 60, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"published_workflow_verification_rate\", \"value\": 93.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 94, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_116\", \"scope\": {\"scope_id\": \"scope_53\"}, \"spend_usd\": 54, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"published_workflow_verification_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \">=\", \"limit\": 94, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_94\"}, \"spend_usd\": 57, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.38, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"published_workflow_verification_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \">=\", \"limit\": 94, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_115\", \"scope\": {\"scope_id\": \"scope_94\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"published_workflow_verification_rate\", \"value\": 80.95, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 94, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_116\", \"scope\": {\"scope_id\": \"scope_94\"}, \"spend_usd\": 53, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.89, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"published_workflow_verification_rate\", \"value\": 90, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 94, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_113\", \"element\": \"opening on-screen line\", \"proposed_change\": \"Replace it with “Ready to share your first Lovable project?” so the opener matches the publish-and-verify brief.\", \"reference\": \"“Still sorting shifts in the group chat?”\", \"reason\": \"The shift-sorting line does not mention publishing a project, and 220 of 589 West Coast viewers dropped off between 00:01 and 00:05.733 with only 4 CTA clicks.\", \"source_id\": \"video-segment_286\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_25\", \"detail\": \"Budget $171, objective cost_per_outcome on verified_first_published_working_project, published_workflow_verification_rate >= 94%, cutoff 2026-02-15.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_53\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_810\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 19 on $64 spend.\"}, {\"source_id\": \"secondary-report_452\", \"detail\": \"ad_113 Northeast: published_workflow_verification_rate 19 of 23 (82.61%).\"}, {\"source_id\": \"scope_94\", \"detail\": \"West Coast placement, eligible=True, cap $65.\"}, {\"source_id\": \"outcome-report_828\", \"detail\": \"West Coast verified_first_published_working_project report for ad_113: 15 on $50 spend.\"}, {\"source_id\": \"secondary-report_462\", \"detail\": \"ad_113 West Coast: published_workflow_verification_rate 47 of 50 (94%).\"}, {\"source_id\": \"outcome-report_816\", \"detail\": \"Northeast verified_first_published_working_project report for ad_114: 10 on $76 spend.\"}, {\"source_id\": \"secondary-report_456\", \"detail\": \"ad_114 Northeast: published_workflow_verification_rate 10 of 11 (90.91%).\"}, {\"source_id\": \"outcome-report_830\", \"detail\": \"West Coast verified_first_published_working_project report for ad_114: 13 on $57 spend.\"}, {\"source_id\": \"secondary-report_463\", \"detail\": \"ad_114 West Coast: published_workflow_verification_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_812\", \"detail\": \"Northeast verified_first_published_working_project report for ad_115: 15 on $60 spend.\"}, {\"source_id\": \"secondary-report_453\", \"detail\": \"ad_115 Northeast: published_workflow_verification_rate 15 of 16 (93.75%).\"}, {\"source_id\": \"outcome-report_826\", \"detail\": \"West Coast verified_first_published_working_project report for ad_115: 17 on $70 spend.\"}, {\"source_id\": \"secondary-report_461\", \"detail\": \"ad_115 West Coast: published_workflow_verification_rate 17 of 21 (80.95%).\"}, {\"source_id\": \"outcome-report_814\", \"detail\": \"Northeast verified_first_published_working_project report for ad_116: 13 on $54 spend.\"}, {\"source_id\": \"secondary-report_454\", \"detail\": \"ad_116 Northeast: published_workflow_verification_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_832\", \"detail\": \"West Coast verified_first_published_working_project report for ad_116: 9 on $53 spend.\"}, {\"source_id\": \"secondary-report_465\", \"detail\": \"ad_116 West Coast: published_workflow_verification_rate 9 of 10 (90%).\"}, {\"source_id\": \"video-segment_286\", \"detail\": \"West Coast ad_113, 00:01–00:05.733: 589 playbacks at start, 369 at end, 4 CTA clicks (0.68 per 100 starts)\"}]",
+  "rationale": "Keep ad_113 on the West Coast at $65: it is the only West Coast ad with a confirmed verification rate at or above 94%, but 94.00% (47 of 50) sits exactly on the floor, so the reviewer's strict reading would reject it. If one of its 15 verified projects failed with the cohort held at 50, cost per verified project would rise from $3.33 to $3.57 ($50 over 14) and the rate would fall to 92.00% (46 of 50). ad_114 is still pending, and ad_115 (80.95%) and ad_116 (90.00%) miss the limit."
+ }
+}

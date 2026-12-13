@@ -1,0 +1,127 @@
+{
+ "case_id": "case_423",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_908",
+    "scope_909"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 757,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 138,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-18",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for eligible attributed first app opens before the next operating cutoff, given total budget USD 600, testing allowance up to USD 300, current spend USD 140, and scope_909 cap of USD 140."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_909"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_908",
+     "score": 0.25925925925925924,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_909",
+     "score": 0.18518518518518517,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3384,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 344,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 70 to ad_64 in scope_909, which has a USD 140 scope cap. Ad_64 meets the 5% install eligibility rejection limit at 1.92% and costs USD 5.40 per eligible first app open. The unallocated budget is USD 70; however, ad_63 in scope_908 is blocked by a USD 0 ad limit effective 2026-09-15 (current operations approval) and cannot receive additional spend before the decision deadline of 2026-09-18. No additional spend can be deployed for eligible attributed first app opens before the next operating cutoff.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_335",
+      "detail": "Ad_63 in scope_908 has a USD 0 max spend effective 2026-09-15, with reason: {Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_336",
+      "detail": "Ad_63 in scope_908 regains USD 140 capacity effective 2026-09-19, which is after the decision deadline of 2026-09-18."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_423",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_909\"}, \"allocation_usd\": 70}]",
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_909\"}, \"spend_usd\": 486, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 1.92, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_908\"}, \"spend_usd\": 486, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.54, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_423\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-16.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_908\", \"detail\": \"designated area A placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3584\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 126 on $486 spend.\"}, {\"source_id\": \"secondary-report_1774\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 18 of 708 (2.54%).\"}, {\"source_id\": \"ad-limit_335\", \"detail\": \"ad_63 limit in scope_908: max $0.0, capacity 0. Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_909\", \"detail\": \"designated area B placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_3586\", \"detail\": \"designated area B eligible_attributed_first_app_open report for ad_64: 90 on $486 spend.\"}, {\"source_id\": \"secondary-report_1775\", \"detail\": \"ad_64 designated area B: install_eligibility_rejection_rate 12 of 624 (1.92%).\"}, {\"source_id\": \"ad-limit_337\", \"detail\": \"ad_64 limit in scope_909: max $70.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_336\", \"detail\": \"Ad_63 in scope_908 regains USD 140 capacity effective 2026-09-19, which is after the decision deadline of 2026-09-18.\"}]",
+  "rationale": "The deterministic solver has allocated USD 70 to ad_64 in scope_909, which has a USD 140 scope cap. Ad_64 meets the 5% install eligibility rejection limit at 1.92% and costs USD 5.40 per eligible first app open. The unallocated budget is USD 70; however, ad_63 in scope_908 is blocked by a USD 0 ad limit effective 2026-09-15 (current operations approval) and cannot receive additional spend before the decision deadline of 2026-09-18. No additional spend can be deployed for eligible attributed first app opens before the next operating cutoff."
+ }
+}

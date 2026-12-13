@@ -1,0 +1,175 @@
+{
+ "case_id": "case_50",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_287",
+    "scope_288"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 789,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 225,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request references 'signed New York placement quote' to price the test but quote not provided. Request asks whether both arms can report by January 31, 2026."
+    },
+    "result_needed_by": "2026-01-31",
+    "asks_for": [
+     "propose_test",
+     "calculation"
+    ],
+    "calculation_request": "Determine if a two-arm test in New York City and Chicago, priced using the signed New York placement quote, can deliver reportable results by January 31, 2026, within the USD 166 test budget stated in the request."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_287"
+     },
+     "allocation_usd": 47
+    },
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_288"
+     },
+     "allocation_usd": 68
+    }
+   ],
+   "unallocated": 51.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_287",
+     "score": 0.23076923076923078,
+     "blocked": []
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_287",
+     "score": 0.3076923076923077,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_288",
+     "score": 0.16483516483516483,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5980,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1860,
+    "output_tokens_details": {
+     "thinking_tokens": 1152
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Keep ad_01 in New York City, where it costs $4.33 per confirmed request and its 8.33% rejection rate is within the 12% limit. Cheaper ad_05 in New York City costs $3.25 but fails the limit at 14.29%, and ad_05 stays booked in Chicago at 8.89%. The two-arm model-check test costs $50, fits the $51 left, and reports Jan 31.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_01 current copy",
+       "B: ad_143 model-check line added first"
+      ],
+      "varied": [
+       "opening model-check line"
+      ],
+      "held_fixed": [
+       "New York City audience",
+       "image",
+       "Learn More CTA",
+       "placement",
+       "spend per arm",
+       "rest of copy"
+      ],
+      "decision_rule": "Switch to B if cost per confirmed eligible kit request improves and kit eligibility rejection rate stays <= 12% after both arms settle.",
+      "estimated_cost_usd": 50,
+      "fits_deadline": true,
+      "timing_note": "Cost is 2 arms × $22 + $6 setup = $50. Starting Jan 28 (day zero), 18 recipients per arm per day covers the 15 needed in 1 delivery day (Jan 29). Adding 2 review days gives results on Jan 31."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "element": "opening copy line",
+      "reference": "Own an eligible IKEA dresser and need a replacement wall anchor?",
+      "proposed_change": "Put “Check your dresser model before requesting the free anchoring kit.” ahead of this line so the eligibility check comes first.",
+      "reason": "Surfacing the model check early should cut ineligible requests, and the test measures this on confirmed eligible requests.",
+      "source_id": "ad_143"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_10",
+      "detail": "Signed placement clearance: $22 per arm, $6 one-time setup, 15 recipients needed per arm, 18 per arm per day, 2 review days after delivery, test slot Jan 28"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_50",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_287\"}, \"allocation_usd\": 47}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_288\"}, \"allocation_usd\": 68}]",
+  "unallocated_budget_usd": 51,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_287\"}, \"spend_usd\": 91, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_288\"}, \"spend_usd\": 91, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 8.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_287\"}, \"spend_usd\": 91, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.25, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 14.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_01\", \"element\": \"opening copy line\", \"proposed_change\": \"Put “Check your dresser model before requesting the free anchoring kit.” ahead of this line so the eligibility check comes first.\", \"reference\": \"Own an eligible IKEA dresser and need a replacement wall anchor?\", \"reason\": \"Surfacing the model check early should cut ineligible requests, and the test measures this on confirmed eligible requests.\", \"source_id\": \"ad_143\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_01 current copy\", \"B: ad_143 model-check line added first\"], \"varied\": [\"opening model-check line\"], \"held_fixed\": [\"New York City audience\", \"image\", \"Learn More CTA\", \"placement\", \"spend per arm\", \"rest of copy\"], \"decision_rule\": \"Switch to B if cost per confirmed eligible kit request improves and kit eligibility rejection rate stays <= 12% after both arms settle.\", \"estimated_cost_usd\": 50, \"available_for_test_usd\": 51, \"fits_budget\": true, \"fits_deadline\": true, \"timing_note\": \"Cost is 2 arms × $22 + $6 setup = $50. Starting Jan 28 (day zero), 18 recipients per arm per day covers the 15 needed in 1 delivery day (Jan 29). Adding 2 review days gives results on Jan 31.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_50\", \"detail\": \"Budget $166, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-27.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_287\", \"detail\": \"New York City placement, eligible=True, cap $99.\"}, {\"source_id\": \"outcome-report_1499\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: 21 on $91 spend.\"}, {\"source_id\": \"secondary-report_819\", \"detail\": \"ad_01 New York City: kit_eligibility_rejection_rate 4 of 48 (8.33%).\"}, {\"source_id\": \"ad-limit_10\", \"detail\": \"ad_01 limit in scope_287: max $47.0, capacity None. Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"}, {\"source_id\": \"outcome-report_1503\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_05: 28 on $91 spend.\"}, {\"source_id\": \"secondary-report_821\", \"detail\": \"ad_05 New York City: kit_eligibility_rejection_rate 8 of 56 (14.29%).\"}, {\"source_id\": \"scope_288\", \"detail\": \"Chicago placement, eligible=True, cap $68.\"}, {\"source_id\": \"outcome-report_1501\", \"detail\": \"Chicago confirmed_eligible_kit_request report for ad_05: 15 on $91 spend.\"}, {\"source_id\": \"secondary-report_820\", \"detail\": \"ad_05 Chicago: kit_eligibility_rejection_rate 4 of 45 (8.89%).\"}, {\"source_id\": \"ad_143\", \"detail\": \"opening copy line: Own an eligible IKEA dresser and need a replacement wall anchor?\"}]",
+  "rationale": "Keep ad_01 in New York City, where it costs $4.33 per confirmed request and its 8.33% rejection rate is within the 12% limit. Cheaper ad_05 in New York City costs $3.25 but fails the limit at 14.29%, and ad_05 stays booked in Chicago at 8.89%. The two-arm model-check test costs $50, fits the $51 left, and reports Jan 31."
+ }
+}

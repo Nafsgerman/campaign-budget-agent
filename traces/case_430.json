@@ -1,0 +1,168 @@
+{
+ "case_id": "case_430",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_913",
+    "scope_914"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-20",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_913"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_914"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_913",
+     "score": 0.20814361909717705,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_913",
+     "score": 0.13008976193573565,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_914",
+     "score": 0.08571078731480347,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4401,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 576,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_67 in Greater London (USD 72) and ad_68 in West Midlands (USD 35). Ad_67 delivers the lowest cost per fulfilled multipack order at USD 4.80 and meets the 8% cancellation limit at 4.65%. Ad_68 costs USD 7.69 per order in London and USD 11.67 in the Midlands, both higher; the Midlands allocation is fixed by the solver and meets its limit at 5.88%. No test fits the USD 38 remaining budget and three-day deadline.",
+    "analyzed_findings": {
+     "ad_67_greater_london": {
+      "varied": [
+       "copy and media"
+      ],
+      "held_fixed": [
+       "audience",
+       "age band 25–34",
+       "iOS",
+       "en-GB",
+       "CTA"
+      ],
+      "finding": "Ad_67 spent USD 1,076.18 and delivered 224 confirmed fulfilled orders at USD 4.80 per outcome. Stock-related cancellation rate was 4.65% (28 of 602), meeting the 8% limit. This arm is the primary choice for London."
+     },
+     "ad_68_greater_london": {
+      "varied": [
+       "copy and media"
+      ],
+      "held_fixed": [
+       "audience",
+       "age band 25–34",
+       "iOS",
+       "en-GB",
+       "CTA"
+      ],
+      "finding": "Ad_68 spent USD 1,076.18 and delivered 140 confirmed fulfilled orders at USD 7.69 per outcome. Stock-related cancellation rate was 5.45% (30 of 550), meeting the 8% limit. Higher cost per order rules it out for London."
+     },
+     "ad_68_west_midlands": {
+      "varied": [
+       "copy and media"
+      ],
+      "held_fixed": [
+       "audience",
+       "age band 25–34",
+       "Android",
+       "en-GB",
+       "CTA"
+      ],
+      "finding": "Ad_68 spent USD 1,143.38 and delivered 98 confirmed fulfilled orders at USD 11.67 per outcome. Stock-related cancellation rate was 5.88% (39 of 663), meeting the 8% limit. This allocation is fixed by the solver and is the only option for the Midlands scope."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_430",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_913\"}, \"allocation_usd\": 72}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_914\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 38,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_913\"}, \"spend_usd\": 1076.18, \"qualifying_outcomes\": 224, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 4.65, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_914\"}, \"spend_usd\": 1143.38, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_913\"}, \"spend_usd\": 1076.18, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_430\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-17.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_913\", \"detail\": \"Greater London placement, eligible=True, cap $72.\"}, {\"source_id\": \"outcome-report_3600\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 224 on $1076.18 spend.\"}, {\"source_id\": \"secondary-report_1782\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 28 of 602 (4.65%).\"}, {\"source_id\": \"ad-limit_338\", \"detail\": \"ad_67 limit in scope_913: max $72.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3602\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_68: 140 on $1076.18 spend.\"}, {\"source_id\": \"secondary-report_1783\", \"detail\": \"ad_68 Greater London: stock_related_cancellation_rate 30 of 550 (5.45%).\"}, {\"source_id\": \"ad-limit_339\", \"detail\": \"ad_68 limit in scope_913: max $72.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_914\", \"detail\": \"West Midlands placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3604\", \"detail\": \"West Midlands fulfilled_featured_multipack_order report for ad_68: 98 on $1143.38 spend.\"}, {\"source_id\": \"secondary-report_1784\", \"detail\": \"ad_68 West Midlands: stock_related_cancellation_rate 39 of 663 (5.88%).\"}]",
+  "rationale": "Fund ad_67 in Greater London (USD 72) and ad_68 in West Midlands (USD 35). Ad_67 delivers the lowest cost per fulfilled multipack order at USD 4.80 and meets the 8% cancellation limit at 4.65%. Ad_68 costs USD 7.69 per order in London and USD 11.67 in the Midlands, both higher; the Midlands allocation is fixed by the solver and meets its limit at 5.88%. No test fits the USD 38 remaining budget and three-day deadline."
+ }
+}

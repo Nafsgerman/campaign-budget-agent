@@ -1,0 +1,184 @@
+{
+ "case_id": "case_491",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_963",
+    "scope_964",
+    "scope_965"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 794,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 171,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-31",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine optimal spend allocation across eligible scopes to achieve lowest cost per verified first sandbox campaign published, with first_sandbox_publish_failure_rate constraint of ≤10%. Budget available: USD 120 (from request budget_usd field). Eligible scope: scope_964 (Texas, web, cap 120.0 USD). Count each organization once at first verified published campaign."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_964"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_963",
+     "score": 0.2373759171342253,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_964",
+     "score": 0.14026758739749676,
+     "blocked": []
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_965",
+     "score": 0.101161332092421,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_963",
+     "score": 0.1510574018126888,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_964",
+     "score": 0.2805351747949935,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_965",
+     "score": 0.19423021993716083,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3811,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 765,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the full USD 120 to ad_132 in scope_964 (Texas web). This ad delivers the lowest cost per verified first sandbox campaign published at USD 3.56 per outcome, with a 7.14% first-sandbox-publish-failure rate that meets the ≤10% limit. Ad_131 in the same scope costs USD 7.13 per outcome—twice as expensive. All other scopes are ineligible (New York scopes lack caps; iOS scope_963 is blocked). No budget remains for testing.",
+    "analyzed_findings": {
+     "allocation_comparison": {
+      "varied": [
+       "ad creative"
+      ],
+      "held_fixed": [
+       "scope (Texas web)",
+       "audience (marketing leads, first-time sandbox publishers)",
+       "age band (25–44)",
+       "language (en-US)",
+       "platform (web)"
+      ],
+      "finding": "Ad_132 achieved 182 outcomes from USD 648.76 spend (USD 3.56 per outcome; 7.14% failure rate, confirmed). Ad_131 achieved 91 outcomes from USD 648.76 spend (USD 7.13 per outcome; 7.85% failure rate, confirmed). Both meet the secondary limit. Ad_132 is 50% cheaper and qualifies as the sole eligible allocation within the USD 120 cap."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_132",
+      "element": "copy and CTA pairing",
+      "reference": "Current: {3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads} + {Try the campaign exercise}",
+      "proposed_change": "Test a variant that opens with a direct call to action—e.g., {Ready to publish your first LinkedIn campaign? Use the sandbox to go from draft to live.} + {Start the exercise}—to measure whether clarity on the next step improves conversion velocity after the current allocation settles.",
+      "reason": "Ad_132's copy emphasizes a problem (wasted spend) rather than the immediate action (publish first campaign). A direct-action variant may lower cost per outcome further while maintaining the secondary rate below 10%.",
+      "source_id": "ad_132"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "allocation_decision",
+      "detail": "Scope_964 (Texas, web) is the only eligible scope with a non-zero cap (USD 120). Scope_963 (iOS) and scope_965 (New York) are blocked. Within scope_964, ad_132 cost USD 3.56 per outcome versus ad_131 at USD 7.13, making ad_132 the deterministic choice."
+     },
+     {
+      "source_id": "secondary_metric_check",
+      "detail": "Ad_132 in scope_964 reported 14 failures out of 196 first-publish attempts (7.14%), confirmed. This meets the ≤10% limit. Ad_131 reported 105 failures out of 1337 attempts (7.85%), also compliant."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_491",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_964\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_964\"}, \"spend_usd\": 648.76, \"qualifying_outcomes\": 182, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.56, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_964\"}, \"spend_usd\": 648.76, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.85, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_132\", \"element\": \"copy and CTA pairing\", \"proposed_change\": \"Test a variant that opens with a direct call to action—e.g., {Ready to publish your first LinkedIn campaign? Use the sandbox to go from draft to live.} + {Start the exercise}—to measure whether clarity on the next step improves conversion velocity after the current allocation settles.\", \"reference\": \"Current: {3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads} + {Try the campaign exercise}\", \"reason\": \"Ad_132's copy emphasizes a problem (wasted spend) rather than the immediate action (publish first campaign). A direct-action variant may lower cost per outcome further while maintaining the secondary rate below 10%.\", \"source_id\": \"ad_132\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_491\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_964\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_3746\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 91 on $648.76 spend.\"}, {\"source_id\": \"secondary-report_1852\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 105 of 1337 (7.85%).\"}, {\"source_id\": \"outcome-report_3748\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 182 on $648.76 spend.\"}, {\"source_id\": \"secondary-report_1853\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 14 of 196 (7.14%).\"}, {\"source_id\": \"ad_132\", \"detail\": \"copy and CTA pairing: Current: {3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads} + {Try the campaign exercise}\"}]",
+  "rationale": "Allocate the full USD 120 to ad_132 in scope_964 (Texas web). This ad delivers the lowest cost per verified first sandbox campaign published at USD 3.56 per outcome, with a 7.14% first-sandbox-publish-failure rate that meets the ≤10% limit. Ad_131 in the same scope costs USD 7.13 per outcome—twice as expensive. All other scopes are ineligible (New York scopes lack caps; iOS scope_963 is blocked). No budget remains for testing."
+ }
+}

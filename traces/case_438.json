@@ -1,0 +1,183 @@
+{
+ "case_id": "case_438",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_179",
+    "scope_180"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_438"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 776,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-13",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_163",
+     "scope": {
+      "scope_id": "scope_179"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_163",
+     "scope": "scope_179",
+     "score": 0.2609131961866533,
+     "blocked": []
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_179",
+     "score": 0.12042147516307075,
+     "blocked": []
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_180",
+     "score": 0.3659976387249115,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5109,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2342,
+    "output_tokens_details": {
+     "thinking_tokens": 1507
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Book ad_163 in scope_179: $3.83 per confirmed cross-post, with 10.81% publication failures against the 12% limit. ad_58 costs $8.30 per outcome. ad_61 is cheaper at $2.73 but sits in the Pacific scope, which is not eligible and has no cap.",
+    "analyzed_findings": {
+     "ab-test_438": {
+      "varied": [
+       "opening line added",
+       "CTA wording"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "dates",
+       "media asset",
+       "body copy",
+       "offer",
+       "spend"
+      ],
+      "finding": "At $597.9 spend per arm, ad_163 (opening line, “Learn More”) got 156 outcomes at $3.83 and 10.81% failures (72/666). ad_58 (control, “Schedule a test post”) got 72 outcomes at $8.30 and 11.24% (60/534). Both meet the 12% limit, but two things changed together, so the lift belongs to the full ad and cannot be credited to one edit."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_58 without opening line",
+       "B: ad_162 with opening line"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "“Schedule a test post” CTA",
+       "US Eastern audience",
+       "placement",
+       "dates",
+       "media asset",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first confirmed two-channel cross-post improves and two-channel publication failures stay at or below 12% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "No unallocated budget remains after the $135 booking and no test prices are given. Scheduled posts also need time to settle, so a result cannot arrive by 2026-04-13."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_61",
+      "element": "opening line for Pacific copy",
+      "reference": "Open the preview and check both publishing destinations.",
+      "proposed_change": "Once the Pacific scope is eligible, add this line to the top of the ad as a test, keeping the CTA as it is.",
+      "reason": "Pacific is the only other place to repeat it, and it cannot be booked today. The opening line has not been shown to work on its own.",
+      "source_id": "ad_163"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_162",
+      "detail": "Has the same opening line as ad_163 but keeps the “Schedule a test post” CTA, so it can isolate the opening line against ad_58."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_438",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_163\", \"scope\": {\"scope_id\": \"scope_179\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_163\", \"scope\": {\"scope_id\": \"scope_179\"}, \"spend_usd\": 597.9, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.83, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 10.81, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_179\"}, \"spend_usd\": 597.9, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 11.24, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_61\", \"element\": \"opening line for Pacific copy\", \"proposed_change\": \"Once the Pacific scope is eligible, add this line to the top of the ad as a test, keeping the CTA as it is.\", \"reference\": \"Open the preview and check both publishing destinations.\", \"reason\": \"Pacific is the only other place to repeat it, and it cannot be booked today. The opening line has not been shown to work on its own.\", \"source_id\": \"ad_163\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_438\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line added\", \"CTA wording\"], \"held_fixed\": [\"audience\", \"placement\", \"dates\", \"media asset\", \"body copy\", \"offer\", \"spend\"], \"finding\": \"At $597.9 spend per arm, ad_163 (opening line, “Learn More”) got 156 outcomes at $3.83 and 10.81% failures (72/666). ad_58 (control, “Schedule a test post”) got 72 outcomes at $8.30 and 11.24% (60/534). Both meet the 12% limit, but two things changed together, so the lift belongs to the full ad and cannot be credited to one edit.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_602\"], \"spend_usd\": 597.9, \"qualifying_outcomes\": 72, \"cost_per_outcome\": 8.3, \"secondary_rate_pct\": 11.24, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_603\"], \"spend_usd\": 597.9, \"qualifying_outcomes\": 156, \"cost_per_outcome\": 3.83, \"secondary_rate_pct\": 10.81, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_58 without opening line\", \"B: ad_162 with opening line\"], \"varied\": [\"opening line\"], \"held_fixed\": [\"“Schedule a test post” CTA\", \"US Eastern audience\", \"placement\", \"dates\", \"media asset\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first confirmed two-channel cross-post improves and two-channel publication failures stay at or below 12% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"No unallocated budget remains after the $135 booking and no test prices are given. Scheduled posts also need time to settle, so a result cannot arrive by 2026-04-13.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_438\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-10.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_179\", \"detail\": \"US Eastern placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_1262\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_163: 156 on $597.9 spend.\"}, {\"source_id\": \"secondary-report_695\", \"detail\": \"ad_163 US Eastern: two_channel_publication_failure_rate 72 of 666 (10.81%).\"}, {\"source_id\": \"outcome-report_1260\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 72 on $597.9 spend.\"}, {\"source_id\": \"secondary-report_694\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 60 of 534 (11.24%).\"}, {\"source_id\": \"ab-test_438\", \"detail\": \"Completed comparison reported 2025-10-08 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_162\", \"detail\": \"Has the same opening line as ad_163 but keeps the “Schedule a test post” CTA, so it can isolate the opening line against ad_58.\"}, {\"source_id\": \"ad_163\", \"detail\": \"opening line for Pacific copy: Open the preview and check both publishing destinations.\"}]",
+  "rationale": "Book ad_163 in scope_179: $3.83 per confirmed cross-post, with 10.81% publication failures against the 12% limit. ad_58 costs $8.30 per outcome. ad_61 is cheaper at $2.73 but sits in the Pacific scope, which is not eligible and has no cap."
+ }
+}

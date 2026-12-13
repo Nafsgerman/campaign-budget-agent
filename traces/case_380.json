@@ -1,0 +1,182 @@
+{
+ "case_id": "case_380",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_521",
+    "scope_522"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 921,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 174,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-13",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify the lowest-cost eligible cut from current source audit. Eligible cut must meet: (1) audited rate ≥ 85% (QR sessions initiated at signed Greater London campaign posters ÷ all audited QR sessions attributed to the ad); (2) confirmed eligible gift claims counted at dispatch. Budget available: USD 135. If no cut qualifies, leave budget open."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_521"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_521",
+     "score": 0.10393659867480837,
+     "blocked": []
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_522",
+     "score": 0.29881772119007405,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_521",
+     "score": 0.15590489801221255,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3636,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 767,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Use ad_21 in Greater London (scope_521). It meets both the 85% approved-poster QR-entry rate at 88.33% and delivers 56 confirmed eligible gift claims at $9.62 per outcome. Ad_23 fails the secondary limit at 81.67%, and scope_522 (Dublin) is ineligible by contract. The $135 allocation exhausts the available budget and qualifies under audit.",
+    "analyzed_findings": {
+     "ad_21_scope_521": {
+      "varied": [
+       "ad creative and video"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "poster eligibility"
+      ],
+      "finding": "Ad_21 spent $538.79 across 1,710 clicks to deliver 56 confirmed eligible gift claims at $9.62 per outcome. The approved-poster QR-entry rate was 88.33% (106 sessions initiated at signed Greater London posters ÷ 120 total audited QR sessions), meeting the 85% limit. Outcome status and secondary rate are both confirmed as of 2026-12-11."
+     },
+     "ad_23_scope_521": {
+      "varied": [
+       "ad creative and video"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "poster eligibility"
+      ],
+      "finding": "Ad_23 spent $538.79 across 2,027 clicks to deliver 84 confirmed eligible gift claims at $6.41 per outcome. However, the approved-poster QR-entry rate was 81.67% (98 ÷ 120), falling short of the 85% secondary limit. This ad is ineligible despite lower cost per outcome."
+     },
+     "scope_522_dublin": {
+      "varied": [
+       "geographic scope"
+      ],
+      "held_fixed": [
+       "ad",
+       "audience",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Scope_522 (Dublin) is not eligible under the retailer contract, which protects traffic from approved posters in Greater London and the West Midlands only. Secondary metric data is unavailable for this scope."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2306",
+      "detail": "Signed review replacing cumulative snapshot. Exclusions: duplicate claim ID or claim submitted after local cutoff."
+     },
+     {
+      "source_id": "secondary-report_2513",
+      "detail": "Approved-poster QR-entry rate for ad_21, scope_521: 106 sessions initiated at signed Greater London campaign posters ÷ 120 all audited QR sessions attributed to the ad = 88.33%."
+     },
+     {
+      "source_id": "secondary-report_2514",
+      "detail": "Approved-poster QR-entry rate for ad_23, scope_521: 98 sessions initiated at signed Greater London campaign posters ÷ 120 all audited QR sessions attributed to the ad = 81.67%."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_380",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_521\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_521\"}, \"spend_usd\": 538.79, \"qualifying_outcomes\": 56, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"approved_poster_share_of_qr_entries\", \"value\": 88.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 85, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_521\"}, \"spend_usd\": 538.79, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.41, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"approved_poster_share_of_qr_entries\", \"value\": 81.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 85, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_380\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, approved_poster_share_of_qr_entries >= 85%, cutoff 2026-12-11.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_521\", \"detail\": \"Greater London placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_2306\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 56 on $538.79 spend.\"}, {\"source_id\": \"secondary-report_2513\", \"detail\": \"ad_21 Greater London: approved_poster_share_of_qr_entries 106 of 120 (88.33%).\"}, {\"source_id\": \"outcome-report_2305\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 84 on $538.79 spend.\"}, {\"source_id\": \"secondary-report_2514\", \"detail\": \"ad_23 Greater London: approved_poster_share_of_qr_entries 98 of 120 (81.67%).\"}]",
+  "rationale": "Use ad_21 in Greater London (scope_521). It meets both the 85% approved-poster QR-entry rate at 88.33% and delivers 56 confirmed eligible gift claims at $9.62 per outcome. Ad_23 fails the secondary limit at 81.67%, and scope_522 (Dublin) is ineligible by contract. The $135 allocation exhausts the available budget and qualifies under audit."
+ }
+}

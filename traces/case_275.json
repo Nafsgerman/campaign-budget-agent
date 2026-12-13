@@ -1,0 +1,156 @@
+{
+ "case_id": "case_275",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_257",
+    "scope_258"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 834,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 182,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-30",
+    "asks_for": [
+     "new_creative",
+     "image_detail",
+     "copy_line",
+     "analyze_comparison",
+     "peer_benchmark",
+     "allocation"
+    ],
+    "calculation_request": "Spend recommendation for current ads (ad_75, ad_76) separately; cost per attended eligible Kangoo E-Tech test drive in featured trim; impact of borrowing detail from Renault existing ads and Ford Pro UK creative on test drive conversion"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_257"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 25.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_257",
+     "score": 0.1,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_257",
+     "score": 0.15833333333333333,
+     "blocked": []
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_258",
+     "score": 0.21739130434782608,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5628,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2998,
+    "output_tokens_details": {
+     "thinking_tokens": 2235
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book $130 on ad_76 in Greater London, where it cost $6.32 per attended test drive with 13.64% no-shows, inside the 18% limit. ad_75 cost $10.00 and missed the limit at 33.33%, and the West Midlands scope is not eligible. Ford Pro UK's ads have no results in the pack, so they only suggest a creative detail and no lift is claimed.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_76",
+      "element": "new still image and headline",
+      "reference": "ad_76 image: white Kangoo E-Tech beside a blue brick building, with an empty dark lower half",
+      "proposed_change": "Show the electric Kangoo at a London trade yard with its side door open and cargo loaded, and set “Small fleet? Book a Kangoo E-Tech test drive with a London dealer.” in the dark lower half, adding one dealer-confirmed offer detail like Ford Pro UK's “72-hour test drive” or “£5,000 Gov Plug-in Van Grant” only if it applies to the Kangoo E-Tech.",
+      "reason": "Ford's ads put one concrete, checkable fact next to the test drive or purchase, which a fleet owner can act on. ad_76 and ad_75 differ in image, copy and CTA, so the gap between them applies to the full ads and no single element can be credited.",
+      "source_id": "ad_78"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_78",
+      "detail": "Ford Pro UK copy: “Eligible for the £5,000 Gov Plug-in Van Grant” for the E-Transit Custom; nothing in the pack shows Kangoo eligibility"
+     },
+     {
+      "source_id": "ad_77",
+      "detail": "Ford Pro UK copy: “Experience a 72-hour test drive in the Ranger Plug-In Hybrid” with a Book Now CTA"
+     },
+     {
+      "source_id": "ad_76",
+      "detail": "Image headline “RENAULT KANGOO E-TECH ELECTRIC”; copy “Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_275",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_257\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_257\"}, \"spend_usd\": 120, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 13.64, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_257\"}, \"spend_usd\": 120, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 33.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_76\", \"element\": \"new still image and headline\", \"proposed_change\": \"Show the electric Kangoo at a London trade yard with its side door open and cargo loaded, and set “Small fleet? Book a Kangoo E-Tech test drive with a London dealer.” in the dark lower half, adding one dealer-confirmed offer detail like Ford Pro UK's “72-hour test drive” or “£5,000 Gov Plug-in Van Grant” only if it applies to the Kangoo E-Tech.\", \"reference\": \"ad_76 image: white Kangoo E-Tech beside a blue brick building, with an empty dark lower half\", \"reason\": \"Ford's ads put one concrete, checkable fact next to the test drive or purchase, which a fleet owner can act on. ad_76 and ad_75 differ in image, copy and CTA, so the gap between them applies to the full ads and no single element can be credited.\", \"source_id\": \"ad_78\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_275\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-26.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_257\", \"detail\": \"Greater London placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1494\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 12 on $120 spend.\"}, {\"source_id\": \"secondary-report_816\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 6 of 18 (33.33%).\"}, {\"source_id\": \"outcome-report_1496\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 19 on $120 spend.\"}, {\"source_id\": \"secondary-report_817\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 3 of 22 (13.64%).\"}, {\"source_id\": \"ad_78\", \"detail\": \"Ford Pro UK copy: “Eligible for the £5,000 Gov Plug-in Van Grant” for the E-Transit Custom; nothing in the pack shows Kangoo eligibility\"}, {\"source_id\": \"ad_77\", \"detail\": \"Ford Pro UK copy: “Experience a 72-hour test drive in the Ranger Plug-In Hybrid” with a Book Now CTA\"}, {\"source_id\": \"ad_76\", \"detail\": \"Image headline “RENAULT KANGOO E-TECH ELECTRIC”; copy “Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.”\"}]",
+  "rationale": "Book $130 on ad_76 in Greater London, where it cost $6.32 per attended test drive with 13.64% no-shows, inside the 18% limit. ad_75 cost $10.00 and missed the limit at 33.33%, and the West Midlands scope is not eligible. Ford Pro UK's ads have no results in the pack, so they only suggest a creative detail and no lift is claimed."
+ }
+}

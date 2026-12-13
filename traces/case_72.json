@@ -1,0 +1,168 @@
+{
+ "case_id": "case_72",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_1097",
+    "scope_1098"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 822,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 130,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-24",
+    "asks_for": [
+     "propose_test",
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine eligible client spend for first paid delivered eligible app orders using delivery_1984 reference extract"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1097"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_1097",
+     "score": 0.1912219996357676,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1097",
+     "score": 0.15479876160990713,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1098",
+     "score": 0.23967836709447968,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6574,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2362,
+    "output_tokens_details": {
+     "thinking_tokens": 1623
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_85 in Hyderabad (scope_1097) at $120: it costs $5.23 per first order with 6.25% delivery failure, inside the 10% limit, while ad_86 costs $6.46 and its Pune scope is ineligible. Meesho can't set an engagement target because the pack has no peer metrics, and ad_88 targets returning shoppers rather than first-time ones. delivery_1984 isn't in the pack, so the $120 rests on the delivery_1981 figures; no completed A/B comparison exists.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_85 copy",
+       "B: copy opens with the first-order offer"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "apparel image",
+       "Shop Now CTA",
+       "Hyderabad iOS audience",
+       "placement",
+       "media budget per arm"
+      ],
+      "decision_rule": "Switch to B if cost per first paid delivered eligible app order improves and first-order delivery failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains after the $120 booking and no test prices were given, so cost and fit before Nov 24 are unconfirmed."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "element": "opening copy line",
+      "reference": "Peer ad_91 line: “Get up to 35% off on your first order!”",
+      "proposed_change": "Open with the campaign’s own offer, “New user offer: Get 10% off upto Rs 100 on your first order,” before the PIN code line.",
+      "reason": "The peer ad puts the first-order discount first; this tests that idea with Flipkart’s real offer, not the Meesho figure.",
+      "source_id": "ad_91"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_91",
+      "detail": "Copy “Get up to 35% off on your first order!” leads with the discount, then lists free delivery and easy returns"
+     },
+     {
+      "source_id": "ad_88",
+      "detail": "Returning-shopper audience (“Come back and shop”), so not a match for first-time shoppers"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_72",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1097\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1097\"}, \"spend_usd\": 768.74, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1097\"}, \"spend_usd\": 768.74, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 6.9, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_85\", \"element\": \"opening copy line\", \"proposed_change\": \"Open with the campaign’s own offer, “New user offer: Get 10% off upto Rs 100 on your first order,” before the PIN code line.\", \"reference\": \"Peer ad_91 line: “Get up to 35% off on your first order!”\", \"reason\": \"The peer ad puts the first-order discount first; this tests that idea with Flipkart’s real offer, not the Meesho figure.\", \"source_id\": \"ad_91\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_85 copy\", \"B: copy opens with the first-order offer\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"apparel image\", \"Shop Now CTA\", \"Hyderabad iOS audience\", \"placement\", \"media budget per arm\"], \"decision_rule\": \"Switch to B if cost per first paid delivered eligible app order improves and first-order delivery failure rate stays <= 10% after both arms settle.\", \"timing_note\": \"No unallocated budget remains after the $120 booking and no test prices were given, so cost and fit before Nov 24 are unconfirmed.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_72\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_1097\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4163\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 147 on $768.74 spend.\"}, {\"source_id\": \"secondary-report_2047\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 14 of 224 (6.25%).\"}, {\"source_id\": \"outcome-report_4165\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 119 on $768.74 spend.\"}, {\"source_id\": \"secondary-report_2048\", \"detail\": \"ad_86 Hyderabad: first_order_delivery_failure_rate 28 of 406 (6.9%).\"}, {\"source_id\": \"ad_91\", \"detail\": \"Copy “Get up to 35% off on your first order!” leads with the discount, then lists free delivery and easy returns\"}, {\"source_id\": \"ad_88\", \"detail\": \"Returning-shopper audience (“Come back and shop”), so not a match for first-time shoppers\"}]",
+  "rationale": "Book ad_85 in Hyderabad (scope_1097) at $120: it costs $5.23 per first order with 6.25% delivery failure, inside the 10% limit, while ad_86 costs $6.46 and its Pune scope is ineligible. Meesho can't set an engagement target because the pack has no peer metrics, and ad_88 targets returning shoppers rather than first-time ones. delivery_1984 isn't in the pack, so the $120 rests on the delivery_1981 figures; no completed A/B comparison exists."
+ }
+}

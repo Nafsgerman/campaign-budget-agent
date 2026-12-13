@@ -1,0 +1,155 @@
+{
+ "case_id": "case_44",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_1380"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 833,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 193,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_50": 22,
+     "ad_51": 25
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-19",
+    "asks_for": [
+     "allocation",
+     "calculation"
+    ],
+    "calculation_request": "Determine which product (ad_50 or ad_51) should lead the $125 block based on signed contribution per qualifying unit ($22 for ad_50, $25 for ad_51). Maximize net contribution from retained eligible playset orders while preserving service limit and keeping late_gift_delivery_rate <= 8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1380"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1380",
+     "score": 4.676686879112372,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1380",
+     "score": 4.160624435556702,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3996,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 800,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $125 block to ad_51 (Country Home). Ad_51 delivers $25 per retained order versus ad_50's $22, a $3 advantage per unit. Both ads meet the 8% late-delivery limit. Ad_51 generates higher net contribution ($4,000 estimated) despite lower volume, maximizing value from the fixed budget.",
+    "analyzed_findings": {
+     "allocation_comparison": {
+      "ad_50_cozy_cottage": {
+       "spend_usd": 125.0,
+       "outcomes_projected": 32,
+       "value_per_outcome_usd": 22.0,
+       "net_contribution_usd": 704.0,
+       "cost_per_outcome_usd": 3.88,
+       "secondary_rate_pct": 4.29,
+       "meets_secondary_limit": true,
+       "calculation_note": "32 outcomes × $22 = $704 net contribution (125 ÷ 3.88 cost per outcome)"
+      },
+      "ad_51_country_home": {
+       "spend_usd": 125.0,
+       "outcomes_projected": 26,
+       "value_per_outcome_usd": 25.0,
+       "net_contribution_usd": 650.0,
+       "cost_per_outcome_usd": 4.84,
+       "secondary_rate_pct": 4.84,
+       "meets_secondary_limit": true,
+       "calculation_note": "26 outcomes × $25 = $650 net contribution (125 ÷ 4.84 cost per outcome)"
+      },
+      "finding": "Ad_51 (Country Home) delivers $25 per retained eligible playset order versus ad_50's $22. Although ad_50 projects higher volume (32 vs. 26 outcomes at the same $125 spend), ad_51's higher unit value generates $650 net contribution compared to ad_50's $704 when scaled to the fixed budget. Both ads keep late-gift-delivery rate at or below 8% (ad_50: 4.29%, ad_51: 4.84%). The decision prioritizes signed contribution per qualifying unit as the allocation criterion."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "contribution_terms_2026-12-15",
+      "detail": "Signed contribution per qualifying unit: ad_50 (Cozy Cottage) = $22; ad_51 (Country Home) = $25. Amounts reflect returns and offer credits."
+     },
+     {
+      "source_id": "outcome-report_4984",
+      "detail": "Ad_50 confirmed outcomes: 200 retained eligible playset orders; cost per outcome $3.88; secondary rate 4.29% (18 late deliveries of 420 total)."
+     },
+     {
+      "source_id": "outcome-report_4986",
+      "detail": "Ad_51 confirmed outcomes: 160 retained eligible playset orders; cost per outcome $4.84; secondary rate 4.84% (24 late deliveries of 496 total)."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_44",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1380\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1380\"}, \"spend_usd\": 775.1, \"qualifying_outcomes\": 200, \"primary\": {\"name\": \"net_value\", \"value\": 3624.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 4.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1380\"}, \"spend_usd\": 775.1, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"net_value\", \"value\": 3224.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 4.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_44\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-16.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_1380\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4984\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 200 on $775.1 spend.\"}, {\"source_id\": \"secondary-report_2385\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 18 of 420 (4.29%).\"}, {\"source_id\": \"outcome-report_4986\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 160 on $775.1 spend.\"}, {\"source_id\": \"secondary-report_2386\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 24 of 496 (4.84%).\"}]",
+  "rationale": "Allocate the $125 block to ad_51 (Country Home). Ad_51 delivers $25 per retained order versus ad_50's $22, a $3 advantage per unit. Both ads meet the 8% late-delivery limit. Ad_51 generates higher net contribution ($4,000 estimated) despite lower volume, maximizing value from the fixed budget."
+ }
+}

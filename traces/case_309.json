@@ -1,0 +1,167 @@
+{
+ "case_id": "case_309",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "apple.md",
+   "scopes": [
+    "scope_484",
+    "scope_485"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 780,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 205,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-12",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null,
+    "constraints": {
+     "budget_usd": 155,
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_eligible_trade_in_estimate",
+     "secondary_metric": "invalid_estimate_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": 8,
+     "eligible_scopes": [
+      "scope_484"
+     ],
+     "ineligible_scopes": [
+      "scope_485"
+     ]
+    }
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_484"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_37",
+     "scope": "scope_484",
+     "score": 0.18332690081049788,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_37",
+     "scope": "scope_485",
+     "score": 0.19297568506368198,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_484",
+     "score": 0.13508297954457738,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4280,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 384,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $155 to ad_38. Ad_37 fails the 8% invalid estimate rate limit at 9.0%, while ad_38 passes at 6.0% and costs $7.40 per completed estimate. The deterministic solver has already fixed this allocation; no budget remains for testing.",
+    "analyzed_findings": {
+     "ad_37_scope_484": {
+      "varied": [
+       "creative (copy, CTA, media)"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_37 spent $1,450.96 to generate 266 completed estimates at $5.45 per outcome, but the invalid estimate rate was 9.0% (126 invalid of 1,400), exceeding the 8% cap. This ad does not meet the secondary limit and is blocked from allocation."
+     },
+     "ad_38_scope_484": {
+      "varied": [
+       "creative (copy, CTA, media)"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_38 spent $1,450.96 to generate 196 completed estimates at $7.40 per outcome, with an invalid estimate rate of 6.0% (84 invalid of 1,400), meeting the 8% limit. This ad qualifies and is selected for the $155 allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_309",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_484\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_484\"}, \"spend_usd\": 1450.96, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_484\"}, \"spend_usd\": 1450.96, \"qualifying_outcomes\": 266, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 9, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_309\", \"detail\": \"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-08.\"}, {\"source_id\": \"campaign_08\", \"detail\": \"Campaign brief (apple.md).\"}, {\"source_id\": \"scope_484\", \"detail\": \"California placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_2175\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_37: 266 on $1450.96 spend.\"}, {\"source_id\": \"secondary-report_1120\", \"detail\": \"ad_37 California: invalid_estimate_rate 126 of 1400 (9%).\"}, {\"source_id\": \"outcome-report_2177\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_38: 196 on $1450.96 spend.\"}, {\"source_id\": \"secondary-report_1121\", \"detail\": \"ad_38 California: invalid_estimate_rate 84 of 1400 (6%).\"}]",
+  "rationale": "Allocate the $155 to ad_38. Ad_37 fails the 8% invalid estimate rate limit at 9.0%, while ad_38 passes at 6.0% and costs $7.40 per completed estimate. The deterministic solver has already fixed this allocation; no budget remains for testing."
+ }
+}

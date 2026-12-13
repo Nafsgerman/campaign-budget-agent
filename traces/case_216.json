@@ -1,0 +1,202 @@
+{
+ "case_id": "case_216",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_1169",
+    "scope_1170"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_216"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 902,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 202,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-29",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "video_timestamp",
+     "image_detail",
+     "copy_line",
+     "calculation"
+    ],
+    "calculation_request": "Determine observed lift from the two edits shown to switchers; calculate how much of that lift can be used; identify what a follow-up test should isolate; confirm which arms completed and what changed; propose one follow-up A/B test with single variable change while holding cue, audience, placement, offer, destination, and CTA fixed."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_195",
+     "scope": {
+      "scope_id": "scope_1169"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_194",
+     "scope": "scope_1169",
+     "score": 0.08898173939956669,
+     "blocked": []
+    },
+    {
+     "ad": "ad_195",
+     "scope": "scope_1169",
+     "score": 0.11993190962550293,
+     "blocked": []
+    },
+    {
+     "ad": "ad_45",
+     "scope": "scope_1170",
+     "score": 0.18030652108584594,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8709,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3883,
+    "output_tokens_details": {
+     "thinking_tokens": 2748
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Run ad_195 in California for the full $160: it costs $8.34 per retained Fold8 order against $11.24 for ad_194, and its 6.56% return rate is under the 10% limit. ad_194 played 00:07.8–00:12, so it misses the cast-led opening and “Samsung presents” intro the signed handoff requires. ad_45 is a Texas ad with no eligible scope.",
+    "analyzed_findings": {
+     "ab-test_216": {
+      "varied": [
+       "served video window",
+       "opening scene and cast"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "offer",
+       "destination",
+       "audience",
+       "placement",
+       "delivery dates",
+       "spend"
+      ],
+      "finding": "Each arm spent $775.44. ad_194 (played 00:07.8–00:12, ending on the Quick Share screen) got 69 retained orders at $11.24 with 7.46% returns (40/536). ad_195 (played 00:00–00:05.2, cast-led opening) got 93 orders at $8.34 with 6.56% returns (28/427), and both arms meet the 10% limit. The lift is 24 more orders (+34.8%) and 25.8% lower cost per order, but only for the whole played footage, because the arms show different scenes and cast, so no single element can be credited."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current “Explore” copy",
+       "B: Quick Share copy"
+      ],
+      "varied": [
+       "ad copy line"
+      ],
+      "held_fixed": [
+       "cast-led opening",
+       "“Samsung presents” intro",
+       "video window 00:00–00:05.2",
+       "California iOS audience",
+       "teaser placement",
+       "offer",
+       "destination",
+       "Learn More CTA"
+      ],
+      "decision_rule": "Switch if cost per retained Fold8 switcher order improves and eligible Fold8 return rate stays ≤ 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test price is given and $0 is unallocated today, so it needs funds from the testing allowance. Orders count only after the returns window, so results may not settle by Mar 29."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_195",
+      "element": "ad copy line",
+      "reference": "“Explore what you can do on the Galaxy Z Fold8.”",
+      "proposed_change": "Test replacing it with “Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.” with the video unchanged.",
+      "reason": "The current line never names Quick Share, and changing only the copy lets the team credit any gain to it.",
+      "source_id": "ad_195"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_522",
+      "detail": "ad_195 served window 00:00–00:01.667 opens the cast-led footage with 11,879 playbacks at start"
+     },
+     {
+      "source_id": "video-segment_519",
+      "detail": "ad_194 served window starts at 00:07.8, so the opening is not shown; frame shows the Quick Share label on the Fold8 screen"
+     },
+     {
+      "source_id": "ad-limit_783",
+      "detail": "Signed handoff: cast-led opening in the teaser slot, with “Samsung presents” visible in the served window"
+     },
+     {
+      "source_id": "ad_42",
+      "detail": "Existing copy: “Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_216",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_195\", \"scope\": {\"scope_id\": \"scope_1169\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_195\", \"scope\": {\"scope_id\": \"scope_1169\"}, \"spend_usd\": 775.44, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 6.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_194\", \"scope\": {\"scope_id\": \"scope_1169\"}, \"spend_usd\": 775.44, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_195\", \"element\": \"ad copy line\", \"proposed_change\": \"Test replacing it with “Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.” with the video unchanged.\", \"reference\": \"“Explore what you can do on the Galaxy Z Fold8.”\", \"reason\": \"The current line never names Quick Share, and changing only the copy lets the team credit any gain to it.\", \"source_id\": \"ad_195\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_216\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"served video window\", \"opening scene and cast\"], \"held_fixed\": [\"copy\", \"CTA\", \"offer\", \"destination\", \"audience\", \"placement\", \"delivery dates\", \"spend\"], \"finding\": \"Each arm spent $775.44. ad_194 (played 00:07.8–00:12, ending on the Quick Share screen) got 69 retained orders at $11.24 with 7.46% returns (40/536). ad_195 (played 00:00–00:05.2, cast-led opening) got 93 orders at $8.34 with 6.56% returns (28/427), and both arms meet the 10% limit. The lift is 24 more orders (+34.8%) and 25.8% lower cost per order, but only for the whole played footage, because the arms show different scenes and cast, so no single element can be credited.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2084\"], \"spend_usd\": 775.44, \"qualifying_outcomes\": 69, \"cost_per_outcome\": 11.24, \"secondary_rate_pct\": 7.46, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2083\"], \"spend_usd\": 775.44, \"qualifying_outcomes\": 93, \"cost_per_outcome\": 8.34, \"secondary_rate_pct\": 6.56, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current “Explore” copy\", \"B: Quick Share copy\"], \"varied\": [\"ad copy line\"], \"held_fixed\": [\"cast-led opening\", \"“Samsung presents” intro\", \"video window 00:00–00:05.2\", \"California iOS audience\", \"teaser placement\", \"offer\", \"destination\", \"Learn More CTA\"], \"decision_rule\": \"Switch if cost per retained Fold8 switcher order improves and eligible Fold8 return rate stays ≤ 10% after both arms settle.\", \"timing_note\": \"No test price is given and $0 is unallocated today, so it needs funds from the testing allowance. Orders count only after the returns window, so results may not settle by Mar 29.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_216\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-26.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_1169\", \"detail\": \"California placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_5223\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_194: 69 on $775.44 spend.\"}, {\"source_id\": \"secondary-report_2135\", \"detail\": \"ad_194 California: eligible_fold8_return_rate 40 of 536 (7.46%).\"}, {\"source_id\": \"ad-limit_784\", \"detail\": \"ad_194 limit in scope_1169: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5222\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_195: 93 on $775.44 spend.\"}, {\"source_id\": \"secondary-report_2134\", \"detail\": \"ad_195 California: eligible_fold8_return_rate 28 of 427 (6.56%).\"}, {\"source_id\": \"ad-limit_783\", \"detail\": \"ad_195 limit in scope_1169: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_216\", \"detail\": \"Completed comparison reported 2026-03-25 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_522\", \"detail\": \"ad_195 served window 00:00–00:01.667 opens the cast-led footage with 11,879 playbacks at start\"}, {\"source_id\": \"video-segment_519\", \"detail\": \"ad_194 served window starts at 00:07.8, so the opening is not shown; frame shows the Quick Share label on the Fold8 screen\"}, {\"source_id\": \"ad_42\", \"detail\": \"Existing copy: “Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.”\"}, {\"source_id\": \"ad_195\", \"detail\": \"ad copy line: “Explore what you can do on the Galaxy Z Fold8.”\"}]",
+  "rationale": "Run ad_195 in California for the full $160: it costs $8.34 per retained Fold8 order against $11.24 for ad_194, and its 6.56% return rate is under the 10% limit. ad_194 played 00:07.8–00:12, so it misses the cast-led opening and “Samsung presents” intro the signed handoff requires. ad_45 is a Texas ad with no eligible scope."
+ }
+}

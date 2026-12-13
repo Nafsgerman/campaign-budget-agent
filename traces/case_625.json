@@ -1,0 +1,168 @@
+{
+ "case_id": "case_625",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_1375",
+    "scope_1376"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 805,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 127,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 1,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-28",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": "Compare copy and artwork of both eligible units against signed conditions to determine which unit can be reserved and identify the exact cue required for future dealer-calendar artwork"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_1375"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_169",
+     "scope": "scope_1376",
+     "score": 0.21149101163200562,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_1375",
+     "score": 0.15944724953494552,
+     "blocked": []
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_1375",
+     "score": 0.15944724953494552,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6362,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2322,
+    "output_tokens_details": {
+     "thinking_tokens": 1360
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Reserve ad_76 in Greater London, capped at $128 under the Apr 23 sign-off: its artwork reads “RENAULT KANGOO E-TECH ELECTRIC”, its CTA is Book Now, and its copy keeps the participating-dealer invitation. ad_75 ties on $6.27 per attended drive and 14.00% no-shows, but its artwork says “KANGOO VAN” and its CTA is Learn More, so it fails the sign-off. The fixed booking lists ad_75 at $155, which conflicts with those conditions, so it needs correcting before anything is reserved. ad_169 sits in an ineligible West Midlands scope.",
+    "analyzed_findings": {
+     "ad_75_vs_ad_76_london": {
+      "varied": [
+       "copy",
+       "CTA",
+       "artwork trim line"
+      ],
+      "held_fixed": [
+       "Greater London audience",
+       "iOS",
+       "spend"
+      ],
+      "finding": "Each ad spent $376.30 for 60 attended drives, $6.27 each; no-show was 14.00% (35/250) for ad_75 and 14.29% (29/203) for ad_76, both within the 18% limit. This is not a clean A/B test because copy, CTA and artwork all differ, so it credits no single element; the signed conditions decide, and only ad_76 meets them."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "artwork trim line",
+      "reference": "Artwork headline “RENAULT KANGOO VAN” and the grille plate “KANGOO VAN”",
+      "proposed_change": "Print “RENAULT KANGOO E-TECH ELECTRIC” in the artwork itself, as ad_76 does, and pair it with the Book Now CTA and the participating-dealer invitation.",
+      "reason": "The Apr 23 sign-off says a caption alone does not establish trim, so the dealer-calendar artwork must carry the exact E-Tech Electric wording.",
+      "source_id": "ad-limit_695"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_692",
+      "detail": "ad_76 capped at $128: Book Now, exact E-Tech Electric trim in the artwork, participating-dealer invitation kept"
+     },
+     {
+      "source_id": "ad-limit_695",
+      "detail": "ad_75 is held to the same placement sign-off: Book Now and trim shown in the artwork, not only in a caption"
+     },
+     {
+      "source_id": "ad_75",
+      "detail": "Artwork reads “RENAULT KANGOO VAN”; CTA is Learn More; copy has no participating-dealer line"
+     },
+     {
+      "source_id": "ad_76",
+      "detail": "Artwork reads “RENAULT KANGOO E-TECH ELECTRIC”; CTA is Book Now; copy invites viewers to a participating Renault dealer"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_625",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1375\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1375\"}, \"spend_usd\": 376.3, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_1375\"}, \"spend_usd\": 376.3, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 14.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_75\", \"element\": \"artwork trim line\", \"proposed_change\": \"Print “RENAULT KANGOO E-TECH ELECTRIC” in the artwork itself, as ad_76 does, and pair it with the Book Now CTA and the participating-dealer invitation.\", \"reference\": \"Artwork headline “RENAULT KANGOO VAN” and the grille plate “KANGOO VAN”\", \"reason\": \"The Apr 23 sign-off says a caption alone does not establish trim, so the dealer-calendar artwork must carry the exact E-Tech Electric wording.\", \"source_id\": \"ad-limit_695\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_625\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-24.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_1375\", \"detail\": \"Greater London placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_4968\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 60 on $376.3 spend.\"}, {\"source_id\": \"secondary-report_2377\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 35 of 250 (14%).\"}, {\"source_id\": \"ad-limit_695\", \"detail\": \"ad_75 limit in scope_1375: max $155.0, capacity None. Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.\"}, {\"source_id\": \"outcome-report_4970\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 60 on $376.3 spend.\"}, {\"source_id\": \"secondary-report_2378\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 29 of 203 (14.29%).\"}, {\"source_id\": \"ad-limit_692\", \"detail\": \"ad_76 limit in scope_1375: max $128.0, capacity None. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.\"}, {\"source_id\": \"ad_75\", \"detail\": \"Artwork reads “RENAULT KANGOO VAN”; CTA is Learn More; copy has no participating-dealer line\"}, {\"source_id\": \"ad_76\", \"detail\": \"Artwork reads “RENAULT KANGOO E-TECH ELECTRIC”; CTA is Book Now; copy invites viewers to a participating Renault dealer\"}]",
+  "rationale": "Reserve ad_76 in Greater London, capped at $128 under the Apr 23 sign-off: its artwork reads “RENAULT KANGOO E-TECH ELECTRIC”, its CTA is Book Now, and its copy keeps the participating-dealer invitation. ad_75 ties on $6.27 per attended drive and 14.00% no-shows, but its artwork says “KANGOO VAN” and its CTA is Learn More, so it fails the sign-off. The fixed booking lists ad_75 at $155, which conflicts with those conditions, so it needs correcting before anything is reserved. ad_169 sits in an ineligible West Midlands scope."
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "case_id": "case_322",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_488",
+    "scope_489"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 145,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-28",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine which creative earns the next $135 budget allocation while optimizing for cost per fulfilled paid featured-tiramisu drink order, subject to paid pickup cancellation rate ≤ 8%, with budget of $135 USD and deduplication by order ID"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_488"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_488",
+     "score": 0.17563117453347968,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_488",
+     "score": 0.2305159165751921,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_489",
+     "score": 0.23709167544783982,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4583,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1066,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $135 to ad_102. It costs $4.34 per fulfilled order versus ad_101's $5.69, and both meet the 8% cancellation cap (ad_102 at exactly 8.0%, ad_101 at 6.0%). The Orange County option is blocked because scope_489 is ineligible. Ad_102 delivers 53 more orders per $135 spent and settles before the 2026-07-28 deadline.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_102",
+      "chosen_scope": "scope_488",
+      "region": "Los Angeles",
+      "audience": "Customers who viewed tiramisu tea at a participating shop",
+      "age_band": "18-24",
+      "os": "iPadOS",
+      "primary_metric": "cost_per_outcome",
+      "primary_value": 4.34,
+      "secondary_metric": "paid_pickup_cancellation_rate",
+      "secondary_rate_pct": 8.0,
+      "secondary_limit_pct": 8,
+      "meets_secondary_limit": true,
+      "rejected_option": "ad_101",
+      "rejected_reason": "Higher cost per order ($5.69 vs $4.34) and lower outcome volume over the $135 allocation window."
+     },
+     "comparison_ad_101_vs_ad_102": {
+      "ad_101_spend_usd": 1002.1,
+      "ad_101_outcomes": 176,
+      "ad_101_cost_per_outcome": 5.69,
+      "ad_101_secondary_rate_pct": 6.0,
+      "ad_102_spend_usd": 1002.1,
+      "ad_102_outcomes": 231,
+      "ad_102_cost_per_outcome": 4.34,
+      "ad_102_secondary_rate_pct": 8.0,
+      "finding": "Both ads ran in the same Los Angeles iPadOS audience and both confirmed outcomes and secondary rates by 2026-07-26. Ad_102 delivered 55 additional fulfilled orders at a lower cost per order. Ad_102's cancellation rate equals the 8% limit; ad_101 stays below it at 6%. The $135 allocation to ad_102 is optimal for cost per outcome."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "element": "visual layout and product focus",
+      "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "proposed_change": "In the next campaign cycle, test whether isolating the Da Hong Pao drink (as shown in ad_102) outperforms a dual-drink layout (as in ad_101) on cost per order and cancellation rate.",
+      "reason": "Ad_102's single-drink focus and layered-creamy-indulgent copy drove 31% more orders than ad_101's dual-drink comparison layout. The visual simplicity may reduce decision friction at pickup."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "detail": "Ad_102 copy: {Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.}",
+      "source": "ad_102"
+     },
+     {
+      "detail": "Ad_101 copy: {Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.}",
+      "source": "ad_101"
+     },
+     {
+      "detail": "Both ads share identical copy; the difference is media layout. Ad_102 features a single Da Hong Pao drink with silky-cap-and-cocoa-dusting callout. Ad_101 shows both drinks side-by-side with matcha-base and tiramisu-base labels.",
+      "source": "media comparison"
+     },
+     {
+      "detail": "Orange County scope_489 is ineligible and has no cap allocation; it cannot receive the $135.",
+      "source": "OPTIONS CONSIDERED, scope_489 row"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_322",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_488\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_488\"}, \"spend_usd\": 1002.1, \"qualifying_outcomes\": 231, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_488\"}, \"spend_usd\": 1002.1, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_102\", \"element\": \"visual layout and product focus\", \"proposed_change\": \"In the next campaign cycle, test whether isolating the Da Hong Pao drink (as shown in ad_102) outperforms a dual-drink layout (as in ad_101) on cost per order and cancellation rate.\", \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"reason\": \"Ad_102's single-drink focus and layered-creamy-indulgent copy drove 31% more orders than ad_101's dual-drink comparison layout. The visual simplicity may reduce decision friction at pickup.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_322\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_488\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_2193\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 176 on $1002.1 spend.\"}, {\"source_id\": \"secondary-report_1128\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 54 of 900 (6%).\"}, {\"source_id\": \"outcome-report_2191\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 231 on $1002.1 spend.\"}, {\"source_id\": \"secondary-report_1127\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 70 of 875 (8%).\"}]",
+  "rationale": "Allocate the $135 to ad_102. It costs $4.34 per fulfilled order versus ad_101's $5.69, and both meet the 8% cancellation cap (ad_102 at exactly 8.0%, ad_101 at 6.0%). The Orange County option is blocked because scope_489 is ineligible. Ad_102 delivers 53 more orders per $135 spent and settles before the 2026-07-28 deadline."
+ }
+}

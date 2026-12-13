@@ -1,0 +1,186 @@
+{
+ "case_id": "case_190",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_1158",
+    "scope_1159",
+    "scope_1160"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 865,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 224,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request asks about engagement target and client spend feasibility but does not specify test structure, arm count, or per-arm allocation."
+    },
+    "result_needed_by": "2026-07-28",
+    "asks_for": [
+     "propose_test",
+     "peer_benchmark",
+     "calculation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which client spend level still makes sense for fulfilled paid featured-drink orders given USD 135 budget and cost_per_outcome objective; suggest one creative idea from peer reference (delivery_2071) with supporting detail."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_1159"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_1159",
+     "score": 0.18243736317197762,
+     "blocked": []
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_1160",
+     "score": 0.29946303180503925,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_1158",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_1159",
+     "score": 0.231087326684505,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6474,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2644,
+    "output_tokens_details": {
+     "thinking_tokens": 1874
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_102 in scope_1159 at $135: it costs $4.33 per fulfilled order with 4.35% pickup cancellations, inside the 8% limit, while ad_101 costs $5.48 at 5.56%. Gong cha Vietnam cannot set the engagement target, because the pack has no peer engagement results, and delivery_2071 has 912 clicks but no confirmed outcomes and an ineligible scope. At $4.33, $135 buys about 31 orders.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current opening line",
+       "B: two-drink pick opening line"
+      ],
+      "varied": [
+       "copy opening line"
+      ],
+      "held_fixed": [
+       "image",
+       "CTA",
+       "Los Angeles iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per fulfilled featured-drink order improves and paid pickup cancellation rate stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and $0 is unallocated, so this cannot launch from today's booking or settle by Jul 28."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "element": "copy opening line",
+      "reference": "“TRIPLE MINT JOY”",
+      "proposed_change": "Open with a short numbered hook such as “Two tiramisu teas, one pick: Da Hong Pao or matcha?” in place of the current question.",
+      "reason": "The peer leads with a short count of drinks (“bộ ba” means “trio”); this idea is borrowed as a hook only, not as a benchmark, since its goal, audience and window are not shown to match.",
+      "source_id": "ad_105"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_105",
+      "detail": "Gong cha Vietnam copy: “TRIPLE MINT JOY” and “bộ ba Mint Series vừa trở lại Gong Cha!”; no engagement or outcome data in the pack"
+     },
+     {
+      "source_id": "delivery_2071",
+      "detail": "ad_102 Los Angeles scope_1158: $621.28 spend, 912 clicks, outcomes and cancellation data unavailable, scope not eligible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_190",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_1159\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_1159\"}, \"spend_usd\": 657.76, \"qualifying_outcomes\": 152, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 4.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_1159\"}, \"spend_usd\": 657.76, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.48, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_102\", \"element\": \"copy opening line\", \"proposed_change\": \"Open with a short numbered hook such as “Two tiramisu teas, one pick: Da Hong Pao or matcha?” in place of the current question.\", \"reference\": \"“TRIPLE MINT JOY”\", \"reason\": \"The peer leads with a short count of drinks (“bộ ba” means “trio”); this idea is borrowed as a hook only, not as a benchmark, since its goal, audience and window are not shown to match.\", \"source_id\": \"ad_105\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current opening line\", \"B: two-drink pick opening line\"], \"varied\": [\"copy opening line\"], \"held_fixed\": [\"image\", \"CTA\", \"Los Angeles iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per fulfilled featured-drink order improves and paid pickup cancellation rate stays at or below 8% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"No test prices were given and $0 is unallocated, so this cannot launch from today's booking or settle by Jul 28.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_190\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_1159\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_4348\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 120 on $657.76 spend.\"}, {\"source_id\": \"secondary-report_2123\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 24 of 432 (5.56%).\"}, {\"source_id\": \"outcome-report_4346\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 152 on $657.76 spend.\"}, {\"source_id\": \"secondary-report_2122\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 10 of 230 (4.35%).\"}, {\"source_id\": \"ad_105\", \"detail\": \"Gong cha Vietnam copy: “TRIPLE MINT JOY” and “bộ ba Mint Series vừa trở lại Gong Cha!”; no engagement or outcome data in the pack\"}, {\"source_id\": \"delivery_2071\", \"detail\": \"ad_102 Los Angeles scope_1158: $621.28 spend, 912 clicks, outcomes and cancellation data unavailable, scope not eligible\"}]",
+  "rationale": "Book ad_102 in scope_1159 at $135: it costs $4.33 per fulfilled order with 4.35% pickup cancellations, inside the 8% limit, while ad_101 costs $5.48 at 5.56%. Gong cha Vietnam cannot set the engagement target, because the pack has no peer engagement results, and delivery_2071 has 912 clicks but no confirmed outcomes and an ineligible scope. At $4.33, $135 buys about 31 orders."
+ }
+}

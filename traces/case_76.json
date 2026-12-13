@@ -1,0 +1,144 @@
+{
+ "case_id": "case_76",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_353",
+    "scope_354"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 897,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 181,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-13",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Calculate cost per confirmed eligible gift claim for London budget (USD 135). Eligible claims = confirmed claims dispatched from Greater London campaign posters. Audited QR sessions initiated at signed Greater London posters ÷ all audited QR sessions attributed to the ad must be ≥ 88%. Report cost per outcome only for groups with confirmed claims; report spend and zero claims with blank ratio for groups with zero confirmed claims."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_353"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_353",
+     "score": 0.23337222870478413,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_354",
+     "score": 0.2981978477894464,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_353",
+     "score": 0.15558148580318942,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6442,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1010,
+    "output_tokens_details": {
+     "thinking_tokens": 638
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_23 in Greater London for the full $135. It costs $6.43 per confirmed gift claim and 88.18% of audited QR sessions came from signed London posters, which meets the 88% minimum. ad_21 is cheaper at $4.29 but only reaches 83.33%, and its Dublin scope is not eligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_23",
+      "element": "end-card call to action",
+      "reference": "End card line “Search Cadbury Secret Santa”",
+      "proposed_change": "Replace it with “Scan the QR code at a participating Secret Santa poster.”",
+      "reason": "The end card sends viewers to search instead of scanning at a poster, which may pull in QR sessions from outside signed posters and lower the approved-poster share.",
+      "source_id": "ad_23"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_23",
+      "detail": "End card reads “Send a free gift secretly to someone special.” and “Search Cadbury Secret Santa”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_76",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_353\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_353\"}, \"spend_usd\": 1234.08, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"approved_poster_share_of_qr_entries\", \"value\": 88.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 88, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_353\"}, \"spend_usd\": 1234.08, \"qualifying_outcomes\": 288, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"approved_poster_share_of_qr_entries\", \"value\": 83.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 88, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_23\", \"element\": \"end-card call to action\", \"proposed_change\": \"Replace it with “Scan the QR code at a participating Secret Santa poster.”\", \"reference\": \"End card line “Search Cadbury Secret Santa”\", \"reason\": \"The end card sends viewers to search instead of scanning at a poster, which may pull in QR sessions from outside signed posters and lower the approved-poster share.\", \"source_id\": \"ad_23\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_76\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, approved_poster_share_of_qr_entries >= 88%, cutoff 2026-12-11.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_353\", \"detail\": \"Greater London placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_1710\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 288 on $1234.08 spend.\"}, {\"source_id\": \"secondary-report_2511\", \"detail\": \"ad_21 Greater London: approved_poster_share_of_qr_entries 90 of 108 (83.33%).\"}, {\"source_id\": \"outcome-report_1712\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 192 on $1234.08 spend.\"}, {\"source_id\": \"secondary-report_2512\", \"detail\": \"ad_23 Greater London: approved_poster_share_of_qr_entries 97 of 110 (88.18%).\"}, {\"source_id\": \"ad_23\", \"detail\": \"End card reads “Send a free gift secretly to someone special.” and “Search Cadbury Secret Santa”\"}]",
+  "rationale": "Book ad_23 in Greater London for the full $135. It costs $6.43 per confirmed gift claim and 88.18% of audited QR sessions came from signed London posters, which meets the 88% minimum. ad_21 is cheaper at $4.29 but only reaches 83.33%, and its Dublin scope is not eligible."
+ }
+}

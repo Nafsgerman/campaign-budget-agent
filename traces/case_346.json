@@ -1,0 +1,210 @@
+{
+ "case_id": "case_346",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nike.md",
+   "scopes": [
+    "scope_504",
+    "scope_505"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 881,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 187,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 1,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-28",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Project whole qualifying outcomes by multiplying reservation price by historical outcomes per historical ad dollar and rounding down. Calculate signed contribution per qualifying order before incentives, subtract per-order incentive (USD 3.00), then subtract reservation price from total contribution. Verify eligibility against settled historical secondary rate (eligible_air_monarch_iv_return_rate <= 10%). Allocate at most one reservation alternative if net value is positive; otherwise leave budget unallocated."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_504"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": {
+    "mode": "reservation",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_752",
+      "ad_id": "ad_92",
+      "scope_id": "scope_504",
+      "price_usd": 125.0,
+      "projected_outcomes": 28,
+      "net_value_usd": 289.4,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_754",
+      "ad_id": "ad_93",
+      "scope_id": "scope_504",
+      "price_usd": 125.0,
+      "projected_outcomes": 21,
+      "net_value_usd": 396.85,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_504",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    },
+    {
+     "ad": "ad_92",
+     "scope": "scope_505",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_504",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4926,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1002,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the USD 125 budget to ad_93 (black work colorway). Ad_93 projects 21 retained orders with net value of USD 396.85, compared to ad_92's 28 orders and USD 289.40. Ad_93's higher contribution per order (USD 27.85 vs. USD 17.80) and lower return rate (7.0% vs. 7.14%, both within the 10% limit) deliver USD 107.45 more net value despite fewer projected outcomes. Both ads meet the secondary return-rate ceiling.",
+    "analyzed_findings": {
+     "reservation_ad_92": {
+      "varied": [
+       "ad creative and colorway"
+      ],
+      "held_fixed": [
+       "scope (California iOS shoppers 25–34)",
+       "audience",
+       "placement",
+       "incentive USD 3.00 per order"
+      ],
+      "finding": "Ad_92 (white on-and-off-field colorway) projects 28 retained orders at USD 4.34 cost per outcome. Signed contribution USD 17.80 per qualifying order. Return rate 7.14% (26 returns / 364 outcomes) meets the 10% limit. Net value: (28 orders × USD 17.80) − (28 × USD 3.00) − USD 125.00 = USD 289.40."
+     },
+     "reservation_ad_93": {
+      "varied": [
+       "ad creative and colorway"
+      ],
+      "held_fixed": [
+       "scope (California iOS shoppers 25–34)",
+       "audience",
+       "placement",
+       "incentive USD 3.00 per order"
+      ],
+      "finding": "Ad_93 (black work colorway) projects 21 retained orders at USD 5.88 cost per outcome. Signed contribution USD 27.85 per qualifying order. Return rate 7.0% (14 returns / 200 outcomes) meets the 10% limit. Net value: (21 orders × USD 27.85) − (21 × USD 3.00) − USD 125.00 = USD 396.85."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_93",
+      "element": "CTA button text",
+      "reference": "Current: {See available sizes}",
+      "proposed_change": "Change to {Shop Now} to match the direct purchase intent signaled by the work-context copy and black colorway.",
+      "reason": "Ad_92's {Shop Now} CTA aligns with its on-and-off-field lifestyle positioning. Ad_93's work-focused copy ({Get the gear not afraid to put in the work}) pairs better with a direct purchase call than size-checking, and standardizing the CTA across the product line simplifies the customer journey."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_752",
+      "detail": "Ad_92 signed contribution USD 17.80 per qualifying order (merchandise, fulfillment, and account terms included)."
+     },
+     {
+      "source_id": "ad-limit_754",
+      "detail": "Ad_93 signed contribution USD 27.85 per qualifying order (merchandise, fulfillment, and account terms included)."
+     },
+     {
+      "source_id": "outcome-report_2244",
+      "detail": "Ad_92 confirmed 207 outcomes from USD 899.19 spend; 364 outcomes in return-rate denominator."
+     },
+     {
+      "source_id": "outcome-report_2246",
+      "detail": "Ad_93 confirmed 153 outcomes from USD 899.19 spend; 200 outcomes in return-rate denominator."
+     },
+     {
+      "source_id": "secondary-report_1150",
+      "detail": "Ad_92 return rate 7.14% (26 / 364); eligible."
+     },
+     {
+      "source_id": "secondary-report_1151",
+      "detail": "Ad_93 return rate 7.0% (14 / 200); eligible."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_346",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_504\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_504\"}, \"spend_usd\": 899.19, \"qualifying_outcomes\": 153, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_504\"}, \"spend_usd\": 899.19, \"qualifying_outcomes\": 207, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_93\", \"element\": \"CTA button text\", \"proposed_change\": \"Change to {Shop Now} to match the direct purchase intent signaled by the work-context copy and black colorway.\", \"reference\": \"Current: {See available sizes}\", \"reason\": \"Ad_92's {Shop Now} CTA aligns with its on-and-off-field lifestyle positioning. Ad_93's work-focused copy ({Get the gear not afraid to put in the work}) pairs better with a direct purchase call than size-checking, and standardizing the CTA across the product line simplifies the customer journey.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_346\", \"detail\": \"Budget $125, objective net_value on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25.\"}, {\"source_id\": \"campaign_20\", \"detail\": \"Campaign brief (nike.md).\"}, {\"source_id\": \"scope_504\", \"detail\": \"California placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_2244\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_92: 207 on $899.19 spend.\"}, {\"source_id\": \"secondary-report_1150\", \"detail\": \"ad_92 California: eligible_air_monarch_iv_return_rate 26 of 364 (7.14%).\"}, {\"source_id\": \"ad-limit_752\", \"detail\": \"ad_92 limit in scope_504: max $125.0, capacity None. Signed account finance terms for this full $125 booking. Contribution is $17.80 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, {\"source_id\": \"outcome-report_2246\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_93: 153 on $899.19 spend.\"}, {\"source_id\": \"secondary-report_1151\", \"detail\": \"ad_93 California: eligible_air_monarch_iv_return_rate 14 of 200 (7%).\"}, {\"source_id\": \"ad-limit_754\", \"detail\": \"ad_93 limit in scope_504: max $125.0, capacity None. Signed account finance terms for this full $125 booking. Contribution is $27.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+  "rationale": "Allocate the USD 125 budget to ad_93 (black work colorway). Ad_93 projects 21 retained orders with net value of USD 396.85, compared to ad_92's 28 orders and USD 289.40. Ad_93's higher contribution per order (USD 27.85 vs. USD 17.80) and lower return rate (7.0% vs. 7.14%, both within the 10% limit) deliver USD 107.45 more net value despite fewer projected outcomes. Both ads meet the secondary return-rate ceiling."
+ }
+}

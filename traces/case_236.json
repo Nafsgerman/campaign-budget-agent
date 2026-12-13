@@ -1,0 +1,173 @@
+{
+ "case_id": "case_236",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_1179",
+    "scope_1180"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 4
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 879,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 109,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-06",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "video_timestamp"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_1179"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_1179",
+     "score": 0.15608116220434626,
+     "blocked": []
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_1179",
+     "score": 0.15608116220434626,
+     "blocked": []
+    },
+    {
+     "ad": "ad_146",
+     "scope": "scope_1180",
+     "score": 0.20171992780549952,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7269,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2388,
+    "output_tokens_details": {
+     "thinking_tokens": 1623
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_12 at $130 in Seattle. It costs $6.41 per fulfilled first order, ties ad_13, and its 6.52% uninstall rate is under the 10% limit. ad_13 is capped at $105 under the June 3 video approval and has a higher 7.84% uninstall rate. ad_146 is Boston-only, so it is not eligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current opening",
+       "B: 00:04 scene as opener"
+      ],
+      "varied": [
+       "opening scene"
+      ],
+      "held_fixed": [
+       "Seattle audience",
+       "caption",
+       "Install Now CTA",
+       "destination",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per fulfilled first order improves and seven-day uninstall rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and $0 is unallocated, so this cannot run or settle by Jun 6. Run it in a later slot."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "element": "video opening",
+      "reference": "00:04–00:07.8",
+      "proposed_change": "Move this scene to the opening and keep a working pickup-time choice visible in the video, with the caption and destination unchanged.",
+      "reason": "This window drew 3.6 CTA clicks per 100 starts, against 0.9 in 00:00–00:03, where 39% of playbacks dropped (12,736 to 7,739). These are click rates, not completed orders, so test the edit against cost per order.",
+      "source_id": "video-segment_451"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_451",
+      "detail": "00:04–00:07.8: 244 CTA clicks on 6,772 starts, 3.6 per 100"
+     },
+     {
+      "source_id": "video-segment_449",
+      "detail": "00:00–00:03: 114 CTA clicks, 0.9 per 100 starts; playbacks fell from 12,736 to 7,739"
+     },
+     {
+      "source_id": "ad-limit_626",
+      "detail": "ad_13 capped at $105 from Jun 3; video must show a working pickup-time choice, caption and destination unchanged"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_236",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1179\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1179\"}, \"spend_usd\": 666.32, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.41, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_1179\"}, \"spend_usd\": 666.32, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.41, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_13\", \"element\": \"video opening\", \"proposed_change\": \"Move this scene to the opening and keep a working pickup-time choice visible in the video, with the caption and destination unchanged.\", \"reference\": \"00:04–00:07.8\", \"reason\": \"This window drew 3.6 CTA clicks per 100 starts, against 0.9 in 00:00–00:03, where 39% of playbacks dropped (12,736 to 7,739). These are click rates, not completed orders, so test the edit against cost per order.\", \"source_id\": \"video-segment_451\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current opening\", \"B: 00:04 scene as opener\"], \"varied\": [\"opening scene\"], \"held_fixed\": [\"Seattle audience\", \"caption\", \"Install Now CTA\", \"destination\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per fulfilled first order improves and seven-day uninstall rate stays <= 10% after both arms settle.\", \"timing_note\": \"No test prices were given and $0 is unallocated, so this cannot run or settle by Jun 6. Run it in a later slot.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_236\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-04.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_1179\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4408\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 104 on $666.32 spend.\"}, {\"source_id\": \"secondary-report_2147\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 24 of 368 (6.52%).\"}, {\"source_id\": \"ad-limit_629\", \"detail\": \"ad_12 limit in scope_1179: max $130.0, capacity None. Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.\"}, {\"source_id\": \"outcome-report_4406\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 104 on $666.32 spend.\"}, {\"source_id\": \"secondary-report_2146\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 32 of 408 (7.84%).\"}, {\"source_id\": \"ad-limit_626\", \"detail\": \"ad_13 limit in scope_1179: max $105.0, capacity None. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.\"}, {\"source_id\": \"video-segment_451\", \"detail\": \"00:04–00:07.8: 244 CTA clicks on 6,772 starts, 3.6 per 100\"}, {\"source_id\": \"video-segment_449\", \"detail\": \"00:00–00:03: 114 CTA clicks, 0.9 per 100 starts; playbacks fell from 12,736 to 7,739\"}]",
+  "rationale": "Book ad_12 at $130 in Seattle. It costs $6.41 per fulfilled first order, ties ad_13, and its 6.52% uninstall rate is under the 10% limit. ad_13 is capped at $105 under the June 3 video approval and has a higher 7.84% uninstall rate. ad_146 is Boston-only, so it is not eligible."
+ }
+}

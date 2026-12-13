@@ -1,0 +1,165 @@
+{
+ "case_id": "case_141",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_387",
+    "scope_388"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 138,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-28",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine which creative (ad_101 or ad_102) earns the next $135 budget allocation while optimizing for cost per fulfilled paid featured tiramisu drink order and maintaining paid pickup cancellation rate at or below 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_387"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_387",
+     "score": 0.17803493935684878,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_387",
+     "score": 0.233670857905864,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_388",
+     "score": 0.24034181947658892,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4572,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 644,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $135 to ad_101. Ad_101 costs $5.62 per fulfilled order and meets the 8% cancellation cap at 6.0%. Ad_102 is cheaper at $4.28 per order but fails the secondary limit at 9.0% cancellation rate, disqualifying it. The Orange County scope is ineligible.",
+    "analyzed_findings": {
+     "ad_101_los_angeles_ipadOS": {
+      "varied": [
+       "creative media"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_101 delivered 160 fulfilled orders from $898.70 spend at $5.62 cost per order. Paid pickup cancellation rate was 6.0% (45 cancellations of 750 orders), meeting the 8% limit. Outcome and secondary metrics are confirmed."
+     },
+     "ad_102_los_angeles_ipadOS": {
+      "varied": [
+       "creative media"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_102 delivered 210 fulfilled orders from $898.70 spend at $4.28 cost per order. Paid pickup cancellation rate was 9.0% (45 cancellations of 500 orders), exceeding the 8% limit. Outcome and secondary metrics are confirmed. Ad_102 is blocked by secondary limit failure."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "element": "product layout and labeling",
+      "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+      "proposed_change": "Test whether emphasizing the tiramisu base layer (shown with label and arrow in the current creative) reduces cancellations by adding a second variant that highlights the silky cap and cocoa dusting detail more prominently, similar to ad_102's composition.",
+      "reason": "Ad_102's layout isolates and labels the Da Hong Pao drink with cap and cocoa dusting, but its 9% cancellation rate suggests the visual emphasis may not match customer expectations at pickup. Ad_101's dual-drink layout with matcha tea base label may set clearer expectations, supporting its lower 6% cancellation rate. A follow-up test can isolate whether the single-drink close-up or dual-drink overview better manages cancellations."
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_141",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_387\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_387\"}, \"spend_usd\": 898.7, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_387\"}, \"spend_usd\": 898.7, \"qualifying_outcomes\": 210, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 9, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_101\", \"element\": \"product layout and labeling\", \"proposed_change\": \"Test whether emphasizing the tiramisu base layer (shown with label and arrow in the current creative) reduces cancellations by adding a second variant that highlights the silky cap and cocoa dusting detail more prominently, similar to ad_102's composition.\", \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"reason\": \"Ad_102's layout isolates and labels the Da Hong Pao drink with cap and cocoa dusting, but its 9% cancellation rate suggests the visual emphasis may not match customer expectations at pickup. Ad_101's dual-drink layout with matcha tea base label may set clearer expectations, supporting its lower 6% cancellation rate. A follow-up test can isolate whether the single-drink close-up or dual-drink overview better manages cancellations.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_141\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_387\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_1837\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 160 on $898.7 spend.\"}, {\"source_id\": \"secondary-report_973\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 45 of 750 (6%).\"}, {\"source_id\": \"outcome-report_1835\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 210 on $898.7 spend.\"}, {\"source_id\": \"secondary-report_972\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 45 of 500 (9%).\"}]",
+  "rationale": "Allocate the $135 to ad_101. Ad_101 costs $5.62 per fulfilled order and meets the 8% cancellation cap at 6.0%. Ad_102 is cheaper at $4.28 per order but fails the secondary limit at 9.0% cancellation rate, disqualifying it. The Orange County scope is ineligible."
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "case_id": "case_450",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_932",
+    "scope_933",
+    "scope_934"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 852,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 137,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-12",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/breakdown delivers the most efficient cost per retained order with featured Creme Bar, subject to featured_bar_substitution_rate <= 10%. Allocate USD 160 spend accordingly."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_933"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_932",
+     "score": 0.16227567773959528,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_933",
+     "score": 0.07636502481863307,
+     "blocked": []
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_934",
+     "score": 0.0715922107674685,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_932",
+     "score": 0.08591065292096221,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_933",
+     "score": 0.2004581901489118,
+     "blocked": []
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_934",
+     "score": 0.14655346674752376,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6624,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1215,
+    "output_tokens_details": {
+     "thinking_tokens": 625
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the full $160 on ad_128 in scope_933 (Northeast, web). It costs $4.99 per retained Creme Bar order, and its 8.33% substitution rate is within the 10% limit. Cheaper-looking options lost on eligibility: ad_127 on iOS ($6.16) has a $0 cap, and ad_128 on Midwest Android ($6.82) is not eligible. The breakdown that matters is platform and scope: the same ad costs $11.64 per order on iOS but $4.99 on web.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_128",
+      "element": "second half of the copy",
+      "reference": "“or look for Affogato at a participating retailer”",
+      "proposed_change": "Replace it with “Add Salted Caramel to your grocery order” so the ad points to the bar shown in the video.",
+      "reason": "The video shows only the Salted Caramel bar, and substitution is 8.33% against the 10% limit. Pointing the copy at that one bar may leave less room for substitution, but this is untested.",
+      "source_id": "ad_128"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3662",
+      "detail": "ad_128 in scope_933: 105 confirmed outcomes on $523.80 spend, $4.99 per outcome"
+     },
+     {
+      "source_id": "secondary-report_1811",
+      "detail": "ad_128 in scope_933: 35 of 420 substituted, 8.33%, within the 10% limit"
+     },
+     {
+      "source_id": "outcome-report_3658",
+      "detail": "ad_128 in scope_932 (iOS): 45 outcomes, $11.64 per outcome, but scope cap is $0"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_450",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_933\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_933\"}, \"spend_usd\": 523.8, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.99, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_932\"}, \"spend_usd\": 523.8, \"qualifying_outcomes\": 85, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.21, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_932\"}, \"spend_usd\": 523.8, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_933\"}, \"spend_usd\": 523.8, \"qualifying_outcomes\": 40, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 13.09, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 6.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_128\", \"element\": \"second half of the copy\", \"proposed_change\": \"Replace it with “Add Salted Caramel to your grocery order” so the ad points to the bar shown in the video.\", \"reference\": \"“or look for Affogato at a participating retailer”\", \"reason\": \"The video shows only the Salted Caramel bar, and substitution is 8.33% against the 10% limit. Pointing the copy at that one bar may leave less room for substitution, but this is untested.\", \"source_id\": \"ad_128\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_450\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_932\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3656\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 85 on $523.8 spend.\"}, {\"source_id\": \"secondary-report_1808\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 44 of 536 (8.21%).\"}, {\"source_id\": \"scope_933\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_3660\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 40 on $523.8 spend.\"}, {\"source_id\": \"secondary-report_1810\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 25 of 360 (6.94%).\"}, {\"source_id\": \"outcome-report_3658\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_128: 45 on $523.8 spend.\"}, {\"source_id\": \"secondary-report_1809\", \"detail\": \"ad_128 Northeast: featured_bar_substitution_rate 30 of 420 (7.14%).\"}, {\"source_id\": \"outcome-report_3662\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_128: 105 on $523.8 spend.\"}, {\"source_id\": \"secondary-report_1811\", \"detail\": \"ad_128 Northeast: featured_bar_substitution_rate 35 of 420 (8.33%).\"}, {\"source_id\": \"ad_128\", \"detail\": \"second half of the copy: “or look for Affogato at a participating retailer”\"}]",
+  "rationale": "Put the full $160 on ad_128 in scope_933 (Northeast, web). It costs $4.99 per retained Creme Bar order, and its 8.33% substitution rate is within the 10% limit. Cheaper-looking options lost on eligibility: ad_127 on iOS ($6.16) has a $0 cap, and ad_128 on Midwest Android ($6.82) is not eligible. The breakdown that matters is platform and scope: the same ad costs $11.64 per order on iOS but $4.99 on web."
+ }
+}

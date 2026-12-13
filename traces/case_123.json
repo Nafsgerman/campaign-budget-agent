@@ -1,0 +1,146 @@
+{
+ "case_id": "case_123",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_217",
+    "scope_218"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_123"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 798,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 89,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-27",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_176",
+     "scope": {
+      "scope_id": "scope_217"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_218",
+     "score": 0.3726997437689262,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_217",
+     "score": 0.1287001287001287,
+     "blocked": []
+    },
+    {
+     "ad": "ad_176",
+     "scope": "scope_217",
+     "score": 0.26730026730026735,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7248,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1223,
+    "output_tokens_details": {
+     "thinking_tokens": 799
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_176 in Los Angeles at $135. It cost $3.74 per fulfilled order against $7.77 for ad_102, and its 7.5% cancellation rate is within the 8% limit. ad_101 is cheaper at $2.68 but its Orange County scope is ineligible with no cap.",
+    "analyzed_findings": {
+     "ab-test_123": {
+      "varied": [
+       "opening line",
+       "CTA label"
+      ],
+      "held_fixed": [
+       "audience",
+       "Instagram feed placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "arm spend"
+      ],
+      "finding": "Both arms spent $606.06 in Los Angeles: ad_102 got 78 orders at $7.77 with 6.6% cancellations (28/424), and ad_176 got 162 orders at $3.74 with 7.5% (36/480). Both meet the 8% limit. Because ad_176 added the opening line “Picking up one tiramisu tea? Check which drinks your shop has available.” and the “Learn More” CTA together, the gain belongs to the full ad, not to either edit alone, and it can only be repeated in eligible Los Angeles, not Orange County."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_123",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_176\", \"scope\": {\"scope_id\": \"scope_217\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_176\", \"scope\": {\"scope_id\": \"scope_217\"}, \"spend_usd\": 606.06, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.74, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 7.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_217\"}, \"spend_usd\": 606.06, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.77, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 6.6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_123\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\", \"CTA label\"], \"held_fixed\": [\"audience\", \"Instagram feed placement\", \"delivery dates\", \"media asset\", \"offer\", \"body copy\", \"arm spend\"], \"finding\": \"Both arms spent $606.06 in Los Angeles: ad_102 got 78 orders at $7.77 with 6.6% cancellations (28/424), and ad_176 got 162 orders at $3.74 with 7.5% (36/480). Both meet the 8% limit. Because ad_176 added the opening line “Picking up one tiramisu tea? Check which drinks your shop has available.” and the “Learn More” CTA together, the gain belongs to the full ad, not to either edit alone, and it can only be repeated in eligible Los Angeles, not Orange County.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_660\"], \"spend_usd\": 606.06, \"qualifying_outcomes\": 78, \"cost_per_outcome\": 7.77, \"secondary_rate_pct\": 6.6, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_661\"], \"spend_usd\": 606.06, \"qualifying_outcomes\": 162, \"cost_per_outcome\": 3.74, \"secondary_rate_pct\": 7.5, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_123\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_217\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_1376\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 78 on $606.06 spend.\"}, {\"source_id\": \"secondary-report_755\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 28 of 424 (6.6%).\"}, {\"source_id\": \"outcome-report_1378\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_176: 162 on $606.06 spend.\"}, {\"source_id\": \"secondary-report_756\", \"detail\": \"ad_176 Los Angeles: paid_pickup_cancellation_rate 36 of 480 (7.5%).\"}, {\"source_id\": \"ab-test_123\", \"detail\": \"Completed comparison reported 2026-07-21 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_176 in Los Angeles at $135. It cost $3.74 per fulfilled order against $7.77 for ad_102, and its 7.5% cancellation rate is within the 8% limit. ad_101 is cheaper at $2.68 but its Orange County scope is ineligible with no cap."
+ }
+}

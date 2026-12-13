@@ -1,0 +1,134 @@
+{
+ "case_id": "case_532",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_1441"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 848,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 211,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_09": 18,
+     "ad_11": 25
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-19",
+    "asks_for": [
+     "allocation",
+     "calculation"
+    ],
+    "calculation_request": "Maximize net contribution from retained eligible units within $125 budget and service limit. Calculate which product (ad_09 or ad_11) should lead based on signed contribution per qualifying unit ($18 for ad_09, $25 for ad_11). Count individual featured Apple units paid for and fulfilled, deducting canceled or returned units. Preserve late_gift_fulfillment_rate at or below 6%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_1441"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1441",
+     "score": 2.424331779701322,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1441",
+     "score": 2.804813088557025,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3889,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 459,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $125 block to ad_11 (AirPods Max 2). Ad_11 delivers $25 per qualifying unit versus ad_09's $18, yielding $4,800 net contribution versus $4,320—a $480 advantage. Both ads meet the 6% late-gift fulfillment limit (ad_09 at 3.61%, ad_11 at 3.85%), and the solver has already fixed this choice.",
+    "analyzed_findings": {
+     "contribution_calculation": {
+      "ad_09_watch": "240 confirmed net fulfilled units × $18 per unit = $4,320 total contribution",
+      "ad_11_airpods": "192 confirmed net fulfilled units × $25 per unit = $4,800 total contribution",
+      "winner": "ad_11 leads by $480 ($4,800 vs. $4,320)",
+      "secondary_metric_status": "Both ads pass: ad_09 at 3.61% late fulfillment, ad_11 at 3.85%, both ≤ 6% limit"
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "detail": "Ad_09 (Apple Watch Series 12): 240 units, $5.26 cost per outcome, 3.61% late-gift fulfillment rate",
+      "source_id": "outcome-report_5134, secondary-report_2460"
+     },
+     {
+      "detail": "Ad_11 (AirPods Max 2): 192 units, $6.57 cost per outcome, 3.85% late-gift fulfillment rate",
+      "source_id": "outcome-report_5136, secondary-report_2461"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_532",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_1441\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_1441\"}, \"spend_usd\": 1261.56, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"net_value\", \"value\": 3538.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.85, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1441\"}, \"spend_usd\": 1261.56, \"qualifying_outcomes\": 240, \"primary\": {\"name\": \"net_value\", \"value\": 3058.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_532\", \"detail\": \"Budget $125, objective net_value on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-16.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_1441\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_5134\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 240 on $1261.56 spend.\"}, {\"source_id\": \"secondary-report_2460\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 33 of 913 (3.61%).\"}, {\"source_id\": \"outcome-report_5136\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 192 on $1261.56 spend.\"}, {\"source_id\": \"secondary-report_2461\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 24 of 624 (3.85%).\"}]",
+  "rationale": "Allocate the $125 block to ad_11 (AirPods Max 2). Ad_11 delivers $25 per qualifying unit versus ad_09's $18, yielding $4,800 net contribution versus $4,320—a $480 advantage. Both ads meet the 6% late-gift fulfillment limit (ad_09 at 3.61%, ad_11 at 3.85%), and the solver has already fixed this choice."
+ }
+}

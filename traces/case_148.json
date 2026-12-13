@@ -1,0 +1,151 @@
+{
+ "case_id": "case_148",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_721",
+    "scope_722"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 756,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 131,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-23",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for unique confirmed AI factory guide downloads given USD 120 budget remaining before 2026-08-23 cutoff, with failed guide delivery rate constraint of ≤8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_722"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_721",
+     "score": 0.181141189493811,
+     "blocked": [
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_722",
+     "score": 0.120760792995874,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4274,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 678,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the full USD 60 unallocated budget to ad_47 (West Coast, Android, data center planners). Ad_47 meets the 8% failed delivery limit at 5.73% and costs USD 8.28 per confirmed download. Ad_46 is blocked by an effective ad limit of USD 0 as of 2026-08-19, with no relief until 2026-08-24, after the decision deadline.",
+    "analyzed_findings": {
+     "ad_47_west_coast": {
+      "varied": "allocation amount",
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "region"
+      ],
+      "finding": "Ad_47 spent USD 496.85 across 1,045 clicks to deliver 60 confirmed downloads at USD 8.28 per outcome, with a 5.73% failed delivery rate (22 failures of 384 guide delivery attempts). This meets the ≤8% secondary limit. Current fixed allocation is USD 60; unallocated budget of USD 60 can be added within scope_722's USD 95 cap."
+     },
+     "ad_46_northeast": {
+      "varied": "allocation amount",
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "region"
+      ],
+      "finding": "Ad_46 spent USD 496.85 across 874 clicks to deliver 90 confirmed downloads at USD 5.52 per outcome, with a 5.56% failed delivery rate (18 failures of 324 attempts). It meets the secondary limit but is blocked by ad-limit_181 (USD 0 effective 2026-08-19, reported 2026-08-19). Relief arrives 2026-08-24, one day after the decision deadline."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_181",
+      "detail": "Ad_46 cap set to USD 0.00 effective 2026-08-19 (reported 2026-08-19) due to local verified response capacity constraints. Next release 2026-08-24 (after 2026-08-23 cutoff)."
+     },
+     {
+      "source_id": "ad-limit_183",
+      "detail": "Ad_47 cap is USD 60.00 effective 2026-08-19. Scope_722 has USD 95 total cap; current allocation USD 60 + unallocated USD 60 = USD 120 requested, but scope cap limits total to USD 95. Recommend allocating remaining USD 35 to ad_47 to reach scope cap."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_148",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_722\"}, \"allocation_usd\": 60}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_722\"}, \"spend_usd\": 496.85, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.73, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_721\"}, \"spend_usd\": 496.85, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.52, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_148\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_721\", \"detail\": \"Northeast placement, eligible=True, cap $80.\"}, {\"source_id\": \"outcome-report_2973\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 90 on $496.85 spend.\"}, {\"source_id\": \"secondary-report_1481\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 18 of 324 (5.56%).\"}, {\"source_id\": \"ad-limit_181\", \"detail\": \"ad_46 limit in scope_721: max $0.0, capacity 0. Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_722\", \"detail\": \"West Coast placement, eligible=True, cap $95.\"}, {\"source_id\": \"outcome-report_2975\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_47: 60 on $496.85 spend.\"}, {\"source_id\": \"secondary-report_1482\", \"detail\": \"ad_47 West Coast: failed_guide_delivery_rate 22 of 384 (5.73%).\"}, {\"source_id\": \"ad-limit_183\", \"detail\": \"ad_47 limit in scope_722: max $60.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "Allocate the full USD 60 unallocated budget to ad_47 (West Coast, Android, data center planners). Ad_47 meets the 8% failed delivery limit at 5.73% and costs USD 8.28 per confirmed download. Ad_46 is blocked by an effective ad limit of USD 0 as of 2026-08-19, with no relief until 2026-08-24, after the decision deadline."
+ }
+}

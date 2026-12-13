@@ -1,0 +1,161 @@
+{
+ "case_id": "case_415",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_185",
+    "scope_186"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_415"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 769,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-22",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_166",
+     "scope": {
+      "scope_id": "scope_185"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_166",
+     "scope": "scope_185",
+     "score": 0.23592163298799876,
+     "blocked": []
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_185",
+     "score": 0.14360447225356446,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_186",
+     "score": 0.3378786050440449,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6932,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 612,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_166 in Greater London at $145. It cost $4.24 per fulfilled order against $6.96 for ad_67, and its 6.6% stock-related cancellations are within the 8% limit. ad_68 is blocked because its West Midlands scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_415": {
+      "varied": [
+       "opening line of copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend"
+      ],
+      "finding": "Both arms spent $584.94. The control (ad_67) had 84 fulfilled orders at $6.96 each and 7.29% stock cancellations (42/576). The edited opening line (ad_166) had 138 orders at $4.24 each and 6.6% cancellations (42/636). Both arms meet the 8% limit, and since only the opening line changed, the gain can be credited to it."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_166",
+      "element": "caption opening line",
+      "reference": "Check participating retailers for the featured multipack before the holidays.",
+      "proposed_change": "Yes, apply this edit in Greater London: ad_166 already carries the tested opening line “Check participating retailers for the featured multipack before the holidays.”, so no further change is needed before the next flight.",
+      "reason": "The opening line cut cost per fulfilled order from $6.96 to $4.24 while cancellations stayed under 8%.",
+      "source_id": "ab-test_415"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_415",
+      "detail": "ad_166 had 138 outcomes at $4.24 and 6.6% cancellations, versus ad_67 with 84 outcomes at $6.96 and 7.29%"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_415",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_166\", \"scope\": {\"scope_id\": \"scope_185\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_166\", \"scope\": {\"scope_id\": \"scope_185\"}, \"spend_usd\": 584.94, \"qualifying_outcomes\": 138, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 6.6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_185\"}, \"spend_usd\": 584.94, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.96, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 7.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_166\", \"element\": \"caption opening line\", \"proposed_change\": \"Yes, apply this edit in Greater London: ad_166 already carries the tested opening line “Check participating retailers for the featured multipack before the holidays.”, so no further change is needed before the next flight.\", \"reference\": \"Check participating retailers for the featured multipack before the holidays.\", \"reason\": \"The opening line cut cost per fulfilled order from $6.96 to $4.24 while cancellations stayed under 8%.\", \"source_id\": \"ab-test_415\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_415\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line of copy\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"media asset\", \"offer\", \"body copy\", \"CTA\", \"spend\"], \"finding\": \"Both arms spent $584.94. The control (ad_67) had 84 fulfilled orders at $6.96 each and 7.29% stock cancellations (42/576). The edited opening line (ad_166) had 138 orders at $4.24 each and 6.6% cancellations (42/636). Both arms meet the 8% limit, and since only the opening line changed, the gain can be credited to it.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_611\"], \"spend_usd\": 584.94, \"qualifying_outcomes\": 84, \"cost_per_outcome\": 6.96, \"secondary_rate_pct\": 7.29, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_612\"], \"spend_usd\": 584.94, \"qualifying_outcomes\": 138, \"cost_per_outcome\": 4.24, \"secondary_rate_pct\": 6.6, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_415\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-19.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_185\", \"detail\": \"Greater London placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_1280\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_166: 138 on $584.94 spend.\"}, {\"source_id\": \"secondary-report_704\", \"detail\": \"ad_166 Greater London: stock_related_cancellation_rate 42 of 636 (6.6%).\"}, {\"source_id\": \"outcome-report_1278\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 84 on $584.94 spend.\"}, {\"source_id\": \"secondary-report_703\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 42 of 576 (7.29%).\"}, {\"source_id\": \"ab-test_415\", \"detail\": \"Completed comparison reported 2026-12-08 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_166 in Greater London at $145. It cost $4.24 per fulfilled order against $6.96 for ad_67, and its 6.6% stock-related cancellations are within the 8% limit. ad_68 is blocked because its West Midlands scope is not eligible."
+ }
+}

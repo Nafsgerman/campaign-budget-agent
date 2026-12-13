@@ -1,0 +1,197 @@
+{
+ "case_id": "case_63",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_345",
+    "scope_346"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 3,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 929,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 264,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 145,
+     "fees_usd": null,
+     "arms": 1,
+     "notes": "Single activation block booking at signed amount; no partial blocks allowed. Budget constraint: USD 145 total for Dallas–Fort Worth. Historical spend and qualifying outcomes from same delivery required for projection calculation."
+    },
+    "result_needed_by": "2026-03-17",
+    "asks_for": [
+     "calculation",
+     "allocation"
+    ],
+    "calculation_request": "For each available block: divide signed quoted budget by historical spend on that ad, multiply by qualifying outcomes from that same delivery, round down to whole outcome. Compare projected four-line household completions across blocks. Select block producing maximum confirmed outcomes. Apply secondary constraint: transfer-failure rate ≤ 10%. Eligible scope: scope_345 (Dallas–Fort Worth, iOS, age 35-54)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_345"
+     },
+     "allocation_usd": 131
+    }
+   ],
+   "unallocated": 14.0,
+   "fixed_booking": {
+    "mode": "block",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_707",
+      "ad_id": "ad_28",
+      "scope_id": "scope_345",
+      "price_usd": 131.0,
+      "projected_outcomes": 15,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_709",
+      "ad_id": "ad_29",
+      "scope_id": "scope_345",
+      "price_usd": 62.0,
+      "projected_outcomes": 9,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_345",
+     "score": 0.11589723778249951,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_346",
+     "score": 0.2607687850106239,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_345",
+     "score": 0.15452965037666602,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4933,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 848,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_28 (still image) at USD 131. It projects 15 completed four-line households, compared to ad_29 (video) at 9 outcomes. Ad_28 meets the 10% transfer-failure ceiling at 7.69% and costs USD 8.63 per outcome. Ad_29 also passes the secondary limit at 7.46% but delivers fewer households, so the deterministic solver correctly chose the higher-outcome block.",
+    "analyzed_findings": {
+     "ad_28_block": {
+      "varied": [
+       "ad creative (still image with pricing and device hands)"
+      ],
+      "held_fixed": [
+       "scope (Dallas–Fort Worth, iOS, age 35–54)",
+       "copy",
+       "CTA",
+       "offer",
+       "placement"
+      ],
+      "finding": "Ad_28 historical delivery: USD 414.16 spend, 48 confirmed four-line households, 7.69% transfer-failure rate (36 failures of 468 port events). Projected outcome at USD 131 block: (131 ÷ 414.16) × 48 = 15 households. Meets 10% secondary limit. Ad_29 projects 9 households at USD 62 and also passes at 7.46% failure rate, but delivers fewer outcomes."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "element": "headline and device imagery",
+      "reference": "Still image: {Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines} with three colored phones (yellow, orange, red) held by diverse hands",
+      "proposed_change": "Test a variant that leads with {Check all four devices before you start switching your household} to match the messaging in ad_151 and ad_152, which front-load the device-compatibility step.",
+      "reason": "Ad_151 and ad_152 add a device-check headline. If device compatibility is the primary friction point for four-line households, leading with that step may improve conversion and reduce transfer failures by filtering unqualified households earlier."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1682",
+      "detail": "Ad_28 (Dallas–Fort Worth, iOS, 35–54): 48 confirmed outcomes, 414.16 historical spend, 8.63 cost per outcome. Signed review; exclusions: duplicate line event, incomplete port, fewer than four distinct active lines."
+     },
+     {
+      "source_id": "secondary-report_906",
+      "detail": "Ad_28 transfer-failure rate: 36 failures ÷ 468 port events = 7.69%, confirmed, meets ≤10% limit."
+     },
+     {
+      "source_id": "outcome-report_1681",
+      "detail": "Ad_29 (Dallas–Fort Worth, iOS, 35–54): 64 confirmed outcomes, 414.16 historical spend, 6.47 cost per outcome. Projection at USD 62 block: (62 ÷ 414.16) × 64 = 9 households."
+     },
+     {
+      "source_id": "secondary-report_907",
+      "detail": "Ad_29 transfer-failure rate: 20 failures ÷ 268 port events = 7.46%, confirmed, meets ≤10% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_63",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_345\"}, \"allocation_usd\": 131}]",
+  "unallocated_budget_usd": 14,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_345\"}, \"spend_usd\": 414.16, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 48, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_345\"}, \"spend_usd\": 414.16, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 64, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_28\", \"element\": \"headline and device imagery\", \"proposed_change\": \"Test a variant that leads with {Check all four devices before you start switching your household} to match the messaging in ad_151 and ad_152, which front-load the device-compatibility step.\", \"reference\": \"Still image: {Learn how to get AT&T unlimited starting at $25/mo per line for 4 lines} with three colored phones (yellow, orange, red) held by diverse hands\", \"reason\": \"Ad_151 and ad_152 add a device-check headline. If device compatibility is the primary friction point for four-line households, leading with that step may improve conversion and reduce transfer failures by filtering unqualified households earlier.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_63\", \"detail\": \"Budget $145, objective max_confirmed_outcomes on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-13.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_345\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_1682\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 48 on $414.16 spend.\"}, {\"source_id\": \"secondary-report_906\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 36 of 468 (7.69%).\"}, {\"source_id\": \"ad-limit_707\", \"detail\": \"ad_28 limit in scope_345: max $131.0, capacity None. Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, {\"source_id\": \"outcome-report_1681\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 64 on $414.16 spend.\"}, {\"source_id\": \"secondary-report_907\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 20 of 268 (7.46%).\"}, {\"source_id\": \"ad-limit_709\", \"detail\": \"ad_29 limit in scope_345: max $62.0, capacity None. Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}]",
+  "rationale": "Book ad_28 (still image) at USD 131. It projects 15 completed four-line households, compared to ad_29 (video) at 9 outcomes. Ad_28 meets the 10% transfer-failure ceiling at 7.69% and costs USD 8.63 per outcome. Ad_29 also passes the secondary limit at 7.46% but delivers fewer households, so the deterministic solver correctly chose the higher-outcome block."
+ }
+}

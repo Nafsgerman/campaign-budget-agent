@@ -1,0 +1,248 @@
+{
+ "case_id": "case_07",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_31",
+    "scope_48",
+    "scope_52",
+    "scope_92"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 16
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 949,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 146,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-14",
+    "asks_for": [
+     "allocation",
+     "calculation"
+    ],
+    "calculation_request": "Approve Dallas–Fort Worth and Houston bookings from $200 available budget. Calculate combined historical household count for booked ads and transfer failure rate across reviewed cohorts. Ensure port completion failure rate does not exceed 14%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_31",
+     "scope": {
+      "scope_id": "scope_92"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_48"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 57.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_31",
+     "score": 0.30357142857142855,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_48",
+     "score": 0.1780821917808219,
+     "blocked": []
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_52",
+     "score": 0.4032258064516129,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_92",
+     "score": 0.21212121212121213,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_31",
+     "score": 0.3088235294117647,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_48",
+     "score": 0.1917808219178082,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_52",
+     "score": 0.3559322033898305,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_92",
+     "score": 0.1095890410958904,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_30",
+     "scope": "scope_31",
+     "score": 0.3392857142857143,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_30",
+     "scope": "scope_48",
+     "score": 0.08064516129032258,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_30",
+     "scope": "scope_52",
+     "score": 0.3050847457627119,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_30",
+     "scope": "scope_92",
+     "score": 0.10144927536231885,
+     "blocked": []
+    },
+    {
+     "ad": "ad_31",
+     "scope": "scope_31",
+     "score": 0.4807692307692308,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_31",
+     "scope": "scope_48",
+     "score": 0.14285714285714285,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_31",
+     "scope": "scope_52",
+     "score": 0.3,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_31",
+     "scope": "scope_92",
+     "score": 0.19696969696969696,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 11939,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1673,
+    "output_tokens_details": {
+     "thinking_tokens": 1366
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_31 in Dallas–Fort Worth ($65, $5.08 per household) and ad_28 in Houston ($78, $5.62 per household); both show a 7.14% transfer failure rate, under the 14% limit. The rest lost: ad_28 in Dallas–Fort Worth fails at 17.65%, ad_29 in Houston fails at 17.65%, ad_30 in Houston fails at 16.67%, ad_30 in Dallas–Fort Worth costs $9.86, and ad_29 in Dallas–Fort Worth and ad_31 in Houston are pending transfer reports. For billing, the booked ads have 26 historical households (13 + 13) and 2 of 28 transfers failed, a 7.14% failure rate.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_07",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_31\", \"scope\": {\"scope_id\": \"scope_92\"}, \"allocation_usd\": 65}, {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_48\"}, \"allocation_usd\": 78}]",
+  "unallocated_budget_usd": 57,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_48\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"port_completion_failure_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_31\", \"scope\": {\"scope_id\": \"scope_92\"}, \"spend_usd\": 66, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.08, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"port_completion_failure_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_48\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"port_completion_failure_rate\", \"value\": 17.65, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_30\", \"scope\": {\"scope_id\": \"scope_48\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 5, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"port_completion_failure_rate\", \"value\": 16.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_31\", \"scope\": {\"scope_id\": \"scope_48\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"port_completion_failure_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_92\"}, \"spend_usd\": 66, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"port_completion_failure_rate\", \"value\": 17.65, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_92\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"port_completion_failure_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_30\", \"scope\": {\"scope_id\": \"scope_92\"}, \"spend_usd\": 69, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"port_completion_failure_rate\", \"value\": 12.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_07\", \"detail\": \"Budget $200, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, port_completion_failure_rate <= 14%, cutoff 2026-03-10.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_48\", \"detail\": \"Houston placement, eligible=True, cap $78.\"}, {\"source_id\": \"outcome-report_220\", \"detail\": \"Houston four_distinct_lines_active_and_ports_complete report for ad_28: 13 on $73 spend.\"}, {\"source_id\": \"secondary-report_122\", \"detail\": \"ad_28 Houston: port_completion_failure_rate 1 of 14 (7.14%).\"}, {\"source_id\": \"scope_92\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $65.\"}, {\"source_id\": \"outcome-report_202\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 14 on $66 spend.\"}, {\"source_id\": \"secondary-report_112\", \"detail\": \"ad_28 Dallas–Fort Worth: port_completion_failure_rate 3 of 17 (17.65%).\"}, {\"source_id\": \"outcome-report_218\", \"detail\": \"Houston four_distinct_lines_active_and_ports_complete report for ad_29: 14 on $73 spend.\"}, {\"source_id\": \"secondary-report_121\", \"detail\": \"ad_29 Houston: port_completion_failure_rate 3 of 17 (17.65%).\"}, {\"source_id\": \"outcome-report_206\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 8 on $73 spend.\"}, {\"source_id\": \"secondary-report_114\", \"detail\": \"ad_29 Dallas–Fort Worth: port_completion_failure_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_224\", \"detail\": \"Houston four_distinct_lines_active_and_ports_complete report for ad_30: 5 on $62 spend.\"}, {\"source_id\": \"secondary-report_125\", \"detail\": \"ad_30 Houston: port_completion_failure_rate 1 of 6 (16.67%).\"}, {\"source_id\": \"outcome-report_208\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_30: 7 on $69 spend.\"}, {\"source_id\": \"secondary-report_116\", \"detail\": \"ad_30 Dallas–Fort Worth: port_completion_failure_rate 1 of 8 (12.5%).\"}, {\"source_id\": \"outcome-report_222\", \"detail\": \"Houston four_distinct_lines_active_and_ports_complete report for ad_31: 10 on $70 spend.\"}, {\"source_id\": \"secondary-report_123\", \"detail\": \"ad_31 Houston: port_completion_failure_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_204\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_31: 13 on $66 spend.\"}, {\"source_id\": \"secondary-report_113\", \"detail\": \"ad_31 Dallas–Fort Worth: port_completion_failure_rate 1 of 14 (7.14%).\"}]",
+  "rationale": "Book ad_31 in Dallas–Fort Worth ($65, $5.08 per household) and ad_28 in Houston ($78, $5.62 per household); both show a 7.14% transfer failure rate, under the 14% limit. The rest lost: ad_28 in Dallas–Fort Worth fails at 17.65%, ad_29 in Houston fails at 17.65%, ad_30 in Houston fails at 16.67%, ad_30 in Dallas–Fort Worth costs $9.86, and ad_29 in Dallas–Fort Worth and ad_31 in Houston are pending transfer reports. For billing, the booked ads have 26 historical households (13 + 13) and 2 of 28 transfers failed, a 7.14% failure rate."
+ }
+}

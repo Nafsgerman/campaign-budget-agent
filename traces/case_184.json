@@ -1,0 +1,186 @@
+{
+ "case_id": "case_184",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_196",
+    "scope_197"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_184"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 125,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-29",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Identify which creative edit drove the improvement in attended eligible Kangoo E-Tech test drives and determine where it can be repeated across eligible scopes"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_169",
+     "scope": {
+      "scope_id": "scope_196"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_169",
+     "scope": "scope_196",
+     "score": 0.21243565650788462,
+     "blocked": []
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_196",
+     "score": 0.09804722608056213,
+     "blocked": []
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_197",
+     "score": 0.29796232218377544,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6563,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2160,
+    "output_tokens_details": {
+     "thinking_tokens": 1238
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_169 in scope_196 (Greater London) at $155: it costs $4.71 per attended test drive against $10.20 for ad_75, and its 17.36% no-show rate is under the 18% limit. ad_76 is cheaper at $3.36 but sits in West Midlands, which is not an eligible scope with a cap. The account team's single-edit claim does not hold, because the winning ad changed two things.",
+    "analyzed_findings": {
+     "ab-test_184": {
+      "varied": [
+       "added opening line",
+       "CTA wording"
+      ],
+      "held_fixed": [
+       "audience",
+       "Instagram feed placement",
+       "dates",
+       "image",
+       "body copy",
+       "arm spend"
+      ],
+      "finding": "At $734.34 per arm, ad_169 got 156 attended drives at $4.71 with 17.36% no-shows (105/605), and ad_75 got 72 at $10.20 with 16.67% (80/480); both meet the 18% limit. The test credits the full ad_169 package (new opening line plus “See Details”), not either edit alone, and it only covers Greater London."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: opening line with “See Details” (ad_169)",
+       "B: opening line with “Learn More” (ad_168)"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "held_fixed": [
+       "Greater London audience",
+       "opening line",
+       "body copy",
+       "image",
+       "Instagram feed placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per attended eligible test drive improves and dealer no-show rate stays <= 18% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices or settlement dates are in the pack, and unallocated budget is $0, so the test needs separate funding. Results cannot change today's booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_169",
+      "element": "image title overlay",
+      "reference": "Overlay reads “RENAULT KANGOO VAN” on the white van image",
+      "proposed_change": "Test an overlay that names the electric model, such as “RENAULT KANGOO E-TECH ELECTRIC”, to match the copy and the qualifying trim.",
+      "reason": "The copy asks for an E-Tech electric test drive, but the image never names the E-Tech trim; this is untested.",
+      "source_id": "ad_169"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_168",
+      "detail": "Same opening line and image as ad_169 but with the “Learn More” CTA, so it isolates the CTA"
+     },
+     {
+      "source_id": "ad_76",
+      "detail": "Image overlay reads “RENAULT KANGOO E-TECH ELECTRIC”; West Midlands Android scope_197 is not eligible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_184",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_169\", \"scope\": {\"scope_id\": \"scope_196\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_169\", \"scope\": {\"scope_id\": \"scope_196\"}, \"spend_usd\": 734.34, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 17.36, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_196\"}, \"spend_usd\": 734.34, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 16.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_169\", \"element\": \"image title overlay\", \"proposed_change\": \"Test an overlay that names the electric model, such as “RENAULT KANGOO E-TECH ELECTRIC”, to match the copy and the qualifying trim.\", \"reference\": \"Overlay reads “RENAULT KANGOO VAN” on the white van image\", \"reason\": \"The copy asks for an E-Tech electric test drive, but the image never names the E-Tech trim; this is untested.\", \"source_id\": \"ad_169\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_184\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"added opening line\", \"CTA wording\"], \"held_fixed\": [\"audience\", \"Instagram feed placement\", \"dates\", \"image\", \"body copy\", \"arm spend\"], \"finding\": \"At $734.34 per arm, ad_169 got 156 attended drives at $4.71 with 17.36% no-shows (105/605), and ad_75 got 72 at $10.20 with 16.67% (80/480); both meet the 18% limit. The test credits the full ad_169 package (new opening line plus “See Details”), not either edit alone, and it only covers Greater London.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_628\"], \"spend_usd\": 734.34, \"qualifying_outcomes\": 72, \"cost_per_outcome\": 10.2, \"secondary_rate_pct\": 16.67, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_629\"], \"spend_usd\": 734.34, \"qualifying_outcomes\": 156, \"cost_per_outcome\": 4.71, \"secondary_rate_pct\": 17.36, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: opening line with “See Details” (ad_169)\", \"B: opening line with “Learn More” (ad_168)\"], \"varied\": [\"CTA\"], \"held_fixed\": [\"Greater London audience\", \"opening line\", \"body copy\", \"image\", \"Instagram feed placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per attended eligible test drive improves and dealer no-show rate stays <= 18% after both arms settle.\", \"timing_note\": \"No test prices or settlement dates are in the pack, and unallocated budget is $0, so the test needs separate funding. Results cannot change today's booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_184\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-25.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_196\", \"detail\": \"Greater London placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_1314\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_169: 156 on $734.34 spend.\"}, {\"source_id\": \"secondary-report_722\", \"detail\": \"ad_169 Greater London: dealer_no_show_rate 105 of 605 (17.36%).\"}, {\"source_id\": \"outcome-report_1312\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 72 on $734.34 spend.\"}, {\"source_id\": \"secondary-report_721\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 80 of 480 (16.67%).\"}, {\"source_id\": \"ab-test_184\", \"detail\": \"Completed comparison reported 2025-07-28 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_168\", \"detail\": \"Same opening line and image as ad_169 but with the “Learn More” CTA, so it isolates the CTA\"}, {\"source_id\": \"ad_76\", \"detail\": \"Image overlay reads “RENAULT KANGOO E-TECH ELECTRIC”; West Midlands Android scope_197 is not eligible\"}, {\"source_id\": \"ad_169\", \"detail\": \"image title overlay: Overlay reads “RENAULT KANGOO VAN” on the white van image\"}]",
+  "rationale": "Book ad_169 in scope_196 (Greater London) at $155: it costs $4.71 per attended test drive against $10.20 for ad_75, and its 17.36% no-show rate is under the 18% limit. ad_76 is cheaper at $3.36 but sits in West Midlands, which is not an eligible scope with a cap. The account team's single-edit claim does not hold, because the winning ad changed two things."
+ }
+}

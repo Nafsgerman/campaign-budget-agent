@@ -1,0 +1,159 @@
+{
+ "case_id": "case_208",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_766",
+    "scope_767",
+    "scope_768"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 890,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 282,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request does not specify test structure, pricing per arm, or number of arms. Budget of USD 145 is available for scope_766 (Dallas–Fort Worth, iOS, age 45-54). Campaign brief allows up to USD 350 testing allowance from USD 700 total budget."
+    },
+    "result_needed_by": "2026-03-18",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which delivery channel (ad_28 or ad_29, or scope breakdown by OS/region) produces the lowest cost per qualified household outcome (four distinct lines active and ports complete within seven days of ad click). Constraint: secondary metric (transfer failure rate) must remain ≤10%. Report spend, outcome count, and cost-per-outcome ratio for each tested cohort."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_766"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_766",
+     "score": 0.1790656031255087,
+     "blocked": []
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_767",
+     "score": 0.10581149275598242,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_768",
+     "score": 0.07630791770954154,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_766",
+     "score": 0.11395083835259645,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_767",
+     "score": 0.21162298551196485,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_768",
+     "score": 0.14651383262949239,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6767,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1233,
+    "output_tokens_details": {
+     "thinking_tokens": 1014
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_28 in Dallas–Fort Worth iOS (scope_766) for the full $145: it costs $5.58 per qualified household and its 5.71% transfer failure rate is inside the 10% limit. The breakdown that matters is OS, because the winner flips: ad_29 beats ad_28 on web ($4.73 vs $9.45), but ad_29 costs $8.78 on iOS. The web scope has a $0 cap and Houston Android is not eligible, so neither can take spend.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_208",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_766\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_766\"}, \"spend_usd\": 737.16, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 5.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_766\"}, \"spend_usd\": 737.16, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_767\"}, \"spend_usd\": 737.16, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_767\"}, \"spend_usd\": 737.16, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.73, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.47, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_208\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-14.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_766\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_3123\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 132 on $737.16 spend.\"}, {\"source_id\": \"secondary-report_1553\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 10 of 175 (5.71%).\"}, {\"source_id\": \"scope_767\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3127\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 78 on $737.16 spend.\"}, {\"source_id\": \"secondary-report_1555\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 9 of 135 (6.67%).\"}, {\"source_id\": \"outcome-report_3125\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 84 on $737.16 spend.\"}, {\"source_id\": \"secondary-report_1554\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 25 of 345 (7.25%).\"}, {\"source_id\": \"outcome-report_3129\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 156 on $737.16 spend.\"}, {\"source_id\": \"secondary-report_1556\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 39 of 522 (7.47%).\"}]",
+  "rationale": "Book ad_28 in Dallas–Fort Worth iOS (scope_766) for the full $145: it costs $5.58 per qualified household and its 5.71% transfer failure rate is inside the 10% limit. The breakdown that matters is OS, because the winner flips: ad_29 beats ad_28 on web ($4.73 vs $9.45), but ad_29 costs $8.78 on iOS. The web scope has a $0 cap and Houston Android is not eligible, so neither can take spend."
+ }
+}

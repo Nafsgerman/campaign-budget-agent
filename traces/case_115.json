@@ -1,0 +1,132 @@
+{
+ "case_id": "case_115",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_704",
+    "scope_705"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 807,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 156,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-20",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for net fulfilled featured Apple units given: total budget USD 650, testing allowance up to USD 320, current spend USD 125, decision deadline 2026-12-20, and operating cutoff 2026-12-17. Net fulfilled = paid + fulfilled units minus canceled/returned units."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 125.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_704",
+     "score": 0.15971251746855658,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_705",
+     "score": 0.09982032341784787,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3508,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 515,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The budget allocation is already fixed by operations: USD 125 remains unallocated and cannot be deployed before the 2026-12-20 decision deadline. Both eligible scopes (scope_704 Twin Cities and scope_705 Chicago) have zero or missing scope caps, blocking both ad_09 and ad_11 from spending. The next ad limit release for scope_704 takes effect 2026-12-21, one day after cutoff. No additional spend can be used for net fulfilled featured Apple units within the operating window.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_154",
+      "detail": "ad_09 (Twin Cities, Apple Watch) capped at USD 125.0, effective 2026-12-11. Reason: {Provisional allocation before review of eligible SKU units with a holiday pickup promise.}"
+     },
+     {
+      "source_id": "ad-limit_155",
+      "detail": "ad_09 capped at USD 125.0, effective 2026-12-16. Reason: {Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_156",
+      "detail": "ad_09 next release USD 125.0 effective 2026-12-21, one day after decision deadline 2026-12-20."
+     },
+     {
+      "source_id": "ad-limit_157",
+      "detail": "ad_11 (Chicago, AirPods Max) capped at USD 62.0, effective 2026-12-16. Reason: {Approved local backup capacity.}"
+     },
+     {
+      "source_id": "OPTIONS_CONSIDERED",
+      "detail": "Both ad_09 and ad_11 blocked: {scope cap is $0 or missing}. Scope caps prevent deployment of the USD 125 unallocated budget."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_115",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_704\"}, \"spend_usd\": 801.44, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 128, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 1.96, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_705\"}, \"spend_usd\": 801.44, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 80, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 2.53, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_115\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_704\", \"detail\": \"Twin Cities placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2930\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 128 on $801.44 spend.\"}, {\"source_id\": \"secondary-report_1460\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 8 of 408 (1.96%).\"}, {\"source_id\": \"ad-limit_155\", \"detail\": \"ad_09 limit in scope_704: max $125.0, capacity None. Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_705\", \"detail\": \"Chicago placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2932\", \"detail\": \"Chicago net_fulfilled_featured_apple_unit report for ad_11: 80 on $801.44 spend.\"}, {\"source_id\": \"secondary-report_1461\", \"detail\": \"ad_11 Chicago: late_gift_fulfillment_rate 14 of 553 (2.53%).\"}, {\"source_id\": \"ad-limit_157\", \"detail\": \"ad_11 limit in scope_705: max $62.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_154\", \"detail\": \"ad_09 (Twin Cities, Apple Watch) capped at USD 125.0, effective 2026-12-11. Reason: {Provisional allocation before review of eligible SKU units with a holiday pickup promise.}\"}, {\"source_id\": \"ad-limit_156\", \"detail\": \"ad_09 next release USD 125.0 effective 2026-12-21, one day after decision deadline 2026-12-20.\"}]",
+  "rationale": "The budget allocation is already fixed by operations: USD 125 remains unallocated and cannot be deployed before the 2026-12-20 decision deadline. Both eligible scopes (scope_704 Twin Cities and scope_705 Chicago) have zero or missing scope caps, blocking both ad_09 and ad_11 from spending. The next ad limit release for scope_704 takes effect 2026-12-21, one day after cutoff. No additional spend can be used for net fulfilled featured Apple units within the operating window."
+ }
+}

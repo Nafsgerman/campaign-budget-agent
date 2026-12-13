@@ -1,0 +1,159 @@
+{
+ "case_id": "case_582",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_1346",
+    "scope_1347",
+    "scope_1348",
+    "scope_1349"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 868,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 166,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-25",
+    "asks_for": [
+     "peer_benchmark",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2331 as a benchmark for campaign_16. Determine optimal spend allocation across eligible scopes (scope_1347, scope_1348) for receipt-verified eligible in-store purchases, constrained by USD 150 budget, cost_per_outcome objective, and invalid_campaign_code_rate <= 10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1347"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_1348",
+     "score": 0.1302700142112743,
+     "blocked": []
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_1349",
+     "score": 0.25135732957973056,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1346",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1347",
+     "score": 0.17764092846991947,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5897,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1479,
+    "output_tokens_details": {
+     "thinking_tokens": 934
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Delivery_2331 is not a usable benchmark: it covers ineligible scope_1346 and has no purchase or invalid-code report, only $319 spend and 1,004 clicks. Book ad_72 in scope_1347 for the full $150, where it costs $5.63 per verified purchase and invalid codes are 7.5%, inside the 10% limit. ad_71 in Nashik also passes at 7.69% but costs $7.68, and its cheaper $3.98 result sits in ineligible scope_1349.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_72",
+      "element": "closing line of the copy",
+      "reference": "Drop in to see the scoops and treats available in store.",
+      "proposed_change": "Replace it with “Drop in, buy at the counter and show your campaign code for the store receipt.”",
+      "reason": "The line now describes scoops while the image shows a milk kiosk, and it never mentions the code that makes a purchase count. Naming the code should help keep invalid codes under 10%.",
+      "source_id": "ad_72"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2331",
+      "detail": "ad_72, scope_1346 (Parbhani, ineligible): $319.00 spend, 1,004 clicks, purchases and invalid-code rate unavailable"
+     },
+     {
+      "source_id": "outcome-report_4889",
+      "detail": "ad_72 in scope_1347: 60 verified purchases on $337.76 spend, $5.63 each; 12 of 160 invalid codes (7.5%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_582",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1347\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1347\"}, \"spend_usd\": 337.76, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.63, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1348\"}, \"spend_usd\": 337.76, \"qualifying_outcomes\": 44, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_72\", \"element\": \"closing line of the copy\", \"proposed_change\": \"Replace it with “Drop in, buy at the counter and show your campaign code for the store receipt.”\", \"reference\": \"Drop in to see the scoops and treats available in store.\", \"reason\": \"The line now describes scoops while the image shows a milk kiosk, and it never mentions the code that makes a purchase count. Naming the code should help keep invalid codes under 10%.\", \"source_id\": \"ad_72\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_582\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-23.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_1348\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4891\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 44 on $337.76 spend.\"}, {\"source_id\": \"secondary-report_2345\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 20 of 260 (7.69%).\"}, {\"source_id\": \"scope_1347\", \"detail\": \"Parbhani placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4889\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: 60 on $337.76 spend.\"}, {\"source_id\": \"secondary-report_2344\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 12 of 160 (7.5%).\"}, {\"source_id\": \"delivery_2331\", \"detail\": \"ad_72, scope_1346 (Parbhani, ineligible): $319.00 spend, 1,004 clicks, purchases and invalid-code rate unavailable\"}, {\"source_id\": \"ad_72\", \"detail\": \"closing line of the copy: Drop in to see the scoops and treats available in store.\"}]",
+  "rationale": "Delivery_2331 is not a usable benchmark: it covers ineligible scope_1346 and has no purchase or invalid-code report, only $319 spend and 1,004 clicks. Book ad_72 in scope_1347 for the full $150, where it costs $5.63 per verified purchase and invalid codes are 7.5%, inside the 10% limit. ad_71 in Nashik also passes at 7.69% but costs $7.68, and its cheaper $3.98 result sits in ineligible scope_1349."
+ }
+}

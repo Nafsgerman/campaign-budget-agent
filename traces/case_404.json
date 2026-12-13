@@ -1,0 +1,170 @@
+{
+ "case_id": "case_404",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_1427",
+    "scope_1428"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 826,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 164,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-19",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Split $145 across Greater London (scope_1427) and West Midlands (scope_1428) for fulfilled featured multipack orders. Evaluate whether creative comparison ('should retailer availability appear before the festive montage?') should affect today's spend allocation."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1427"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1428"
+     },
+     "allocation_usd": 58
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_1427",
+     "score": 0.14763779527559054,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1428",
+     "score": 0.09842519685039369,
+     "blocked": []
+    },
+    {
+     "ad": "ad_70",
+     "scope": "scope_1427",
+     "score": 0.20388076490438695,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6605,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1862,
+    "output_tokens_details": {
+     "thinking_tokens": 1190
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Put $87 on ad_67 in Greater London and the remaining $58 on ad_68 in West Midlands, the only ads that pass the limit. ad_70 is cheapest at $4.90 per order but its 13.04% stock-related cancellations miss the 8% limit. The availability-first comparison is still awaiting approval and has no results, so it does not change today’s spend.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy (ad_67)",
+       "B: availability line first (ad_166)"
+      ],
+      "varied": [
+       "availability line leading the copy"
+      ],
+      "held_fixed": [
+       "festive montage video",
+       "Learn more CTA",
+       "Greater London audience",
+       "iOS placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per fulfilled featured multipack order improves and stock-related cancellation rate stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and no money is unallocated today. Results cannot affect the Dec 16 booking and are needed by Dec 19 to count for the next window. Arm B adds a copy line and does not move availability inside the video, so it only partly answers the question."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "element": "opening copy line",
+      "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+      "proposed_change": "Lead with “Check participating retailers for the featured multipack before the holidays.” ahead of the festive line.",
+      "reason": "This puts retailer availability first without changing the video, so the test can isolate the effect on fulfilled orders.",
+      "source_id": "ad_166"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_166",
+      "detail": "Same festive-plans-1 video as ad_67, with “Check participating retailers for the featured multipack before the holidays.” added ahead of ad_67’s copy"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_404",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1427\"}, \"allocation_usd\": 87}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1428\"}, \"allocation_usd\": 58}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1427\"}, \"spend_usd\": 1137.92, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.77, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1428\"}, \"spend_usd\": 1137.92, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 4.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_70\", \"scope\": {\"scope_id\": \"scope_1427\"}, \"spend_usd\": 1137.92, \"qualifying_outcomes\": 232, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 13.04, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_67\", \"element\": \"opening copy line\", \"proposed_change\": \"Lead with “Check participating retailers for the featured multipack before the holidays.” ahead of the festive line.\", \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"reason\": \"This puts retailer availability first without changing the video, so the test can isolate the effect on fulfilled orders.\", \"source_id\": \"ad_166\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy (ad_67)\", \"B: availability line first (ad_166)\"], \"varied\": [\"availability line leading the copy\"], \"held_fixed\": [\"festive montage video\", \"Learn more CTA\", \"Greater London audience\", \"iOS placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per fulfilled featured multipack order improves and stock-related cancellation rate stays at or below 8% after both arms settle.\", \"timing_note\": \"No test prices were given and no money is unallocated today. Results cannot affect the Dec 16 booking and are needed by Dec 19 to count for the next window. Arm B adds a copy line and does not move availability inside the video, so it only partly answers the question.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_404\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-16.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_1427\", \"detail\": \"Greater London placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_5102\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 168 on $1137.92 spend.\"}, {\"source_id\": \"secondary-report_2444\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 32 of 600 (5.33%).\"}, {\"source_id\": \"ad-limit_578\", \"detail\": \"ad_67 limit in scope_1427: max $87.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1428\", \"detail\": \"West Midlands placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_5104\", \"detail\": \"West Midlands fulfilled_featured_multipack_order report for ad_68: 112 on $1137.92 spend.\"}, {\"source_id\": \"secondary-report_2445\", \"detail\": \"ad_68 West Midlands: stock_related_cancellation_rate 32 of 656 (4.88%).\"}, {\"source_id\": \"ad-limit_579\", \"detail\": \"ad_68 limit in scope_1428: max $83.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"outcome-report_5106\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_70: 232 on $1137.92 spend.\"}, {\"source_id\": \"secondary-report_2446\", \"detail\": \"ad_70 Greater London: stock_related_cancellation_rate 120 of 920 (13.04%).\"}, {\"source_id\": \"ad_166\", \"detail\": \"Same festive-plans-1 video as ad_67, with “Check participating retailers for the featured multipack before the holidays.” added ahead of ad_67’s copy\"}]",
+  "rationale": "Put $87 on ad_67 in Greater London and the remaining $58 on ad_68 in West Midlands, the only ads that pass the limit. ad_70 is cheapest at $4.90 per order but its 13.04% stock-related cancellations miss the 8% limit. The availability-first comparison is still awaiting approval and has no results, so it does not change today’s spend."
+ }
+}

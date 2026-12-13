@@ -1,0 +1,159 @@
+{
+ "case_id": "case_49",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_666",
+    "scope_667",
+    "scope_668",
+    "scope_669"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 857,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 127,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-24",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which scope/breakdown delivers the most efficient cost per verified eligible in-store purchase within USD 150 spend constraint, subject to invalid_campaign_code_rate <= 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_666"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_668",
+     "score": 0.11491851232762224,
+     "blocked": []
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_669",
+     "score": 0.14625992478061012,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_666",
+     "score": 0.1671541997492687,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_667",
+     "score": 0.08357709987463435,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3548,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 453,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the USD 150 to ad_72 in scope_666 (Parbhani, iOS). It delivers the lowest cost per verified eligible in-store purchase at USD 5.98, meets the invalid campaign code rate limit at 7.59%, and is the only eligible scope within the USD 150 cap. The deterministic solver has already fixed this allocation.",
+    "analyzed_findings": {
+     "scope_breakdown": {
+      "varied": [
+       "region",
+       "operating system"
+      ],
+      "held_fixed": [
+       "ad_variant",
+       "audience",
+       "age_band",
+       "language",
+       "campaign_code verification"
+      ],
+      "finding": "Ad_72 scope_666 (Parbhani iOS) cost USD 5.98 per outcome with 7.59% invalid code rate, meeting the ≤10% limit. Ad_71 scope_668 (Nashik Android) cost USD 8.70 per outcome at 6.76% invalid rate. Both eligible scopes pass the secondary limit; Parbhani iOS is 31% more efficient. Web scopes (scope_667, scope_669) are ineligible due to missing caps and cannot receive allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2811",
+      "detail": "Ad_72 scope_666: 64 verified eligible in-store purchases from 2,052 clicks, spend USD 382.88 (allocation USD 150 within cap)."
+     },
+     {
+      "source_id": "secondary-report_1404",
+      "detail": "Ad_72 scope_666: 24 invalid campaign codes out of 316 total code submissions = 7.59% invalid rate, within 10% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_49",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_666\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_666\"}, \"spend_usd\": 382.88, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.98, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.59, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_668\"}, \"spend_usd\": 382.88, \"qualifying_outcomes\": 44, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 6.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_49\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_668\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2815\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 44 on $382.88 spend.\"}, {\"source_id\": \"secondary-report_1406\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 20 of 296 (6.76%).\"}, {\"source_id\": \"scope_666\", \"detail\": \"Parbhani placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2811\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: 64 on $382.88 spend.\"}, {\"source_id\": \"secondary-report_1404\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 24 of 316 (7.59%).\"}]",
+  "rationale": "Allocate the USD 150 to ad_72 in scope_666 (Parbhani, iOS). It delivers the lowest cost per verified eligible in-store purchase at USD 5.98, meets the invalid campaign code rate limit at 7.59%, and is the only eligible scope within the USD 150 cap. The deterministic solver has already fixed this allocation."
+ }
+}

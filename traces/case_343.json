@@ -1,0 +1,185 @@
+{
+ "case_id": "case_343",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_500",
+    "scope_501"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 851,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 208,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-07",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Project net value for each reservation alternative by: (1) multiplying reservation price by historical outcomes per historical ad dollar and rounding down to get whole qualifying outcomes, (2) calculating signed contribution per qualifying order minus per-order incentive (0.80 USD) minus reservation price, (3) selecting at most one alternative if net value is positive, otherwise leave budget unallocated. Verify eligibility using settled historical substitution rate (secondary limit: ≤10%). Scope constraint: scope_500 Atlanta 55+ iOS eligible with 160 USD cap."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_500"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": {
+    "mode": "reservation",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_755",
+      "ad_id": "ad_81",
+      "scope_id": "scope_500",
+      "price_usd": 160.0,
+      "projected_outcomes": 41,
+      "net_value_usd": 57.3,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_757",
+      "ad_id": "ad_82",
+      "scope_id": "scope_500",
+      "price_usd": 160.0,
+      "projected_outcomes": 29,
+      "net_value_usd": 89.4,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_500",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_501",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_500",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4818,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 701,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_82 at $160. It delivers $89.40 net value versus ad_81's $57.30, both eligible at substitution rates below 10%. Ad_82 projects 29 fulfilled orders at $9.40 signed contribution minus $0.80 incentive minus $160 reservation cost, yielding $89.40 total net value. Ad_81 projects 41 orders but lower per-order contribution ($6.10) yields only $57.30 net. Both pass the 10% substitution limit (ad_82 at 7.23%, ad_81 at 8.0%).",
+    "analyzed_findings": {
+     "reservation_ad_81": {
+      "ad_variant_id": "ad_81",
+      "scope": "Atlanta 55+ iOS",
+      "signed_contribution_per_order_usd": 6.1,
+      "incentive_cost_per_order_usd": 0.8,
+      "reservation_price_usd": 160.0,
+      "historical_outcomes_per_dollar": 0.2574,
+      "projected_qualifying_outcomes": 41,
+      "net_value_calculation": "(41 × 6.10) − (41 × 0.80) − 160.0 = 250.1 − 32.8 − 160.0 = 57.3",
+      "net_value_usd": 57.3,
+      "secondary_metric": "substitution_rate",
+      "secondary_rate_pct": 8.0,
+      "secondary_limit_pct": 10,
+      "meets_secondary_limit": true,
+      "eligible": true
+     },
+     "reservation_ad_82": {
+      "ad_variant_id": "ad_82",
+      "scope": "Atlanta 55+ iOS",
+      "signed_contribution_per_order_usd": 9.4,
+      "incentive_cost_per_order_usd": 0.8,
+      "reservation_price_usd": 160.0,
+      "historical_outcomes_per_dollar": 0.1874,
+      "projected_qualifying_outcomes": 29,
+      "net_value_calculation": "(29 × 9.40) − (29 × 0.80) − 160.0 = 272.6 − 23.2 − 160.0 = 89.4",
+      "net_value_usd": 89.4,
+      "secondary_metric": "substitution_rate",
+      "secondary_rate_pct": 7.23,
+      "secondary_limit_pct": 10,
+      "meets_secondary_limit": true,
+      "eligible": true
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_343",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_500\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_500\"}, \"spend_usd\": 683.04, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.23, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_500\"}, \"spend_usd\": 683.04, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_343\", \"detail\": \"Budget $160, objective net_value on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-03.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_500\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_2230\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 176 on $683.04 spend.\"}, {\"source_id\": \"secondary-report_1144\", \"detail\": \"ad_81 Atlanta: substitution_rate 52 of 650 (8%).\"}, {\"source_id\": \"ad-limit_755\", \"detail\": \"ad_81 limit in scope_500: max $160.0, capacity None. Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, {\"source_id\": \"outcome-report_2232\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_82: 128 on $683.04 spend.\"}, {\"source_id\": \"secondary-report_1145\", \"detail\": \"ad_82 Atlanta: substitution_rate 48 of 664 (7.23%).\"}, {\"source_id\": \"ad-limit_757\", \"detail\": \"ad_82 limit in scope_500: max $160.0, capacity None. Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+  "rationale": "Book ad_82 at $160. It delivers $89.40 net value versus ad_81's $57.30, both eligible at substitution rates below 10%. Ad_82 projects 29 fulfilled orders at $9.40 signed contribution minus $0.80 incentive minus $160 reservation cost, yielding $89.40 total net value. Ad_81 projects 41 orders but lower per-order contribution ($6.10) yields only $57.30 net. Both pass the 10% substitution limit (ad_82 at 7.23%, ad_81 at 8.0%)."
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "case_id": "case_124",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_381",
+    "scope_382"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 792,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 140,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-07",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to revise creative for ad_113 based on settled cohort count; if settled count equals zero, recommend follow-up creative test for ad_113 only"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_381"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_381",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_382",
+     "score": 0.0522056904202558,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_381",
+     "score": 0.10992634934593822,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5681,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1990,
+    "output_tokens_details": {
+     "thinking_tokens": 1334
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_114 in scope_381 at $72: it delivered 50 verified projects at $9.10 each, with a 7.48% failure rate against the 10% limit. ad_113 has a settled count of zero after $383.05 in spend, so it gets no budget, even though its 7.41% failure rate is within the limit. Per the account note, ad_113 gets a follow-up creative test funded from the $73 unallocated balance.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_113 copy",
+       "B: brief-first copy"
+      ],
+      "varied": [
+       "copy opening"
+      ],
+      "held_fixed": [
+       "video",
+       "CTA",
+       "Northeast iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per verified first published project improves and post-publish verification failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were provided, so cost is not estimated; the $73 unallocated balance is the ceiling. Results are needed by 2026-02-07 and cannot change today's booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_113",
+      "element": "copy opening line",
+      "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+      "proposed_change": "Lead with “Start with the example brief and build a working version in Lovable.” and keep the verify-then-publish instruction second.",
+      "reason": "ad_114 uses this brief-first wording and settled 50 outcomes, but the two ads differ in copy only by wording, not in a controlled test, so the test must confirm the cause.",
+      "source_id": "ad_113"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1813",
+      "detail": "ad_113 in scope_381: final unique qualifying outcomes after reconciliation = 0"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_124",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_381\"}, \"allocation_usd\": 72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_381\"}, \"spend_usd\": 454.85, \"qualifying_outcomes\": 50, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.48, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_381\"}, \"spend_usd\": 383.05, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_113\", \"element\": \"copy opening line\", \"proposed_change\": \"Lead with “Start with the example brief and build a working version in Lovable.” and keep the verify-then-publish instruction second.\", \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\", \"reason\": \"ad_114 uses this brief-first wording and settled 50 outcomes, but the two ads differ in copy only by wording, not in a controlled test, so the test must confirm the cause.\", \"source_id\": \"ad_113\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_113 copy\", \"B: brief-first copy\"], \"varied\": [\"copy opening\"], \"held_fixed\": [\"video\", \"CTA\", \"Northeast iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per verified first published project improves and post-publish verification failure rate stays <= 10% after both arms settle.\", \"timing_note\": \"No test prices were provided, so cost is not estimated; the $73 unallocated balance is the ceiling. Results are needed by 2026-02-07 and cannot change today's booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_124\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_381\", \"detail\": \"Northeast placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_1813\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 0 on $383.05 spend.\"}, {\"source_id\": \"secondary-report_962\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 48 of 648 (7.41%).\"}, {\"source_id\": \"outcome-report_1811\", \"detail\": \"Northeast verified_first_published_working_project report for ad_114: 50 on $454.85 spend.\"}, {\"source_id\": \"secondary-report_963\", \"detail\": \"ad_114 Northeast: post_publish_verification_failure_rate 40 of 535 (7.48%).\"}, {\"source_id\": \"ad-limit_83\", \"detail\": \"ad_114 limit in scope_381: max $72.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"ad_113\", \"detail\": \"copy opening line: Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\"}]",
+  "rationale": "Book ad_114 in scope_381 at $72: it delivered 50 verified projects at $9.10 each, with a 7.48% failure rate against the 10% limit. ad_113 has a settled count of zero after $383.05 in spend, so it gets no budget, even though its 7.41% failure rate is within the limit. Per the account note, ad_113 gets a follow-up creative test funded from the $73 unallocated balance."
+ }
+}

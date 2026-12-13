@@ -1,0 +1,170 @@
+{
+ "case_id": "case_401",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_1423",
+    "scope_1424"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 863,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 171,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-22",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine allocation of $120 remaining budget into next week's budget for ad_46 and ad_47 (shared cap $120 effective 2026-08-18). Provide current rollout allocation and recommend comparison test addressing creative question: 'should the sizing guide show its audience more explicitly?'"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1423"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_1424"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": {
+    "ad_ids": [
+     "ad_46",
+     "ad_47"
+    ],
+    "cap_usd": 120.0,
+    "effective_on": "2026-08-18"
+   },
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1423",
+     "score": 0.22117777163395078,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1424",
+     "score": 0.16588332872546308,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5969,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2092,
+    "output_tokens_details": {
+     "thinking_tokens": 1401
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_46 at $70 and ad_47 at $50, which uses the full $120 shared cap effective Aug 18 (it replaces the $128 cap from Aug 12). ad_46 costs $4.52 per confirmed download against $6.03 for ad_47, and both stay under the 8% failed-delivery limit at 3.03% and 5.26%. The $70 and $50 ad clearances set the split, and the audience-line test is awaiting approval with no unallocated budget, so it cannot affect today's booking.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_47 copy",
+       "B: audience line added before opening"
+      ],
+      "varied": [
+       "explicit audience line"
+      ],
+      "held_fixed": [
+       "West Coast Android audience",
+       "Download CTA",
+       "guide offer",
+       "image",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per unique confirmed AI factory guide download improves and failed guide delivery rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "No test prices are given and $0 is unallocated, so the test waits for approval and the next allocation window from Aug 23. It cannot settle by the Aug 22 decision deadline."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_47",
+      "element": "explicit audience line",
+      "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+      "proposed_change": "Add the opening line “For infrastructure teams sizing AI capacity.” above the current copy and leave the rest unchanged.",
+      "reason": "This answers whether naming the audience more explicitly lowers cost per confirmed download, and only the added line would change.",
+      "source_id": "ad_47"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_47",
+      "detail": "Current copy opens with “Sizing your next AI deployment?” and uses the Download CTA"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_401",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1423\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_1424\"}, \"allocation_usd\": 50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1423\"}, \"spend_usd\": 434.04, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.52, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 3.03, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_1424\"}, \"spend_usd\": 434.04, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.03, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_47\", \"element\": \"explicit audience line\", \"proposed_change\": \"Add the opening line “For infrastructure teams sizing AI capacity.” above the current copy and leave the rest unchanged.\", \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\", \"reason\": \"This answers whether naming the audience more explicitly lowers cost per confirmed download, and only the added line would change.\", \"source_id\": \"ad_47\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_47 copy\", \"B: audience line added before opening\"], \"varied\": [\"explicit audience line\"], \"held_fixed\": [\"West Coast Android audience\", \"Download CTA\", \"guide offer\", \"image\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per unique confirmed AI factory guide download improves and failed guide delivery rate stays <= 8% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"No test prices are given and $0 is unallocated, so the test waits for approval and the next allocation window from Aug 23. It cannot settle by the Aug 22 decision deadline.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_401\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_1423\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_5092\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 96 on $434.04 spend.\"}, {\"source_id\": \"secondary-report_2439\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 4 of 132 (3.03%).\"}, {\"source_id\": \"ad-limit_570\", \"detail\": \"ad_46 limit in scope_1423: max $70.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1424\", \"detail\": \"West Coast placement, eligible=True, cap $85.\"}, {\"source_id\": \"outcome-report_5094\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_47: 72 on $434.04 spend.\"}, {\"source_id\": \"secondary-report_2440\", \"detail\": \"ad_47 West Coast: failed_guide_delivery_rate 20 of 380 (5.26%).\"}, {\"source_id\": \"ad-limit_571\", \"detail\": \"ad_47 limit in scope_1424: max $50.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"ad_47\", \"detail\": \"Current copy opens with “Sizing your next AI deployment?” and uses the Download CTA\"}]",
+  "rationale": "Book ad_46 at $70 and ad_47 at $50, which uses the full $120 shared cap effective Aug 18 (it replaces the $128 cap from Aug 12). ad_46 costs $4.52 per confirmed download against $6.03 for ad_47, and both stay under the 8% failed-delivery limit at 3.03% and 5.26%. The $70 and $50 ad clearances set the split, and the audience-line test is awaiting approval with no unallocated budget, so it cannot affect today's booking."
+ }
+}

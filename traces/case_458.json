@@ -1,0 +1,161 @@
+{
+ "case_id": "case_458",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_169",
+    "scope_170"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_458"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 813,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-22",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": "Count paid, fulfilled orders for eligible playsets that customers retain through the return window and calculate net contribution from retained eligible playset orders"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_159",
+     "scope": {
+      "scope_id": "scope_169"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_159",
+     "scope": "scope_169",
+     "score": 4.747789311803153,
+     "blocked": []
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_169",
+     "score": 2.4986543637062666,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_170",
+     "score": 7.231569425599277,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6570,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1811,
+    "output_tokens_details": {
+     "thinking_tokens": 1148
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Yes, apply the edit: book ad_159 at $125 in Northeast. It delivered 161 retained orders at $4.52 each versus 98 at $7.43 for ad_50, and its 7.08% late-delivery rate is under the 8% limit. ad_51 is blocked because its Midwest scope is ineligible.",
+    "analyzed_findings": {
+     "ab-test_458": {
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "body copy",
+       "CTA",
+       "offer",
+       "media",
+       "audience",
+       "placement",
+       "dates",
+       "spend"
+      ],
+      "finding": "With $728.28 spent per arm, the control (ad_50) got 98 retained orders at $7.43 with 43/602 (7.14%) late deliveries. The treatment (ad_159) got 161 orders at $4.52 with 48/678 (7.08%) late deliveries. Both arms meet the 8% limit, and at $26 per order net contribution is $3,457.72 for ad_159 versus $1,819.72 for ad_50. The test credits the new opening line within Northeast iOS gift shoppers on Instagram feed, but not other regions or placements."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_159",
+      "element": "opening caption line",
+      "reference": "“Check when the Cozy Cottage playset can arrive before ordering.”",
+      "proposed_change": "Run this line as the caption opener in Northeast, ahead of the original body copy, before the next flight.",
+      "reason": "It beat the control on orders (161 vs 98) and cost per order ($4.52 vs $7.43) while late deliveries stayed under 8%.",
+      "source_id": "ab-test_458"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_458",
+      "detail": "ad_159: 161 orders, $4.52 each, 48/678 late (7.08%). ad_50: 98 orders, $7.43 each, 43/602 late (7.14%)."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_458",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_159\", \"scope\": {\"scope_id\": \"scope_169\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_159\", \"scope\": {\"scope_id\": \"scope_169\"}, \"spend_usd\": 728.28, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"net_value\", \"value\": 3457.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 7.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_169\"}, \"spend_usd\": 728.28, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"net_value\", \"value\": 1819.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_159\", \"element\": \"opening caption line\", \"proposed_change\": \"Run this line as the caption opener in Northeast, ahead of the original body copy, before the next flight.\", \"reference\": \"“Check when the Cozy Cottage playset can arrive before ordering.”\", \"reason\": \"It beat the control on orders (161 vs 98) and cost per order ($4.52 vs $7.43) while late deliveries stayed under 8%.\", \"source_id\": \"ab-test_458\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_458\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening caption line\"], \"held_fixed\": [\"body copy\", \"CTA\", \"offer\", \"media\", \"audience\", \"placement\", \"dates\", \"spend\"], \"finding\": \"With $728.28 spent per arm, the control (ad_50) got 98 retained orders at $7.43 with 43/602 (7.14%) late deliveries. The treatment (ad_159) got 161 orders at $4.52 with 48/678 (7.08%) late deliveries. Both arms meet the 8% limit, and at $26 per order net contribution is $3,457.72 for ad_159 versus $1,819.72 for ad_50. The test credits the new opening line within Northeast iOS gift shoppers on Instagram feed, but not other regions or placements.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_587\"], \"spend_usd\": 728.28, \"qualifying_outcomes\": 98, \"cost_per_outcome\": 7.43, \"secondary_rate_pct\": 7.14, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_588\"], \"spend_usd\": 728.28, \"qualifying_outcomes\": 161, \"cost_per_outcome\": 4.52, \"secondary_rate_pct\": 7.08, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_458\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-19.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_169\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_1232\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_159: 161 on $728.28 spend.\"}, {\"source_id\": \"secondary-report_679\", \"detail\": \"ad_159 Northeast: late_gift_delivery_rate 48 of 678 (7.08%).\"}, {\"source_id\": \"outcome-report_1230\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 98 on $728.28 spend.\"}, {\"source_id\": \"secondary-report_678\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 43 of 602 (7.14%).\"}, {\"source_id\": \"ab-test_458\", \"detail\": \"Completed comparison reported 2026-12-11 with arms arm_01, arm_02.\"}]",
+  "rationale": "Yes, apply the edit: book ad_159 at $125 in Northeast. It delivered 161 retained orders at $4.52 each versus 98 at $7.43 for ad_50, and its 7.08% late-delivery rate is under the 8% limit. ad_51 is blocked because its Midwest scope is ineligible."
+ }
+}

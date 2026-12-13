@@ -1,0 +1,155 @@
+{
+ "case_id": "case_488",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_961",
+    "scope_962"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 777,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 161,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-27",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Calculate additional spend available for attended eligible Kangoo E-Tech test drives before next operating cutoff, given total budget USD 810, testing allowance up to USD 420, current spend USD 155, and one attended test drive per eligible business per scope (scope_961 cap 155.0, scope_962 cap 130.0)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_961"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_961",
+     "score": 0.30994646379261764,
+     "blocked": []
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_962",
+     "score": 0.22541561003099464,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4210,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 720,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 155 to ad_75 (Greater London, iOS, 55+) against scope_961's cap of USD 155.0. No additional spend is available before the next operating cutoff on 2026-04-28. Scope_962 (West Midlands, Android) has a USD 77.0 ad limit for ad_76, but the solver did not allocate to it; reallocating would require changing the fixed booking. The testing allowance of USD 420 cannot fund a new test within the four-day decision window because unallocated_budget_usd is 0.0 and both scopes are capped by local dealer appointment availability, which cannot be transferred between regions.",
+    "analyzed_findings": {
+     "ad_75_scope_961": {
+      "varied": [
+       "region",
+       "audience",
+       "OS",
+       "creative"
+      ],
+      "held_fixed": [
+       "age_band",
+       "language",
+       "success_event",
+       "secondary_metric"
+      ],
+      "finding": "Ad_75 delivered 88 attended test drives at USD 3.23 per outcome and 15.62% no-show rate (55 no-shows of 352 scheduled), both meeting limits. Spend of USD 283.92 against a USD 155.0 cap shows the ad performed well but is now constrained by eligible dealer appointment availability in Greater London."
+     },
+     "ad_76_scope_962": {
+      "varied": [
+       "region",
+       "audience",
+       "OS",
+       "creative"
+      ],
+      "held_fixed": [
+       "age_band",
+       "language",
+       "success_event",
+       "secondary_metric"
+      ],
+      "finding": "Ad_76 delivered 64 attended test drives at USD 4.44 per outcome and 15.07% no-show rate (44 no-shows of 292 scheduled), both meeting limits. Ad limit is USD 77.0 for scope_962, but the solver did not allocate budget to this arm; the West Midlands scope_962 cap is USD 130.0."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "detail": "Ad limit ad-limit_384 for scope_961 becomes effective 2026-04-28, one day after the decision deadline of 2026-04-27. No new spend can be committed before the cutoff.",
+      "source_id": "ad-limit_384"
+     },
+     {
+      "detail": "Unallocated budget is USD 0.0. Total budget USD 810 minus testing allowance USD 420 leaves USD 390 for production; current spend USD 155 against scope_961 cap USD 155.0 and scope_962 ad limit USD 77.0 (total caps USD 232.0) means USD 158.0 remains in cap headroom but is tied to local dealer appointment release on 2026-04-28.",
+      "source_id": "calculation_request"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_488",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_961\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_961\"}, \"spend_usd\": 283.92, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_962\"}, \"spend_usd\": 283.92, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.07, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_488\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-23.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_961\", \"detail\": \"Greater London placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_3738\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 88 on $283.92 spend.\"}, {\"source_id\": \"secondary-report_1848\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 55 of 352 (15.62%).\"}, {\"source_id\": \"ad-limit_383\", \"detail\": \"ad_75 limit in scope_961: max $155.0, capacity None. Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_962\", \"detail\": \"West Midlands placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_3740\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_76: 64 on $283.92 spend.\"}, {\"source_id\": \"secondary-report_1849\", \"detail\": \"ad_76 West Midlands: dealer_no_show_rate 44 of 292 (15.07%).\"}, {\"source_id\": \"ad-limit_385\", \"detail\": \"ad_76 limit in scope_962: max $77.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_384\", \"detail\": \"Ad limit ad-limit_384 for scope_961 becomes effective 2026-04-28, one day after the decision deadline of 2026-04-27. No new spend can be committed before the cutoff.\"}]",
+  "rationale": "The deterministic solver has allocated USD 155 to ad_75 (Greater London, iOS, 55+) against scope_961's cap of USD 155.0. No additional spend is available before the next operating cutoff on 2026-04-28. Scope_962 (West Midlands, Android) has a USD 77.0 ad limit for ad_76, but the solver did not allocate to it; reallocating would require changing the fixed booking. The testing allowance of USD 420 cannot fund a new test within the four-day decision window because unallocated_budget_usd is 0.0 and both scopes are capped by local dealer appointment availability, which cannot be transferred between regions."
+ }
+}

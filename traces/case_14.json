@@ -1,0 +1,285 @@
+{
+ "case_id": "case_14",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_14",
+    "scope_37",
+    "scope_57",
+    "scope_108"
+   ],
+   "deliveries": 20,
+   "outcome_reports": 40,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 20,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 875,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 239,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request mentions testing allowance of USD 280 from total USD 560 budget, but does not specify per-arm pricing or arm count for a proposed test."
+    },
+    "result_needed_by": "2026-04-04",
+    "asks_for": [
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Identify the Pacific promo (scope_57) with the most confirmed two-channel publishes and determine if it qualifies. Reserve new inventory for prompts that clear the publication floor in Eastern (scope_14) and Pacific (scope_57) audiences. Count each workspace once upon first confirmed live announcement on both assigned channels."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_59",
+     "scope": {
+      "scope_id": "scope_57"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_60",
+     "scope": {
+      "scope_id": "scope_14"
+     },
+     "allocation_usd": 88
+    }
+   ],
+   "unallocated": 3.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_108",
+     "score": 0.2608695652173913,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_14",
+     "score": 0.34545454545454546,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_37",
+     "score": 0.37142857142857144,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_57",
+     "score": 0.3225806451612903,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_59",
+     "scope": "scope_108",
+     "score": 0.26582278481012656,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_59",
+     "scope": "scope_14",
+     "score": 0.23529411764705882,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_59",
+     "scope": "scope_37",
+     "score": 0.26666666666666666,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_59",
+     "scope": "scope_57",
+     "score": 0.2328767123287671,
+     "blocked": []
+    },
+    {
+     "ad": "ad_60",
+     "scope": "scope_108",
+     "score": 0.5576923076923077,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_60",
+     "scope": "scope_14",
+     "score": 0.2318840579710145,
+     "blocked": []
+    },
+    {
+     "ad": "ad_60",
+     "scope": "scope_37",
+     "score": 0.23880597014925373,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_60",
+     "scope": "scope_57",
+     "score": 0.14285714285714285,
+     "blocked": []
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_108",
+     "score": 0.3246753246753247,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_14",
+     "score": 0.12962962962962962,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_37",
+     "score": 0.4603174603174603,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_57",
+     "score": 0.11290322580645161,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_62",
+     "scope": "scope_108",
+     "score": 0.3728813559322034,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_62",
+     "scope": "scope_14",
+     "score": 0.16363636363636364,
+     "blocked": []
+    },
+    {
+     "ad": "ad_62",
+     "scope": "scope_37",
+     "score": 0.36507936507936506,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_62",
+     "scope": "scope_57",
+     "score": 0.17721518987341772,
+     "blocked": [
+      "secondary pending"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 9864,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1160,
+    "output_tokens_details": {
+     "thinking_tokens": 946
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Pacific’s top ad by confirmed publishes is ad_58 with 20, but its 80.0% success rate misses the 89% floor, so it does not qualify. Book ad_59 in Pacific ($69, $4.29 per first cross-post, 94.44%) and ad_60 in Eastern ($88, $4.31, 94.12%). Eastern ad_62 passes at 90% but costs $6.11, and its Pacific result is still pending, so it cannot change today’s booking.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_14",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_59\", \"scope\": {\"scope_id\": \"scope_57\"}, \"allocation_usd\": 69}, {\"ad_variant_id\": \"ad_60\", \"scope\": {\"scope_id\": \"scope_14\"}, \"allocation_usd\": 88}]",
+  "unallocated_budget_usd": 3,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_60\", \"scope\": {\"scope_id\": \"scope_14\"}, \"spend_usd\": 69, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 94.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_59\", \"scope\": {\"scope_id\": \"scope_57\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 94.44, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_14\"}, \"spend_usd\": 55, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.89, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 82.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_59\", \"scope\": {\"scope_id\": \"scope_14\"}, \"spend_usd\": 51, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.25, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_14\"}, \"spend_usd\": 54, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 87.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_62\", \"scope\": {\"scope_id\": \"scope_14\"}, \"spend_usd\": 55, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 90, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_57\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 80, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_60\", \"scope\": {\"scope_id\": \"scope_57\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 91.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_57\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 87.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_62\", \"scope\": {\"scope_id\": \"scope_57\"}, \"spend_usd\": 79, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publish_success_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \">=\", \"limit\": 89, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_14\", \"detail\": \"Budget $160, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publish_success_rate >= 89%, cutoff 2026-04-01.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_14\", \"detail\": \"US Eastern placement, eligible=True, cap $88.\"}, {\"source_id\": \"outcome-report_434\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 19 on $55 spend.\"}, {\"source_id\": \"secondary-report_242\", \"detail\": \"ad_58 US Eastern: two_channel_publish_success_rate 19 of 23 (82.61%).\"}, {\"source_id\": \"scope_57\", \"detail\": \"US Pacific placement, eligible=True, cap $69.\"}, {\"source_id\": \"outcome-report_454\", \"detail\": \"US Pacific first_confirmed_two_channel_cross_post report for ad_58: 20 on $62 spend.\"}, {\"source_id\": \"secondary-report_253\", \"detail\": \"ad_58 US Pacific: two_channel_publish_success_rate 20 of 25 (80%).\"}, {\"source_id\": \"outcome-report_438\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_59: 12 on $51 spend.\"}, {\"source_id\": \"secondary-report_244\", \"detail\": \"ad_59 US Eastern: two_channel_publish_success_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_456\", \"detail\": \"US Pacific first_confirmed_two_channel_cross_post report for ad_59: 17 on $73 spend.\"}, {\"source_id\": \"secondary-report_254\", \"detail\": \"ad_59 US Pacific: two_channel_publish_success_rate 17 of 18 (94.44%).\"}, {\"source_id\": \"outcome-report_436\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_60: 16 on $69 spend.\"}, {\"source_id\": \"secondary-report_243\", \"detail\": \"ad_60 US Eastern: two_channel_publish_success_rate 16 of 17 (94.12%).\"}, {\"source_id\": \"outcome-report_460\", \"detail\": \"US Pacific first_confirmed_two_channel_cross_post report for ad_60: 11 on $77 spend.\"}, {\"source_id\": \"secondary-report_257\", \"detail\": \"ad_60 US Pacific: two_channel_publish_success_rate 11 of 12 (91.67%).\"}, {\"source_id\": \"outcome-report_442\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_61: 7 on $54 spend.\"}, {\"source_id\": \"secondary-report_247\", \"detail\": \"ad_61 US Eastern: two_channel_publish_success_rate 7 of 8 (87.5%).\"}, {\"source_id\": \"outcome-report_462\", \"detail\": \"US Pacific first_confirmed_two_channel_cross_post report for ad_61: 7 on $62 spend.\"}, {\"source_id\": \"secondary-report_258\", \"detail\": \"ad_61 US Pacific: two_channel_publish_success_rate 7 of 8 (87.5%).\"}, {\"source_id\": \"outcome-report_440\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_62: 9 on $55 spend.\"}, {\"source_id\": \"secondary-report_246\", \"detail\": \"ad_62 US Eastern: two_channel_publish_success_rate 9 of 10 (90%).\"}, {\"source_id\": \"outcome-report_458\", \"detail\": \"US Pacific first_confirmed_two_channel_cross_post report for ad_62: 14 on $79 spend.\"}, {\"source_id\": \"secondary-report_255\", \"detail\": \"ad_62 US Pacific: two_channel_publish_success_rate pending at cutoff.\"}]",
+  "rationale": "Pacific’s top ad by confirmed publishes is ad_58 with 20, but its 80.0% success rate misses the 89% floor, so it does not qualify. Book ad_59 in Pacific ($69, $4.29 per first cross-post, 94.44%) and ad_60 in Eastern ($88, $4.31, 94.12%). Eastern ad_62 passes at 90% but costs $6.11, and its Pacific result is still pending, so it cannot change today’s booking."
+ }
+}

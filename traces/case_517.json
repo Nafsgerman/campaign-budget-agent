@@ -1,0 +1,159 @@
+{
+ "case_id": "case_517",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_1327",
+    "scope_1328",
+    "scope_1329"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 822,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 136,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-19",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Count eligible Stack Leatherette orders (paid, fulfilled, retained after return window) from delivery_2304 reference extract to establish benchmark and determine spending allocation for retained eligible case orders"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1328"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_1327",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_1328",
+     "score": 0.2732987154960372,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1328",
+     "score": 0.21863897239682972,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1329",
+     "score": 0.34806822137138876,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6179,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1800,
+    "output_tokens_details": {
+     "thinking_tokens": 1273
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Book ad_33 in scope_1328 at $150: it costs $3.66 per retained order with 6.06% returns, inside the 10% limit. ad_34 in the same scope costs more at $4.57 per order. The Delhi NCR ad_34 row looks cheaper at $2.87, but its scope is not eligible. The delivery_2304 extract has no outcome or return data, so it cannot serve as a benchmark and no order count can be made from it.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "element": "delivery reassurance line",
+      "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+      "proposed_change": "Add a second line, “Enter your PIN code to check delivery before you choose.”, since the audience is checking delivery by PIN code and the copy never mentions it.",
+      "reason": "The copy never addresses delivery checks, which is what this audience is doing. Track retained orders and the 10% return limit after the edit.",
+      "source_id": "ad_33"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2304",
+      "detail": "ad_33 in Mumbai scope_1327: $622.08 spend, 2,781 clicks, outcomes and returns unavailable, scope not eligible"
+     },
+     {
+      "source_id": "delivery_2303",
+      "detail": "ad_34 in Delhi NCR scope_1329: $2.87 per order and 7.48% returns, but scope not eligible with no cap"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_517",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1328\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1328\"}, \"spend_usd\": 658.62, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1328\"}, \"spend_usd\": 658.62, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 6.82, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_33\", \"element\": \"delivery reassurance line\", \"proposed_change\": \"Add a second line, “Enter your PIN code to check delivery before you choose.”, since the audience is checking delivery by PIN code and the copy never mentions it.\", \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"reason\": \"The copy never addresses delivery checks, which is what this audience is doing. Track retained orders and the 10% return limit after the edit.\", \"source_id\": \"ad_33\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_517\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-17.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_1328\", \"detail\": \"Mumbai placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4833\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 180 on $658.62 spend.\"}, {\"source_id\": \"secondary-report_2320\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 18 of 297 (6.06%).\"}, {\"source_id\": \"outcome-report_4835\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_34: 144 on $658.62 spend.\"}, {\"source_id\": \"secondary-report_2321\", \"detail\": \"ad_34 Mumbai: eligible_case_return_rate 27 of 396 (6.82%).\"}, {\"source_id\": \"delivery_2304\", \"detail\": \"ad_33 in Mumbai scope_1327: $622.08 spend, 2,781 clicks, outcomes and returns unavailable, scope not eligible\"}, {\"source_id\": \"delivery_2303\", \"detail\": \"ad_34 in Delhi NCR scope_1329: $2.87 per order and 7.48% returns, but scope not eligible with no cap\"}, {\"source_id\": \"ad_33\", \"detail\": \"delivery reassurance line: Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"}]",
+  "rationale": "Book ad_33 in scope_1328 at $150: it costs $3.66 per retained order with 6.06% returns, inside the 10% limit. ad_34 in the same scope costs more at $4.57 per order. The Delhi NCR ad_34 row looks cheaper at $2.87, but its scope is not eligible. The delivery_2304 extract has no outcome or return data, so it cannot serve as a benchmark and no order count can be made from it."
+ }
+}

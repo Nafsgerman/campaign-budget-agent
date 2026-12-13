@@ -1,0 +1,163 @@
+{
+ "case_id": "case_289",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_821",
+    "scope_822",
+    "scope_823"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 810,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 291,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-12",
+    "asks_for": [],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_822"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_821",
+     "score": 0.2680605816914623,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_822",
+     "score": 0.14743331993030426,
+     "blocked": []
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_823",
+     "score": 0.1156011258544431,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_821",
+     "score": 0.16083634901487737,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_822",
+     "score": 0.32167269802975473,
+     "blocked": []
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_823",
+     "score": 0.22706308096217978,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 5081,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 335,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_136 in scope_822 (Northeast web, 18–24). It delivers 96 outcomes at $3.11 per review—the lowest cost among eligible allocations—and meets the 12% test-failure limit at 9.41%. Ad_135 in the same scope costs $6.78 per outcome and is rejected on efficiency. All other scopes are blocked by zero or missing caps.",
+    "analyzed_findings": {
+     "ad_136_scope_822": {
+      "varied": [
+       "ad creative and media"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "scope cap"
+      ],
+      "finding": "Ad_136 (demo-first-review video, {Sign Up} CTA) spent $298.44, generated 96 confirmed reviews at $3.11 per outcome, and achieved 9.41% test-failure rate, meeting the ≤12% limit. Ad_135 (review-agent-work-faster video, {Open the starter exercise} CTA) in the same scope spent $298.44 for 44 outcomes at $6.78 per review and 9.84% failure rate. Ad_136 is 54% cheaper per outcome and qualifies."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_289",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_822\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_822\"}, \"spend_usd\": 298.44, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 9.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_821\"}, \"spend_usd\": 298.44, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.73, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.34, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_821\"}, \"spend_usd\": 298.44, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.22, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 9.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_822\"}, \"spend_usd\": 298.44, \"qualifying_outcomes\": 44, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 9.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_289\", \"detail\": \"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_821\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3317\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 80 on $298.44 spend.\"}, {\"source_id\": \"secondary-report_1645\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 12 of 116 (10.34%).\"}, {\"source_id\": \"scope_822\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_3321\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 44 on $298.44 spend.\"}, {\"source_id\": \"secondary-report_1647\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 24 of 244 (9.84%).\"}, {\"source_id\": \"outcome-report_3319\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_136: 48 on $298.44 spend.\"}, {\"source_id\": \"secondary-report_1646\", \"detail\": \"ad_136 Northeast: first_exercise_test_failure_rate 32 of 336 (9.52%).\"}, {\"source_id\": \"outcome-report_3323\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_136: 96 on $298.44 spend.\"}, {\"source_id\": \"secondary-report_1648\", \"detail\": \"ad_136 Northeast: first_exercise_test_failure_rate 32 of 340 (9.41%).\"}]",
+  "rationale": "Book ad_136 in scope_822 (Northeast web, 18–24). It delivers 96 outcomes at $3.11 per review—the lowest cost among eligible allocations—and meets the 12% test-failure limit at 9.41%. Ad_135 in the same scope costs $6.78 per outcome and is rejected on efficiency. All other scopes are blocked by zero or missing caps."
+ }
+}

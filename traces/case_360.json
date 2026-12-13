@@ -1,0 +1,134 @@
+{
+ "case_id": "case_360",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_511",
+    "scope_512"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 768,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 119,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-23",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Which creative earns the next $145 when optimizing for fulfilled featured multipack orders with stock-related cancellation rate capped at 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 145.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_511",
+     "score": 0.39656311962987445,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_512",
+     "score": 0.3965631196298744,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_511",
+     "score": 0.3139458030403173,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4194,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 373,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "No allocation is possible. Ad_67 in Greater London (scope_511) costs $2.52 per order but fails the 8% cancellation cap at 9.0%. Ad_68 in Greater London passes at 6.0% cancellation but costs $3.19 per order. Both scopes lack a defined cap, blocking both ads. The $145 budget cannot be deployed until scope caps are set or an eligible arm is unblocked.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad_67_scope_511",
+      "detail": "Ad_67 (Greater London, iOS, 18–24): $2.52 cost per fulfilled order, 9.0% stock-related cancellation rate. Fails secondary limit (9.0% > 8%). Scope cap missing."
+     },
+     {
+      "source_id": "ad_68_scope_511",
+      "detail": "Ad_68 (Greater London, iOS, 18–24): $3.19 cost per fulfilled order, 6.0% stock-related cancellation rate. Meets secondary limit. Scope cap missing."
+     },
+     {
+      "source_id": "ad_67_scope_512",
+      "detail": "Ad_67 (West Midlands, Android, 18–24): scope not eligible (scope_eligible = 0). Blocked regardless of metrics."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_360",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 145,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_511\"}, \"spend_usd\": 786.76, \"qualifying_outcomes\": 312, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.52, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 9, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_511\"}, \"spend_usd\": 786.76, \"qualifying_outcomes\": 247, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.19, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_360\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-20.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_511\", \"detail\": \"Greater London placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2270\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 312 on $786.76 spend.\"}, {\"source_id\": \"secondary-report_1161\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 72 of 800 (9%).\"}, {\"source_id\": \"outcome-report_2272\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_68: 247 on $786.76 spend.\"}, {\"source_id\": \"secondary-report_1162\", \"detail\": \"ad_68 Greater London: stock_related_cancellation_rate 39 of 650 (6%).\"}]",
+  "rationale": "No allocation is possible. Ad_67 in Greater London (scope_511) costs $2.52 per order but fails the 8% cancellation cap at 9.0%. Ad_68 in Greater London passes at 6.0% cancellation but costs $3.19 per order. Both scopes lack a defined cap, blocking both ads. The $145 budget cannot be deployed until scope caps are set or an eligible arm is unblocked."
+ }
+}

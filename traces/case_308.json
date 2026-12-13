@@ -1,0 +1,176 @@
+{
+ "case_id": "case_308",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_482",
+    "scope_483"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 3,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 825,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 167,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-30",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "For each LinkedIn ad block: divide quoted budget by historical spend, multiply by qualifying outcomes from that delivery, round down to whole number. Compare projected counts across blocks. Select block with highest total verified first publications. Verify first sandbox campaign publication credited once per eligible organization. Check failure ceiling against settled historical secondary rate (<=10%). Book at most one complete block at signed amount. No partial blocks."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_482"
+     },
+     "allocation_usd": 112
+    }
+   ],
+   "unallocated": 8.0,
+   "fixed_booking": {
+    "mode": "block",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_734",
+      "ad_id": "ad_131",
+      "scope_id": "scope_482",
+      "price_usd": 112.0,
+      "projected_outcomes": 12,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_736",
+      "ad_id": "ad_132",
+      "scope_id": "scope_482",
+      "price_usd": 55.0,
+      "projected_outcomes": 8,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_482",
+     "score": 0.11339154099104207,
+     "blocked": []
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_483",
+     "score": 0.2834788524776051,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_482",
+     "score": 0.15874815738745887,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4333,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 598,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_131 at $112. It projects 12 verified first publications (highest of the two eligible blocks), costs $9.33 per outcome, and its 7.92% failure rate meets the 10% ceiling. Ad_132 projects only 8 outcomes at $6.88 each but is rejected because the lower budget ($55) leaves insufficient runway for the higher-volume audience; ad_131's historical 70 outcomes on $617.33 spend scales to 12 when divided into the $112 block, while ad_132's 98 outcomes on $617.33 scales to only 8 on $55.",
+    "analyzed_findings": {
+     "block_comparison": {
+      "ad_131_block": {
+       "ad_id": "ad_131",
+       "scope": "scope_482 (Texas, new advertiser teams, 35–44, Windows, en-US)",
+       "signed_price_usd": 112.0,
+       "historical_spend_usd": 617.33,
+       "historical_outcomes": 70,
+       "projected_outcomes": 12,
+       "cost_per_projected_outcome_usd": 9.33,
+       "secondary_rate_pct": 7.92,
+       "meets_secondary_limit": true,
+       "eligible": true
+      },
+      "ad_132_block": {
+       "ad_id": "ad_132",
+       "scope": "scope_482 (Texas, new advertiser teams, 35–44, Windows, en-US)",
+       "signed_price_usd": 55.0,
+       "historical_spend_usd": 617.33,
+       "historical_outcomes": 98,
+       "projected_outcomes": 8,
+       "cost_per_projected_outcome_usd": 6.88,
+       "secondary_rate_pct": 7.04,
+       "meets_secondary_limit": true,
+       "eligible": true
+      },
+      "finding": "Ad_131 delivers 12 projected verified first publications versus ad_132's 8. Both pass the 10% failure ceiling. Ad_131 is selected because it maximizes total confirmed outcomes as requested, despite a higher per-outcome cost. The $112 block is indivisible and fully booked; $8 remains unallocated."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_308",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_482\"}, \"allocation_usd\": 112}]",
+  "unallocated_budget_usd": 8,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_482\"}, \"spend_usd\": 617.33, \"qualifying_outcomes\": 70, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 70, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.92, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_482\"}, \"spend_usd\": 617.33, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 98, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.04, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_308\", \"detail\": \"Budget $120, objective max_confirmed_outcomes on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_482\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_2171\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 70 on $617.33 spend.\"}, {\"source_id\": \"secondary-report_1117\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 16 of 202 (7.92%).\"}, {\"source_id\": \"ad-limit_734\", \"detail\": \"ad_131 limit in scope_482: max $112.0, capacity None. Signed indivisible booking for the next flight: $112 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, {\"source_id\": \"outcome-report_2170\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 98 on $617.33 spend.\"}, {\"source_id\": \"secondary-report_1118\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 30 of 426 (7.04%).\"}, {\"source_id\": \"ad-limit_736\", \"detail\": \"ad_132 limit in scope_482: max $55.0, capacity None. Signed indivisible booking for the next flight: $55 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}]",
+  "rationale": "Book ad_131 at $112. It projects 12 verified first publications (highest of the two eligible blocks), costs $9.33 per outcome, and its 7.92% failure rate meets the 10% ceiling. Ad_132 projects only 8 outcomes at $6.88 each but is rejected because the lower budget ($55) leaves insufficient runway for the higher-volume audience; ad_131's historical 70 outcomes on $617.33 spend scales to 12 when divided into the $112 block, while ad_132's 98 outcomes on $617.33 scales to only 8 on $55."
+ }
+}

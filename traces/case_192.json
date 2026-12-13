@@ -1,0 +1,198 @@
+{
+ "case_id": "case_192",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_1161",
+    "scope_1162"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_192"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 894,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 130,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-19",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "creative_edit",
+     "video_timestamp",
+     "image_detail",
+     "copy_line"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_201",
+     "scope": {
+      "scope_id": "scope_1161"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_181",
+     "scope": "scope_1162",
+     "score": 0.2107234839616015,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_200",
+     "scope": "scope_1161",
+     "score": 0.07437546484665529,
+     "blocked": []
+    },
+    {
+     "ad": "ad_201",
+     "scope": "scope_1161",
+     "score": 0.10062562891018069,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 9343,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2813,
+    "output_tokens_details": {
+     "thinking_tokens": 1815
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_201 in California for $150. It cost $9.94 per retained order with a 6.35% return rate, and its 00:31.7–00:35.8 side profile shows the blue clip in the ear, as the Jul 15 handoff requires. ad_200 played the forward-facing running opening that note rules out, and it cost $13.45. ad_181 is a Florida scope that is not eligible.",
+    "analyzed_findings": {
+     "ab-test_192": {
+      "varied": [
+       "video playback window",
+       "scene and camera angle",
+       "on-screen caption"
+      ],
+      "held_fixed": [
+       "ad copy",
+       "Shop now CTA",
+       "offer",
+       "destination",
+       "audience",
+       "placement",
+       "delivery dates",
+       "spend"
+      ],
+      "finding": "Each arm spent $685.71. ad_201 (side-profile window) got 69 retained orders at $9.94 with 20/315 returns (6.35%). ad_200 (forward-facing opening with the training caption) got 51 orders at $13.45 with 20/300 returns (6.67%). Both meet the 10% limit, but the arms differ in angle, scene and caption, so the result credits the full footage, not the visible blue clip alone."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current side-profile opening",
+       "B: opening with caption on the clip"
+      ],
+      "varied": [
+       "opening caption"
+      ],
+      "held_fixed": [
+       "side-on footage",
+       "ad copy",
+       "Shop now CTA",
+       "offer",
+       "destination",
+       "California iOS audience",
+       "placement"
+      ],
+      "decision_rule": "Switch if cost per retained Soundgear Clips order improves and the return rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "The full $150 goes to the booking, so no budget is left for a test. Orders count only after the return window, so results would not settle by Jul 19."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_201",
+      "element": "opening caption",
+      "reference": "00:31.7–00:33.011",
+      "proposed_change": "Overlay the line “Blue clip stays put while she moves” on the side-profile opening and keep the footage and CTA unchanged.",
+      "reason": "This opening window had the weakest response at 0.32 CTA clicks per 100 starts, and 21% of viewers dropped off, versus 0.66 and 0.68 in the later windows.",
+      "source_id": "video-segment_561"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_826",
+      "detail": "Jul 15 handoff: the placement needs a side-on view showing the blue open-ear clip while the wearer moves"
+     },
+     {
+      "source_id": "video-segment_561",
+      "detail": "ad_201 opening window 00:31.7–00:33.011: 14,913 starts, 11,781 at end, 0.32 CTA per 100 starts"
+     },
+     {
+      "source_id": "ad_200",
+      "detail": "Forward-facing caption “Signed up for a 5K with my runner sister… accidentally joined training camp” in the ad_200 opening"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_192",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_201\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_201\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"spend_usd\": 685.71, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.94, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_200\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"spend_usd\": 685.71, \"qualifying_outcomes\": 51, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 13.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_201\", \"element\": \"opening caption\", \"proposed_change\": \"Overlay the line “Blue clip stays put while she moves” on the side-profile opening and keep the footage and CTA unchanged.\", \"reference\": \"00:31.7–00:33.011\", \"reason\": \"This opening window had the weakest response at 0.32 CTA clicks per 100 starts, and 21% of viewers dropped off, versus 0.66 and 0.68 in the later windows.\", \"source_id\": \"video-segment_561\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_192\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"video playback window\", \"scene and camera angle\", \"on-screen caption\"], \"held_fixed\": [\"ad copy\", \"Shop now CTA\", \"offer\", \"destination\", \"audience\", \"placement\", \"delivery dates\", \"spend\"], \"finding\": \"Each arm spent $685.71. ad_201 (side-profile window) got 69 retained orders at $9.94 with 20/315 returns (6.35%). ad_200 (forward-facing opening with the training caption) got 51 orders at $13.45 with 20/300 returns (6.67%). Both meet the 10% limit, but the arms differ in angle, scene and caption, so the result credits the full footage, not the visible blue clip alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2073\"], \"spend_usd\": 685.71, \"qualifying_outcomes\": 69, \"cost_per_outcome\": 9.94, \"secondary_rate_pct\": 6.35, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2072\"], \"spend_usd\": 685.71, \"qualifying_outcomes\": 51, \"cost_per_outcome\": 13.45, \"secondary_rate_pct\": 6.67, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current side-profile opening\", \"B: opening with caption on the clip\"], \"varied\": [\"opening caption\"], \"held_fixed\": [\"side-on footage\", \"ad copy\", \"Shop now CTA\", \"offer\", \"destination\", \"California iOS audience\", \"placement\"], \"decision_rule\": \"Switch if cost per retained Soundgear Clips order improves and the return rate stays <= 10% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"The full $150 goes to the booking, so no budget is left for a test. Orders count only after the return window, so results would not settle by Jul 19.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_192\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-16.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_1161\", \"detail\": \"California placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_5236\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_200: 51 on $685.71 spend.\"}, {\"source_id\": \"secondary-report_2125\", \"detail\": \"ad_200 California: eligible_soundgear_clips_return_rate 20 of 300 (6.67%).\"}, {\"source_id\": \"ad-limit_825\", \"detail\": \"ad_200 limit in scope_1161: max $150.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5237\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_201: 69 on $685.71 spend.\"}, {\"source_id\": \"secondary-report_2126\", \"detail\": \"ad_201 California: eligible_soundgear_clips_return_rate 20 of 315 (6.35%).\"}, {\"source_id\": \"ad-limit_826\", \"detail\": \"ad_201 limit in scope_1161: max $150.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_192\", \"detail\": \"Completed comparison reported 2026-07-15 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_561\", \"detail\": \"ad_201 opening window 00:31.7–00:33.011: 14,913 starts, 11,781 at end, 0.32 CTA per 100 starts\"}, {\"source_id\": \"ad_200\", \"detail\": \"Forward-facing caption “Signed up for a 5K with my runner sister… accidentally joined training camp” in the ad_200 opening\"}]",
+  "rationale": "Book ad_201 in California for $150. It cost $9.94 per retained order with a 6.35% return rate, and its 00:31.7–00:35.8 side profile shows the blue clip in the ear, as the Jul 15 handoff requires. ad_200 played the forward-facing running opening that note rules out, and it cost $13.45. ad_181 is a Florida scope that is not eligible."
+ }
+}

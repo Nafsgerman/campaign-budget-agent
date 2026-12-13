@@ -1,0 +1,146 @@
+{
+ "case_id": "case_64",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_1089",
+    "scope_1090"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 793,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 117,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-30",
+    "asks_for": [
+     "allocation",
+     "creative_edit"
+    ],
+    "calculation_request": "Count each eligible organization once when its first campaign is verified as published in the sandbox"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1089"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_1089",
+     "score": 0.12239902080783353,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1089",
+     "score": 0.12239902080783353,
+     "blocked": []
+    },
+    {
+     "ad": "ad_134",
+     "scope": "scope_1090",
+     "score": 0.16748548459133542,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5370,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1675,
+    "output_tokens_details": {
+     "thinking_tokens": 1130
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_131 in Texas at $120: it costs $8.17 per verified first campaign, and its 7.84% publish failure rate is within the 10% limit. ad_134 is cheaper at $5.97 but its New York scope is ineligible with no cap. ad_131 does not use the views-without-conversions creative and copy that placement approval requires, so resolve that before launch; ad_132 matches that creative, ties at $8.17 and fails 6.35%.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "element": "opening line of the copy",
+      "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+      "proposed_change": "Lead with “Create a draft in the sandbox, then publish your first test campaign.” and keep the Learn More CTA and the “Cut the bull$pend.” headline visible.",
+      "reason": "Putting the draft-to-publish step first states the qualifying action up front. This is untested, because ad_184 uses that wording but has no results and no A/B test exists.",
+      "source_id": "ad_184"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_184",
+      "detail": "Copy opens with “Create a draft in the sandbox, then publish your first test campaign.” and has no delivery results"
+     },
+     {
+      "source_id": "ad_132",
+      "detail": "Uses the views-without-conversions creative; $8.17 per outcome, 6.35% failure rate, 36 outcomes on $294.12"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_64",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1089\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1089\"}, \"spend_usd\": 294.12, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1089\"}, \"spend_usd\": 294.12, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 6.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_131\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Lead with “Create a draft in the sandbox, then publish your first test campaign.” and keep the Learn More CTA and the “Cut the bull$pend.” headline visible.\", \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\", \"reason\": \"Putting the draft-to-publish step first states the qualifying action up front. This is untested, because ad_184 uses that wording but has no results and no A/B test exists.\", \"source_id\": \"ad_184\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_64\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_1089\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4142\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 36 on $294.12 spend.\"}, {\"source_id\": \"secondary-report_2038\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 16 of 204 (7.84%).\"}, {\"source_id\": \"outcome-report_4144\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 36 on $294.12 spend.\"}, {\"source_id\": \"secondary-report_2039\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 16 of 252 (6.35%).\"}, {\"source_id\": \"ad_184\", \"detail\": \"Copy opens with “Create a draft in the sandbox, then publish your first test campaign.” and has no delivery results\"}, {\"source_id\": \"ad_132\", \"detail\": \"Uses the views-without-conversions creative; $8.17 per outcome, 6.35% failure rate, 36 outcomes on $294.12\"}]",
+  "rationale": "Fund ad_131 in Texas at $120: it costs $8.17 per verified first campaign, and its 7.84% publish failure rate is within the 10% limit. ad_134 is cheaper at $5.97 but its New York scope is ineligible with no cap. ad_131 does not use the views-without-conversions creative and copy that placement approval requires, so resolve that before launch; ad_132 matches that creative, ties at $8.17 and fails 6.35%."
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "case_id": "case_295",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_828",
+    "scope_829",
+    "scope_830"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 800,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 125,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-02",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which scope/breakdown delivers the most efficient cost per confirmed eligible kit request within USD 120 spend, subject to kit eligibility rejection rate ≤ 12%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_828"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_828",
+     "score": 0.2697128351578614,
+     "blocked": []
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_829",
+     "score": 0.12692368713311122,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_830",
+     "score": 0.11899095668729177,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_828",
+     "score": 0.14278914802475012,
+     "blocked": []
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_829",
+     "score": 0.333174678724417,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_830",
+     "score": 0.24359512809743805,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4145,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 420,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the USD 120 to ad_01 in scope_828 (New York City, iOS, age 45–54). This scope is eligible and capped at USD 120. Ad_01 delivers 119 confirmed eligible kit requests at USD 3.71 per outcome, the lowest cost among all eligible scopes, and meets the 12% rejection limit at 9.24%. Scope_829 and scope_830 are blocked because they lack eligibility or a cap; ad_05 in scope_828 costs USD 7.00 per outcome, nearly double ad_01's efficiency.",
+    "analyzed_findings": {
+     "allocation_scope_828": {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_828",
+      "region": "New York City",
+      "audience": "Dresser owners who opened the model checker",
+      "age_band": "45–54",
+      "os": "iOS",
+      "spend_usd": 120.0,
+      "outcomes": 119,
+      "cost_per_outcome_usd": 3.71,
+      "secondary_rate_pct": 9.24,
+      "meets_limit": true,
+      "finding": "Ad_01 in scope_828 achieves USD 3.71 per confirmed eligible kit request on a USD 120 spend, with a kit eligibility rejection rate of 9.24%, well within the 12% limit. This is the only eligible scope with a defined cap; all other scopes lack eligibility or a cap and are blocked from allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_295",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_828\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_828\"}, \"spend_usd\": 441.21, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.24, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_828\"}, \"spend_usd\": 441.21, \"qualifying_outcomes\": 63, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.59, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_295\", \"detail\": \"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_828\", \"detail\": \"New York City placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_3337\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: 119 on $441.21 spend.\"}, {\"source_id\": \"secondary-report_1655\", \"detail\": \"ad_01 New York City: kit_eligibility_rejection_rate 77 of 833 (9.24%).\"}, {\"source_id\": \"outcome-report_3339\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_05: 63 on $441.21 spend.\"}, {\"source_id\": \"secondary-report_1656\", \"detail\": \"ad_05 New York City: kit_eligibility_rejection_rate 49 of 511 (9.59%).\"}]",
+  "rationale": "Allocate the USD 120 to ad_01 in scope_828 (New York City, iOS, age 45–54). This scope is eligible and capped at USD 120. Ad_01 delivers 119 confirmed eligible kit requests at USD 3.71 per outcome, the lowest cost among all eligible scopes, and meets the 12% rejection limit at 9.24%. Scope_829 and scope_830 are blocked because they lack eligibility or a cap; ad_05 in scope_828 costs USD 7.00 per outcome, nearly double ad_01's efficiency."
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "case_id": "case_237",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_1181",
+    "scope_1182"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 7
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 880,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 160,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-13",
+    "asks_for": [
+     "video_timestamp",
+     "image_detail",
+     "copy_line",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Verify which version of the London Cadbury Secret Santa placement is bookable based on silent viewing of first seconds against signed production note; identify which on-screen wording must be retained for eligible gift claim confirmation."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1181"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_18",
+     "scope": "scope_1182",
+     "score": 0.23501762632197415,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_1181",
+     "score": 0.1947209000432713,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_1181",
+     "score": 0.1947209000432713,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8372,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2393,
+    "output_tokens_details": {
+     "thinking_tokens": 1796
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_23, the silent graphic cut: the 10 Dec sign-off requires it, and its frame shows “Send a free gift secretly to someone special.” and “Search Cadbury Secret Santa”. ad_21 ties at $5.14 per claim and passes the 8% limit at 5.0%, but it opens on a live performer, which the note excludes, while ad_23 is at 4.55%. The fixed plan lists ad_21 for scope_1181 at $135, so that line needs re-pointing to ad_23 before booking.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_674",
+      "detail": "10 Dec sign-off for ad_23: silent graphic cut, first second shows the gift promise and the Cadbury Secret Santa search line, no live performer opening"
+     },
+     {
+      "source_id": "ad-limit_677",
+      "detail": "10 Dec sign-off for ad_21 repeats the silent graphic cut requirement, but ad_21 uses the live Jeff video"
+     },
+     {
+      "source_id": "ad_23",
+      "detail": "Frame shows “Send a free gift secretly to someone special.”, “Search Cadbury Secret Santa” and the UK 18+ terms line ending 20/12/2026"
+     },
+     {
+      "source_id": "ad_21",
+      "detail": "Frame shows a live performer in a postal booth holding a sign reading “Send a free gift secretly”, which is a live performer opening"
+     },
+     {
+      "source_id": "video-segment_455",
+      "detail": "ad_23 opening window 00:00–00:01.2: 1.28 CTA clicks per 100 starts, versus 0.49 for ad_21 at 00:00–00:01.5"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_237",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1181\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1181\"}, \"spend_usd\": 554.64, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_1181\"}, \"spend_usd\": 554.64, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 4.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_237\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_1181\", \"detail\": \"Greater London placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_4412\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 108 on $554.64 spend.\"}, {\"source_id\": \"secondary-report_2149\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 18 of 360 (5%).\"}, {\"source_id\": \"ad-limit_677\", \"detail\": \"ad_21 limit in scope_1181: max $135.0, capacity None. Cross-check this unit against the same placement sign-off. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.\"}, {\"source_id\": \"outcome-report_4414\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 108 on $554.64 spend.\"}, {\"source_id\": \"secondary-report_2150\", \"detail\": \"ad_23 Greater London: rejected_eligible_area_claim_rate 12 of 264 (4.55%).\"}, {\"source_id\": \"ad-limit_674\", \"detail\": \"ad_23 limit in scope_1181: max $135.0, capacity None. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.\"}, {\"source_id\": \"ad_23\", \"detail\": \"Frame shows “Send a free gift secretly to someone special.”, “Search Cadbury Secret Santa” and the UK 18+ terms line ending 20/12/2026\"}, {\"source_id\": \"ad_21\", \"detail\": \"Frame shows a live performer in a postal booth holding a sign reading “Send a free gift secretly”, which is a live performer opening\"}, {\"source_id\": \"video-segment_455\", \"detail\": \"ad_23 opening window 00:00–00:01.2: 1.28 CTA clicks per 100 starts, versus 0.49 for ad_21 at 00:00–00:01.5\"}]",
+  "rationale": "Book ad_23, the silent graphic cut: the 10 Dec sign-off requires it, and its frame shows “Send a free gift secretly to someone special.” and “Search Cadbury Secret Santa”. ad_21 ties at $5.14 per claim and passes the 8% limit at 5.0%, but it opens on a live performer, which the note excludes, while ad_23 is at 4.55%. The fixed plan lists ad_21 for scope_1181 at $135, so that line needs re-pointing to ad_23 before booking."
+ }
+}

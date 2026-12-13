@@ -1,0 +1,150 @@
+{
+ "case_id": "case_94",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_689",
+    "scope_690",
+    "scope_691",
+    "scope_692"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 857,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 153,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-24",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which scope/breakdown delivers the most efficient cost per verified eligible in-store purchase within USD 150 spend constraint, where eligible scopes are those with eligible=1 and non-null caps (scope_690, scope_692). Secondary constraint: invalid_campaign_code_rate <= 10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_692"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_691",
+     "score": 0.11161846778285134,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_692",
+     "score": 0.14205986808726534,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_689",
+     "score": 0.16235413495687467,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_690",
+     "score": 0.08117706747843734,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3574,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 370,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate USD 150 to ad_71 in scope_692 (Nashik, web). This scope is eligible with a USD 150 cap and delivers the most efficient cost per verified in-store purchase at USD 7.04, while keeping invalid campaign code rate at 7.84%—well within the 10% limit. Scope_690 (Parbhani, web) is also eligible but costs USD 12.32 per outcome, making it 75% more expensive.",
+    "analyzed_findings": {
+     "scope_allocation_comparison": {
+      "varied": [
+       "region and OS platform"
+      ],
+      "held_fixed": [
+       "ad_71",
+       "audience",
+       "age band 25–34",
+       "language en-IN",
+       "success event",
+       "secondary metric"
+      ],
+      "finding": "Scope_692 (Nashik web) achieved 70 confirmed outcomes at USD 7.04 per purchase with 7.84% invalid codes. Scope_690 (Parbhani web) achieved 40 outcomes at USD 12.32 per purchase with 8.14% invalid codes. Both meet the 10% secondary limit. Scope_692 is 75% more efficient and fits the USD 150 cap exactly; scope_690 would require USD 150 but deliver fewer outcomes per dollar. Ineligible scopes (scope_691 and scope_689) cannot be booked."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_94",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_692\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_692\"}, \"spend_usd\": 492.75, \"qualifying_outcomes\": 70, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_690\"}, \"spend_usd\": 492.75, \"qualifying_outcomes\": 40, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_94\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_692\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2891\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 70 on $492.75 spend.\"}, {\"source_id\": \"secondary-report_1442\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 60 of 765 (7.84%).\"}, {\"source_id\": \"scope_690\", \"detail\": \"Parbhani placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2887\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: 40 on $492.75 spend.\"}, {\"source_id\": \"secondary-report_1440\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 35 of 430 (8.14%).\"}]",
+  "rationale": "Allocate USD 150 to ad_71 in scope_692 (Nashik, web). This scope is eligible with a USD 150 cap and delivers the most efficient cost per verified in-store purchase at USD 7.04, while keeping invalid campaign code rate at 7.84%—well within the 10% limit. Scope_690 (Parbhani, web) is also eligible but costs USD 12.32 per outcome, making it 75% more expensive."
+ }
+}

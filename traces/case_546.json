@@ -1,0 +1,144 @@
+{
+ "case_id": "case_546",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_1008",
+    "scope_1009"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 879,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 151,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-16",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine funding allocation across approved markets (Dallas–Fort Worth scope_1008, Houston scope_1009) within USD 145 budget, optimizing for cost per outcome (four distinct lines active and ports complete within seven days), subject to secondary constraint: transfer failure rate ≤ 10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1008"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1009"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_1008",
+     "score": 0.1763668430335097,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1008",
+     "score": 0.24250440917107585,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1009",
+     "score": 0.13485477178423236,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4441,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 419,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_29 in both Dallas–Fort Worth (USD 72) and Houston (USD 35) as fixed by the solver. Ad_29 delivers the lowest cost per outcome in Dallas–Fort Worth at USD 4.12 versus ad_28 at USD 5.67, and both ads meet the 10% transfer failure limit. The video creative outperforms the static image on the primary metric across the largest market.",
+    "analyzed_findings": {
+     "dallas_fort_worth_comparison": {
+      "varied": [
+       "creative format and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "scope",
+       "spend cap"
+      ],
+      "finding": "Ad_29 (video, {Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.}) cost USD 4.12 per outcome with 88 households activated across 858 clicks. Ad_28 (static image, {Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.}) cost USD 5.67 per outcome with 64 households across 1,736 clicks. Both met the ≤10% transfer failure limit (ad_29: 8.51%, ad_28: 8.06%). Ad_29 is 27% cheaper per outcome.",
+      "houston_performance": "Ad_29 in Houston (Android, USD 35 spend) delivered 52 outcomes at USD 7.42 per outcome with a 5.88% transfer failure rate, well within the secondary limit."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_546",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1008\"}, \"allocation_usd\": 72}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1009\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 38,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1008\"}, \"spend_usd\": 362.88, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 8.51, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1009\"}, \"spend_usd\": 385.6, \"qualifying_outcomes\": 52, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.42, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_1008\"}, \"spend_usd\": 362.88, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 8.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_546\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-12.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_1008\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $72.\"}, {\"source_id\": \"outcome-report_3886\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 64 on $362.88 spend.\"}, {\"source_id\": \"secondary-report_1918\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 40 of 496 (8.06%).\"}, {\"source_id\": \"ad-limit_422\", \"detail\": \"ad_28 limit in scope_1008: max $72.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3888\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 88 on $362.88 spend.\"}, {\"source_id\": \"secondary-report_1919\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 16 of 188 (8.51%).\"}, {\"source_id\": \"ad-limit_423\", \"detail\": \"ad_29 limit in scope_1008: max $72.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_1009\", \"detail\": \"Houston placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3890\", \"detail\": \"Houston four_distinct_lines_active_and_ports_complete report for ad_29: 52 on $385.6 spend.\"}, {\"source_id\": \"secondary-report_1920\", \"detail\": \"ad_29 Houston: number_transfer_failure_rate 12 of 204 (5.88%).\"}]",
+  "rationale": "Fund ad_29 in both Dallas–Fort Worth (USD 72) and Houston (USD 35) as fixed by the solver. Ad_29 delivers the lowest cost per outcome in Dallas–Fort Worth at USD 4.12 versus ad_28 at USD 5.67, and both ads meet the 10% transfer failure limit. The video creative outperforms the static image on the primary metric across the largest market."
+ }
+}

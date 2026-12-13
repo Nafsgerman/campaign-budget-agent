@@ -1,0 +1,267 @@
+{
+ "case_id": "case_18",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_12",
+    "scope_16",
+    "scope_20",
+    "scope_122"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 881,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 203,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Testing allowance of USD 420 available from USD 810 total budget; decision deadline 2026-04-17"
+    },
+    "result_needed_by": "2026-04-17",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Translate the two funded dealers' reviewed no-show counts into attendance rates and compare against raw booking volume; apply secondary constraint of dealer no-show rate ≤ 18%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_12"
+     },
+     "allocation_usd": 78
+    },
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_122"
+     },
+     "allocation_usd": 68
+    }
+   ],
+   "unallocated": 54.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_12",
+     "score": 0.1282051282051282,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_122",
+     "score": 0.16901408450704225,
+     "blocked": []
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_16",
+     "score": 0.44,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_20",
+     "score": 0.2923076923076923,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_12",
+     "score": 0.26,
+     "blocked": []
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_122",
+     "score": 0.14925373134328357,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_16",
+     "score": 0.24242424242424243,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_20",
+     "score": 0.3090909090909091,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_79",
+     "scope": "scope_12",
+     "score": 0.189873417721519,
+     "blocked": []
+    },
+    {
+     "ad": "ad_79",
+     "scope": "scope_122",
+     "score": 0.09090909090909091,
+     "blocked": []
+    },
+    {
+     "ad": "ad_79",
+     "scope": "scope_16",
+     "score": 0.49019607843137253,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_79",
+     "scope": "scope_20",
+     "score": 0.34328358208955223,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_80",
+     "scope": "scope_12",
+     "score": 0.08450704225352113,
+     "blocked": []
+    },
+    {
+     "ad": "ad_80",
+     "scope": "scope_122",
+     "score": 0.2222222222222222,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_80",
+     "scope": "scope_16",
+     "score": 0.3275862068965517,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_80",
+     "scope": "scope_20",
+     "score": 0.41935483870967744,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 9970,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1715,
+    "output_tokens_details": {
+     "thinking_tokens": 1167
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_76 in West Midlands ($78) and ad_75 in Greater London ($68). Reviewed no-shows give attendance of 92.86% for ad_76 (13 of 14 bookings, $3.85 per attended drive) and 92.31% for ad_75 (12 of 13, $5.92), so both pass the 18% no-show limit at 7.14% and 7.69%. Raw bookings are nearly the same (14 vs 13), so the cost per attended drive decides it. ad_80 London failed at 20%, and ad_75 West Midlands and ad_76 London are still pending.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "image headline",
+      "reference": "Top-left image text “RENAULT KANGOO VAN”",
+      "proposed_change": "Change the headline to “RENAULT KANGOO E-TECH ELECTRIC”, as on the ad_76 image, so the creative names the trim that counts as the outcome.",
+      "reason": "The qualifying outcome is an attended drive in the E-Tech trim, but this image never mentions E-Tech or electric.",
+      "source_id": "ad_75"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_75",
+      "detail": "Image headline reads “RENAULT KANGOO VAN” with a “KANGOO VAN” plate on the grille; no E-Tech or electric wording"
+     },
+     {
+      "source_id": "ad_76",
+      "detail": "Image headline reads “RENAULT KANGOO E-TECH ELECTRIC”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_18",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_12\"}, \"allocation_usd\": 78}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_122\"}, \"allocation_usd\": 68}]",
+  "unallocated_budget_usd": 54,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_12\"}, \"spend_usd\": 50, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.85, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_122\"}, \"spend_usd\": 71, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_12\"}, \"spend_usd\": 78, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_79\", \"scope\": {\"scope_id\": \"scope_12\"}, \"spend_usd\": 79, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 16.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_80\", \"scope\": {\"scope_id\": \"scope_12\"}, \"spend_usd\": 71, \"qualifying_outcomes\": 6, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.83, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 14.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_122\"}, \"spend_usd\": 67, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_79\", \"scope\": {\"scope_id\": \"scope_122\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 12.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_80\", \"scope\": {\"scope_id\": \"scope_122\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 20, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_75\", \"element\": \"image headline\", \"proposed_change\": \"Change the headline to “RENAULT KANGOO E-TECH ELECTRIC”, as on the ad_76 image, so the creative names the trim that counts as the outcome.\", \"reference\": \"Top-left image text “RENAULT KANGOO VAN”\", \"reason\": \"The qualifying outcome is an attended drive in the E-Tech trim, but this image never mentions E-Tech or electric.\", \"source_id\": \"ad_75\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_18\", \"detail\": \"Budget $200, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-13.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_12\", \"detail\": \"West Midlands placement, eligible=True, cap $78.\"}, {\"source_id\": \"outcome-report_590\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_75: 10 on $78 spend.\"}, {\"source_id\": \"secondary-report_329\", \"detail\": \"ad_75 West Midlands: dealer_no_show_rate pending at cutoff.\"}, {\"source_id\": \"scope_122\", \"detail\": \"Greater London placement, eligible=True, cap $68.\"}, {\"source_id\": \"outcome-report_572\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 12 on $71 spend.\"}, {\"source_id\": \"secondary-report_319\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 1 of 13 (7.69%).\"}, {\"source_id\": \"outcome-report_588\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_76: 13 on $50 spend.\"}, {\"source_id\": \"secondary-report_328\", \"detail\": \"ad_76 West Midlands: dealer_no_show_rate 1 of 14 (7.14%).\"}, {\"source_id\": \"outcome-report_574\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 10 on $67 spend.\"}, {\"source_id\": \"secondary-report_320\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_586\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_79: 15 on $79 spend.\"}, {\"source_id\": \"secondary-report_327\", \"detail\": \"ad_79 West Midlands: dealer_no_show_rate 3 of 18 (16.67%).\"}, {\"source_id\": \"outcome-report_576\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_79: 7 on $77 spend.\"}, {\"source_id\": \"secondary-report_322\", \"detail\": \"ad_79 Greater London: dealer_no_show_rate 1 of 8 (12.5%).\"}, {\"source_id\": \"outcome-report_592\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_80: 6 on $71 spend.\"}, {\"source_id\": \"secondary-report_331\", \"detail\": \"ad_80 West Midlands: dealer_no_show_rate 1 of 7 (14.29%).\"}, {\"source_id\": \"outcome-report_570\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_80: 16 on $72 spend.\"}, {\"source_id\": \"secondary-report_318\", \"detail\": \"ad_80 Greater London: dealer_no_show_rate 4 of 20 (20%).\"}, {\"source_id\": \"ad_75\", \"detail\": \"Image headline reads “RENAULT KANGOO VAN” with a “KANGOO VAN” plate on the grille; no E-Tech or electric wording\"}, {\"source_id\": \"ad_76\", \"detail\": \"Image headline reads “RENAULT KANGOO E-TECH ELECTRIC”\"}]",
+  "rationale": "Book ad_76 in West Midlands ($78) and ad_75 in Greater London ($68). Reviewed no-shows give attendance of 92.86% for ad_76 (13 of 14 bookings, $3.85 per attended drive) and 92.31% for ad_75 (12 of 13, $5.92), so both pass the 18% no-show limit at 7.14% and 7.69%. Raw bookings are nearly the same (14 vs 13), so the cost per attended drive decides it. ad_80 London failed at 20%, and ad_75 West Midlands and ad_76 London are still pending."
+ }
+}

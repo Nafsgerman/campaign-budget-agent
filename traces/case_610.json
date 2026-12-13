@@ -1,0 +1,173 @@
+{
+ "case_id": "case_610",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_1369",
+    "scope_1370"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 817,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 229,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0,
+     "ad_126": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-22",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine which existing ad can be funded under placement review constraints (Coastal Collection open-ear earbuds creative required). Calculate net value from paid, fulfilled Coastal Collection orders after returns, with return rate capped at 8%. Assess whether displaying SKU availability before collection message improves outcome value within $155 budget allocation and $42.0 per retained eligible order."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1369"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1369",
+     "score": 8.06847624922887,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1369",
+     "score": 8.06847624922887,
+     "blocked": []
+    },
+    {
+     "ad": "ad_126",
+     "scope": "scope_1370",
+     "score": 11.0,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5983,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2052,
+    "output_tokens_details": {
+     "thinking_tokens": 1327
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_123 at $155: it is the only eligible ad that uses the Coastal open-ear earbuds still, at $4.63 per retained order and a 5.0% return rate against the 8% limit. ad_124 ties on cost but is a headphones video, and ad_126 is in an ineligible scope. Keep the in-ear earbud, the “Sport Open Earbuds” label and the BOSE logo visible; availability-first copy is untested.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy, collection message first",
+       "B: availability line first"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "earbuds still",
+       "Shop Now CTA",
+       "New York iOS audience",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if net value per retained eligible order improves and the return rate stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains after the $155 booking and no test prices are given, so this waits for funding; it cannot change today's booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_123",
+      "element": "opening copy line",
+      "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+      "proposed_change": "Test leading with “Check availability for the Coastal Collection open earbuds first.” on the same earbuds still, and only if live SKU stock is confirmed.",
+      "reason": "No completed comparison shows availability-first copy helps, so test it before shipping; the pack has no stock data to verify real availability.",
+      "source_id": "ad_182"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_123",
+      "detail": "Image shows the blue open-ear earbud worn in the ear, with the “Sport Open Earbuds” label and BOSE logo"
+     },
+     {
+      "source_id": "ad_182",
+      "detail": "Existing variant copy opens with “Check availability for the Coastal Collection open earbuds first.” on the same earbuds image; no results in the pack"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_610",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1369\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1369\"}, \"spend_usd\": 518.72, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"net_value\", \"value\": 4185.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1369\"}, \"spend_usd\": 518.72, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"net_value\", \"value\": 4185.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_123\", \"element\": \"opening copy line\", \"proposed_change\": \"Test leading with “Check availability for the Coastal Collection open earbuds first.” on the same earbuds still, and only if live SKU stock is confirmed.\", \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\", \"reason\": \"No completed comparison shows availability-first copy helps, so test it before shipping; the pack has no stock data to verify real availability.\", \"source_id\": \"ad_182\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy, collection message first\", \"B: availability line first\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"earbuds still\", \"Shop Now CTA\", \"New York iOS audience\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch to B if net value per retained eligible order improves and the return rate stays at or below 8% after both arms settle.\", \"timing_note\": \"No unallocated budget remains after the $155 booking and no test prices are given, so this waits for funding; it cannot change today's booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_610\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-19.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_1369\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_4950\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 112 on $518.72 spend.\"}, {\"source_id\": \"secondary-report_2368\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 18 of 360 (5%).\"}, {\"source_id\": \"outcome-report_4952\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 112 on $518.72 spend.\"}, {\"source_id\": \"secondary-report_2369\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 12 of 248 (4.84%).\"}, {\"source_id\": \"ad_123\", \"detail\": \"Image shows the blue open-ear earbud worn in the ear, with the “Sport Open Earbuds” label and BOSE logo\"}, {\"source_id\": \"ad_182\", \"detail\": \"Existing variant copy opens with “Check availability for the Coastal Collection open earbuds first.” on the same earbuds image; no results in the pack\"}]",
+  "rationale": "Fund ad_123 at $155: it is the only eligible ad that uses the Coastal open-ear earbuds still, at $4.63 per retained order and a 5.0% return rate against the 8% limit. ad_124 ties on cost but is a headphones video, and ad_126 is in an ineligible scope. Keep the in-ear earbud, the “Sport Open Earbuds” label and the BOSE logo visible; availability-first copy is untested."
+ }
+}

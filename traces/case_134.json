@@ -1,0 +1,188 @@
+{
+ "case_id": "case_134",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_142",
+    "scope_143"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_134"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 855,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 130,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-14",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Identify which creative edit drove the improvement in confirmed free-gift claims and determine where that edit can be repeated within budget and scope constraints."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_148",
+     "scope": {
+      "scope_id": "scope_142"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_148",
+     "scope": "scope_142",
+     "score": 0.29634898055950687,
+     "blocked": []
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_142",
+     "score": 0.13039355144618303,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_143",
+     "score": 0.4184100418410042,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7770,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2672,
+    "output_tokens_details": {
+     "thinking_tokens": 1783
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_148 in Greater London for $135. It cost $3.37 per confirmed claim against $7.67 for ad_21, and its rejected-claim rate of 6.54% is under the 8% limit. ad_23 is cheaper at $2.39 but sits in West Midlands, which is not an eligible scope.",
+    "analyzed_findings": {
+     "ab-test_134": {
+      "varied": [
+       "opening line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "arm spend"
+      ],
+      "finding": "Both arms spent $506.16. ad_148 earned 150 confirmed claims at $3.37 (6.54% rejected, 42/642) against 66 at $7.67 for ad_21 (7.27%, 48/660), and both meet the 8% limit. Two things changed together, the added line “Find a participating Secret Santa poster to start your gift claim.” and the button from “Learn More” to “See Details”, so the gain belongs to the full ad and cannot be credited to one edit."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "ad_148 with “See Details”",
+       "ad_147 with “Learn More”"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "held_fixed": [
+       "opening line",
+       "body copy",
+       "video",
+       "Greater London audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per confirmed gift claim improves and rejected eligible-area claim rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "The full $135 is already booked, so no test budget remains. Results could not settle by the Dec 14 decision deadline. Only West Midlands could repeat the edit, and it is not an eligible scope."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_148",
+      "element": "video card text",
+      "reference": "Purple card reads “Send a free gift secretly” but is cropped to “ift secretly” by the hand",
+      "proposed_change": "Reposition the card so the whole line “Send a free gift secretly” is visible.",
+      "reason": "The clipped line hides the offer in the video. Treat it as a new untested edit, not part of the credited lift.",
+      "source_id": "ad_148"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_147",
+      "detail": "Same opening line and video as ad_148 but with the “Learn More” button, so it can isolate the CTA"
+     },
+     {
+      "source_id": "ab-test_134",
+      "detail": "Treatment added an opening line and changed the CTA from “Learn More” to “See Details” in one step"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_134",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_148\", \"scope\": {\"scope_id\": \"scope_142\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_148\", \"scope\": {\"scope_id\": \"scope_142\"}, \"spend_usd\": 506.16, \"qualifying_outcomes\": 150, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.37, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.54, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_142\"}, \"spend_usd\": 506.16, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 7.27, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_148\", \"element\": \"video card text\", \"proposed_change\": \"Reposition the card so the whole line “Send a free gift secretly” is visible.\", \"reference\": \"Purple card reads “Send a free gift secretly” but is cropped to “ift secretly” by the hand\", \"reason\": \"The clipped line hides the offer in the video. Treat it as a new untested edit, not part of the credited lift.\", \"source_id\": \"ad_148\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_134\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\", \"CTA\"], \"held_fixed\": [\"audience\", \"platform\", \"placement\", \"delivery dates\", \"media asset\", \"offer\", \"body copy\", \"arm spend\"], \"finding\": \"Both arms spent $506.16. ad_148 earned 150 confirmed claims at $3.37 (6.54% rejected, 42/642) against 66 at $7.67 for ad_21 (7.27%, 48/660), and both meet the 8% limit. Two things changed together, the added line “Find a participating Secret Santa poster to start your gift claim.” and the button from “Learn More” to “See Details”, so the gain belongs to the full ad and cannot be credited to one edit.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_546\"], \"spend_usd\": 506.16, \"qualifying_outcomes\": 66, \"cost_per_outcome\": 7.67, \"secondary_rate_pct\": 7.27, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_547\"], \"spend_usd\": 506.16, \"qualifying_outcomes\": 150, \"cost_per_outcome\": 3.37, \"secondary_rate_pct\": 6.54, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_148 with “See Details”\", \"ad_147 with “Learn More”\"], \"varied\": [\"CTA\"], \"held_fixed\": [\"opening line\", \"body copy\", \"video\", \"Greater London audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per confirmed gift claim improves and rejected eligible-area claim rate stays <= 8% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"The full $135 is already booked, so no test budget remains. Results could not settle by the Dec 14 decision deadline. Only West Midlands could repeat the edit, and it is not an eligible scope.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_134\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_142\", \"detail\": \"Greater London placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_1150\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_148: 150 on $506.16 spend.\"}, {\"source_id\": \"secondary-report_637\", \"detail\": \"ad_148 Greater London: rejected_eligible_area_claim_rate 42 of 642 (6.54%).\"}, {\"source_id\": \"outcome-report_1148\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 66 on $506.16 spend.\"}, {\"source_id\": \"secondary-report_636\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 48 of 660 (7.27%).\"}, {\"source_id\": \"ab-test_134\", \"detail\": \"Completed comparison reported 2026-12-04 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_147\", \"detail\": \"Same opening line and video as ad_148 but with the “Learn More” button, so it can isolate the CTA\"}, {\"source_id\": \"ad_148\", \"detail\": \"video card text: Purple card reads “Send a free gift secretly” but is cropped to “ift secretly” by the hand\"}]",
+  "rationale": "Book ad_148 in Greater London for $135. It cost $3.37 per confirmed claim against $7.67 for ad_21, and its rejected-claim rate of 6.54% is under the 8% limit. ad_23 is cheaper at $2.39 but sits in West Midlands, which is not an eligible scope."
+ }
+}

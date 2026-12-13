@@ -1,0 +1,196 @@
+{
+ "case_id": "case_52",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_191",
+    "scope_192",
+    "scope_193"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 2,
+   "ab_tests": [
+    "ab-test_52"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 863,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 156,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-24",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Reconcile assignment audit, paid receipts and rejected codes; state what can be credited to new opening line; count one paid receipt-verified purchase per eligible campaign code; verify signed storefront artwork clearance for next booking; determine display requirements if either supplied caption is funded"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_191"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_167",
+     "scope": "scope_191",
+     "score": 0.1135718341851221,
+     "blocked": []
+    },
+    {
+     "ad": "ad_167",
+     "scope": "scope_193",
+     "score": 0.40451351926761764,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_191",
+     "score": 0.1362745933055106,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_192",
+     "score": 0.3206734141697565,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7457,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3582,
+    "output_tokens_details": {
+     "thinking_tokens": 2438
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_71 in scope_191 at $150. In the eligible Nashik cohort it costs $7.34 per verified purchase against $8.80 for ad_167, and its 9.17% invalid-code rate is within the 10% limit. ad_167's dashboard $4.35 loses because 57 of its 81 purchases came from ineligible open scope_193 and the code lists were never reconciled.",
+    "analyzed_findings": {
+     "ab-test_52": {
+      "varied": [
+       "opening sentence",
+       "eligible versus open delivery"
+      ],
+      "held_fixed": [
+       "offer",
+       "CTA",
+       "image",
+       "body copy",
+       "market",
+       "dates"
+      ],
+      "finding": "The dashboard shows control at $352.23 spend, 48 purchases, $7.34 each and 9.17% invalid codes (30/327), against treatment at $352.23, 81 purchases, $4.35 each and 8.41% (27/321); both meet the 10% limit. Only 24 of the treatment purchases ($211.32 spend, $8.80 each, 15/180 = 8.33%) came from the eligible scope. The other 57 came from open scope_193, and receipts reconcile only within each delivery with no cross-list key, so repeat shoppers cannot be removed. Nothing can be credited to the new opening line, and both arms used the full image that shows another store's address."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_71 caption",
+       "B: ad_167 caption"
+      ],
+      "varied": [
+       "opening sentence"
+      ],
+      "held_fixed": [
+       "scope_191 audience",
+       "76% cropped image",
+       "Learn more CTA",
+       "body copy",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per verified purchase improves and invalid campaign code rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget and no test prices were supplied, so this cannot be funded or priced today. Count one receipt per campaign code across a single de-duplicated list and exclude the open QR batch."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_71",
+      "element": "bottom address panel of the image",
+      "reference": "Address lines “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO” and “WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136”",
+      "proposed_change": "Run only the top 76% of the image height, which drops the other-store address, and show the Nashik caption “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” and the Learn more CTA unchanged.",
+      "reason": "The limit clears only this crop for the next Nashik placement, and it must be displayed for either supplied caption if funded.",
+      "source_id": "ad-limit_703"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_703",
+      "detail": "Next Nashik placement is cleared only as the top 76% of the storefront photo, with the supplied Nashik caption and CTA unchanged; artwork showing another store address is excluded"
+     },
+     {
+      "source_id": "ab-test_52",
+      "detail": "Both arms drew on a supplemental store-code batch of repeat panel shoppers invited from the open countertop QR list; no cross-list receipt or shopper key is signed off"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_52",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_191\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_191\"}, \"spend_usd\": 352.23, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 9.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_167\", \"scope\": {\"scope_id\": \"scope_191\"}, \"spend_usd\": 211.32, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_71\", \"element\": \"bottom address panel of the image\", \"proposed_change\": \"Run only the top 76% of the image height, which drops the other-store address, and show the Nashik caption “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” and the Learn more CTA unchanged.\", \"reference\": \"Address lines “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO” and “WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136”\", \"reason\": \"The limit clears only this crop for the next Nashik placement, and it must be displayed for either supplied caption if funded.\", \"source_id\": \"ad-limit_703\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_52\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening sentence\", \"eligible versus open delivery\"], \"held_fixed\": [\"offer\", \"CTA\", \"image\", \"body copy\", \"market\", \"dates\"], \"finding\": \"The dashboard shows control at $352.23 spend, 48 purchases, $7.34 each and 9.17% invalid codes (30/327), against treatment at $352.23, 81 purchases, $4.35 each and 8.41% (27/321); both meet the 10% limit. Only 24 of the treatment purchases ($211.32 spend, $8.80 each, 15/180 = 8.33%) came from the eligible scope. The other 57 came from open scope_193, and receipts reconcile only within each delivery with no cross-list key, so repeat shoppers cannot be removed. Nothing can be credited to the new opening line, and both arms used the full image that shows another store's address.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_621\"], \"spend_usd\": 352.23, \"qualifying_outcomes\": 48, \"cost_per_outcome\": 7.34, \"secondary_rate_pct\": 9.17, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_622\", \"delivery_623\"], \"spend_usd\": 352.23, \"qualifying_outcomes\": 81, \"cost_per_outcome\": 4.35, \"secondary_rate_pct\": 8.41, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_71 caption\", \"B: ad_167 caption\"], \"varied\": [\"opening sentence\"], \"held_fixed\": [\"scope_191 audience\", \"76% cropped image\", \"Learn more CTA\", \"body copy\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per verified purchase improves and invalid campaign code rate stays <= 10% after both arms settle.\", \"timing_note\": \"No unallocated budget and no test prices were supplied, so this cannot be funded or priced today. Count one receipt per campaign code across a single de-duplicated list and exclude the open QR batch.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_52\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_191\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_1300\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_167: 24 on $211.32 spend.\"}, {\"source_id\": \"secondary-report_715\", \"detail\": \"ad_167 Nashik: invalid_campaign_code_rate 15 of 180 (8.33%).\"}, {\"source_id\": \"ad-limit_704\", \"detail\": \"ad_167 limit in scope_191: max $150.0, capacity None. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"}, {\"source_id\": \"outcome-report_1298\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 48 on $352.23 spend.\"}, {\"source_id\": \"secondary-report_714\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 30 of 327 (9.17%).\"}, {\"source_id\": \"ad-limit_703\", \"detail\": \"ad_71 limit in scope_191: max $150.0, capacity None. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"}, {\"source_id\": \"ab-test_52\", \"detail\": \"Completed comparison reported 2026-05-22 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_71 in scope_191 at $150. In the eligible Nashik cohort it costs $7.34 per verified purchase against $8.80 for ad_167, and its 9.17% invalid-code rate is within the 10% limit. ad_167's dashboard $4.35 loses because 57 of its 81 purchases came from ineligible open scope_193 and the code lists were never reconciled."
+ }
+}

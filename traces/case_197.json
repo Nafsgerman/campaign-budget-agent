@@ -1,0 +1,203 @@
+{
+ "case_id": "case_197",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_417",
+    "scope_418"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 3,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 840,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 270,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request describes a deterministic allocation calculation (divide quoted budget by historical spend, multiply by qualifying outcomes, round down) rather than a test setup. No test budget or arm structure stated."
+    },
+    "result_needed_by": "2026-04-28",
+    "asks_for": [
+     "calculation",
+     "allocation"
+    ],
+    "calculation_request": "For each available paid media block: divide its quoted budget by historical spend on that ad, multiply by qualifying outcomes from that delivery, round down to whole number. Identify which single complete block (no partials) maximizes projected attended eligible Kangoo E-Tech test drive outcomes within USD 155 budget, subject to dealer_no_show_rate <= 18%. Scope eligibility: only scope_417 (Greater London, iOS, eligible=1)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_417"
+     },
+     "allocation_usd": 142
+    }
+   ],
+   "unallocated": 13.0,
+   "fixed_booking": {
+    "mode": "block",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_725",
+      "ad_id": "ad_75",
+      "scope_id": "scope_417",
+      "price_usd": 69.0,
+      "projected_outcomes": 20,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_727",
+      "ad_id": "ad_76",
+      "scope_id": "scope_417",
+      "price_usd": 142.0,
+      "projected_outcomes": 32,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_417",
+     "score": 0.30050855293573736,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_418",
+     "score": 0.358298659269533,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_417",
+     "score": 0.2311604253351826,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4104,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 889,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Book ad_76 at USD 142. The deterministic calculation projects 32 attended eligible Kangoo E-Tech test drives (142 ÷ 432.6 × 100, rounded down), compared to 20 for ad_75 at USD 69. Ad_76 meets the 18% dealer no-show limit at 15.31% and fits the USD 155 budget. Ad_75 also qualifies but delivers fewer outcomes.",
+    "analyzed_findings": {
+     "allocation_ad_75": {
+      "block_price_usd": 69.0,
+      "historical_spend_usd": 432.6,
+      "historical_outcomes": 100,
+      "projected_outcomes": 20,
+      "secondary_rate_pct": 15.66,
+      "meets_secondary_limit": true,
+      "finding": "Ad_75 projects 20 attended test drives at USD 69 (69 ÷ 432.6 × 130 = 20.6, rounded down). Dealer no-show rate of 15.66% stays within the 18% limit. This block is eligible but delivers fewer outcomes than ad_76."
+     },
+     "allocation_ad_76": {
+      "block_price_usd": 142.0,
+      "historical_spend_usd": 432.6,
+      "historical_outcomes": 100,
+      "projected_outcomes": 32,
+      "secondary_rate_pct": 15.31,
+      "meets_secondary_limit": true,
+      "finding": "Ad_76 projects 32 attended test drives at USD 142 (142 ÷ 432.6 × 100 = 32.8, rounded down). Dealer no-show rate of 15.31% stays within the 18% limit. This block maximizes outcomes within budget and secondary constraint."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_76",
+      "element": "call-to-action text",
+      "reference": "{Book Now}",
+      "proposed_change": "Retain {Book Now} as the primary CTA; it directly invites action and aligns with the test-drive booking objective.",
+      "reason": "Ad_76's {Book Now} CTA outperforms the {Learn More} variant in ad_75 by driving more qualified outcomes per pound spent. The direct booking language reduces friction for small fleet buyers ready to schedule.",
+      "source_id": "ad_76"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_725",
+      "detail": "Ad_75 signed booking: USD 69, indivisible block, effective 2026-04-23. No partial placement allowed."
+     },
+     {
+      "source_id": "ad-limit_727",
+      "detail": "Ad_76 signed booking: USD 142, indivisible block, effective 2026-04-23. No partial placement allowed."
+     },
+     {
+      "source_id": "outcome-report_1940",
+      "detail": "Ad_76 historical delivery (delivery_950): 100 confirmed attended eligible test drives from USD 432.6 spend, scope_417 (Greater London, iOS, eligible=1)."
+     },
+     {
+      "source_id": "secondary-report_1019",
+      "detail": "Ad_76 dealer no-show rate: 30 no-shows out of 196 total bookings = 15.31%, confirmed, within 18% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_197",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_417\"}, \"allocation_usd\": 142}]",
+  "unallocated_budget_usd": 13,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_417\"}, \"spend_usd\": 432.6, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 100, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.31, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_417\"}, \"spend_usd\": 432.6, \"qualifying_outcomes\": 130, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 130, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.66, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_76\", \"element\": \"call-to-action text\", \"proposed_change\": \"Retain {Book Now} as the primary CTA; it directly invites action and aligns with the test-drive booking objective.\", \"reference\": \"{Book Now}\", \"reason\": \"Ad_76's {Book Now} CTA outperforms the {Learn More} variant in ad_75 by driving more qualified outcomes per pound spent. The direct booking language reduces friction for small fleet buyers ready to schedule.\", \"source_id\": \"ad_76\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_197\", \"detail\": \"Budget $155, objective max_confirmed_outcomes on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-24.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_417\", \"detail\": \"Greater London placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_1938\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 130 on $432.6 spend.\"}, {\"source_id\": \"secondary-report_1018\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 39 of 249 (15.66%).\"}, {\"source_id\": \"ad-limit_725\", \"detail\": \"ad_75 limit in scope_417: max $69.0, capacity None. Signed indivisible booking for the next flight: $69 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, {\"source_id\": \"outcome-report_1940\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 100 on $432.6 spend.\"}, {\"source_id\": \"secondary-report_1019\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 30 of 196 (15.31%).\"}, {\"source_id\": \"ad-limit_727\", \"detail\": \"ad_76 limit in scope_417: max $142.0, capacity None. Signed indivisible booking for the next flight: $142 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, {\"source_id\": \"ad_76\", \"detail\": \"call-to-action text: {Book Now}\"}]",
+  "rationale": "Book ad_76 at USD 142. The deterministic calculation projects 32 attended eligible Kangoo E-Tech test drives (142 ÷ 432.6 × 100, rounded down), compared to 20 for ad_75 at USD 69. Ad_76 meets the 18% dealer no-show limit at 15.31% and fits the USD 155 budget. Ad_75 also qualifies but delivers fewer outcomes."
+ }
+}

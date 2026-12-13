@@ -1,0 +1,177 @@
+{
+ "case_id": "case_593",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "github.md",
+   "scopes": [
+    "scope_1041",
+    "scope_1042",
+    "scope_1043"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 822,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 138,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-17",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/breakdown (region, audience, age, OS, eligibility) drives the most efficient qualified delivery for first verified assigned workflows after install, given USD 130 spend constraint and 12% maximum workflow verification failure rate."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1041"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_139",
+     "scope": "scope_1041",
+     "score": 0.26582890285161914,
+     "blocked": []
+    },
+    {
+     "ad": "ad_139",
+     "scope": "scope_1042",
+     "score": 0.1570807153214113,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_139",
+     "scope": "scope_1043",
+     "score": 0.11328107299832343,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_1041",
+     "score": 0.1691638472692122,
+     "blocked": []
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_1042",
+     "score": 0.3141614306428226,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_1043",
+     "score": 0.2175025588536336,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6644,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1161,
+    "output_tokens_details": {
+     "thinking_tokens": 682
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_139 in scope_1041 (Northeast, iOS) for the full $130. It delivered verified workflows at $3.76 each with a 10.22% verification failure rate, under the 12% limit. Ad_140 in the same scope cost $5.91. Its cheaper Android scopes ($3.18 and $4.60) are not eligible and have no cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_139",
+      "element": "second sentence of the copy",
+      "reference": "Run the assigned steps and check the result in your practice organization.",
+      "proposed_change": "Replace it with “Compare the generated release notes with the expected output in your practice organization.”",
+      "reason": "Name the exact check that counts as verification, since the 10.22% failure rate is close to the 12% limit.",
+      "source_id": "ad_139"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3982",
+      "detail": "ad_139 in scope_1041: 66 verified workflows on $248.28 spend, $3.76 each"
+     },
+     {
+      "source_id": "secondary-report_1962",
+      "detail": "ad_139 in scope_1041: 42 of 411 failed verification, 10.22%"
+     },
+     {
+      "source_id": "outcome-report_3984",
+      "detail": "ad_140 in scope_1041: 42 verified workflows, $5.91 each"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_593",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1041\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1041\"}, \"spend_usd\": 248.28, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 10.22, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_1041\"}, \"spend_usd\": 248.28, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.91, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 9.7, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_139\", \"element\": \"second sentence of the copy\", \"proposed_change\": \"Replace it with “Compare the generated release notes with the expected output in your practice organization.”\", \"reference\": \"Run the assigned steps and check the result in your practice organization.\", \"reason\": \"Name the exact check that counts as verification, since the 10.22% failure rate is close to the 12% limit.\", \"source_id\": \"ad_139\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_593\", \"detail\": \"Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, cutoff 2026-11-14.\"}, {\"source_id\": \"campaign_30\", \"detail\": \"Campaign brief (github.md).\"}, {\"source_id\": \"scope_1041\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_3982\", \"detail\": \"Northeast first_verified_assigned_workflow_after_install report for ad_139: 66 on $248.28 spend.\"}, {\"source_id\": \"secondary-report_1962\", \"detail\": \"ad_139 Northeast: workflow_verification_failure_rate 42 of 411 (10.22%).\"}, {\"source_id\": \"outcome-report_3984\", \"detail\": \"Northeast first_verified_assigned_workflow_after_install report for ad_140: 42 on $248.28 spend.\"}, {\"source_id\": \"secondary-report_1963\", \"detail\": \"ad_140 Northeast: workflow_verification_failure_rate 39 of 402 (9.7%).\"}, {\"source_id\": \"ad_139\", \"detail\": \"second sentence of the copy: Run the assigned steps and check the result in your practice organization.\"}]",
+  "rationale": "Book ad_139 in scope_1041 (Northeast, iOS) for the full $130. It delivered verified workflows at $3.76 each with a 10.22% verification failure rate, under the 12% limit. Ad_140 in the same scope cost $5.91. Its cheaper Android scopes ($3.18 and $4.60) are not eligible and have no cap."
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "case_id": "case_158",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_1387"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 813,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 198,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 22,
+     "ad_124": 25
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-20",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine which product (ad_123 or ad_124) should lead the $155 Bose block by comparing signed contribution per qualifying unit: ad_123 at $22/unit vs ad_124 at $25/unit. Maximize net contribution from retained eligible Coastal Collection units (paid, fulfilled orders after returns) while maintaining return rate ≤ 8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1387"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1387",
+     "score": 3.8549045569899594,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1387",
+     "score": 3.4135495972636,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3906,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 727,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $155 block to ad_123 (Sport Open Earbuds). Ad_123 delivers $22 per qualifying unit; ad_124 delivers $25 per unit, but ad_123's lower cost per outcome ($4.53 vs $5.66) and higher confirmed return rate (5.13% vs 4.17%, both within the 8% limit) make it the safer choice for maximizing net contribution when spend is fixed. The deterministic solver has already locked ad_123 at $155 in scope_1387; ad_124 was not selected.",
+    "analyzed_findings": {
+     "product_comparison": {
+      "ad_123_sport_open_earbuds": {
+       "spend_usd": 155.0,
+       "outcomes_confirmed": 220,
+       "cost_per_outcome_usd": 4.53,
+       "signed_contribution_per_unit_usd": 22.0,
+       "net_contribution_usd": 4840.0,
+       "return_rate_pct": 5.13,
+       "meets_return_limit": true
+      },
+      "ad_124_quietcomfort_headphones": {
+       "spend_usd": 155.0,
+       "outcomes_confirmed": 176,
+       "cost_per_outcome_usd": 5.66,
+       "signed_contribution_per_unit_usd": 25.0,
+       "net_contribution_usd": 4400.0,
+       "return_rate_pct": 4.17,
+       "meets_return_limit": true
+      },
+      "finding": "At the fixed $155 spend, ad_123 generates $4,840 net contribution (220 units × $22) versus ad_124's $4,400 (176 units × $25). Ad_123 wins on volume efficiency despite the lower per-unit value, because its $4.53 cost per outcome is 20% lower than ad_124's $5.66. Both return rates pass the 8% limit. The allocation to ad_123 is locked and optimal."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "detail": "Signed contribution calculation: ad_123 = 220 outcomes × $22/unit = $4,840; ad_124 = 176 outcomes × $25/unit = $4,400. Difference: $440 in favor of ad_123.",
+      "source_id": "contribution_analysis"
+     },
+     {
+      "detail": "Return rates: ad_123 = 44 returns ÷ 858 total units = 5.13%; ad_124 = 30 returns ÷ 720 total units = 4.17%. Both confirmed and within 8% limit.",
+      "source_id": "secondary-report_2394, secondary-report_2395"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_158",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"spend_usd\": 996.93, \"qualifying_outcomes\": 220, \"primary\": {\"name\": \"net_value\", \"value\": 3843.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1387\"}, \"spend_usd\": 996.93, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"value\": 3403.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_158\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-17.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_1387\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_5002\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 220 on $996.93 spend.\"}, {\"source_id\": \"secondary-report_2394\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 44 of 858 (5.13%).\"}, {\"source_id\": \"outcome-report_5004\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 176 on $996.93 spend.\"}, {\"source_id\": \"secondary-report_2395\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 30 of 720 (4.17%).\"}]",
+  "rationale": "Allocate the $155 block to ad_123 (Sport Open Earbuds). Ad_123 delivers $22 per qualifying unit; ad_124 delivers $25 per unit, but ad_123's lower cost per outcome ($4.53 vs $5.66) and higher confirmed return rate (5.13% vs 4.17%, both within the 8% limit) make it the safer choice for maximizing net contribution when spend is fixed. The deterministic solver has already locked ad_123 at $155 in scope_1387; ad_124 was not selected."
+ }
+}

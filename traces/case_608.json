@@ -1,0 +1,158 @@
+{
+ "case_id": "case_608",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_1055",
+    "scope_1056",
+    "scope_1057"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 893,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 264,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request does not specify test structure, pricing per arm, or number of arms. Budget of USD 145 is available for this case; campaign brief allows up to USD 350 testing allowance from USD 700 total budget."
+    },
+    "result_needed_by": "2026-03-18",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/delivery channel (scope_1055 or scope_1056, given scope_1057 is ineligible) would deliver the most efficient cost per outcome (four distinct lines active and ports complete within seven days of ad click) when USD 145 is spent. Explain which breakdown (region, audience, age, OS, or eligible household count) drives the efficiency difference."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1056"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_1055",
+     "score": 0.17120622568093385,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_1056",
+     "score": 0.10116731517509728,
+     "blocked": []
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_1057",
+     "score": 0.07295648875010943,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1055",
+     "score": 0.10894941634241245,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1056",
+     "score": 0.20233463035019456,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1057",
+     "score": 0.14007910349373764,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6732,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1175,
+    "output_tokens_details": {
+     "thinking_tokens": 930
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_29 in scope_1056 (Dallas–Fort Worth, web) for the full $145: it costs $4.94 per qualified household with a 7.47% number transfer failure rate, under the 10% limit. ad_28 in the same scope costs $9.88, scope_1055 has a $0 cap, and scope_1057 is ineligible. Region, audience and age are identical across the eligible scopes, so only the OS/surface breakdown differs, and it flips by ad (ad_28 is cheaper on iOS at $5.84), so the gap is not a clean OS effect.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_608",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1056\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1056\"}, \"spend_usd\": 771, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.94, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.47, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_1055\"}, \"spend_usd\": 771, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.84, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 5.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1055\"}, \"spend_usd\": 771, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_1056\"}, \"spend_usd\": 771, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_608\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-14.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_1055\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_4037\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 132 on $771 spend.\"}, {\"source_id\": \"secondary-report_1989\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 12 of 210 (5.71%).\"}, {\"source_id\": \"scope_1056\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_4041\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 78 on $771 spend.\"}, {\"source_id\": \"secondary-report_1991\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 12 of 180 (6.67%).\"}, {\"source_id\": \"outcome-report_4039\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 84 on $771 spend.\"}, {\"source_id\": \"secondary-report_1990\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 30 of 414 (7.25%).\"}, {\"source_id\": \"outcome-report_4043\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 156 on $771 spend.\"}, {\"source_id\": \"secondary-report_1992\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 52 of 696 (7.47%).\"}]",
+  "rationale": "Book ad_29 in scope_1056 (Dallas–Fort Worth, web) for the full $145: it costs $4.94 per qualified household with a 7.47% number transfer failure rate, under the 10% limit. ad_28 in the same scope costs $9.88, scope_1055 has a $0 cap, and scope_1057 is ineligible. Region, audience and age are identical across the eligible scopes, so only the OS/surface breakdown differs, and it flips by ad (ad_28 is cheaper on iOS at $5.84), so the gap is not a clean OS effect."
+ }
+}

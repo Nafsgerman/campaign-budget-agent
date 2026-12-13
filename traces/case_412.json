@@ -1,0 +1,187 @@
+{
+ "case_id": "case_412",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_135",
+    "scope_136"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_412"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 892,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 142,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-07",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Evaluate whether the new store opening can be credited and promoted within the existing ad assignment, or if the next test requires a different assignment. Analyze the two delivery blocks behind the reported caption lift."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_146",
+     "scope": {
+      "scope_id": "scope_135"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_136",
+     "score": 0.2927223175532452,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_135",
+     "score": 0.11816033448463915,
+     "blocked": []
+    },
+    {
+     "ad": "ad_146",
+     "scope": "scope_135",
+     "score": 0.21814215597164152,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7067,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2859,
+    "output_tokens_details": {
+     "thinking_tokens": 1954
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_146 in Seattle. It cost $4.58 per first fulfilled order against $8.46 for ad_13, and its 8.89% seven-day uninstall rate is under the 10% limit. The roster audit shows one assignment per subject and disjoint treatment batches, so the lift can be credited to the added caption line and no new assignment is needed.",
+    "analyzed_findings": {
+     "ab-test_412": {
+      "varied": [
+       "caption opening line"
+      ],
+      "held_fixed": [
+       "video",
+       "body copy",
+       "CTA",
+       "offer",
+       "Seattle audience",
+       "placement",
+       "dates"
+      ],
+      "finding": "Both arms spent $880.16. ad_146 (two treatment blocks, new line added) got 192 orders at $4.58 with 64/720 = 8.89% uninstalls, while ad_13 got 104 orders at $8.46 with 88/1008 = 8.73%, and both meet the 10% limit. The test credits the added caption line “Choose a pickup time in the Starbucks app before you leave.” only, not the video, and block-level results are not reported separately."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current two-line caption",
+       "B: pickup-time line only"
+      ],
+      "varied": [
+       "caption length"
+      ],
+      "held_fixed": [
+       "Seattle audience",
+       "video",
+       "Install Now CTA",
+       "offer",
+       "placement",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first fulfilled attributed app order improves and seven-day uninstall rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "No test prices are given and unallocated budget is $0, so it needs new funds. The 24-hour install, 48-hour order and seven-day uninstall windows settle after the Jun 7 deadline."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_146",
+      "element": "repeated pickup-time wording",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "proposed_change": "Drop “choose a pickup time” from this second line, since the new first line already says it.",
+      "reason": "The pickup-time message appears twice in the caption; the shorter version is the test arm that checks whether the repeat adds anything.",
+      "source_id": "ad_146"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_412",
+      "detail": "Roster reconciliation found one eligible assignment per subject across both arms, with disjoint treatment batches and distinct event keys"
+     },
+     {
+      "source_id": "ad_146",
+      "detail": "Caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_412",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.73, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_146\", \"element\": \"repeated pickup-time wording\", \"proposed_change\": \"Drop “choose a pickup time” from this second line, since the new first line already says it.\", \"reference\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"reason\": \"The pickup-time message appears twice in the caption; the shorter version is the test arm that checks whether the repeat adds anything.\", \"source_id\": \"ad_146\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_412\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"caption opening line\"], \"held_fixed\": [\"video\", \"body copy\", \"CTA\", \"offer\", \"Seattle audience\", \"placement\", \"dates\"], \"finding\": \"Both arms spent $880.16. ad_146 (two treatment blocks, new line added) got 192 orders at $4.58 with 64/720 = 8.89% uninstalls, while ad_13 got 104 orders at $8.46 with 88/1008 = 8.73%, and both meet the 10% limit. The test credits the added caption line “Choose a pickup time in the Starbucks app before you leave.” only, not the video, and block-level results are not reported separately.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_535\"], \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"cost_per_outcome\": 8.46, \"secondary_rate_pct\": 8.73, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_536\", \"delivery_537\"], \"spend_usd\": 880.16, \"qualifying_outcomes\": 192, \"cost_per_outcome\": 4.58, \"secondary_rate_pct\": 8.89, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current two-line caption\", \"B: pickup-time line only\"], \"varied\": [\"caption length\"], \"held_fixed\": [\"Seattle audience\", \"video\", \"Install Now CTA\", \"offer\", \"placement\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first fulfilled attributed app order improves and seven-day uninstall rate stays <= 10% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"No test prices are given and unallocated budget is $0, so it needs new funds. The 24-hour install, 48-hour order and seven-day uninstall windows settle after the Jun 7 deadline.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_412\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_135\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1126\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 104 on $880.16 spend.\"}, {\"source_id\": \"secondary-report_625\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 88 of 1008 (8.73%).\"}, {\"source_id\": \"outcome-report_1128\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_146: 192 on $880.16 spend.\"}, {\"source_id\": \"outcome-report_1130\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_146: 192 on $880.16 spend.\"}, {\"source_id\": \"secondary-report_626\", \"detail\": \"ad_146 Seattle: seven_day_uninstall_rate 64 of 720 (8.89%).\"}, {\"source_id\": \"secondary-report_627\", \"detail\": \"ad_146 Seattle: seven_day_uninstall_rate 64 of 720 (8.89%).\"}, {\"source_id\": \"ab-test_412\", \"detail\": \"Completed comparison reported 2026-06-05 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_146\", \"detail\": \"Caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence\"}]",
+  "rationale": "Book ad_146 in Seattle. It cost $4.58 per first fulfilled order against $8.46 for ad_13, and its 8.89% seven-day uninstall rate is under the 10% limit. The roster audit shows one assignment per subject and disjoint treatment batches, so the lift can be credited to the added caption line and no new assignment is needed."
+ }
+}

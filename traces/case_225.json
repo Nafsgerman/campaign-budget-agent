@@ -1,0 +1,147 @@
+{
+ "case_id": "case_225",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_431",
+    "scope_432"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 801,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 89,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 8,
+    "value_per_outcome_usd": null,
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-21",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_432"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_432",
+     "score": 0.14718869590815425,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_431",
+     "score": null,
+     "blocked": [
+      "primary pending",
+      "fewer than 8 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3160,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 439,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the $150 to ad_71 in Nashik. It has 10 confirmed outcomes at $6.79 per purchase and 7.96% invalid codes, both meeting limits. Ad_72 in Parbhani is blocked: outcomes are pending and it has fewer than 8 confirmed results. The $75 unallocated budget cannot fund a new test because ad_72 will not settle by the 2026-05-21 deadline.",
+    "analyzed_findings": {
+     "ad_71_nashik": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_71 delivered 10 confirmed verified purchases from $67.94 spend at $6.79 cost per outcome. Invalid campaign code rate was 7.96% (9 invalid of 113 total codes), meeting the 10% limit. This ad qualifies for immediate rollout."
+     },
+     "ad_72_parbhani": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_72 spent $67.94 and generated 364 clicks but outcome count is pending. Invalid code rate is confirmed at 7.56%, meeting the secondary limit. However, the primary outcome metric is not yet reported, and the cohort has fewer than 8 confirmed outcomes. Qualification review is still open as of 2026-05-19; results will not settle before the 2026-05-21 deadline."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_225",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_432\"}, \"allocation_usd\": 75}]",
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_432\"}, \"spend_usd\": 67.94, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.96, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_431\"}, \"spend_usd\": 67.94, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_225\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-19.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_432\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_1988\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 10 on $67.94 spend.\"}, {\"source_id\": \"secondary-report_1040\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 9 of 113 (7.96%).\"}, {\"source_id\": \"ad-limit_91\", \"detail\": \"ad_71 limit in scope_432: max $75.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"scope_431\", \"detail\": \"Parbhani placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_1989\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: pending on $67.94 spend.\"}, {\"source_id\": \"secondary-report_1039\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 9 of 119 (7.56%).\"}]",
+  "rationale": "Commit the $150 to ad_71 in Nashik. It has 10 confirmed outcomes at $6.79 per purchase and 7.96% invalid codes, both meeting limits. Ad_72 in Parbhani is blocked: outcomes are pending and it has fewer than 8 confirmed results. The $75 unallocated budget cannot fund a new test because ad_72 will not settle by the 2026-05-21 deadline."
+ }
+}

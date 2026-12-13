@@ -1,0 +1,176 @@
+{
+ "case_id": "case_32",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_123"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_32"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 784,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 158,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-14",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Recover the observed difference in fulfilled pickups at equal spend between single-cup framing and alternative framing from the finished test; determine which framing to use for the existing $40 budget; specify a follow-up test design to isolate the framing claim."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_123"
+     },
+     "allocation_usd": 40
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_123",
+     "score": 0.3333333333333333,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_123",
+     "score": 0.5,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6535,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2587,
+    "output_tokens_details": {
+     "thinking_tokens": 1715
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Use ad_102 for the $40. It cost $2.00 per fulfilled order against $3.00 for ad_101, and its 2% cancellation rate is under the 8% limit. At $36 each, ad_102 delivered 6 more pickups (18 vs 12), but the test changed cup composition and flavor together, so it cannot credit single-cup framing.",
+    "analyzed_findings": {
+     "ab-test_32": {
+      "varied": [
+       "cup composition",
+       "featured flavor"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "caption",
+       "no CTA",
+       "arm spend"
+      ],
+      "finding": "At $36 per arm, the single Da Hong Pao cup (ad_102) got 18 fulfilled orders at $2.00 with 2/100 cancellations. The two-cup matcha image (ad_101) got 12 at $3.00 with 3/100, so the observed gap is 6 pickups. Both arms meet the 8% limit, but the arms differ in cup composition and flavor, so the lift belongs to the full images and not to framing alone."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: single matcha cup",
+       "B: two matcha cups"
+      ],
+      "varied": [
+       "cup framing"
+      ],
+      "held_fixed": [
+       "matcha flavor",
+       "silky cap",
+       "caption",
+       "no CTA",
+       "Los Angeles audience",
+       "Facebook feed",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per fulfilled order improves and paid pickup cancellation rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices are given and the $40 is fully booked, so this needs separate budget. It cannot settle before the Jul 14 decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "element": "matcha image cup count",
+      "reference": "Cup ② labeled “Silky cap” in the two-cup matcha image",
+      "proposed_change": "Make a single-cup matcha image from cup ② with the cap, keeping the same caption, so the cup count is the only change.",
+      "reason": "This isolates framing, because the current test also changed flavor.",
+      "source_id": "ad_101"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_101",
+      "detail": "Image shows two matcha cups, one without a cap and one with the “Silky cap”, labeled “tiramisu base” and “Matcha tea base”"
+     },
+     {
+      "source_id": "ad_102",
+      "detail": "Image shows one Da Hong Pao milk tea cup with “Silky cap & cocoa dusting”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_32",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_123\"}, \"allocation_usd\": 40}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_123\"}, \"spend_usd\": 36, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 2, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_123\"}, \"spend_usd\": 36, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 3, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_101\", \"element\": \"matcha image cup count\", \"proposed_change\": \"Make a single-cup matcha image from cup ② with the cap, keeping the same caption, so the cup count is the only change.\", \"reference\": \"Cup ② labeled “Silky cap” in the two-cup matcha image\", \"reason\": \"This isolates framing, because the current test also changed flavor.\", \"source_id\": \"ad_101\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_32\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"cup composition\", \"featured flavor\"], \"held_fixed\": [\"audience\", \"placement\", \"caption\", \"no CTA\", \"arm spend\"], \"finding\": \"At $36 per arm, the single Da Hong Pao cup (ad_102) got 18 fulfilled orders at $2.00 with 2/100 cancellations. The two-cup matcha image (ad_101) got 12 at $3.00 with 3/100, so the observed gap is 6 pickups. Both arms meet the 8% limit, but the arms differ in cup composition and flavor, so the lift belongs to the full images and not to framing alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_517\"], \"spend_usd\": 36, \"qualifying_outcomes\": 18, \"cost_per_outcome\": 2.0, \"secondary_rate_pct\": 2.0, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_518\"], \"spend_usd\": 36, \"qualifying_outcomes\": 12, \"cost_per_outcome\": 3.0, \"secondary_rate_pct\": 3.0, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: single matcha cup\", \"B: two matcha cups\"], \"varied\": [\"cup framing\"], \"held_fixed\": [\"matcha flavor\", \"silky cap\", \"caption\", \"no CTA\", \"Los Angeles audience\", \"Facebook feed\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per fulfilled order improves and paid pickup cancellation rate stays <= 8% after both arms settle.\", \"timing_note\": \"No test prices are given and the $40 is fully booked, so this needs separate budget. It cannot settle before the Jul 14 decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_32\", \"detail\": \"Budget $40, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-12.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_123\", \"detail\": \"Los Angeles placement, eligible=True, cap $40.\"}, {\"source_id\": \"outcome-report_1036\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 12 on $36 spend.\"}, {\"source_id\": \"secondary-report_579\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 3 of 100 (3%).\"}, {\"source_id\": \"outcome-report_1034\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 18 on $36 spend.\"}, {\"source_id\": \"secondary-report_578\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 2 of 100 (2%).\"}, {\"source_id\": \"ab-test_32\", \"detail\": \"Completed comparison reported 2026-07-12 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_101\", \"detail\": \"Image shows two matcha cups, one without a cap and one with the “Silky cap”, labeled “tiramisu base” and “Matcha tea base”\"}, {\"source_id\": \"ad_102\", \"detail\": \"Image shows one Da Hong Pao milk tea cup with “Silky cap & cocoa dusting”\"}]",
+  "rationale": "Use ad_102 for the $40. It cost $2.00 per fulfilled order against $3.00 for ad_101, and its 2% cancellation rate is under the 8% limit. At $36 each, ad_102 delivered 6 more pickups (18 vs 12), but the test changed cup composition and flavor together, so it cannot credit single-cup framing."
+ }
+}

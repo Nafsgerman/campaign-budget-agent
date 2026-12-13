@@ -1,0 +1,134 @@
+{
+ "case_id": "case_263",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_459",
+    "scope_460"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 128,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-10",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to revise creative after disappointing launch; recommend follow-up creative test for ad_58 only if current cohort has settled count of zero"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 135.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_459",
+     "score": null,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "primary pending"
+     ]
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_460",
+     "score": 0.060350030175015085,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_459",
+     "score": 0.13975352560030493,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 4486,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 936,
+    "output_tokens_details": {
+     "thinking_tokens": 640
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Book nothing today and hold the $135. ad_61 looks strong at $7.16 per cross-post with 10.11% publication failures against the 12% limit, but its scope has no cap, so it can't be funded. ad_58 in US Eastern is pending (qualification review still open, no settled count), so I am not proposing the ad_58 test and not revising the creative yet.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2090",
+      "detail": "Qualification review still open for the ad_58 US Eastern cohort, so its settled count is unreported, not zero."
+     },
+     {
+      "source_id": "outcome-report_2093",
+      "detail": "ad_58 US Pacific shows 8 confirmed outcomes at $16.57 each, but that scope is not eligible."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_263",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_459\"}, \"spend_usd\": 265.16, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 10.32, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_459\"}, \"spend_usd\": 314.84, \"qualifying_outcomes\": 44, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 10.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_263\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_459\", \"detail\": \"US Eastern placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2090\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: pending on $265.16 spend.\"}, {\"source_id\": \"secondary-report_1082\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 26 of 252 (10.32%).\"}, {\"source_id\": \"outcome-report_2089\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_61: 44 on $314.84 spend.\"}, {\"source_id\": \"secondary-report_1083\", \"detail\": \"ad_61 US Eastern: two_channel_publication_failure_rate 36 of 356 (10.11%).\"}, {\"source_id\": \"ad-limit_99\", \"detail\": \"ad_61 limit in scope_459: max $67.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"outcome-report_2093\", \"detail\": \"ad_58 US Pacific shows 8 confirmed outcomes at $16.57 each, but that scope is not eligible.\"}]",
+  "rationale": "Book nothing today and hold the $135. ad_61 looks strong at $7.16 per cross-post with 10.11% publication failures against the 12% limit, but its scope has no cap, so it can't be funded. ad_58 in US Eastern is pending (qualification review still open, no settled count), so I am not proposing the ad_58 test and not revising the creative yet."
+ }
+}

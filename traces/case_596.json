@@ -1,0 +1,192 @@
+{
+ "case_id": "case_596",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_162",
+    "scope_163",
+    "scope_164"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_596"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 847,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 176,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-30",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Determine which Fold8 version earns next California booking; specify rerun requirements based on experiment delivery and household eligibility audit; calculate retained eligible switcher orders (first paid/fulfilled order per household post-return window) to optimize cost per outcome within $160 constraint; track eligible Fold8 return rate target of ≤10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_162"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_156",
+     "scope": "scope_162",
+     "score": 0.11446886446886446,
+     "blocked": []
+    },
+    {
+     "ad": "ad_156",
+     "scope": "scope_164",
+     "score": 0.5492619292825266,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_41",
+     "scope": "scope_162",
+     "score": 0.1373437714599643,
+     "blocked": []
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_163",
+     "score": 0.42010017773469055,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7313,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2356,
+    "output_tokens_details": {
+     "thinking_tokens": 1389
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_41 in the eligible California scope: it costs $7.28 per retained order with 8.7% returns, inside the 10% limit. ad_156 costs $8.74 in that same scope, and its $3.47 test headline includes $233.04 of spend outside the eligible cohort. None of the headline gain can be carried forward until a clean rerun.",
+    "analyzed_findings": {
+     "ab-test_596": {
+      "varied": [
+       "added opening sentence"
+      ],
+      "held_fixed": [
+       "offer",
+       "CTA",
+       "media",
+       "body copy",
+       "market",
+       "delivery dates"
+      ],
+      "finding": "ad_41 spent $582.48 for 80 outcomes at $7.28 and 8.7% returns (48/552); ad_156 spent $582.48 for 168 outcomes at $3.47 and 8.55% (80/936), and both meet the 10% limit. But ad_156's arm includes the ineligible open-prospecting delivery (128 outcomes at $1.82), the eligible part alone was 40 outcomes at $8.74 and 8.0%, and household overlap and opt-in-only treatment households were not cleared, so the added line cannot be credited."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_41 original first sentence",
+       "B: ad_156 added opening sentence"
+      ],
+      "varied": [
+       "opening sentence"
+      ],
+      "held_fixed": [
+       "scope_162 audience",
+       "media",
+       "body copy",
+       "Learn More CTA",
+       "offer",
+       "delivery dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per retained eligible switcher order improves and eligible Fold8 return rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "Rerun needs households randomly assigned once using a deduplicated household list, with no prior-exposed households, no opt-in-only treatment group and no out-of-cohort delivery. Orders count after the return window, so results will not be in by 2026-03-30; the $160 is fully booked, so fund it from the testing allowance afterward."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "element": "opening copy line",
+      "reference": "Curious what happens to your group chats when you switch?",
+      "proposed_change": "Lead with “See what happens to your group chats when you switch to the Fold8.” and drop the repeated “Curious…” question, so the phrase appears once.",
+      "reason": "ad_156 says group chats twice in two sentences; test whether one sharper line works, since the current result cannot credit the added sentence.",
+      "source_id": "ad_156"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_596",
+      "detail": "ad_156 arm combines delivery_578 (eligible, 40 outcomes at $8.74) and delivery_579 (ineligible, 128 outcomes at $1.82); household overlap not cleared"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_596",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_162\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_162\"}, \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 8.7, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_156\", \"scope\": {\"scope_id\": \"scope_162\"}, \"spend_usd\": 349.44, \"qualifying_outcomes\": 40, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.74, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_41\", \"element\": \"opening copy line\", \"proposed_change\": \"Lead with “See what happens to your group chats when you switch to the Fold8.” and drop the repeated “Curious…” question, so the phrase appears once.\", \"reference\": \"Curious what happens to your group chats when you switch?\", \"reason\": \"ad_156 says group chats twice in two sentences; test whether one sharper line works, since the current result cannot credit the added sentence.\", \"source_id\": \"ad_156\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_596\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"added opening sentence\"], \"held_fixed\": [\"offer\", \"CTA\", \"media\", \"body copy\", \"market\", \"delivery dates\"], \"finding\": \"ad_41 spent $582.48 for 80 outcomes at $7.28 and 8.7% returns (48/552); ad_156 spent $582.48 for 168 outcomes at $3.47 and 8.55% (80/936), and both meet the 10% limit. But ad_156's arm includes the ineligible open-prospecting delivery (128 outcomes at $1.82), the eligible part alone was 40 outcomes at $8.74 and 8.0%, and household overlap and opt-in-only treatment households were not cleared, so the added line cannot be credited.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_577\"], \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"cost_per_outcome\": 7.28, \"secondary_rate_pct\": 8.7, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_578\", \"delivery_579\"], \"spend_usd\": 582.48, \"qualifying_outcomes\": 168, \"cost_per_outcome\": 3.47, \"secondary_rate_pct\": 8.55, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_41 original first sentence\", \"B: ad_156 added opening sentence\"], \"varied\": [\"opening sentence\"], \"held_fixed\": [\"scope_162 audience\", \"media\", \"body copy\", \"Learn More CTA\", \"offer\", \"delivery dates\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per retained eligible switcher order improves and eligible Fold8 return rate stays <= 10% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"Rerun needs households randomly assigned once using a deduplicated household list, with no prior-exposed households, no opt-in-only treatment group and no out-of-cohort delivery. Orders count after the return window, so results will not be in by 2026-03-30; the $160 is fully booked, so fund it from the testing allowance afterward.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_596\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-27.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_162\", \"detail\": \"California placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_1212\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_156: 40 on $349.44 spend.\"}, {\"source_id\": \"secondary-report_669\", \"detail\": \"ad_156 California: eligible_fold8_return_rate 48 of 600 (8%).\"}, {\"source_id\": \"outcome-report_1210\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 80 on $582.48 spend.\"}, {\"source_id\": \"secondary-report_668\", \"detail\": \"ad_41 California: eligible_fold8_return_rate 48 of 552 (8.7%).\"}, {\"source_id\": \"ab-test_596\", \"detail\": \"Completed comparison reported 2026-03-27 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_156\", \"detail\": \"opening copy line: Curious what happens to your group chats when you switch?\"}]",
+  "rationale": "Book ad_41 in the eligible California scope: it costs $7.28 per retained order with 8.7% returns, inside the 10% limit. ad_156 costs $8.74 in that same scope, and its $3.47 test headline includes $233.04 of spend outside the eligible cohort. None of the headline gain can be carried forward until a clean rerun."
+ }
+}

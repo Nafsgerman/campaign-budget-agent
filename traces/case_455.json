@@ -1,0 +1,194 @@
+{
+ "case_id": "case_455",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_1301",
+    "scope_1302"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_455"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 890,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-22",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "image_detail",
+     "copy_line",
+     "video_timestamp"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_216",
+     "scope": {
+      "scope_id": "scope_1301"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_216",
+     "scope": "scope_1301",
+     "score": 0.1826968411126827,
+     "blocked": []
+    },
+    {
+     "ad": "ad_217",
+     "scope": "scope_1301",
+     "score": 0.13554926921263555,
+     "blocked": []
+    },
+    {
+     "ad": "ad_90",
+     "scope": "scope_1302",
+     "score": 0.29585798816568043,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8744,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3098,
+    "output_tokens_details": {
+     "thinking_tokens": 1916
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "The $120 stays in scope_1301, but ad_216 cannot go live as served. Its English copy, “New to Flipkart? Check the first-order offer in the app…”, fails the Nov 18 handoff, which requires Telugu body copy in Hyderabad. ad_216 won on cost ($5.47 vs $7.38), but the Telugu ad_217 also meets the 10% limit at 7.81%, so ad_217's copy is the version that can go live today. ad_90 is out because the Pune scope is ineligible.",
+    "analyzed_findings": {
+     "ab-test_455": {
+      "varied": [
+       "caption language"
+      ],
+      "held_fixed": [
+       "image",
+       "Shop Now CTA",
+       "offer",
+       "destination",
+       "audience",
+       "placement",
+       "delivery dates"
+      ],
+      "finding": "English ad_216 spent $509.04 for 93 orders at $5.47, with 7.46% delivery failures (35/469). Telugu ad_217 spent $509.04 for 69 orders at $7.38, with 7.81% (35/448). Both meet the 10% limit. Only the caption language changed, so the cost gap is credited to the caption; ad_216's lower cost cannot be booked under the Telugu-only handoff."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current Telugu copy",
+       "B: Telugu copy leading with PIN check"
+      ],
+      "varied": [
+       "opening line of Telugu copy"
+      ],
+      "held_fixed": [
+       "black polo image",
+       "Shop Now CTA",
+       "first-order offer",
+       "destination",
+       "Hyderabad iOS audience",
+       "placement",
+       "dates"
+      ],
+      "decision_rule": "Switch to B if cost per first paid delivered eligible app order improves and first-order delivery failure rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and unallocated budget is $0, so a test needs separate funding. Telugu wording needs placement partner sign-off before it runs."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_217",
+      "element": "opening line of Telugu copy",
+      "reference": "ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.",
+      "proposed_change": "Test a new first sentence, “ముందుగా మీ పిన్‌కోడ్‌కు డెలివరీ అందుబాటులో ఉందో చూడండి.”, ahead of the existing line, with the rest of the copy unchanged.",
+      "reason": "Checking the PIN code first targets delivery failures and keeps the approved offer, CTA and image unchanged.",
+      "source_id": "ad_217"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_922",
+      "detail": "Nov 18 signed handoff: Hyderabad inventory requires the offer explanation in Telugu body copy; a shared image and English button do not establish body-copy language."
+     },
+     {
+      "source_id": "ad-limit_917",
+      "detail": "Nov 16 English-copy sign-off was superseded by the Nov 18 handoff."
+     },
+     {
+      "source_id": "ad_217",
+      "detail": "Image: man in a black polo with a white swoosh logo on the chest against a white background, identical to ad_216; CTA is Shop Now on both."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_455",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_216\", \"scope\": {\"scope_id\": \"scope_1301\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_216\", \"scope\": {\"scope_id\": \"scope_1301\"}, \"spend_usd\": 509.04, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_217\", \"scope\": {\"scope_id\": \"scope_1301\"}, \"spend_usd\": 509.04, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.38, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.81, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_217\", \"element\": \"opening line of Telugu copy\", \"proposed_change\": \"Test a new first sentence, “ముందుగా మీ పిన్‌కోడ్‌కు డెలివరీ అందుబాటులో ఉందో చూడండి.”, ahead of the existing line, with the rest of the copy unchanged.\", \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\", \"reason\": \"Checking the PIN code first targets delivery failures and keeps the approved offer, CTA and image unchanged.\", \"source_id\": \"ad_217\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_455\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"caption language\"], \"held_fixed\": [\"image\", \"Shop Now CTA\", \"offer\", \"destination\", \"audience\", \"placement\", \"delivery dates\"], \"finding\": \"English ad_216 spent $509.04 for 93 orders at $5.47, with 7.46% delivery failures (35/469). Telugu ad_217 spent $509.04 for 69 orders at $7.38, with 7.81% (35/448). Both meet the 10% limit. Only the caption language changed, so the cost gap is credited to the caption; ad_216's lower cost cannot be booked under the Telugu-only handoff.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2265\"], \"spend_usd\": 509.04, \"qualifying_outcomes\": 93, \"cost_per_outcome\": 5.47, \"secondary_rate_pct\": 7.46, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2266\"], \"spend_usd\": 509.04, \"qualifying_outcomes\": 69, \"cost_per_outcome\": 7.38, \"secondary_rate_pct\": 7.81, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current Telugu copy\", \"B: Telugu copy leading with PIN check\"], \"varied\": [\"opening line of Telugu copy\"], \"held_fixed\": [\"black polo image\", \"Shop Now CTA\", \"first-order offer\", \"destination\", \"Hyderabad iOS audience\", \"placement\", \"dates\"], \"decision_rule\": \"Switch to B if cost per first paid delivered eligible app order improves and first-order delivery failure rate stays at or below 10% after both arms settle.\", \"timing_note\": \"No test prices were given and unallocated budget is $0, so a test needs separate funding. Telugu wording needs placement partner sign-off before it runs.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_455\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-19.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_1301\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_5268\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_216: 93 on $509.04 spend.\"}, {\"source_id\": \"secondary-report_2290\", \"detail\": \"ad_216 Hyderabad: first_order_delivery_failure_rate 35 of 469 (7.46%).\"}, {\"source_id\": \"ad-limit_921\", \"detail\": \"ad_216 limit in scope_1301: max $120.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, {\"source_id\": \"outcome-report_5269\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_217: 69 on $509.04 spend.\"}, {\"source_id\": \"secondary-report_2291\", \"detail\": \"ad_217 Hyderabad: first_order_delivery_failure_rate 35 of 448 (7.81%).\"}, {\"source_id\": \"ad-limit_922\", \"detail\": \"ad_217 limit in scope_1301: max $120.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, {\"source_id\": \"ab-test_455\", \"detail\": \"Completed comparison reported 2026-11-18 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad-limit_917\", \"detail\": \"Nov 16 English-copy sign-off was superseded by the Nov 18 handoff.\"}, {\"source_id\": \"ad_217\", \"detail\": \"Image: man in a black polo with a white swoosh logo on the chest against a white background, identical to ad_216; CTA is Shop Now on both.\"}]",
+  "rationale": "The $120 stays in scope_1301, but ad_216 cannot go live as served. Its English copy, “New to Flipkart? Check the first-order offer in the app…”, fails the Nov 18 handoff, which requires Telugu body copy in Hyderabad. ad_216 won on cost ($5.47 vs $7.38), but the Telugu ad_217 also meets the 10% limit at 7.81%, so ad_217's copy is the version that can go live today. ad_90 is out because the Pune scope is ineligible."
+ }
+}

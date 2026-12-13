@@ -1,0 +1,168 @@
+{
+ "case_id": "case_570",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_1335",
+    "scope_1336"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 4
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 880,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 136,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-06",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit",
+     "propose_test"
+    ],
+    "calculation_request": "Count one first fulfilled paid app order per attributed new install for Seattle scope_1335 within the 130 USD budget allocation"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_1335"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_1335",
+     "score": 0.14206097694241065,
+     "blocked": []
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_1335",
+     "score": 0.14206097694241065,
+     "blocked": []
+    },
+    {
+     "ad": "ad_146",
+     "scope": "scope_1336",
+     "score": 0.18361035948975646,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7280,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1593,
+    "output_tokens_details": {
+     "thinking_tokens": 941
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_12 for Seattle's $130 because it is the text-only version that the Jun 3 caption-only placement note requires. Ad_13 matches it at $7.04 per order, but it carries a video, which the note rules out. Ad_12's 6.52% seven-day uninstall rate is under the 10% limit, and no new asset is needed.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current pickup-time copy",
+       "B: copy adds “before you leave”"
+      ],
+      "varied": [
+       "pickup-time wording"
+      ],
+      "held_fixed": [
+       "Seattle audience",
+       "Install Now CTA",
+       "caption-only format",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first fulfilled app order improves and seven-day uninstall rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and no budget remains after the $130 booking, so run it only after a later budget is approved."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_12",
+      "element": "pickup-time wording",
+      "reference": "“On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.”",
+      "proposed_change": "End the line with “Choose a pickup time in the Starbucks app before you leave.”",
+      "reason": "It makes the pickup-time promise more direct in a caption-only placement. This wording is untested and no completed comparison supports it.",
+      "source_id": "ad_12"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_632",
+      "detail": "Jun 3 note: caption-only placement, pickup-time promise in copy with Install Now, no attached image or video (ad_12)"
+     },
+     {
+      "source_id": "ad-limit_635",
+      "detail": "Same Jun 3 caption-only sign-off applies to ad_13, which has an attached video"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_570",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1335\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1335\"}, \"spend_usd\": 732.08, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_1335\"}, \"spend_usd\": 732.08, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_12\", \"element\": \"pickup-time wording\", \"proposed_change\": \"End the line with “Choose a pickup time in the Starbucks app before you leave.”\", \"reference\": \"“On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.”\", \"reason\": \"It makes the pickup-time promise more direct in a caption-only placement. This wording is untested and no completed comparison supports it.\", \"source_id\": \"ad_12\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current pickup-time copy\", \"B: copy adds “before you leave”\"], \"varied\": [\"pickup-time wording\"], \"held_fixed\": [\"Seattle audience\", \"Install Now CTA\", \"caption-only format\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first fulfilled app order improves and seven-day uninstall rate stays <= 10% after both arms settle.\", \"timing_note\": \"No test prices were given and no budget remains after the $130 booking, so run it only after a later budget is approved.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_570\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-04.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_1335\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4859\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 104 on $732.08 spend.\"}, {\"source_id\": \"secondary-report_2330\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 21 of 322 (6.52%).\"}, {\"source_id\": \"ad-limit_632\", \"detail\": \"ad_12 limit in scope_1335: max $130.0, capacity None. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\"}, {\"source_id\": \"outcome-report_4857\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 104 on $732.08 spend.\"}, {\"source_id\": \"secondary-report_2329\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 24 of 306 (7.84%).\"}, {\"source_id\": \"ad-limit_635\", \"detail\": \"ad_13 limit in scope_1335: max $130.0, capacity None. Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\"}, {\"source_id\": \"ad_12\", \"detail\": \"pickup-time wording: “On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.”\"}]",
+  "rationale": "Book ad_12 for Seattle's $130 because it is the text-only version that the Jun 3 caption-only placement note requires. Ad_13 matches it at $7.04 per order, but it carries a video, which the note rules out. Ad_12's 6.52% seven-day uninstall rate is under the 10% limit, and no new asset is needed."
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "case_id": "case_68",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nike.md",
+   "scopes": [
+    "scope_1092",
+    "scope_1093"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 805,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 144,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-30",
+    "asks_for": [
+     "peer_benchmark",
+     "propose_test",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine eligible client spend for retained Air Monarch IV orders using delivery_1977 reference extract; suggest one peer creative idea with supporting detail"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_1092"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_1092",
+     "score": 0.2201350161432345,
+     "blocked": []
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_1092",
+     "score": 0.1614323451717053,
+     "blocked": []
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_1093",
+     "score": 0.3114876650884625,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5752,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1935,
+    "output_tokens_details": {
+     "thinking_tokens": 1255
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_92 at $125 in scope_1092. It costs $4.54 per retained order with a 6.25% return rate, inside the 10% limit, and ad_93 costs $6.19 there. ad_93’s cheaper New York Android result is blocked because that scope is ineligible. delivery_1977 is not in the evidence pack, so $125 stands, equal to the scope cap. New Balance ad_95 is an in-store discount ad with no engagement data, so it cannot set an engagement target.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy",
+       "B: adds a plain availability line"
+      ],
+      "varied": [
+       "copy availability line"
+      ],
+      "held_fixed": [
+       "image",
+       "CTA",
+       "California iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per retained order improves and eligible Air Monarch IV return rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "No unallocated budget remains and no test prices are given, so run this only if funds are freed after the Sep 30 decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "element": "availability line in copy",
+      "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+      "proposed_change": "Add a short line such as “Sizes shown for California delivery areas,” borrowing New Balance’s habit of stating exactly where its offer is valid.",
+      "reason": "The peer states its terms plainly, and a clear scope line could help shoppers who are checking sizes. Peer goal and audience differ, so treat this as an idea to test, not a benchmark.",
+      "source_id": "ad_95"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_95",
+      "detail": "Copy “Valid in participating stores now through December 28, 2026.” with a Get Directions CTA states the offer’s scope and end date explicitly"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_68",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"spend_usd\": 885.82, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"spend_usd\": 885.82, \"qualifying_outcomes\": 143, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.19, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_92\", \"element\": \"availability line in copy\", \"proposed_change\": \"Add a short line such as “Sizes shown for California delivery areas,” borrowing New Balance’s habit of stating exactly where its offer is valid.\", \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\", \"reason\": \"The peer states its terms plainly, and a clear scope line could help shoppers who are checking sizes. Peer goal and audience differ, so treat this as an idea to test, not a benchmark.\", \"source_id\": \"ad_95\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy\", \"B: adds a plain availability line\"], \"varied\": [\"copy availability line\"], \"held_fixed\": [\"image\", \"CTA\", \"California iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per retained order improves and eligible Air Monarch IV return rate stays <= 10% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"No unallocated budget remains and no test prices are given, so run this only if funds are freed after the Sep 30 decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_68\", \"detail\": \"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-27.\"}, {\"source_id\": \"campaign_20\", \"detail\": \"Campaign brief (nike.md).\"}, {\"source_id\": \"scope_1092\", \"detail\": \"California placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4148\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_92: 195 on $885.82 spend.\"}, {\"source_id\": \"secondary-report_2041\", \"detail\": \"ad_92 California: eligible_air_monarch_iv_return_rate 26 of 416 (6.25%).\"}, {\"source_id\": \"outcome-report_4150\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_93: 143 on $885.82 spend.\"}, {\"source_id\": \"secondary-report_2042\", \"detail\": \"ad_93 California: eligible_air_monarch_iv_return_rate 60 of 816 (7.35%).\"}, {\"source_id\": \"ad_95\", \"detail\": \"Copy “Valid in participating stores now through December 28, 2026.” with a Get Directions CTA states the offer’s scope and end date explicitly\"}]",
+  "rationale": "Book ad_92 at $125 in scope_1092. It costs $4.54 per retained order with a 6.25% return rate, inside the 10% limit, and ad_93 costs $6.19 there. ad_93’s cheaper New York Android result is blocked because that scope is ineligible. delivery_1977 is not in the evidence pack, so $125 stands, equal to the scope cap. New Balance ad_95 is an in-store discount ad with no engagement data, so it cannot set an engagement target."
+ }
+}

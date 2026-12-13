@@ -1,0 +1,166 @@
+{
+ "case_id": "case_465",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "apple.md",
+   "scopes": [
+    "scope_1431",
+    "scope_1432"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 825,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 175,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-08",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Split $155 across California (scope_1431) and New York (scope_1432) for first completed eligible trade-in estimates. Evaluate whether proposed creative test ('would a more explicit model check avoid low-quality starts?') should affect today's spend allocation. Recommend comparison approach if it addresses the creative question."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1431"
+     },
+     "allocation_usd": 57
+    }
+   ],
+   "unallocated": 98.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_154",
+     "scope": "scope_1431",
+     "score": 0.20197486535008977,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_37",
+     "scope": "scope_1431",
+     "score": 0.14213046080191502,
+     "blocked": []
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_1432",
+     "score": 0.08976660682226212,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6793,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2119,
+    "output_tokens_details": {
+     "thinking_tokens": 1427
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_37 in California at $57, its current signed clearance; it costs $7.04 per estimate and its 6.25% invalid rate is within the 8% limit. ad_154 is cheaper at $4.95 but its 13.4% invalid rate fails the limit, and ad_38 in New York has no scope cap, so it gets $0. The model-check test is awaiting approval and cannot change today's spend, so $98 stays unallocated for it.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_37 copy",
+       "B: ad_154 copy with the model-check line"
+      ],
+      "varied": [
+       "model-check copy line"
+      ],
+      "held_fixed": [
+       "image",
+       "Check trade-in value CTA",
+       "California audience",
+       "iOS 18-24 en-US",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per completed eligible trade-in estimate improves and invalid estimate rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "Results are needed by 2026-11-08; the pack gives no settle date and no test prices, so cost and fit are unconfirmed. ad_154's earlier 13.4% invalid rate is not a controlled result, so B is unproven."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_37",
+      "element": "model-check copy line",
+      "reference": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+      "proposed_change": "Add “Check whether your Android model qualifies before starting an estimate.” above the existing line, in the test arm only.",
+      "reason": "This tests whether an explicit model check reduces invalid starts without changing the image or CTA.",
+      "source_id": "ad_154"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_154",
+      "detail": "Copy adds “Check whether your Android model qualifies before starting an estimate.”; image and CTA match ad_37; invalid rate 13.4% (117/873)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_465",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1431\"}, \"allocation_usd\": 57}]",
+  "unallocated_budget_usd": 98,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1431\"}, \"spend_usd\": 1336.8, \"qualifying_outcomes\": 190, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_154\", \"scope\": {\"scope_id\": \"scope_1431\"}, \"spend_usd\": 1336.8, \"qualifying_outcomes\": 270, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 13.4, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_1432\"}, \"spend_usd\": 1336.8, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 5.59, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_37\", \"element\": \"model-check copy line\", \"proposed_change\": \"Add “Check whether your Android model qualifies before starting an estimate.” above the existing line, in the test arm only.\", \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"reason\": \"This tests whether an explicit model check reduces invalid starts without changing the image or CTA.\", \"source_id\": \"ad_154\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_37 copy\", \"B: ad_154 copy with the model-check line\"], \"varied\": [\"model-check copy line\"], \"held_fixed\": [\"image\", \"Check trade-in value CTA\", \"California audience\", \"iOS 18-24 en-US\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per completed eligible trade-in estimate improves and invalid estimate rate stays <= 8% after both arms settle.\", \"timing_note\": \"Results are needed by 2026-11-08; the pack gives no settle date and no test prices, so cost and fit are unconfirmed. ad_154's earlier 13.4% invalid rate is not a controlled result, so B is unproven.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_465\", \"detail\": \"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-04.\"}, {\"source_id\": \"campaign_08\", \"detail\": \"Campaign brief (apple.md).\"}, {\"source_id\": \"scope_1431\", \"detail\": \"California placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_5116\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_154: 270 on $1336.8 spend.\"}, {\"source_id\": \"secondary-report_2451\", \"detail\": \"ad_154 California: invalid_estimate_rate 117 of 873 (13.4%).\"}, {\"source_id\": \"outcome-report_5112\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_37: 190 on $1336.8 spend.\"}, {\"source_id\": \"secondary-report_2449\", \"detail\": \"ad_37 California: invalid_estimate_rate 40 of 640 (6.25%).\"}, {\"source_id\": \"ad-limit_586\", \"detail\": \"ad_37 limit in scope_1431: max $57.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1432\", \"detail\": \"New York placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_5114\", \"detail\": \"New York first_completed_eligible_trade_in_estimate report for ad_38: 120 on $1336.8 spend.\"}, {\"source_id\": \"secondary-report_2450\", \"detail\": \"ad_38 New York: invalid_estimate_rate 72 of 1288 (5.59%).\"}, {\"source_id\": \"ad-limit_587\", \"detail\": \"ad_38 limit in scope_1432: max $88.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"ad_154\", \"detail\": \"Copy adds “Check whether your Android model qualifies before starting an estimate.”; image and CTA match ad_37; invalid rate 13.4% (117/873)\"}]",
+  "rationale": "Book ad_37 in California at $57, its current signed clearance; it costs $7.04 per estimate and its 6.25% invalid rate is within the 8% limit. ad_154 is cheaper at $4.95 but its 13.4% invalid rate fails the limit, and ad_38 in New York has no scope cap, so it gets $0. The model-check test is awaiting approval and cannot change today's spend, so $98 stays unallocated for it."
+ }
+}

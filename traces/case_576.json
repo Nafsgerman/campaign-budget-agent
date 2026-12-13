@@ -1,0 +1,126 @@
+{
+ "case_id": "case_576",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_1031",
+    "scope_1032"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 772,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 146,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-11",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine additional spend available for first verified two-channel cross-posts before 2026-04-11 decision deadline, given USD 135 budget allocation across two scopes (scope_1031 and scope_1032, each capped at USD 135.0)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_1032"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1031",
+     "score": 0.2039283031018568,
+     "blocked": [
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_1032",
+     "score": 0.1395298915960073,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3247,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 332,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The fixed allocation assigns USD 67 to ad_61 in scope_1032 (US Pacific), which costs USD 7.17 per confirmed cross-post and meets the 12% publication failure limit at 9.21%. The unallocated USD 68 cannot fund ad_58 in scope_1031 (US Eastern) because its ad limit dropped to USD 0.00 on 2026-04-07 and does not restore until 2026-04-12, after the decision deadline. No additional spend can be deployed before 2026-04-11.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_453",
+      "detail": "ad_58 in scope_1031 capped at USD 0.00 effective 2026-04-07, reason: {Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_454",
+      "detail": "ad_58 in scope_1031 capacity restores to USD 135.00 effective 2026-04-12, after decision deadline of 2026-04-11."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_576",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_1032\"}, \"allocation_usd\": 67}]",
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_1032\"}, \"spend_usd\": 465.85, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.21, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1031\"}, \"spend_usd\": 465.85, \"qualifying_outcomes\": 95, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 8.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_576\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-08.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_1031\", \"detail\": \"US Eastern placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_3953\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 95 on $465.85 spend.\"}, {\"source_id\": \"secondary-report_1949\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 35 of 400 (8.75%).\"}, {\"source_id\": \"ad-limit_453\", \"detail\": \"ad_58 limit in scope_1031: max $0.0, capacity 0. Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_1032\", \"detail\": \"US Pacific placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_3955\", \"detail\": \"US Pacific first_confirmed_two_channel_cross_post report for ad_61: 65 on $465.85 spend.\"}, {\"source_id\": \"secondary-report_1950\", \"detail\": \"ad_61 US Pacific: two_channel_publication_failure_rate 35 of 380 (9.21%).\"}, {\"source_id\": \"ad-limit_455\", \"detail\": \"ad_61 limit in scope_1032: max $67.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_454\", \"detail\": \"ad_58 in scope_1031 capacity restores to USD 135.00 effective 2026-04-12, after decision deadline of 2026-04-11.\"}]",
+  "rationale": "The fixed allocation assigns USD 67 to ad_61 in scope_1032 (US Pacific), which costs USD 7.17 per confirmed cross-post and meets the 12% publication failure limit at 9.21%. The unallocated USD 68 cannot fund ad_58 in scope_1031 (US Eastern) because its ad limit dropped to USD 0.00 on 2026-04-07 and does not restore until 2026-04-12, after the decision deadline. No additional spend can be deployed before 2026-04-11."
+ }
+}

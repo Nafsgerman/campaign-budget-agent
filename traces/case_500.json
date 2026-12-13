@@ -1,0 +1,171 @@
+{
+ "case_id": "case_500",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "github.md",
+   "scopes": [
+    "scope_1435",
+    "scope_1436"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 884,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 181,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-14",
+    "asks_for": [
+     "allocation",
+     "propose_test",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine allocation of $130 remaining budget into next week's budget for first verified assigned workflows after install, given shared cap of $130 effective 2026-11-10 covering ad_139 and ad_140 together. Recommend comparison test approach for creative variant testing result verification cue impact on completed practice runs."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1435"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_1436"
+     },
+     "allocation_usd": 55
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": {
+    "ad_ids": [
+     "ad_139",
+     "ad_140"
+    ],
+    "cap_usd": 130.0,
+    "effective_on": "2026-11-10"
+   },
+   "options": [
+    {
+     "ad": "ad_139",
+     "scope": "scope_1435",
+     "score": 0.1918158567774936,
+     "blocked": []
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_1436",
+     "score": 0.1438618925831202,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6060,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1624,
+    "output_tokens_details": {
+     "thinking_tokens": 944
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_139 at $75 and ad_140 at $55, which uses the full $130 shared cap effective Nov 10 and replaces the $138 cap from Nov 4. ad_139 is cheaper at $5.21 per verified workflow against $6.95 for ad_140, and both pass the 12% failure limit (9.15% and 8.93%). No budget is left for a test now, so the verification-cue comparison waits for the next window.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_139 current copy",
+       "B: ad_187 verification line added first"
+      ],
+      "varied": [
+       "opening verification line"
+      ],
+      "held_fixed": [
+       "video",
+       "Download CTA",
+       "second copy sentence",
+       "Northeast iOS audience",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per first verified assigned workflow improves and workflow verification failure rate stays <= 12% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "Awaiting approval. $0 is unallocated today and the next allocation window opens 2026-11-15, one day after the 2026-11-14 result deadline, so results cannot arrive in time. No test prices were given, so cost is not estimated."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_139",
+      "element": "opening copy line",
+      "reference": "Try the release-notes workflow in the GitHub Copilot app.",
+      "proposed_change": "Test adding “Verify the assigned workflow result before finishing the exercise.” above that line, as ad_187 does.",
+      "reason": "This isolates whether a result verification cue improves completed practice runs, because ad_187 shares ad_139's media, CTA and second sentence.",
+      "source_id": "ad_187"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_187",
+      "detail": "Copy adds “Verify the assigned workflow result before finishing the exercise.” to ad_139's text; same video and Download CTA"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_500",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1435\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_1436\"}, \"allocation_usd\": 55}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1435\"}, \"spend_usd\": 875.84, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 9.15, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_1436\"}, \"spend_usd\": 875.84, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 8.93, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_139\", \"element\": \"opening copy line\", \"proposed_change\": \"Test adding “Verify the assigned workflow result before finishing the exercise.” above that line, as ad_187 does.\", \"reference\": \"Try the release-notes workflow in the GitHub Copilot app.\", \"reason\": \"This isolates whether a result verification cue improves completed practice runs, because ad_187 shares ad_139's media, CTA and second sentence.\", \"source_id\": \"ad_187\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_139 current copy\", \"B: ad_187 verification line added first\"], \"varied\": [\"opening verification line\"], \"held_fixed\": [\"video\", \"Download CTA\", \"second copy sentence\", \"Northeast iOS audience\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per first verified assigned workflow improves and workflow verification failure rate stays <= 12% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"Awaiting approval. $0 is unallocated today and the next allocation window opens 2026-11-15, one day after the 2026-11-14 result deadline, so results cannot arrive in time. No test prices were given, so cost is not estimated.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_500\", \"detail\": \"Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, cutoff 2026-11-11.\"}, {\"source_id\": \"campaign_30\", \"detail\": \"Campaign brief (github.md).\"}, {\"source_id\": \"scope_1435\", \"detail\": \"Northeast placement, eligible=True, cap $90.\"}, {\"source_id\": \"outcome-report_5122\", \"detail\": \"Northeast first_verified_assigned_workflow_after_install report for ad_139: 168 on $875.84 spend.\"}, {\"source_id\": \"secondary-report_2454\", \"detail\": \"ad_139 Northeast: workflow_verification_failure_rate 70 of 765 (9.15%).\"}, {\"source_id\": \"ad-limit_594\", \"detail\": \"ad_139 limit in scope_1435: max $75.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1436\", \"detail\": \"West Coast placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_5124\", \"detail\": \"West Coast first_verified_assigned_workflow_after_install report for ad_140: 126 on $875.84 spend.\"}, {\"source_id\": \"secondary-report_2455\", \"detail\": \"ad_140 West Coast: workflow_verification_failure_rate 35 of 392 (8.93%).\"}, {\"source_id\": \"ad-limit_595\", \"detail\": \"ad_140 limit in scope_1436: max $55.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"ad_187\", \"detail\": \"Copy adds “Verify the assigned workflow result before finishing the exercise.” to ad_139's text; same video and Download CTA\"}]",
+  "rationale": "Book ad_139 at $75 and ad_140 at $55, which uses the full $130 shared cap effective Nov 10 and replaces the $138 cap from Nov 4. ad_139 is cheaper at $5.21 per verified workflow against $6.95 for ad_140, and both pass the 12% failure limit (9.15% and 8.93%). No budget is left for a test now, so the verification-cue comparison waits for the next window."
+ }
+}

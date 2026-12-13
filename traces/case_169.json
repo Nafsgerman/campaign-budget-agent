@@ -1,0 +1,182 @@
+{
+ "case_id": "case_169",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_732",
+    "scope_733",
+    "scope_734"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 793,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 137,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-25",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine optimal spend allocation across eligible scopes (scope_732, scope_733) to achieve lowest cost per unique confirmed AI factory guide download, subject to failed_guide_delivery_rate <= 8%, within USD 120 budget"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_733"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_732",
+     "score": 0.22000776497994046,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_733",
+     "score": 0.10353306587291317,
+     "blocked": []
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_734",
+     "score": 0.09705439899063424,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_732",
+     "score": 0.1164746991070273,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_733",
+     "score": 0.27177429791639707,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_734",
+     "score": 0.19868457111537408,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4828,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 688,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the full USD 120 to ad_47 in scope_733 (Northeast web audience). This combination delivers the lowest cost per unique confirmed AI factory guide download at USD 3.68, meets the failed delivery limit at 6.29%, and is the only eligible pairing within the scope cap. Ad_46 in the same scope costs USD 9.66 per outcome—2.6× higher—and all other combinations are blocked by zero scope caps or ineligibility.",
+    "analyzed_findings": {
+     "allocation_decision": {
+      "chosen_ad": "ad_47",
+      "chosen_scope": "scope_733",
+      "region": "Northeast",
+      "audience": "Infrastructure teams pricing their first DGX deployment",
+      "os": "web",
+      "cost_per_outcome_usd": 3.68,
+      "outcomes_confirmed": 63,
+      "failed_guide_delivery_rate_pct": 6.29,
+      "secondary_limit_pct": 8.0,
+      "meets_secondary_limit": true,
+      "allocation_usd": 120.0,
+      "rationale_detail": "Ad_47 scope_733 is the only unblocked eligible pairing. Scope_732 is blocked (cap USD 0). Scope_734 is ineligible and blocked. Ad_46 in scope_733 is eligible but costs USD 9.66 per outcome versus ad_47's USD 3.68, a 163% efficiency gap. Both meet the failed delivery rate limit (ad_46: 5.63%, ad_47: 6.29%, both ≤ 8%)."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3013",
+      "detail": "Ad_47 scope_733: 63 confirmed unique AI factory guide downloads from 1,023 clicks; cost per outcome USD 3.68."
+     },
+     {
+      "source_id": "secondary-report_1500",
+      "detail": "Ad_47 scope_733: 27 failed deliveries out of 429 guide delivery attempts; failed rate 6.29%, within 8% limit."
+     },
+     {
+      "source_id": "outcome-report_3011",
+      "detail": "Ad_46 scope_733: 24 confirmed unique AI factory guide downloads from 1,441 clicks; cost per outcome USD 9.66."
+     },
+     {
+      "source_id": "secondary-report_1499",
+      "detail": "Ad_46 scope_733: 24 failed deliveries out of 426 guide delivery attempts; failed rate 5.63%, within 8% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_169",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_733\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_733\"}, \"spend_usd\": 231.81, \"qualifying_outcomes\": 63, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_732\"}, \"spend_usd\": 231.81, \"qualifying_outcomes\": 51, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_732\"}, \"spend_usd\": 231.81, \"qualifying_outcomes\": 27, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_733\"}, \"spend_usd\": 231.81, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.63, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_169\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_732\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3007\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 51 on $231.81 spend.\"}, {\"source_id\": \"secondary-report_1497\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 9 of 189 (4.76%).\"}, {\"source_id\": \"scope_733\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_3011\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 24 on $231.81 spend.\"}, {\"source_id\": \"secondary-report_1499\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 24 of 426 (5.63%).\"}, {\"source_id\": \"outcome-report_3009\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 27 on $231.81 spend.\"}, {\"source_id\": \"secondary-report_1498\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 9 of 144 (6.25%).\"}, {\"source_id\": \"outcome-report_3013\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 63 on $231.81 spend.\"}, {\"source_id\": \"secondary-report_1500\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 27 of 429 (6.29%).\"}]",
+  "rationale": "Allocate the full USD 120 to ad_47 in scope_733 (Northeast web audience). This combination delivers the lowest cost per unique confirmed AI factory guide download at USD 3.68, meets the failed delivery limit at 6.29%, and is the only eligible pairing within the scope cap. Ad_46 in the same scope costs USD 9.66 per outcome—2.6× higher—and all other combinations are blocked by zero scope caps or ineligibility."
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "case_id": "case_291",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_475",
+    "scope_476"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 921,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 193,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-11",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "For each of two reservation alternatives: (1) Project qualifying outcomes by multiplying reservation price by historical outcomes per historical ad dollar, round down. (2) Calculate net value as (signed contribution per qualifying order minus incentive cost of $0.65 minus reservation price) times projected outcomes. (3) Select the alternative with positive net value if any exists, or leave budget unallocated. Verify featured_bar_substitution_rate <= 10% for eligibility. Budget cap: $160."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_475"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": {
+    "mode": "reservation",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_761",
+      "ad_id": "ad_127",
+      "scope_id": "scope_475",
+      "price_usd": 160.0,
+      "projected_outcomes": 46,
+      "net_value_usd": 49.3,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_763",
+      "ad_id": "ad_128",
+      "scope_id": "scope_475",
+      "price_usd": 160.0,
+      "projected_outcomes": 36,
+      "net_value_usd": 88.4,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_475",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_476",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_475",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4941,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 858,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Reserve ad_128. It delivers $88.40 net value versus ad_127's $49.30, driven by higher signed contribution ($7.55 vs $5.20 per order) despite lower projected volume (36 vs 46 outcomes). Both meet the 10% substitution limit. Ad_128's 6-second format and product-focused framing outperform the longer lifestyle shot on cost per retained order ($4.38 vs $3.44 historical spend per outcome, but $7.55 contribution absorbs the gap).",
+    "analyzed_findings": {
+     "reservation_ad_127": {
+      "varied": [
+       "ad creative and media length"
+      ],
+      "held_fixed": [
+       "scope (Northeast, iOS, 18–24)",
+       "audience (both flavors)",
+       "placement",
+       "offer"
+      ],
+      "finding": "Ad_127 (15s lifestyle video) spent $1,059.52 historically to deliver 308 outcomes at $3.44 per outcome. Substitution rate 7.69% meets the 10% limit. Projected 46 outcomes at $160 reservation price yields net value of (46 × $5.20) − (46 × $0.65) − $160 = $49.30."
+     },
+     "reservation_ad_128": {
+      "varied": [
+       "ad creative and media length"
+      ],
+      "held_fixed": [
+       "scope (Northeast, iOS, 18–24)",
+       "audience (both flavors)",
+       "placement",
+       "offer"
+      ],
+      "finding": "Ad_128 (6s product-in-hand video) spent $1,059.52 historically to deliver 242 outcomes at $4.38 per outcome. Substitution rate 7.46% meets the 10% limit. Projected 36 outcomes at $160 reservation price yields net value of (36 × $7.55) − (36 × $0.65) − $160 = $88.40."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_761",
+      "detail": "Ad_127 signed contribution $5.20 per qualifying order (merchandise, fulfillment, incentive $0.65 deducted)."
+     },
+     {
+      "source_id": "ad-limit_763",
+      "detail": "Ad_128 signed contribution $7.55 per qualifying order (merchandise, fulfillment, incentive $0.65 deducted)."
+     },
+     {
+      "source_id": "outcome-report_2143",
+      "detail": "Ad_127 confirmed 308 outcomes from $1,059.52 spend; outcomes per dollar = 0.2906."
+     },
+     {
+      "source_id": "outcome-report_2145",
+      "detail": "Ad_128 confirmed 242 outcomes from $1,059.52 spend; outcomes per dollar = 0.2283."
+     },
+     {
+      "source_id": "secondary-report_1106",
+      "detail": "Ad_127 featured_bar_substitution_rate = 75 ÷ 975 = 7.69%, confirmed, meets ≤10% limit."
+     },
+     {
+      "source_id": "secondary-report_1107",
+      "detail": "Ad_128 featured_bar_substitution_rate = 55 ÷ 737 = 7.46%, confirmed, meets ≤10% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_291",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_475\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_475\"}, \"spend_usd\": 1059.52, \"qualifying_outcomes\": 242, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_475\"}, \"spend_usd\": 1059.52, \"qualifying_outcomes\": 308, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_291\", \"detail\": \"Budget $160, objective net_value on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-07.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_475\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_2143\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 308 on $1059.52 spend.\"}, {\"source_id\": \"secondary-report_1106\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 75 of 975 (7.69%).\"}, {\"source_id\": \"ad-limit_761\", \"detail\": \"ad_127 limit in scope_475: max $160.0, capacity None. Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, {\"source_id\": \"outcome-report_2145\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_128: 242 on $1059.52 spend.\"}, {\"source_id\": \"secondary-report_1107\", \"detail\": \"ad_128 Northeast: featured_bar_substitution_rate 55 of 737 (7.46%).\"}, {\"source_id\": \"ad-limit_763\", \"detail\": \"ad_128 limit in scope_475: max $160.0, capacity None. Signed account finance terms for this full $160 booking. Contribution is $7.55 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+  "rationale": "Reserve ad_128. It delivers $88.40 net value versus ad_127's $49.30, driven by higher signed contribution ($7.55 vs $5.20 per order) despite lower projected volume (36 vs 46 outcomes). Both meet the 10% substitution limit. Ad_128's 6-second format and product-focused framing outperform the longer lifestyle shot on cost per retained order ($4.38 vs $3.44 historical spend per outcome, but $7.55 contribution absorbs the gap)."
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "case_id": "case_510",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_590",
+    "scope_591"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 767,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 130,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-01",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which creative earns the next $120 when optimizing for verified first sandbox campaigns published with a first sandbox publish failure rate capped at 10%, counting each eligible organization once at first campaign verification."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_590"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_590",
+     "score": 0.2205071664829107,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_591",
+     "score": 0.22931733991885694,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_590",
+     "score": 0.16538037486218302,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3690,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 545,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $120 to ad_132. It meets the 10% failure-rate cap at 8.0% and costs $6.05 per verified first campaign published. Ad_131 fails the secondary limit at 11.0% failure rate, making it ineligible despite a lower cost per outcome of $4.54.",
+    "analyzed_findings": {
+     "ad_131_scope_590": {
+      "varied": [
+       "creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_131 spent $272.10 across 342 clicks, delivered 60 verified first campaigns at $4.54 per outcome, but recorded an 11.0% first sandbox publish failure rate (11 of 100 eligible organizations), exceeding the 10% cap. Result is confirmed and blocks allocation."
+     },
+     "ad_132_scope_590": {
+      "varied": [
+       "creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_132 spent $272.10 across 485 clicks, delivered 45 verified first campaigns at $6.05 per outcome, and recorded an 8.0% first sandbox publish failure rate (20 of 250 eligible organizations), meeting the 10% cap. Result is confirmed and qualifies for the $120 allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_132",
+      "element": "headline and tone",
+      "reference": "Copy line: {3M+ views and no conversions? Smells a lot like bullspend.}",
+      "proposed_change": "Test a softer, solution-focused headline that names the sandbox exercise benefit directly (e.g., {Prove your strategy works. Test your first campaign in the sandbox.}) to lower the failure rate below 8% while maintaining or improving cost per outcome.",
+      "reason": "The current provocative tone may deter some new advertiser teams from completing the exercise. A direct benefit statement could improve completion and reduce publish failures."
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_510",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_590\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_590\"}, \"spend_usd\": 272.1, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_590\"}, \"spend_usd\": 272.1, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_132\", \"element\": \"headline and tone\", \"proposed_change\": \"Test a softer, solution-focused headline that names the sandbox exercise benefit directly (e.g., {Prove your strategy works. Test your first campaign in the sandbox.}) to lower the failure rate below 8% while maintaining or improving cost per outcome.\", \"reference\": \"Copy line: {3M+ views and no conversions? Smells a lot like bullspend.}\", \"reason\": \"The current provocative tone may deter some new advertiser teams from completing the exercise. A direct benefit statement could improve completion and reduce publish failures.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_510\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_590\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_2536\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 60 on $272.1 spend.\"}, {\"source_id\": \"secondary-report_1281\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 11 of 100 (11%).\"}, {\"source_id\": \"outcome-report_2538\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 45 on $272.1 spend.\"}, {\"source_id\": \"secondary-report_1282\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 20 of 250 (8%).\"}]",
+  "rationale": "Allocate the $120 to ad_132. It meets the 10% failure-rate cap at 8.0% and costs $6.05 per verified first campaign published. Ad_131 fails the secondary limit at 11.0% failure rate, making it ineligible despite a lower cost per outcome of $4.54."
+ }
+}

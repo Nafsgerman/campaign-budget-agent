@@ -1,0 +1,139 @@
+{
+ "case_id": "case_499",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_970",
+    "scope_971"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 787,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 138,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-28",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for retained Fold8 switcher orders before next operating cutoff, given USD 160 budget constraint and cost_per_outcome objective with secondary constraint of eligible_fold8_return_rate <= 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_970"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_970",
+     "score": 0.22512864493996568,
+     "blocked": []
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_971",
+     "score": 0.16080617495711835,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3544,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 466,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "No additional spend is available before the next operating cutoff. The USD 160 budget is fully allocated to ad_41 (California, iOS switchers), which delivers 273 retained orders at USD 4.44 per outcome and meets the 10% return-rate limit at 7.94%. The ad limit remains USD 160 through 2026-03-28; the next release arrives 2026-03-29, after the decision deadline. Ad_42 (Texas, Android) is blocked because scope_971 has no cap and cannot draw from the shared pool.",
+    "analyzed_findings": {
+     "ad_41_california_ios": {
+      "varied": [],
+      "held_fixed": [
+       "ad_41",
+       "scope_970",
+       "California",
+       "iOS",
+       "age 25–44",
+       "switcher audience"
+      ],
+      "finding": "Ad_41 spent USD 1,212.64 across all delivery and achieved 273 confirmed retained Fold8 switcher orders at USD 4.44 per outcome. Return rate was 7.94% (65 returns of 819 eligible orders), meeting the ≤10% secondary limit. The ad limit cap is USD 160 effective 2026-03-24 through 2026-03-28; no capacity remains for additional spend before the cutoff."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_393",
+      "detail": "USD 160 cap effective 2026-03-24, reason: 'Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.'"
+     },
+     {
+      "source_id": "ad-limit_394",
+      "detail": "Next USD 160 release effective 2026-03-29, after decision deadline 2026-03-28."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_499",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_970\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_970\"}, \"spend_usd\": 1212.64, \"qualifying_outcomes\": 273, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_971\"}, \"spend_usd\": 1212.64, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.22, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 4.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_499\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-25.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_970\", \"detail\": \"California placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_3765\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 273 on $1212.64 spend.\"}, {\"source_id\": \"secondary-report_1861\", \"detail\": \"ad_41 California: eligible_fold8_return_rate 65 of 819 (7.94%).\"}, {\"source_id\": \"ad-limit_393\", \"detail\": \"ad_41 limit in scope_970: max $160.0, capacity None. Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_971\", \"detail\": \"Texas placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3767\", \"detail\": \"Texas retained_eligible_fold8_switcher_order report for ad_42: 195 on $1212.64 spend.\"}, {\"source_id\": \"secondary-report_1862\", \"detail\": \"ad_42 Texas: eligible_fold8_return_rate 26 of 533 (4.88%).\"}, {\"source_id\": \"ad-limit_395\", \"detail\": \"ad_42 limit in scope_971: max $80.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_394\", \"detail\": \"Next USD 160 release effective 2026-03-29, after decision deadline 2026-03-28.\"}]",
+  "rationale": "No additional spend is available before the next operating cutoff. The USD 160 budget is fully allocated to ad_41 (California, iOS switchers), which delivers 273 retained orders at USD 4.44 per outcome and meets the 10% return-rate limit at 7.94%. The ad limit remains USD 160 through 2026-03-28; the next release arrives 2026-03-29, after the decision deadline. Ad_42 (Texas, Android) is blocked because scope_971 has no cap and cannot draw from the shared pool."
+ }
+}

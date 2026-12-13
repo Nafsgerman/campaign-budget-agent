@@ -1,0 +1,154 @@
+{
+ "case_id": "case_463",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nike.md",
+   "scopes": [
+    "scope_940",
+    "scope_941"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 795,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-27",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_940"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_941"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_940",
+     "score": 0.30197795560924057,
+     "blocked": []
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_940",
+     "score": 0.21138456892646837,
+     "blocked": []
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_941",
+     "score": 0.15631661219269574,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4514,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 470,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_92 in California (USD 62) and ad_93 in New York (USD 35). Ad_92 costs USD 3.31 per retained order and meets the 10% return limit at 6.67%, beating ad_93's USD 4.73 cost in the same California scope. Ad_93 in New York delivers the lower return rate at 4.76% and uses the approved New York budget. Reserve USD 28 unallocated for follow-up testing after results settle on 2026-09-27.",
+    "analyzed_findings": {
+     "california_ad_92_vs_ad_93": {
+      "varied": [
+       "creative (copy, CTA, media)"
+      ],
+      "held_fixed": [
+       "California audience",
+       "age 55+",
+       "iOS",
+       "size-guide visitors",
+       "measurement window"
+      ],
+      "finding": "Ad_92 (on-and-off-field) cost USD 3.31 per retained order across 200 outcomes; ad_93 (work-focused) cost USD 4.73 across 140 outcomes. Both met the ≤10% return limit (ad_92: 6.67%, ad_93: 7.5%). Ad_92's lower cost and higher outcome count make it the stronger performer in California."
+     },
+     "new_york_ad_93": {
+      "varied": [
+       "platform (Android vs. iOS)"
+      ],
+      "held_fixed": [
+       "ad_93 creative",
+       "New York audience",
+       "age 55+",
+       "size-guide visitors"
+      ],
+      "finding": "Ad_93 in New York (Android) delivered 110 outcomes at USD 6.40 per retained order with a 4.76% return rate, well below the 10% limit. This scope is separate from California and uses the approved USD 35 allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_463",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_940\"}, \"allocation_usd\": 62}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_941\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_940\"}, \"spend_usd\": 662.3, \"qualifying_outcomes\": 200, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_941\"}, \"spend_usd\": 703.7, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_940\"}, \"spend_usd\": 662.3, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.73, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_463\", \"detail\": \"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24.\"}, {\"source_id\": \"campaign_20\", \"detail\": \"Campaign brief (nike.md).\"}, {\"source_id\": \"scope_940\", \"detail\": \"California placement, eligible=True, cap $62.\"}, {\"source_id\": \"outcome-report_3684\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_92: 200 on $662.3 spend.\"}, {\"source_id\": \"secondary-report_1822\", \"detail\": \"ad_92 California: eligible_air_monarch_iv_return_rate 16 of 240 (6.67%).\"}, {\"source_id\": \"ad-limit_358\", \"detail\": \"ad_92 limit in scope_940: max $62.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3686\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_93: 140 on $662.3 spend.\"}, {\"source_id\": \"secondary-report_1823\", \"detail\": \"ad_93 California: eligible_air_monarch_iv_return_rate 33 of 440 (7.5%).\"}, {\"source_id\": \"ad-limit_359\", \"detail\": \"ad_93 limit in scope_940: max $62.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_941\", \"detail\": \"New York placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3688\", \"detail\": \"New York retained_eligible_air_monarch_iv_order report for ad_93: 110 on $703.7 spend.\"}, {\"source_id\": \"secondary-report_1824\", \"detail\": \"ad_93 New York: eligible_air_monarch_iv_return_rate 9 of 189 (4.76%).\"}]",
+  "rationale": "Fund ad_92 in California (USD 62) and ad_93 in New York (USD 35). Ad_92 costs USD 3.31 per retained order and meets the 10% return limit at 6.67%, beating ad_93's USD 4.73 cost in the same California scope. Ad_93 in New York delivers the lower return rate at 4.76% and uses the approved New York budget. Reserve USD 28 unallocated for follow-up testing after results settle on 2026-09-27."
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "case_id": "case_294",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_150",
+    "scope_151"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_294"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 859,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 120,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-18",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine what can be claimed and where the creative edit can be repeated based on households with four active lines and completed ports within seven days of ad click"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_152",
+     "scope": {
+      "scope_id": "scope_150"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_152",
+     "scope": "scope_150",
+     "score": 0.26064291920069504,
+     "blocked": []
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_150",
+     "score": 0.12549473887440873,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_151",
+     "score": 0.3634298693923907,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6783,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1410,
+    "output_tokens_details": {
+     "thinking_tokens": 861
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_152 in Dallas–Fort Worth (scope_150) at $145. It cost $3.84 per qualifying household against $7.97 for ad_28, and its 8.66% number transfer failure rate is within the 10% limit. ad_29 in Houston is blocked because its scope is ineligible and has no cap.",
+    "analyzed_findings": {
+     "ab-test_294": {
+      "varied": [
+       "opening line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "body copy",
+       "spend"
+      ],
+      "finding": "ad_28 (control) spent $621.54 for 78 households at $7.97 each, with 8.57% transfer failures (21/245). ad_152 spent $621.54 for 162 households at $3.84 each, with 8.66% (33/381). Both arms meet the 10% limit. The test added “Check all four devices before you start switching your household.” and changed the CTA from “Shop Now” to “Learn More” together, so the gain belongs to the full ad, not to one edit. Repeat it only in the same setting (Dallas–Fort Worth, iOS, ages 35-44, Instagram feed); Houston is untested."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad_152",
+      "detail": "Opening line “Check all four devices before you start switching your household.” with CTA “Learn More”"
+     },
+     {
+      "source_id": "ad_28",
+      "detail": "Control copy opens “Bring four eligible phones and see whether your household qualifies…” with CTA “Shop Now”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_294",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_152\", \"scope\": {\"scope_id\": \"scope_150\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_152\", \"scope\": {\"scope_id\": \"scope_150\"}, \"spend_usd\": 621.54, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.84, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 8.66, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_150\"}, \"spend_usd\": 621.54, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.97, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 8.57, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_294\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\", \"CTA\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"media asset\", \"body copy\", \"spend\"], \"finding\": \"ad_28 (control) spent $621.54 for 78 households at $7.97 each, with 8.57% transfer failures (21/245). ad_152 spent $621.54 for 162 households at $3.84 each, with 8.66% (33/381). Both arms meet the 10% limit. The test added “Check all four devices before you start switching your household.” and changed the CTA from “Shop Now” to “Learn More” together, so the gain belongs to the full ad, not to one edit. Repeat it only in the same setting (Dallas–Fort Worth, iOS, ages 35-44, Instagram feed); Houston is untested.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_558\"], \"spend_usd\": 621.54, \"qualifying_outcomes\": 78, \"cost_per_outcome\": 7.97, \"secondary_rate_pct\": 8.57, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_559\"], \"spend_usd\": 621.54, \"qualifying_outcomes\": 162, \"cost_per_outcome\": 3.84, \"secondary_rate_pct\": 8.66, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_294\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-14.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_150\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_1174\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_152: 162 on $621.54 spend.\"}, {\"source_id\": \"secondary-report_649\", \"detail\": \"ad_152 Dallas–Fort Worth: number_transfer_failure_rate 33 of 381 (8.66%).\"}, {\"source_id\": \"outcome-report_1172\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 78 on $621.54 spend.\"}, {\"source_id\": \"secondary-report_648\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 21 of 245 (8.57%).\"}, {\"source_id\": \"ab-test_294\", \"detail\": \"Completed comparison reported 2026-03-11 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_152\", \"detail\": \"Opening line “Check all four devices before you start switching your household.” with CTA “Learn More”\"}, {\"source_id\": \"ad_28\", \"detail\": \"Control copy opens “Bring four eligible phones and see whether your household qualifies…” with CTA “Shop Now”\"}]",
+  "rationale": "Book ad_152 in Dallas–Fort Worth (scope_150) at $145. It cost $3.84 per qualifying household against $7.97 for ad_28, and its 8.66% number transfer failure rate is within the 10% limit. ad_29 in Houston is blocked because its scope is ineligible and has no cap."
+ }
+}

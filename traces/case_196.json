@@ -1,0 +1,156 @@
+{
+ "case_id": "case_196",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_198",
+    "scope_199"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_196"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 744,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-08",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_170",
+     "scope": {
+      "scope_id": "scope_198"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_170",
+     "scope": "scope_198",
+     "score": 0.19599109131403117,
+     "blocked": []
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_198",
+     "score": 0.11581291759465479,
+     "blocked": []
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_199",
+     "score": 0.2829595472647244,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6895,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1480,
+    "output_tokens_details": {
+     "thinking_tokens": 935
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Yes, apply the edit: book ad_170 in Atlanta with the full $160. It costs $5.10 per fulfilled first order against $8.63 for ad_81, and its 9.09% substitution rate is under the 10% limit. ad_82 is out because its Chicago scope is ineligible and has no cap.",
+    "analyzed_findings": {
+     "ab-test_196": {
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "dates",
+       "video",
+       "body copy",
+       "CTA",
+       "offer",
+       "spend"
+      ],
+      "finding": "Each arm spent $673.50. Control ad_81 had 78 orders at $8.63 with substitution 8.85% (60/678). Treatment ad_170 had 132 orders at $5.10 with substitution 9.09% (48/528). Both meet the 10% limit, and because only the added opening line “Check grocery delivery for your ZIP code before building a basket.” differed, the gain can be credited to it in Atlanta Instagram feed."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_170",
+      "element": "repeated ZIP-code phrase",
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "proposed_change": "Cut “and check delivery for your ZIP code” from the second sentence, since the new opening line already says it.",
+      "reason": "The same ZIP-code message appears twice in the caption. This trim is untested, so keep the booked copy for this flight.",
+      "source_id": "ad_170"
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_196",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_170\", \"scope\": {\"scope_id\": \"scope_198\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_170\", \"scope\": {\"scope_id\": \"scope_198\"}, \"spend_usd\": 673.5, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_198\"}, \"spend_usd\": 673.5, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.63, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 8.85, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_170\", \"element\": \"repeated ZIP-code phrase\", \"proposed_change\": \"Cut “and check delivery for your ZIP code” from the second sentence, since the new opening line already says it.\", \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"reason\": \"The same ZIP-code message appears twice in the caption. This trim is untested, so keep the booked copy for this flight.\", \"source_id\": \"ad_170\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_196\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\"], \"held_fixed\": [\"audience\", \"placement\", \"dates\", \"video\", \"body copy\", \"CTA\", \"offer\", \"spend\"], \"finding\": \"Each arm spent $673.50. Control ad_81 had 78 orders at $8.63 with substitution 8.85% (60/678). Treatment ad_170 had 132 orders at $5.10 with substitution 9.09% (48/528). Both meet the 10% limit, and because only the added opening line “Check grocery delivery for your ZIP code before building a basket.” differed, the gain can be credited to it in Atlanta Instagram feed.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_631\"], \"spend_usd\": 673.5, \"qualifying_outcomes\": 78, \"cost_per_outcome\": 8.63, \"secondary_rate_pct\": 8.85, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_632\"], \"spend_usd\": 673.5, \"qualifying_outcomes\": 132, \"cost_per_outcome\": 5.1, \"secondary_rate_pct\": 9.09, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_196\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-04.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_198\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_1320\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_170: 132 on $673.5 spend.\"}, {\"source_id\": \"secondary-report_725\", \"detail\": \"ad_170 Atlanta: substitution_rate 48 of 528 (9.09%).\"}, {\"source_id\": \"outcome-report_1318\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 78 on $673.5 spend.\"}, {\"source_id\": \"secondary-report_724\", \"detail\": \"ad_81 Atlanta: substitution_rate 60 of 678 (8.85%).\"}, {\"source_id\": \"ab-test_196\", \"detail\": \"Completed comparison reported 2026-06-28 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_170\", \"detail\": \"repeated ZIP-code phrase: Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\"}]",
+  "rationale": "Yes, apply the edit: book ad_170 in Atlanta with the full $160. It costs $5.10 per fulfilled first order against $8.63 for ad_81, and its 9.09% substitution rate is under the 10% limit. ad_82 is out because its Chicago scope is ineligible and has no cap."
+ }
+}

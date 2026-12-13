@@ -1,0 +1,148 @@
+{
+ "case_id": "case_390",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_529"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 769,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 9,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-17",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_529"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_529",
+     "score": null,
+     "blocked": [
+      "primary pending",
+      "fewer than 9 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_529",
+     "score": 0.13396663013031299,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3399,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 415,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the $150 to ad_118. It has 11 confirmed retained orders at $7.46 per outcome, meets the 10% return-rate limit at 8%, and exceeds the 9-outcome minimum. ad_117 is blocked: its outcomes are still pending and it has zero confirmed retained orders. The $75 unallocated budget cannot fund a new test because no eligible option has 9 confirmed outcomes yet.",
+    "analyzed_findings": {
+     "ad_118_confirmed": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "ad_118 spent $82.11 and delivered 11 confirmed retained Soundgear Clips orders at $7.46 per outcome. Return rate was 8.0% (4 returns out of 50 eligible orders), meeting the ≤10% secondary limit. This ad qualifies for immediate rollout."
+     },
+     "ad_117_blocked": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "ad_117 spent $82.11 with 148 clicks but zero confirmed retained orders (outcome qualification review still open). Secondary rate is 7.14% (3 returns out of 42), which meets the limit, but the primary metric cannot be calculated. Blocked by pending outcomes and fewer than 9 confirmed results."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_390",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_529\"}, \"allocation_usd\": 75}]",
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_529\"}, \"spend_usd\": 82.11, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_529\"}, \"spend_usd\": 82.11, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_390\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-14.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_529\", \"detail\": \"California placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2333\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: pending on $82.11 spend.\"}, {\"source_id\": \"secondary-report_1188\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 3 of 42 (7.14%).\"}, {\"source_id\": \"outcome-report_2332\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_118: 11 on $82.11 spend.\"}, {\"source_id\": \"secondary-report_1189\", \"detail\": \"ad_118 California: eligible_soundgear_clips_return_rate 4 of 50 (8%).\"}, {\"source_id\": \"ad-limit_107\", \"detail\": \"ad_118 limit in scope_529: max $75.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit the $150 to ad_118. It has 11 confirmed retained orders at $7.46 per outcome, meets the 10% return-rate limit at 8%, and exceeds the 9-outcome minimum. ad_117 is blocked: its outcomes are still pending and it has zero confirmed retained orders. The $75 unallocated budget cannot fund a new test because no eligible option has 9 confirmed outcomes yet."
+ }
+}

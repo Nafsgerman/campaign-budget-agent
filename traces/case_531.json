@@ -1,0 +1,151 @@
+{
+ "case_id": "case_531",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "stripe.md",
+   "scopes": [
+    "scope_219",
+    "scope_220"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_531"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 774,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 89,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-27",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_177",
+     "scope": {
+      "scope_id": "scope_219"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_107",
+     "scope": "scope_219",
+     "score": 0.12179208351457155,
+     "blocked": []
+    },
+    {
+     "ad": "ad_108",
+     "scope": "scope_220",
+     "score": 0.33773411114522567,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_177",
+     "scope": "scope_219",
+     "score": 0.2435841670291431,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7834,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1450,
+    "output_tokens_details": {
+     "thinking_tokens": 957
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_177 in scope_219 for $140. It cost $4.11 per first test checkout against $8.21 for ad_107, and its 1.18% live-mode misrouting is under the 2% limit. ad_108 is cheaper at $2.96, but its scope_220 is ineligible with no cap, so it cannot be booked.",
+    "analyzed_findings": {
+     "ab-test_531": {
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "media",
+       "body copy",
+       "CTA",
+       "audience",
+       "placement",
+       "spend",
+       "dates",
+       "offer"
+      ],
+      "finding": "With $689.70 spent per arm, the control (ad_107) got 84 checkouts at $8.21 with 0.99% misrouting (6/606). The treatment (ad_177) got 168 checkouts at $4.11 with 1.18% misrouting (6/510), and both arms meet the 2% limit. Only the added opening line “Open the assigned Payment Link in test mode before starting checkout.” differed, so the gain can be credited to that line, but only for US Eastern LinkedIn feed, small merchants aged 35-44. The test cannot show why it works, and it does not cover US Pacific, other CTAs or other media."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad_177",
+      "detail": "Treatment copy opens with “Open the assigned Payment Link in test mode before starting checkout.” followed by the unchanged control copy"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_531",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_177\", \"scope\": {\"scope_id\": \"scope_219\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_177\", \"scope\": {\"scope_id\": \"scope_219\"}, \"spend_usd\": 689.7, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 1.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_219\"}, \"spend_usd\": 689.7, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0.99, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_531\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\"], \"held_fixed\": [\"media\", \"body copy\", \"CTA\", \"audience\", \"placement\", \"spend\", \"dates\", \"offer\"], \"finding\": \"With $689.70 spent per arm, the control (ad_107) got 84 checkouts at $8.21 with 0.99% misrouting (6/606). The treatment (ad_177) got 168 checkouts at $4.11 with 1.18% misrouting (6/510), and both arms meet the 2% limit. Only the added opening line “Open the assigned Payment Link in test mode before starting checkout.” differed, so the gain can be credited to that line, but only for US Eastern LinkedIn feed, small merchants aged 35-44. The test cannot show why it works, and it does not cover US Pacific, other CTAs or other media.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_663\"], \"spend_usd\": 689.7, \"qualifying_outcomes\": 84, \"cost_per_outcome\": 8.21, \"secondary_rate_pct\": 0.99, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_664\"], \"spend_usd\": 689.7, \"qualifying_outcomes\": 168, \"cost_per_outcome\": 4.11, \"secondary_rate_pct\": 1.18, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_531\", \"detail\": \"Budget $140, objective cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-24.\"}, {\"source_id\": \"campaign_23\", \"detail\": \"Campaign brief (stripe.md).\"}, {\"source_id\": \"scope_219\", \"detail\": \"US Eastern placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_1382\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_107: 84 on $689.7 spend.\"}, {\"source_id\": \"secondary-report_758\", \"detail\": \"ad_107 US Eastern: live_mode_misrouting_rate 6 of 606 (0.99%).\"}, {\"source_id\": \"outcome-report_1384\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_177: 168 on $689.7 spend.\"}, {\"source_id\": \"secondary-report_759\", \"detail\": \"ad_177 US Eastern: live_mode_misrouting_rate 6 of 510 (1.18%).\"}, {\"source_id\": \"ab-test_531\", \"detail\": \"Completed comparison reported 2026-01-11 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_177\", \"detail\": \"Treatment copy opens with “Open the assigned Payment Link in test mode before starting checkout.” followed by the unchanged control copy\"}]",
+  "rationale": "Book ad_177 in scope_219 for $140. It cost $4.11 per first test checkout against $8.21 for ad_107, and its 1.18% live-mode misrouting is under the 2% limit. ad_108 is cheaper at $2.96, but its scope_220 is ineligible with no cap, so it cannot be booked."
+ }
+}

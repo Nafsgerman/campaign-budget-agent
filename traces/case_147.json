@@ -1,0 +1,161 @@
+{
+ "case_id": "case_147",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ramp.md",
+   "scopes": [
+    "scope_391",
+    "scope_392"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 131,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-21",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Allocate $130 budget to creative(s) optimizing for cost per attended qualified demo, subject to qualified demo no-show rate ≤ 20%, counting one attended demo per qualifying company"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_391"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_391",
+     "score": 0.24720270621909968,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_392",
+     "score": 0.2602269178723847,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_391",
+     "score": 0.18214936247723132,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4071,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 539,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $130 to ad_55 in scope_391 (Northeast). Ad_55 meets the 20% no-show limit at 18.0% and costs $5.49 per attended demo. Ad_54 in the same scope fails the secondary limit at 21.0% no-shows, making it ineligible. Ad_54 on the West Coast is blocked because scope_392 is not eligible for this campaign.",
+    "analyzed_findings": {
+     "ad_54_scope_391": {
+      "varied": [
+       "creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "language",
+       "OS"
+      ],
+      "finding": "Ad_54 spent $307.44 to deliver 76 attended demos at $4.05 per outcome, but the qualified demo no-show rate was 21.0% (42 no-shows of 200 scheduled), exceeding the 20% cap. This ad does not meet the secondary limit and is blocked from allocation."
+     },
+     "ad_55_scope_391": {
+      "varied": [
+       "creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "language",
+       "OS"
+      ],
+      "finding": "Ad_55 spent $307.44 to deliver 56 attended demos at $5.49 per outcome, with a qualified demo no-show rate of 18.0% (18 no-shows of 100 scheduled). This ad meets the 20% no-show limit and is eligible for the $130 allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_55",
+      "element": "call-to-action text",
+      "reference": "{Request a demo}",
+      "proposed_change": "Test {Schedule your demo} to reinforce the action of booking a specific time slot and potentially reduce no-show friction.",
+      "reason": "Ad_55 meets the no-show limit but at 18%, there is room to improve attendance. A more direct CTA that emphasizes scheduling may lower the no-show rate further and reduce cost per attended demo on future spend."
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_147",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_391\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_391\"}, \"spend_usd\": 307.44, \"qualifying_outcomes\": 56, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.49, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_391\"}, \"spend_usd\": 307.44, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 21, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_55\", \"element\": \"call-to-action text\", \"proposed_change\": \"Test {Schedule your demo} to reinforce the action of booking a specific time slot and potentially reduce no-show friction.\", \"reference\": \"{Request a demo}\", \"reason\": \"Ad_55 meets the no-show limit but at 18%, there is room to improve attendance. A more direct CTA that emphasizes scheduling may lower the no-show rate further and reduce cost per attended demo on future spend.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_147\", \"detail\": \"Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17.\"}, {\"source_id\": \"campaign_12\", \"detail\": \"Campaign brief (ramp.md).\"}, {\"source_id\": \"scope_391\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1848\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_54: 76 on $307.44 spend.\"}, {\"source_id\": \"secondary-report_978\", \"detail\": \"ad_54 Northeast: qualified_demo_no_show_rate 42 of 200 (21%).\"}, {\"source_id\": \"outcome-report_1850\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_55: 56 on $307.44 spend.\"}, {\"source_id\": \"secondary-report_979\", \"detail\": \"ad_55 Northeast: qualified_demo_no_show_rate 18 of 100 (18%).\"}]",
+  "rationale": "Allocate the $130 to ad_55 in scope_391 (Northeast). Ad_55 meets the 20% no-show limit at 18.0% and costs $5.49 per attended demo. Ad_54 in the same scope fails the secondary limit at 21.0% no-shows, making it ineligible. Ad_54 on the West Coast is blocked because scope_392 is not eligible for this campaign."
+ }
+}

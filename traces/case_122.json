@@ -1,0 +1,177 @@
+{
+ "case_id": "case_122",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_325",
+    "scope_326"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 870,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 268,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 27,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request specifies 'at least $27 of media per arm' for comparison test in Los Angeles using balance after rollout allocations to Los Angeles (cap $86) and Orange County (cap $71)"
+    },
+    "result_needed_by": "2026-07-24",
+    "asks_for": [
+     "propose_test",
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Allocate $176 total budget: fund rollout placements in Los Angeles (up to $86) and Orange County (up to $71); use remaining balance for separate test slot in Los Angeles with minimum $27 per arm for two-arm comparison. Specify test design, switching criteria, and whether budget and decision deadline support the test."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_325"
+     },
+     "allocation_usd": 68
+    },
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_326"
+     },
+     "allocation_usd": 71
+    }
+   ],
+   "unallocated": 37.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_325",
+     "score": 0.2641509433962264,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_326",
+     "score": 0.14150943396226415,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_325",
+     "score": 0.19811320754716982,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6521,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1705,
+    "output_tokens_details": {
+     "thinking_tokens": 1056
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_102 in Los Angeles at $68, the signed cap, at $5.05 per order and 4.17% cancellations. Book ad_101 in Orange County at $71, at $7.07 per order and 6.67% cancellations. ad_101 in Los Angeles failed the 8% limit at 10.71%. The test needs $54 but only $37 remains, so defer it.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current product crop",
+       "B: larger product crop"
+      ],
+      "varied": [
+       "product crop size"
+      ],
+      "held_fixed": [
+       "Los Angeles audience",
+       "copy",
+       "CTA",
+       "oolong tiramisu drink",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per fulfilled featured-drink order improves and paid pickup cancellations stay <= 8% after both arms settle.",
+      "estimated_cost_usd": 54,
+      "fits_deadline": false,
+      "timing_note": "Two arms at $27 cost $54, which is $17 more than the $37 balance. The pack gives no settlement date, so results by Jul 24 cannot be confirmed."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "element": "product crop",
+      "reference": "Single cup with cocoa-dusted cap, labelled “Silky cap & cocoa dusting”",
+      "proposed_change": "Crop in so the cup fills most of the frame and keep the “tiramisu Base” label readable.",
+      "reason": "No past comparison isolates crop size, since ad_101 and ad_102 differ in drink, layout and number of cups. Test the crop alone and measure fulfilled orders.",
+      "source_id": "ad_102"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_67",
+      "detail": "Signed cap of $68 for ad_102 in scope_325 from 2026-07-21 replaces the provisional $78"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_122",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_325\"}, \"allocation_usd\": 68}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_326\"}, \"allocation_usd\": 71}]",
+  "unallocated_budget_usd": 37,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_325\"}, \"spend_usd\": 106, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 4.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_326\"}, \"spend_usd\": 106, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_325\"}, \"spend_usd\": 106, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 10.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_102\", \"element\": \"product crop\", \"proposed_change\": \"Crop in so the cup fills most of the frame and keep the “tiramisu Base” label readable.\", \"reference\": \"Single cup with cocoa-dusted cap, labelled “Silky cap & cocoa dusting”\", \"reason\": \"No past comparison isolates crop size, since ad_101 and ad_102 differ in drink, layout and number of cups. Test the crop alone and measure fulfilled orders.\", \"source_id\": \"ad_102\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current product crop\", \"B: larger product crop\"], \"varied\": [\"product crop size\"], \"held_fixed\": [\"Los Angeles audience\", \"copy\", \"CTA\", \"oolong tiramisu drink\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per fulfilled featured-drink order improves and paid pickup cancellations stay <= 8% after both arms settle.\", \"estimated_cost_usd\": 54, \"available_for_test_usd\": 37, \"fits_budget\": false, \"fits_deadline\": false, \"timing_note\": \"Two arms at $27 cost $54, which is $17 more than the $37 balance. The pack gives no settlement date, so results by Jul 24 cannot be confirmed.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_122\", \"detail\": \"Budget $176, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_325\", \"detail\": \"Los Angeles placement, eligible=True, cap $86.\"}, {\"source_id\": \"outcome-report_1617\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 28 on $106 spend.\"}, {\"source_id\": \"secondary-report_878\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 6 of 56 (10.71%).\"}, {\"source_id\": \"scope_326\", \"detail\": \"Orange County placement, eligible=True, cap $71.\"}, {\"source_id\": \"outcome-report_1615\", \"detail\": \"Orange County fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 15 on $106 spend.\"}, {\"source_id\": \"secondary-report_877\", \"detail\": \"ad_101 Orange County: paid_pickup_cancellation_rate 3 of 45 (6.67%).\"}, {\"source_id\": \"outcome-report_1613\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 21 on $106 spend.\"}, {\"source_id\": \"secondary-report_876\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 2 of 48 (4.17%).\"}, {\"source_id\": \"ad-limit_67\", \"detail\": \"ad_102 limit in scope_325: max $68.0, capacity None. Signed placement clearance for the current rollout.\"}, {\"source_id\": \"ad_102\", \"detail\": \"product crop: Single cup with cocoa-dusted cap, labelled “Silky cap & cocoa dusting”\"}]",
+  "rationale": "Book ad_102 in Los Angeles at $68, the signed cap, at $5.05 per order and 4.17% cancellations. Book ad_101 in Orange County at $71, at $7.07 per order and 6.67% cancellations. ad_101 in Los Angeles failed the 8% limit at 10.71%. The test needs $54 but only $37 remains, so defer it."
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "case_id": "case_241",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "postman.md",
+   "scopes": [
+    "scope_1186",
+    "scope_1187"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_241"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 926,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-23",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "image_detail",
+     "copy_line",
+     "creative_edit"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_210",
+     "scope": {
+      "scope_id": "scope_1186"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_210",
+     "scope": "scope_1186",
+     "score": 0.16473874583676537,
+     "blocked": []
+    },
+    {
+     "ad": "ad_211",
+     "scope": "scope_1186",
+     "score": 0.12176342083587006,
+     "blocked": []
+    },
+    {
+     "ad": "ad_26",
+     "scope": "scope_1187",
+     "score": 0.2902252147666589,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8087,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2668,
+    "output_tokens_details": {
+     "thinking_tokens": 1746
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Only ad_211 can go live today: its cover reads “API Platform Engineering,” which matches the Feb 19 handoff (general edition, no “for Financial Services” label). The booking file names ad_210, but its cover reads “Platform Engineering for Financial Services,” so it cannot run this flight even though it is cheaper at $6.07 per download versus $8.21. ad_26 is out because its Canada Android scope is ineligible.",
+    "analyzed_findings": {
+     "ab-test_241": {
+      "varied": [
+       "cover and PDF edition",
+       "destination"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "placement",
+       "dates",
+       "spend"
+      ],
+      "finding": "Each arm spent $558.46. ad_210 (FinServ cover) got 92 downloads at $6.07 with 5.88% failed delivery (17/289); ad_211 (general cover) got 68 at $8.21 with 5.56% (20/360). Both meet the 8% limit. The arms differ in edition, cover and destination, so the gap belongs to the whole package, not to any one element, and ad_210's edition is barred this flight."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current “Download the assigned…” line",
+       "B: “Teams building the same API twice?” line"
+      ],
+      "varied": [
+       "caption message"
+      ],
+      "held_fixed": [
+       "general cover",
+       "US iOS managers audience",
+       "placement",
+       "offer",
+       "destination",
+       "Download CTA"
+      ],
+      "decision_rule": "Switch if cost per confirmed guide download improves and failed guide delivery rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": null
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_211",
+      "element": "caption message",
+      "reference": "Download the assigned Postman guide to managing API sprawl.",
+      "proposed_change": "Replace it with “Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.”",
+      "reason": "The current line is generic. The new one speaks to managers planning an API governance review, and the test isolates it because the cover, CTA and audience stay the same.",
+      "source_id": "ad_24"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_880",
+      "detail": "Signed Feb 19 handoff: general engineering PDF, visible cover must be the general edition with no “for Financial Services” label"
+     },
+     {
+      "source_id": "ad_210",
+      "detail": "Cover title reads “Platform Engineering for Financial Services: From API Sprawl to Governed by Default”"
+     },
+     {
+      "source_id": "ad_211",
+      "detail": "Cover title reads “API Platform Engineering: From API Sprawl to Governed by Default”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_241",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_210\", \"scope\": {\"scope_id\": \"scope_1186\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_210\", \"scope\": {\"scope_id\": \"scope_1186\"}, \"spend_usd\": 558.46, \"qualifying_outcomes\": 92, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_211\", \"scope\": {\"scope_id\": \"scope_1186\"}, \"spend_usd\": 558.46, \"qualifying_outcomes\": 68, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_211\", \"element\": \"caption message\", \"proposed_change\": \"Replace it with “Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.”\", \"reference\": \"Download the assigned Postman guide to managing API sprawl.\", \"reason\": \"The current line is generic. The new one speaks to managers planning an API governance review, and the test isolates it because the cover, CTA and audience stay the same.\", \"source_id\": \"ad_24\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_241\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"cover and PDF edition\", \"destination\"], \"held_fixed\": [\"copy\", \"CTA\", \"audience\", \"placement\", \"dates\", \"spend\"], \"finding\": \"Each arm spent $558.46. ad_210 (FinServ cover) got 92 downloads at $6.07 with 5.88% failed delivery (17/289); ad_211 (general cover) got 68 at $8.21 with 5.56% (20/360). Both meet the 8% limit. The arms differ in edition, cover and destination, so the gap belongs to the whole package, not to any one element, and ad_210's edition is barred this flight.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2107\"], \"spend_usd\": 558.46, \"qualifying_outcomes\": 68, \"cost_per_outcome\": 8.21, \"secondary_rate_pct\": 5.56, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2108\"], \"spend_usd\": 558.46, \"qualifying_outcomes\": 92, \"cost_per_outcome\": 6.07, \"secondary_rate_pct\": 5.88, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current “Download the assigned…” line\", \"B: “Teams building the same API twice?” line\"], \"varied\": [\"caption message\"], \"held_fixed\": [\"general cover\", \"US iOS managers audience\", \"placement\", \"offer\", \"destination\", \"Download CTA\"], \"decision_rule\": \"Switch if cost per confirmed guide download improves and failed guide delivery rate stays <= 8% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_241\", \"detail\": \"Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-20.\"}, {\"source_id\": \"campaign_05\", \"detail\": \"Campaign brief (postman.md).\"}, {\"source_id\": \"scope_1186\", \"detail\": \"United States placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_5255\", \"detail\": \"United States unique_confirmed_intended_guide_download report for ad_210: 92 on $558.46 spend.\"}, {\"source_id\": \"secondary-report_2156\", \"detail\": \"ad_210 United States: failed_guide_delivery_rate 17 of 289 (5.88%).\"}, {\"source_id\": \"ad-limit_880\", \"detail\": \"ad_210 limit in scope_1186: max $140.0, capacity None. Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, {\"source_id\": \"outcome-report_5254\", \"detail\": \"United States unique_confirmed_intended_guide_download report for ad_211: 68 on $558.46 spend.\"}, {\"source_id\": \"secondary-report_2155\", \"detail\": \"ad_211 United States: failed_guide_delivery_rate 20 of 360 (5.56%).\"}, {\"source_id\": \"ad-limit_879\", \"detail\": \"ad_211 limit in scope_1186: max $140.0, capacity None. Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, {\"source_id\": \"ab-test_241\", \"detail\": \"Completed comparison reported 2026-02-19 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_210\", \"detail\": \"Cover title reads “Platform Engineering for Financial Services: From API Sprawl to Governed by Default”\"}, {\"source_id\": \"ad_211\", \"detail\": \"Cover title reads “API Platform Engineering: From API Sprawl to Governed by Default”\"}, {\"source_id\": \"ad_24\", \"detail\": \"caption message: Download the assigned Postman guide to managing API sprawl.\"}]",
+  "rationale": "Only ad_211 can go live today: its cover reads “API Platform Engineering,” which matches the Feb 19 handoff (general edition, no “for Financial Services” label). The booking file names ad_210, but its cover reads “Platform Engineering for Financial Services,” so it cannot run this flight even though it is cheaper at $6.07 per download versus $8.21. ad_26 is out because its Canada Android scope is ineligible."
+ }
+}

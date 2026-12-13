@@ -1,0 +1,149 @@
+{
+ "case_id": "case_212",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_772",
+    "scope_773"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 804,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 204,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-21",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which creative version to fund and allocation amounts across New York (scope_772, cap 77.0) and Massachusetts (scope_773, cap 35.0) within USD 155 budget, using available room in approved markets where delivery-level results support it, maintaining coastal_collection_return_rate <= 8%, accounting for paid fulfilled orders after returns."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_772"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_773"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 43.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_772",
+     "score": 4.991440798858774,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_772",
+     "score": 2.7446504992867333,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_773",
+     "score": 1.4670638583536126,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5709,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1345,
+    "output_tokens_details": {
+     "thinking_tokens": 894
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_123 in New York at $77 and ad_124 in Massachusetts at $35. In New York, ad_123 costs $7.01 per retained order against $11.22 for ad_124, with returns at 6.25% versus the 8% limit. ad_124 is the only option in Massachusetts ($17.02 per order, 4.55% returns), and the other $43 has no approved room. No completed A/B test isolates one creative, so the deck's single-creative credit is unsupported.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_123",
+      "element": "image headline overlay",
+      "reference": "Image overlay “Flex a cool hue” above “Sport Open Earbuds”",
+      "proposed_change": "Add “Limited-edition Coastal Collection” beneath “Sport Open Earbuds” so the image names the collection.",
+      "reason": "The image never names the collection, and only the copy does. The ad_124 frame states “COASTAL LIMITED-EDITION COLLECTION” on screen.",
+      "source_id": "ad_123"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_123",
+      "detail": "Image shows “Flex a cool hue” and “Sport Open Earbuds” with no Coastal Collection mention"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_212",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_772\"}, \"allocation_usd\": 77}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_773\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 43,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_772\"}, \"spend_usd\": 1233.76, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"value\": 6158.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_773\"}, \"spend_usd\": 1310.87, \"qualifying_outcomes\": 77, \"primary\": {\"name\": \"net_value\", \"value\": 1923.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_772\"}, \"spend_usd\": 1233.76, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"net_value\", \"value\": 3386.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_123\", \"element\": \"image headline overlay\", \"proposed_change\": \"Add “Limited-edition Coastal Collection” beneath “Sport Open Earbuds” so the image names the collection.\", \"reference\": \"Image overlay “Flex a cool hue” above “Sport Open Earbuds”\", \"reason\": \"The image never names the collection, and only the copy does. The ad_124 frame states “COASTAL LIMITED-EDITION COLLECTION” on screen.\", \"source_id\": \"ad_123\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_212\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-18.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_772\", \"detail\": \"New York placement, eligible=True, cap $77.\"}, {\"source_id\": \"outcome-report_3149\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 176 on $1233.76 spend.\"}, {\"source_id\": \"secondary-report_1566\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 66 of 1056 (6.25%).\"}, {\"source_id\": \"ad-limit_217\", \"detail\": \"ad_123 limit in scope_772: max $77.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3147\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 110 on $1233.76 spend.\"}, {\"source_id\": \"secondary-report_1565\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 42 of 756 (5.56%).\"}, {\"source_id\": \"ad-limit_216\", \"detail\": \"ad_124 limit in scope_772: max $77.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_773\", \"detail\": \"Massachusetts placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3151\", \"detail\": \"Massachusetts retained_eligible_coastal_collection_order report for ad_124: 77 on $1310.87 spend.\"}, {\"source_id\": \"secondary-report_1567\", \"detail\": \"ad_124 Massachusetts: coastal_collection_return_rate 33 of 726 (4.55%).\"}, {\"source_id\": \"ad_123\", \"detail\": \"Image shows “Flex a cool hue” and “Sport Open Earbuds” with no Coastal Collection mention\"}]",
+  "rationale": "Fund ad_123 in New York at $77 and ad_124 in Massachusetts at $35. In New York, ad_123 costs $7.01 per retained order against $11.22 for ad_124, with returns at 6.25% versus the 8% limit. ad_124 is the only option in Massachusetts ($17.02 per order, 4.55% returns), and the other $43 has no approved room. No completed A/B test isolates one creative, so the deck's single-creative credit is unsupported."
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "case_id": "case_591",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_1039",
+    "scope_1040"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 806,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 199,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-21",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which creative version to fund and allocation amounts across New York (scope_1039, cap 77.0) and Massachusetts (scope_1040, cap 35.0) within USD 155 budget, subject to coastal_collection_return_rate <= 8%, using available room in approved markets where delivery-level results support it."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1039"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1040"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 43.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1039",
+     "score": 2.605769230769231,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1039",
+     "score": 4.76923076923077,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1040",
+     "score": 1.375565610859729,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5699,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1148,
+    "output_tokens_details": {
+     "thinking_tokens": 731
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_124 in both markets: $77 in New York and $35 in Massachusetts, the full cap in each. In New York it costs $7.28 per retained order against $11.65 for ad_123, and its 5.56% return rate is under the 8% limit. Massachusetts has delivery results only for ad_124 (4.55% returns), and the other $43 stays unspent because both caps are reached. The deck's single-creative credit is not supported, because ad_123 and ad_124 differ in product, format, copy and CTA.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "element": "repeated copy line",
+      "reference": "“Limited-edition Coastal Collection. Limited-edition Coastal Collection”",
+      "proposed_change": "Replace the second repeat with “Check availability before it sells out.”",
+      "reason": "The line appears twice, so the second use adds no information and could carry the stock urgency from the brief.",
+      "source_id": "ad_124"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_124",
+      "detail": "Copy repeats “Limited-edition Coastal Collection” twice; CTA is “Check availability”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_591",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1039\"}, \"allocation_usd\": 77}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1040\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 43,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1039\"}, \"spend_usd\": 1281.28, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"value\": 6110.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1040\"}, \"spend_usd\": 1361.36, \"qualifying_outcomes\": 77, \"primary\": {\"name\": \"net_value\", \"value\": 1872.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1039\"}, \"spend_usd\": 1281.28, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"net_value\", \"value\": 3338.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_124\", \"element\": \"repeated copy line\", \"proposed_change\": \"Replace the second repeat with “Check availability before it sells out.”\", \"reference\": \"“Limited-edition Coastal Collection. Limited-edition Coastal Collection”\", \"reason\": \"The line appears twice, so the second use adds no information and could carry the stock urgency from the brief.\", \"source_id\": \"ad_124\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_591\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-18.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_1039\", \"detail\": \"New York placement, eligible=True, cap $77.\"}, {\"source_id\": \"outcome-report_3977\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 110 on $1281.28 spend.\"}, {\"source_id\": \"secondary-report_1960\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 58 of 928 (6.25%).\"}, {\"source_id\": \"ad-limit_465\", \"detail\": \"ad_123 limit in scope_1039: max $77.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3975\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 176 on $1281.28 spend.\"}, {\"source_id\": \"secondary-report_1959\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 27 of 486 (5.56%).\"}, {\"source_id\": \"ad-limit_464\", \"detail\": \"ad_124 limit in scope_1039: max $77.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_1040\", \"detail\": \"Massachusetts placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3979\", \"detail\": \"Massachusetts retained_eligible_coastal_collection_order report for ad_124: 77 on $1361.36 spend.\"}, {\"source_id\": \"secondary-report_1961\", \"detail\": \"ad_124 Massachusetts: coastal_collection_return_rate 32 of 704 (4.55%).\"}, {\"source_id\": \"ad_124\", \"detail\": \"Copy repeats “Limited-edition Coastal Collection” twice; CTA is “Check availability”\"}]",
+  "rationale": "Fund ad_124 in both markets: $77 in New York and $35 in Massachusetts, the full cap in each. In New York it costs $7.28 per retained order against $11.65 for ad_123, and its 5.56% return rate is under the 8% limit. Massachusetts has delivery results only for ad_124 (4.55% returns), and the other $43 stays unspent because both caps are reached. The deck's single-creative credit is not supported, because ad_123 and ad_124 differ in product, format, copy and CTA."
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "case_id": "case_116",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_373",
+    "scope_374",
+    "scope_375"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 817,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 126,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-25",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which creative earns the next $150 budget allocation while optimizing for cost per verified eligible in-store purchase and maintaining invalid campaign-code rate at or below 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_374"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_374",
+     "score": 0.10221813349688234,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_373",
+     "score": 0.1533272002453235,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_375",
+     "score": 0.1717369970559372,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4253,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 395,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the next $150 to ad_71 in Nashik (scope_374). It is the only eligible option: ad_72 in Parbhani (scope_373) has no scope cap and is blocked; ad_72 in Nashik (scope_375) is ineligible and blocked. Ad_71 meets the 10% invalid campaign-code limit at 8.0% and costs $9.78 per verified purchase.",
+    "analyzed_findings": {
+     "ad_71_scope_374": {
+      "varied": "ad_71 creative",
+      "held_fixed": [
+       "Nashik region",
+       "directions-search audience",
+       "25–34 age band",
+       "Android",
+       "en-IN language"
+      ],
+      "finding": "Ad_71 delivered 60 verified eligible in-store purchases from $586.98 spend at $9.78 per outcome. Invalid campaign-code rate was 8.0% (48 invalid of 600 codes), meeting the 10% limit. Outcome and secondary metrics are confirmed."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1787",
+      "detail": "Ad_71 verified outcomes: 60 confirmed eligible in-store purchases."
+     },
+     {
+      "source_id": "secondary-report_952",
+      "detail": "Ad_71 invalid campaign-code rate: 8.0% (48 invalid of 600 codes), within 10% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_116",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_374\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_374\"}, \"spend_usd\": 586.98, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_373\"}, \"spend_usd\": 586.98, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.52, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_116\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-23.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_374\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_1787\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 60 on $586.98 spend.\"}, {\"source_id\": \"secondary-report_952\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 48 of 600 (8%).\"}, {\"source_id\": \"scope_373\", \"detail\": \"Parbhani placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_1785\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: 90 on $586.98 spend.\"}, {\"source_id\": \"secondary-report_951\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 60 of 600 (10%).\"}]",
+  "rationale": "Allocate the next $150 to ad_71 in Nashik (scope_374). It is the only eligible option: ad_72 in Parbhani (scope_373) has no scope cap and is blocked; ad_72 in Nashik (scope_375) is ineligible and blocked. Ad_71 meets the 10% invalid campaign-code limit at 8.0% and costs $9.78 per verified purchase."
+ }
+}

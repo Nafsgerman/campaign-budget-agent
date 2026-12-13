@@ -1,0 +1,154 @@
+{
+ "case_id": "case_516",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_1325",
+    "scope_1326"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 842,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 203,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [
+     "ad_145"
+    ],
+    "test_prices": null,
+    "result_needed_by": "2026-12-21",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "calculation"
+    ],
+    "calculation_request": "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted. Constraint: late_gift_fulfillment_rate <= 6%. Budget: USD 125. Required creative: AirPods Max 2. Eligible scope: scope_1325 (Twin Cities, iOS, 18-24). Ineligible scope: scope_1326 (Android, not eligible). Secondary metric cap: 6% late fulfillment rate."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_1325"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1325",
+     "score": 0.23552230534774177,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1325",
+     "score": 0.23552230534774177,
+     "blocked": []
+    },
+    {
+     "ad": "ad_145",
+     "scope": "scope_1326",
+     "score": 0.27505381487682373,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5889,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1895,
+    "output_tokens_details": {
+     "thinking_tokens": 1248
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_09 in Twin Cities iOS 18-24 at $125: it has 170 confirmed net units at $4.25 each, so $125 should buy about 29 units, and its 4.17% late-gift rate is under the 6% limit. ad_145 stays out because the request excludes it and its Android scope is ineligible, so holiday pickup should not lead. ad_09 shows the Apple Watch, so placement approval needs the AirPods Max 2 creative swapped in; ad_11 (the AirPods Max 2 ad) ties on cost at $4.25 with a 2.94% late rate.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "element": "hero product and headline",
+      "reference": "Apple Watch Series 12 image and the copy line “Apple Watch Series 12. Buy now & save 5% with Target Circle Card.”",
+      "proposed_change": "Swap in the AirPods Max 2 creative with “Shop AirPods Max 2 and save 5% with Target Circle Card.”, and keep “Restrictions apply. See Target.com/CircleCard for details.” visible.",
+      "reason": "Placement approval requires AirPods Max 2 creative. The ad_11 version of this line already ran at the same $4.25 per unit with a 2.94% late rate.",
+      "source_id": "ad_11"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_4827",
+      "detail": "ad_09: 170 confirmed net units on $721.80, $4.25 per unit"
+     },
+     {
+      "source_id": "secondary-report_2317",
+      "detail": "ad_09: 20 late of 480, 4.17%, under the 6% limit"
+     },
+     {
+      "source_id": "secondary-report_2318",
+      "detail": "ad_11: 15 late of 510, 2.94%, AirPods Max 2 creative"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_516",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1325\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1325\"}, \"spend_usd\": 721.8, \"qualifying_outcomes\": 170, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 170, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 4.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_1325\"}, \"spend_usd\": 721.8, \"qualifying_outcomes\": 170, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 170, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 2.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_09\", \"element\": \"hero product and headline\", \"proposed_change\": \"Swap in the AirPods Max 2 creative with “Shop AirPods Max 2 and save 5% with Target Circle Card.”, and keep “Restrictions apply. See Target.com/CircleCard for details.” visible.\", \"reference\": \"Apple Watch Series 12 image and the copy line “Apple Watch Series 12. Buy now & save 5% with Target Circle Card.”\", \"reason\": \"Placement approval requires AirPods Max 2 creative. The ad_11 version of this line already ran at the same $4.25 per unit with a 2.94% late rate.\", \"source_id\": \"ad_11\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_516\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-18.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_1325\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4827\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 170 on $721.8 spend.\"}, {\"source_id\": \"secondary-report_2317\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 20 of 480 (4.17%).\"}, {\"source_id\": \"outcome-report_4829\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 170 on $721.8 spend.\"}, {\"source_id\": \"secondary-report_2318\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 15 of 510 (2.94%).\"}, {\"source_id\": \"ad_11\", \"detail\": \"hero product and headline: Apple Watch Series 12 image and the copy line “Apple Watch Series 12. Buy now & save 5% with Target Circle Card.”\"}]",
+  "rationale": "Fund ad_09 in Twin Cities iOS 18-24 at $125: it has 170 confirmed net units at $4.25 each, so $125 should buy about 29 units, and its 4.17% late-gift rate is under the 6% limit. ad_145 stays out because the request excludes it and its Android scope is ineligible, so holiday pickup should not lead. ad_09 shows the Apple Watch, so placement approval needs the AirPods Max 2 creative swapped in; ad_11 (the AirPods Max 2 ad) ties on cost at $4.25 with a 2.94% late rate."
+ }
+}

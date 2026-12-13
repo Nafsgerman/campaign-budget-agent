@@ -1,0 +1,159 @@
+{
+ "case_id": "case_597",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_642"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 802,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 10,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-19",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_642"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_642",
+     "score": null,
+     "blocked": [
+      "primary pending",
+      "fewer than 10 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_642",
+     "score": 0.13673655423883319,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3211,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 533,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the $125 to ad_11. It has 12 confirmed net fulfilled units at $7.31 per outcome and meets the 6% late fulfillment limit at 3.54%. Ad_09 is blocked: outcomes are still pending and it has fewer than 10 confirmed units. The $62 allocation to ad_11 is already fixed; the remaining $63 cannot fund an unproven option without 10 confirmed outcomes.",
+    "analyzed_findings": {
+     "ad_11_confirmed": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_11 delivered 12 confirmed net fulfilled featured Apple units on $87.76 spend at $7.31 per outcome. Late gift fulfillment rate is 3.54%, meeting the ≤6% limit. Scope cap is $125; ad cap is $62 (already allocated)."
+     },
+     "ad_09_blocked": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_09 spent $87.76 with 314 clicks but outcomes remain pending in qualification review. Secondary rate is 2.96% (meets limit), but primary metric cannot settle before the decision deadline. Fewer than 10 confirmed outcomes blocks funding."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2719",
+      "detail": "Ad_11 confirmed outcomes: 12 net fulfilled featured Apple units."
+     },
+     {
+      "source_id": "outcome-report_2720",
+      "detail": "Ad_09 outcomes pending; qualification review still open."
+     },
+     {
+      "source_id": "secondary-report_1363",
+      "detail": "Ad_11 late fulfillment: 4 late out of 113 fulfilled (3.54%)."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_597",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_642\"}, \"allocation_usd\": 62}]",
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_642\"}, \"spend_usd\": 87.76, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 12, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.54, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_642\"}, \"spend_usd\": 87.76, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": null, \"unit\": \"count\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 2.96, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_597\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-16.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_642\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_2720\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: pending on $87.76 spend.\"}, {\"source_id\": \"secondary-report_1362\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 4 of 135 (2.96%).\"}, {\"source_id\": \"outcome-report_2719\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 12 on $87.76 spend.\"}, {\"source_id\": \"secondary-report_1363\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 4 of 113 (3.54%).\"}, {\"source_id\": \"ad-limit_125\", \"detail\": \"ad_11 limit in scope_642: max $62.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit the $125 to ad_11. It has 12 confirmed net fulfilled units at $7.31 per outcome and meets the 6% late fulfillment limit at 3.54%. Ad_09 is blocked: outcomes are still pending and it has fewer than 10 confirmed units. The $62 allocation to ad_11 is already fixed; the remaining $63 cannot fund an unproven option without 10 confirmed outcomes."
+ }
+}

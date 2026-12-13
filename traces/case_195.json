@@ -1,0 +1,170 @@
+{
+ "case_id": "case_195",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_1390",
+    "scope_1391"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 866,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 180,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-09",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Split $160 across two approved markets (scope_1390 Northeast and scope_1391 Midwest) for retained orders containing featured Creme Bar. Evaluate whether proposed creative comparison (isolated first-flavor shot impact on qualified orders) should affect today's spend. Provide current rollout allocation and recommend comparison if it addresses the creative question."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1390"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_1391"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_1390",
+     "score": 0.2008233758409479,
+     "blocked": []
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_1391",
+     "score": 0.1305351942966161,
+     "blocked": []
+    },
+    {
+     "ad": "ad_129",
+     "scope": "scope_1390",
+     "score": 0.281152726177327,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6771,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2000,
+    "output_tokens_details": {
+     "thinking_tokens": 1342
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_127 in the Northeast at $60 and ad_128 in the Midwest at $90. Ad_127 costs $4.98 per retained order and ad_128 costs $7.66, and both stay under the 10% substitution limit (7.98% and 7.62%). Cheaper ad_129 ($3.56) fails the limit at 15.38%, and the first-flavor test is still awaiting approval, so it does not change today’s spend.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "current subway opening",
+       "Affogato bar close-up first"
+      ],
+      "varied": [
+       "opening shot"
+      ],
+      "held_fixed": [
+       "copy",
+       "Shop Now CTA",
+       "Northeast iOS audience",
+       "placement",
+       "spend"
+      ],
+      "decision_rule": "Switch if cost per retained order with a featured Creme Bar improves and featured bar substitution rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were provided, so cost and fit against the May 9 deadline cannot be confirmed; $10 is unallocated and the test awaits approval."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "element": "video opening shot",
+      "reference": "Frame shows a woman on a subway holding a Salted Caramel bar, while the copy reads “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.”",
+      "proposed_change": "Open with a close-up of the Affogato bar so the first flavor shown matches the first flavor named in the copy.",
+      "reason": "The opening shows one flavor and the copy names another; testing a single matched flavor shot isolates the opening as the only change.",
+      "source_id": "ad_127"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_127",
+      "detail": "Frame: subway scene, Salted Caramel bar held up; copy names Affogato"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_195",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1390\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_1391\"}, \"allocation_usd\": 90}]",
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1390\"}, \"spend_usd\": 1593.44, \"qualifying_outcomes\": 320, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.98, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.98, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_1391\"}, \"spend_usd\": 1593.44, \"qualifying_outcomes\": 208, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_129\", \"scope\": {\"scope_id\": \"scope_1390\"}, \"spend_usd\": 1593.44, \"qualifying_outcomes\": 448, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.56, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 15.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_127\", \"element\": \"video opening shot\", \"proposed_change\": \"Open with a close-up of the Affogato bar so the first flavor shown matches the first flavor named in the copy.\", \"reference\": \"Frame shows a woman on a subway holding a Salted Caramel bar, while the copy reads “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.”\", \"reason\": \"The opening shows one flavor and the copy names another; testing a single matched flavor shot isolates the opening as the only change.\", \"source_id\": \"ad_127\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current subway opening\", \"Affogato bar close-up first\"], \"varied\": [\"opening shot\"], \"held_fixed\": [\"copy\", \"Shop Now CTA\", \"Northeast iOS audience\", \"placement\", \"spend\"], \"decision_rule\": \"Switch if cost per retained order with a featured Creme Bar improves and featured bar substitution rate stays <= 10% after both arms settle.\", \"timing_note\": \"No test prices were provided, so cost and fit against the May 9 deadline cannot be confirmed; $10 is unallocated and the test awaits approval.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_195\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-05.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_1390\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_5010\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 320 on $1593.44 spend.\"}, {\"source_id\": \"secondary-report_2398\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 143 of 1793 (7.98%).\"}, {\"source_id\": \"ad-limit_506\", \"detail\": \"ad_127 limit in scope_1390: max $60.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1391\", \"detail\": \"Midwest placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_5012\", \"detail\": \"Midwest retained_order_with_featured_creme_bar report for ad_128: 208 on $1593.44 spend.\"}, {\"source_id\": \"secondary-report_2399\", \"detail\": \"ad_128 Midwest: featured_bar_substitution_rate 136 of 1785 (7.62%).\"}, {\"source_id\": \"ad-limit_507\", \"detail\": \"ad_128 limit in scope_1391: max $90.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"outcome-report_5014\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_129: 448 on $1593.44 spend.\"}, {\"source_id\": \"secondary-report_2400\", \"detail\": \"ad_129 Northeast: featured_bar_substitution_rate 194 of 1261 (15.38%).\"}, {\"source_id\": \"ad_127\", \"detail\": \"Frame: subway scene, Salted Caramel bar held up; copy names Affogato\"}]",
+  "rationale": "Book ad_127 in the Northeast at $60 and ad_128 in the Midwest at $90. Ad_127 costs $4.98 per retained order and ad_128 costs $7.66, and both stay under the 10% substitution limit (7.98% and 7.62%). Cheaper ad_129 ($3.56) fails the limit at 15.38%, and the first-flavor test is still awaiting approval, so it does not change today’s spend."
+ }
+}

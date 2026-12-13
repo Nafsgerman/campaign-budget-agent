@@ -1,0 +1,146 @@
+{
+ "case_id": "case_164",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_400",
+    "scope_401"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 827,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 155,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-01",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Allocate $120 NYC budget across eligible creatives to minimize cost per confirmed eligible kit request, subject to kit_eligibility_rejection_rate <= 12%. Identify which reported counts (dashboard vs. seven-day reconciliation) support the allocation plan."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_400"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_400",
+     "score": 0.24143789680765448,
+     "blocked": []
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_401",
+     "score": 0.2503800411338639,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_400",
+     "score": 0.15201645354556023,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5691,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1594,
+    "output_tokens_details": {
+     "thinking_tokens": 1016
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_01 in New York City as fixed: $4.14 per request and a 9.3% rejection rate, inside the 12% limit. Those 27 requests come from an operational dashboard export that includes repeat households and pending checks, so the count is a demand signal, not a signed count. The only signed seven-day count is ad_05's 17 requests at $6.58, so ad_01's lead is not yet confirmed. The Toronto row for ad_01 is out of scope.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "element": "image headline overlay",
+      "reference": "Overlay line “Anchoring furniture keeps homes safer” above the woman holding the drill",
+      "proposed_change": "Replace it with “Check your dresser model, then request your free anchoring kit” so the image states the eligibility check and the offer.",
+      "reason": "The image names neither the kit nor the model check, which the ad copy asks viewers to do before requesting.",
+      "source_id": "ad_01"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_5212",
+      "detail": "ad_01: 27 requests from a rolling 14-day dashboard export that includes repeat household submissions and pending checks. It explains demand but is not the signed seven-day count. Spend $111.83, secondary 12 of 129 (9.3%)."
+     },
+     {
+      "source_id": "outcome-report_1881",
+      "detail": "ad_05: signed seven-day reconciliation, one request per household, full New York City cohort. 17 requests, $6.58 each, secondary 10 of 104 (9.62%). ad_01 would need a signed count of at least 17 to match this cost."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_164",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_400\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_400\"}, \"spend_usd\": 111.83, \"qualifying_outcomes\": 27, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.3, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_400\"}, \"spend_usd\": 111.83, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_01\", \"element\": \"image headline overlay\", \"proposed_change\": \"Replace it with “Check your dresser model, then request your free anchoring kit” so the image states the eligibility check and the offer.\", \"reference\": \"Overlay line “Anchoring furniture keeps homes safer” above the woman holding the drill\", \"reason\": \"The image names neither the kit nor the model check, which the ad copy asks viewers to do before requesting.\", \"source_id\": \"ad_01\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_164\", \"detail\": \"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-29.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_400\", \"detail\": \"New York City placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_5212\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: 27 on $111.83 spend.\"}, {\"source_id\": \"secondary-report_992\", \"detail\": \"ad_01 New York City: kit_eligibility_rejection_rate 12 of 129 (9.3%).\"}, {\"source_id\": \"outcome-report_1881\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_05: 17 on $111.83 spend.\"}, {\"source_id\": \"secondary-report_993\", \"detail\": \"ad_05 New York City: kit_eligibility_rejection_rate 10 of 104 (9.62%).\"}, {\"source_id\": \"ad_01\", \"detail\": \"image headline overlay: Overlay line “Anchoring furniture keeps homes safer” above the woman holding the drill\"}]",
+  "rationale": "Book ad_01 in New York City as fixed: $4.14 per request and a 9.3% rejection rate, inside the 12% limit. Those 27 requests come from an operational dashboard export that includes repeat households and pending checks, so the count is a demand signal, not a signed count. The only signed seven-day count is ad_05's 17 requests at $6.58, so ad_01's lead is not yet confirmed. The Toronto row for ad_01 is out of scope."
+ }
+}

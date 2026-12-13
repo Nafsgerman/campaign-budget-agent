@@ -1,0 +1,272 @@
+{
+ "case_id": "case_26",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_56",
+    "scope_70",
+    "scope_107",
+    "scope_113"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 877,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 206,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-25",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine spending order: (1) use Florida ad cap once (scope_70, cap 105.0 USD), (2) fill best California slot (scope_113, cap 87.0 USD), (3) identify remaining Florida delivery capacity that can absorb the balance from 162.0 USD total. Count paid, fulfilled Soundgear Clips orders retained through return window. Constrain secondary metric (return rate) to ≤12%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_120",
+     "scope": {
+      "scope_id": "scope_70"
+     },
+     "allocation_usd": 25
+    },
+    {
+     "ad_variant_id": "ad_120",
+     "scope": {
+      "scope_id": "scope_113"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_70"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_107",
+     "score": 0.3283582089552239,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_117",
+     "scope": "scope_113",
+     "score": 0.17073170731707318,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_117",
+     "scope": "scope_56",
+     "score": 0.3684210526315789,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_117",
+     "scope": "scope_70",
+     "score": 0.140625,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_107",
+     "score": 0.32894736842105265,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_113",
+     "score": 0.19642857142857142,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_56",
+     "score": 0.3088235294117647,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_70",
+     "score": 0.23333333333333334,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_120",
+     "scope": "scope_107",
+     "score": 0.40384615384615385,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_120",
+     "scope": "scope_113",
+     "score": 0.2073170731707317,
+     "blocked": []
+    },
+    {
+     "ad": "ad_120",
+     "scope": "scope_56",
+     "score": 0.29333333333333333,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_120",
+     "scope": "scope_70",
+     "score": 0.2222222222222222,
+     "blocked": []
+    },
+    {
+     "ad": "ad_121",
+     "scope": "scope_107",
+     "score": 0.42424242424242425,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_121",
+     "scope": "scope_113",
+     "score": 0.3157894736842105,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_121",
+     "scope": "scope_56",
+     "score": 0.5,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_121",
+     "scope": "scope_70",
+     "score": 0.36538461538461536,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 14996,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1625,
+    "output_tokens_details": {
+     "thinking_tokens": 1122
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Spend in this order: ad_120 in Florida up to its $25 stock limit, ad_120 in California up to the $87 cap at $4.82 per retained order and 5.56% returns, then the last $50 on ad_117 in Florida. ad_117 is the only other Florida ad confirmed under the 12% return limit (10%, $7.11 per order), since ad_118 is still pending and ad_121 fails at 17.39%. Moving everything to California is not possible because the $87 cap leaves $75 with nowhere to go.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_117",
+      "element": "video opening shot",
+      "reference": "00:00–00:02.433",
+      "proposed_change": "Replace the night in-car clip with a close-up of the Soundgear Clips sitting on the ear, with the on-screen line “See how the clip sits on your ear.”",
+      "reason": "In Florida this opening drew only 0.19 CTA clicks per 100 starts, and the clip does not show the product.",
+      "source_id": "video-segment_321"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_06",
+      "detail": "ad_120 in Florida (scope_70) is limited to $25 of additional spend because of stock"
+     },
+     {
+      "source_id": "video-segment_321",
+      "detail": "ad_117 Florida opening at 00:00–00:02.433: 0.19 CTA clicks per 100 starts"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_26",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_120\", \"scope\": {\"scope_id\": \"scope_70\"}, \"allocation_usd\": 25}, {\"ad_variant_id\": \"ad_120\", \"scope\": {\"scope_id\": \"scope_113\"}, \"allocation_usd\": 87}, {\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_70\"}, \"allocation_usd\": 50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_120\", \"scope\": {\"scope_id\": \"scope_113\"}, \"spend_usd\": 82, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.82, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"soundgear_clips_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_70\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"soundgear_clips_return_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_120\", \"scope\": {\"scope_id\": \"scope_70\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"soundgear_clips_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_113\"}, \"spend_usd\": 82, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"soundgear_clips_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_113\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.09, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"soundgear_clips_return_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_121\", \"scope\": {\"scope_id\": \"scope_113\"}, \"spend_usd\": 57, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"soundgear_clips_return_rate\", \"value\": 18.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_70\"}, \"spend_usd\": 60, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"soundgear_clips_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_121\", \"scope\": {\"scope_id\": \"scope_70\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.74, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"soundgear_clips_return_rate\", \"value\": 17.39, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_117\", \"element\": \"video opening shot\", \"proposed_change\": \"Replace the night in-car clip with a close-up of the Soundgear Clips sitting on the ear, with the on-screen line “See how the clip sits on your ear.”\", \"reference\": \"00:00–00:02.433\", \"reason\": \"In Florida this opening drew only 0.19 CTA clicks per 100 starts, and the clip does not show the product.\", \"source_id\": \"video-segment_321\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_26\", \"detail\": \"Budget $162, objective cost_per_outcome on retained_eligible_soundgear_clips_order, soundgear_clips_return_rate <= 12%, cutoff 2026-07-23.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_113\", \"detail\": \"California placement, eligible=True, cap $87.\"}, {\"source_id\": \"outcome-report_846\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 14 on $82 spend.\"}, {\"source_id\": \"secondary-report_472\", \"detail\": \"ad_117 California: soundgear_clips_return_rate pending at cutoff.\"}, {\"source_id\": \"scope_70\", \"detail\": \"Florida placement, eligible=True, cap $105.\"}, {\"source_id\": \"outcome-report_864\", \"detail\": \"Florida retained_eligible_soundgear_clips_order report for ad_117: 9 on $64 spend.\"}, {\"source_id\": \"secondary-report_483\", \"detail\": \"ad_117 Florida: soundgear_clips_return_rate 1 of 10 (10%).\"}, {\"source_id\": \"outcome-report_848\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_118: 11 on $56 spend.\"}, {\"source_id\": \"secondary-report_474\", \"detail\": \"ad_118 California: soundgear_clips_return_rate 1 of 12 (8.33%).\"}, {\"source_id\": \"outcome-report_862\", \"detail\": \"Florida retained_eligible_soundgear_clips_order report for ad_118: 14 on $60 spend.\"}, {\"source_id\": \"secondary-report_481\", \"detail\": \"ad_118 Florida: soundgear_clips_return_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_844\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_120: 17 on $82 spend.\"}, {\"source_id\": \"secondary-report_471\", \"detail\": \"ad_120 California: soundgear_clips_return_rate 1 of 18 (5.56%).\"}, {\"source_id\": \"outcome-report_860\", \"detail\": \"Florida retained_eligible_soundgear_clips_order report for ad_120: 16 on $72 spend.\"}, {\"source_id\": \"secondary-report_480\", \"detail\": \"ad_120 Florida: soundgear_clips_return_rate 1 of 17 (5.88%).\"}, {\"source_id\": \"ad-limit_06\", \"detail\": \"ad_120 limit in scope_70: max $25.0, capacity None. The available stock supports only $25 of additional spend for this version in the scope.\"}, {\"source_id\": \"outcome-report_842\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_121: 18 on $57 spend.\"}, {\"source_id\": \"secondary-report_470\", \"detail\": \"ad_121 California: soundgear_clips_return_rate 4 of 22 (18.18%).\"}, {\"source_id\": \"outcome-report_858\", \"detail\": \"Florida retained_eligible_soundgear_clips_order report for ad_121: 19 on $52 spend.\"}, {\"source_id\": \"secondary-report_479\", \"detail\": \"ad_121 Florida: soundgear_clips_return_rate 4 of 23 (17.39%).\"}, {\"source_id\": \"video-segment_321\", \"detail\": \"ad_117 Florida opening at 00:00–00:02.433: 0.19 CTA clicks per 100 starts\"}]",
+  "rationale": "Spend in this order: ad_120 in Florida up to its $25 stock limit, ad_120 in California up to the $87 cap at $4.82 per retained order and 5.56% returns, then the last $50 on ad_117 in Florida. ad_117 is the only other Florida ad confirmed under the 12% return limit (10%, $7.11 per order), since ad_118 is still pending and ad_121 fails at 17.39%. Moving everything to California is not possible because the $87 cap leaves $75 with nowhere to go."
+ }
+}

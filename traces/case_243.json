@@ -1,0 +1,145 @@
+{
+ "case_id": "case_243",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_447",
+    "scope_448"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 793,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 157,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-24",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Which creative earns the next $155 when optimizing for net contribution from retained Coastal Collection orders with coastal_collection_return_rate capped at 8%, using paid fulfilled orders after accounting for returns"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_447"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_447",
+     "score": 7.315802499690632,
+     "blocked": []
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_448",
+     "score": 8.147609147609149,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_447",
+     "score": 4.71711421853731,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4048,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 343,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $155 to ad_123 (Sport Open Earbuds image). It delivers $5.05 cost per retained order against ad_124's $7.35, earning 38 more retained orders per $155 spend. Both meet the 8% return-rate cap; ad_123 at exactly 8.0% and ad_124 at 6.0%. The image creative outperforms the video on efficiency.",
+    "analyzed_findings": {
+     "ad_123_vs_ad_124": {
+      "varied": [
+       "product",
+       "media format",
+       "copy",
+       "CTA"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "scope"
+      ],
+      "finding": "Ad_123 (Sport Open Earbuds, image, {Shop Now}) cost $5.05 per retained order with 8.0% return rate. Ad_124 (QuietComfort Headphones, video, {Check availability}) cost $7.35 per retained order with 6.0% return rate. Both meet the 8% return-rate cap. At $155 spend, ad_123 yields 30.7 retained orders; ad_124 yields 21.1. Ad_123 wins on net contribution efficiency."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_243",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_447\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_447\"}, \"spend_usd\": 969.72, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"net_value\", \"value\": 7094.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_447\"}, \"spend_usd\": 969.72, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"net_value\", \"value\": 4574.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_243\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-21.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_447\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_2043\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 192 on $969.72 spend.\"}, {\"source_id\": \"secondary-report_1063\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 46 of 575 (8%).\"}, {\"source_id\": \"outcome-report_2045\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 132 on $969.72 spend.\"}, {\"source_id\": \"secondary-report_1064\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 27 of 450 (6%).\"}]",
+  "rationale": "Allocate the $155 to ad_123 (Sport Open Earbuds image). It delivers $5.05 cost per retained order against ad_124's $7.35, earning 38 more retained orders per $155 spend. Both meet the 8% return-rate cap; ad_123 at exactly 8.0% and ad_124 at 6.0%. The image creative outperforms the video on efficiency."
+ }
+}

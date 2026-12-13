@@ -1,0 +1,175 @@
+{
+ "case_id": "case_383",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_1417",
+    "scope_1418"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 900,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 220,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Draft creative test awaiting approval; tests PIN-code eligibility statement impact on mismatched clicks"
+    },
+    "result_needed_by": "2026-11-20",
+    "asks_for": [
+     "allocation",
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "How many dollars from the $120 available can go into next week's budget for first paid delivered eligible app orders, given the shared cap of $120 (effective 2026-11-16) covering ad_85 and ad_86 together?"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1417"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_1418"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": {
+    "ad_ids": [
+     "ad_85",
+     "ad_86"
+    ],
+    "cap_usd": 120.0,
+    "effective_on": "2026-11-16"
+   },
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_1417",
+     "score": 0.4727718438101909,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1418",
+     "score": 0.3677114340745929,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6995,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1775,
+    "output_tokens_details": {
+     "thinking_tokens": 1048
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put $70 into ad_85 and $50 into ad_86, which uses the full $120 shared cap that took effect Nov 16 and replaces the earlier $128 cap. ad_85 is cheaper at $2.12 per first order against $2.72 for ad_86. Both pass the 10% delivery-failure limit, at 7.97% and 7.79%. Each ad’s own spend clearance holds ad_85 to $70, so ad_86 gets the remaining $50.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_85 copy",
+       "B: PIN-code check line first"
+      ],
+      "varied": [
+       "opening PIN-code line"
+      ],
+      "held_fixed": [
+       "image",
+       "Shop Now CTA",
+       "first-order offer",
+       "Hyderabad iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first paid delivered eligible app order improves and first-order delivery failure stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "The test is awaiting approval and no prices are given. The $120 is fully booked, so it needs separate funding. The next allocation window opens Nov 21, after the Nov 20 deadline, so it cannot change today’s booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "element": "opening line of copy",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "proposed_change": "Add “Check delivery for your PIN code before browsing the first-order offer.” as the first line, keeping the image and Shop Now CTA.",
+      "reason": "This puts PIN-code eligibility first, which is the draft question. Mismatched clicks are not measured directly, so judge it by delivery failure and cost per order.",
+      "source_id": "ad_171"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_171",
+      "detail": "Same image and Shop Now CTA as ad_85, with the added first line “Check delivery for your PIN code before browsing the first-order offer.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_383",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1417\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1418\"}, \"allocation_usd\": 50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1417\"}, \"spend_usd\": 456.88, \"qualifying_outcomes\": 216, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.97, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1418\"}, \"spend_usd\": 456.88, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.79, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_85\", \"element\": \"opening line of copy\", \"proposed_change\": \"Add “Check delivery for your PIN code before browsing the first-order offer.” as the first line, keeping the image and Shop Now CTA.\", \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"reason\": \"This puts PIN-code eligibility first, which is the draft question. Mismatched clicks are not measured directly, so judge it by delivery failure and cost per order.\", \"source_id\": \"ad_171\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_85 copy\", \"B: PIN-code check line first\"], \"varied\": [\"opening PIN-code line\"], \"held_fixed\": [\"image\", \"Shop Now CTA\", \"first-order offer\", \"Hyderabad iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first paid delivered eligible app order improves and first-order delivery failure stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"The test is awaiting approval and no prices are given. The $120 is fully booked, so it needs separate funding. The next allocation window opens Nov 21, after the Nov 20 deadline, so it cannot change today’s booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_383\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_1417\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_5080\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 216 on $456.88 spend.\"}, {\"source_id\": \"secondary-report_2433\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 80 of 1004 (7.97%).\"}, {\"source_id\": \"ad-limit_558\", \"detail\": \"ad_85 limit in scope_1417: max $70.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1418\", \"detail\": \"Pune placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_5082\", \"detail\": \"Pune first_paid_delivered_eligible_app_order report for ad_86: 168 on $456.88 spend.\"}, {\"source_id\": \"secondary-report_2434\", \"detail\": \"ad_86 Pune: first_order_delivery_failure_rate 48 of 616 (7.79%).\"}, {\"source_id\": \"ad-limit_559\", \"detail\": \"ad_86 limit in scope_1418: max $50.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"ad_171\", \"detail\": \"Same image and Shop Now CTA as ad_85, with the added first line “Check delivery for your PIN code before browsing the first-order offer.”\"}]",
+  "rationale": "Put $70 into ad_85 and $50 into ad_86, which uses the full $120 shared cap that took effect Nov 16 and replaces the earlier $128 cap. ad_85 is cheaper at $2.12 per first order against $2.72 for ad_86. Both pass the 10% delivery-failure limit, at 7.97% and 7.79%. Each ad’s own spend clearance holds ad_85 to $70, so ad_86 gets the remaining $50."
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "case_id": "case_91",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_313",
+    "scope_314"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 843,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 256,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 24,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Text-only A/B test in US Eastern using balance after rollout allocations to approved placements. Minimum $24 per arm required for useful comparison."
+    },
+    "result_needed_by": "2026-04-10",
+    "asks_for": [
+     "allocation",
+     "propose_test",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Allocate $174 budget: fund rollout placements in US Eastern (cap $101) and US Pacific (cap $64) using mature evidence; assess remaining balance for separate A/B test slot in US Eastern with minimum $24 per arm; specify test comparison, switching criteria, and whether budget and decision deadline support the test."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_313"
+     },
+     "allocation_usd": 83
+    },
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_314"
+     },
+     "allocation_usd": 64
+    }
+   ],
+   "unallocated": 27.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_313",
+     "score": 0.23853211009174313,
+     "blocked": []
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_313",
+     "score": 0.30275229357798167,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_314",
+     "score": 0.1834862385321101,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 4843,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1629,
+    "output_tokens_details": {
+     "thinking_tokens": 988
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Fund ad_58 in US Eastern at $83, the signed cap, with a 9.43% failure rate under the 12% limit. Fund ad_61 in US Pacific at $64, the scope cap, at $5.45 per outcome and 10.0% failure. Cheaper ad_61 in Eastern ($3.30) fails the limit at 14.75%. The test is deferred because the $27 balance is below the $48 needed for two arms.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy, no preview line",
+       "B: adds “Open the preview and check both publishing destinations.”"
+      ],
+      "varied": [
+       "added preview-check copy line"
+      ],
+      "held_fixed": [
+       "US Eastern audience",
+       "Schedule a test post CTA",
+       "calendar line",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per first confirmed two-channel cross-post improves and two-channel publication failure rate stays <= 12% after both arms settle.",
+      "estimated_cost_usd": 48,
+      "fits_deadline": false,
+      "timing_note": "Not funded: $27 remains against $48 needed, $21 short. Scheduled posts also need time to settle before the Apr 10 decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "element": "opening copy line",
+      "reference": "Open on the calendar",
+      "proposed_change": "Add “Open the preview and check both publishing destinations.” above the existing lines, keeping the CTA unchanged.",
+      "reason": "It tells first-time workspaces to check both channels, which is the outcome being counted. Test it text-only once budget allows.",
+      "source_id": "ad_162"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_162",
+      "detail": "Copy adds “Open the preview and check both publishing destinations.” with the same CTA as ad_58"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_91",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_313\"}, \"allocation_usd\": 83}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_314\"}, \"allocation_usd\": 64}]",
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_313\"}, \"spend_usd\": 109, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.19, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.43, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_314\"}, \"spend_usd\": 109, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_313\"}, \"spend_usd\": 109, \"qualifying_outcomes\": 33, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 14.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_58\", \"element\": \"opening copy line\", \"proposed_change\": \"Add “Open the preview and check both publishing destinations.” above the existing lines, keeping the CTA unchanged.\", \"reference\": \"Open on the calendar\", \"reason\": \"It tells first-time workspaces to check both channels, which is the outcome being counted. Test it text-only once budget allows.\", \"source_id\": \"ad_162\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy, no preview line\", \"B: adds “Open the preview and check both publishing destinations.”\"], \"varied\": [\"added preview-check copy line\"], \"held_fixed\": [\"US Eastern audience\", \"Schedule a test post CTA\", \"calendar line\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per first confirmed two-channel cross-post improves and two-channel publication failure rate stays <= 12% after both arms settle.\", \"estimated_cost_usd\": 48, \"available_for_test_usd\": 27, \"fits_budget\": false, \"fits_deadline\": false, \"timing_note\": \"Not funded: $27 remains against $48 needed, $21 short. Scheduled posts also need time to settle before the Apr 10 decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_91\", \"detail\": \"Budget $174, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_313\", \"detail\": \"US Eastern placement, eligible=True, cap $101.\"}, {\"source_id\": \"outcome-report_1577\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 26 on $109 spend.\"}, {\"source_id\": \"secondary-report_858\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 5 of 53 (9.43%).\"}, {\"source_id\": \"ad-limit_49\", \"detail\": \"ad_58 limit in scope_313: max $83.0, capacity None. Signed placement clearance for the current rollout.\"}, {\"source_id\": \"outcome-report_1581\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_61: 33 on $109 spend.\"}, {\"source_id\": \"secondary-report_860\", \"detail\": \"ad_61 US Eastern: two_channel_publication_failure_rate 9 of 61 (14.75%).\"}, {\"source_id\": \"scope_314\", \"detail\": \"US Pacific placement, eligible=True, cap $64.\"}, {\"source_id\": \"outcome-report_1579\", \"detail\": \"US Pacific first_confirmed_two_channel_cross_post report for ad_61: 20 on $109 spend.\"}, {\"source_id\": \"secondary-report_859\", \"detail\": \"ad_61 US Pacific: two_channel_publication_failure_rate 5 of 50 (10%).\"}, {\"source_id\": \"ad_162\", \"detail\": \"Copy adds “Open the preview and check both publishing destinations.” with the same CTA as ad_58\"}]",
+  "rationale": "Fund ad_58 in US Eastern at $83, the signed cap, with a 9.43% failure rate under the 12% limit. Fund ad_61 in US Pacific at $64, the scope cap, at $5.45 per outcome and 10.0% failure. Cheaper ad_61 in Eastern ($3.30) fails the limit at 14.75%. The test is deferred because the $27 balance is below the $48 needed for two arms."
+ }
+}

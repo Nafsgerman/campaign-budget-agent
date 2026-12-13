@@ -1,0 +1,173 @@
+{
+ "case_id": "case_270",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_812",
+    "scope_813",
+    "scope_814"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 825,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 253,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request asks for allocation analysis within USD 135 budget (case-level spend), not a test design. Campaign brief mentions USD 480 total with USD 240 testing allowance, but no test structure is proposed here."
+    },
+    "result_needed_by": "2026-07-27",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/channel delivers the lowest cost per fulfilled paid featured-tiramisu-drink order (deduplicated by order ID) within USD 135 spend, subject to paid_pickup_cancellation_rate ≤ 8%. Explain which breakdown (region, audience, age, OS) drives efficiency."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_812"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_812",
+     "score": 0.05230125523012552,
+     "blocked": []
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_813",
+     "score": 0.1419605499103407,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_814",
+     "score": 0.10680379746835443,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_812",
+     "score": 0.11207411835026898,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_813",
+     "score": 0.04482964734010759,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_814",
+     "score": 0.050434295320818154,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7123,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1477,
+    "output_tokens_details": {
+     "thinking_tokens": 999
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_102 in the Los Angeles iOS scope for the full $135. It cost $8.92 per fulfilled order with 5.08% pickup cancellations, inside the 8% limit, against $19.12 for ad_101 in the same scope. The cheaper ad_101 web scope ($7.04) has a $0 cap, and the Orange County Android scopes are not eligible. So the breakdown that matters is the ad and OS split within Los Angeles.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "element": "call to action",
+      "reference": "Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "proposed_change": "Add a pickup-ordering CTA button, since the ad currently has none, and measure fulfilled paid orders and cancellations.",
+      "reason": "The copy asks which tea to pick up but gives no next step; no CTA result exists yet, so treat this as an untested idea.",
+      "source_id": "ad_102"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_102",
+      "detail": "Same copy as ad_101; the image shows only the Da Hong Pao drink with the Silky cap & cocoa dusting label. ad_101 shows the matcha latte. No completed A/B test isolates the image, so the cost gap cannot be credited to it."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_270",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_812\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_812\"}, \"spend_usd\": 936.88, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_812\"}, \"spend_usd\": 936.88, \"qualifying_outcomes\": 49, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 19.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_813\"}, \"spend_usd\": 936.88, \"qualifying_outcomes\": 133, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.58, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_813\"}, \"spend_usd\": 936.88, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 22.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_102\", \"element\": \"call to action\", \"proposed_change\": \"Add a pickup-ordering CTA button, since the ad currently has none, and measure fulfilled paid orders and cancellations.\", \"reference\": \"Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"reason\": \"The copy asks which tea to pick up but gives no next step; no CTA result exists yet, so treat this as an untested idea.\", \"source_id\": \"ad_102\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_270\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_812\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_3292\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 49 on $936.88 spend.\"}, {\"source_id\": \"secondary-report_1633\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 77 of 1400 (5.5%).\"}, {\"source_id\": \"scope_813\", \"detail\": \"Los Angeles placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3296\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 133 on $936.88 spend.\"}, {\"source_id\": \"secondary-report_1635\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 91 of 1631 (5.58%).\"}, {\"source_id\": \"outcome-report_3290\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 105 on $936.88 spend.\"}, {\"source_id\": \"secondary-report_1632\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 21 of 413 (5.08%).\"}, {\"source_id\": \"outcome-report_3294\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 42 on $936.88 spend.\"}, {\"source_id\": \"secondary-report_1634\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 21 of 406 (5.17%).\"}, {\"source_id\": \"ad_102\", \"detail\": \"Same copy as ad_101; the image shows only the Da Hong Pao drink with the Silky cap & cocoa dusting label. ad_101 shows the matcha latte. No completed A/B test isolates the image, so the cost gap cannot be credited to it.\"}]",
+  "rationale": "Book ad_102 in the Los Angeles iOS scope for the full $135. It cost $8.92 per fulfilled order with 5.08% pickup cancellations, inside the 8% limit, against $19.12 for ad_101 in the same scope. The cheaper ad_101 web scope ($7.04) has a $0 cap, and the Orange County Android scopes are not eligible. So the breakdown that matters is the ad and OS split within Los Angeles."
+ }
+}

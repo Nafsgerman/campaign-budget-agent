@@ -1,0 +1,170 @@
+{
+ "case_id": "case_359",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_1255",
+    "scope_1256"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 828,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 226,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request asks about engagement target and client spend viability but does not specify test structure, arm count, or per-arm allocation."
+    },
+    "result_needed_by": "2026-07-21",
+    "asks_for": [
+     "propose_test",
+     "peer_benchmark",
+     "calculation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Count paid, fulfilled Soundgear Clips orders retained through the return window using delivery_2203 reference extract. Determine which client spend level remains viable for retained orders given secondary constraint of ≤10% eligible return rate."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1255"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1255",
+     "score": 0.2117746717492588,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1255",
+     "score": 0.15530142594945645,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1256",
+     "score": 0.29968832414289137,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6429,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2118,
+    "output_tokens_details": {
+     "thinking_tokens": 1487
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_117 at $150 in California: it costs $4.72 per retained order and its 8.33% return rate is under the 10% limit. ad_118 costs $6.44 in the same scope, and its Florida scope is ineligible with no cap. delivery_2203 is not in the pack, and the Anker soundcore ads carry no engagement data, so they cannot set a target.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current fit-focused copy",
+       "B: copy adds an outfit-look line"
+      ],
+      "varied": [
+       "copy line"
+      ],
+      "held_fixed": [
+       "video",
+       "Shop now CTA",
+       "California iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per retained Soundgear Clips order improves and eligible return rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "This booking leaves $0 unallocated, so the test needs separate funding from the testing allowance, and its results would arrive after the Jul 21 decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_117",
+      "element": "copy outfit-look line",
+      "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+      "proposed_change": "Add the sentence “See how the clips look with an everyday outfit.”",
+      "reason": "Peer ad_119 sells style with “a look for every outfit”. It has no results in the pack, so treat this as an untested idea and use ad_117’s $4.72 per retained order as the baseline.",
+      "source_id": "ad_119"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_119",
+      "detail": "Peer copy “a look for every outfit”; no spend or engagement figures in the pack"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_359",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1255\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1255\"}, \"spend_usd\": 779.13, \"qualifying_outcomes\": 165, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1255\"}, \"spend_usd\": 779.13, \"qualifying_outcomes\": 121, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_117\", \"element\": \"copy outfit-look line\", \"proposed_change\": \"Add the sentence “See how the clips look with an everyday outfit.”\", \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\", \"reason\": \"Peer ad_119 sells style with “a look for every outfit”. It has no results in the pack, so treat this as an untested idea and use ad_117’s $4.72 per retained order as the baseline.\", \"source_id\": \"ad_119\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current fit-focused copy\", \"B: copy adds an outfit-look line\"], \"varied\": [\"copy line\"], \"held_fixed\": [\"video\", \"Shop now CTA\", \"California iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per retained Soundgear Clips order improves and eligible return rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"This booking leaves $0 unallocated, so the test needs separate funding from the testing allowance, and its results would arrive after the Jul 21 decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_359\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-18.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_1255\", \"detail\": \"California placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4622\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 165 on $779.13 spend.\"}, {\"source_id\": \"secondary-report_2233\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 33 of 396 (8.33%).\"}, {\"source_id\": \"outcome-report_4624\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_118: 121 on $779.13 spend.\"}, {\"source_id\": \"secondary-report_2234\", \"detail\": \"ad_118 California: eligible_soundgear_clips_return_rate 30 of 420 (7.14%).\"}, {\"source_id\": \"ad_119\", \"detail\": \"Peer copy “a look for every outfit”; no spend or engagement figures in the pack\"}]",
+  "rationale": "Book ad_117 at $150 in California: it costs $4.72 per retained order and its 8.33% return rate is under the 10% limit. ad_118 costs $6.44 in the same scope, and its Florida scope is ineligible with no cap. delivery_2203 is not in the pack, and the Anker soundcore ads carry no engagement data, so they cannot set a target."
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "case_id": "case_20",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_09",
+    "scope_18",
+    "scope_34",
+    "scope_78"
+   ],
+   "deliveries": 20,
+   "outcome_reports": 40,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 20,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 883,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 163,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-29",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "For the creative that performs well in both Hyderabad and Pune: calculate the share of observed order starts that reached delivery in each approved scope (scope_09 and scope_34), and build two separate booking projections from the paid, delivered results. Attribution applies only to eligible first app orders that are paid and delivered after ad click."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_87",
+     "scope": {
+      "scope_id": "scope_34"
+     },
+     "allocation_usd": 94
+    },
+    {
+     "ad_variant_id": "ad_87",
+     "scope": {
+      "scope_id": "scope_09"
+     },
+     "allocation_usd": 74
+    }
+   ],
+   "unallocated": 23.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_09",
+     "score": 0.2222222222222222,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_18",
+     "score": 0.32894736842105265,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_34",
+     "score": 0.2786885245901639,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_78",
+     "score": 0.2857142857142857,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_09",
+     "score": 0.12857142857142856,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_18",
+     "score": 0.3835616438356164,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_34",
+     "score": 0.17307692307692307,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_78",
+     "score": 0.3561643835616438,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_87",
+     "scope": "scope_09",
+     "score": 0.28125,
+     "blocked": []
+    },
+    {
+     "ad": "ad_87",
+     "scope": "scope_18",
+     "score": 0.3950617283950617,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_87",
+     "scope": "scope_34",
+     "score": 0.35714285714285715,
+     "blocked": []
+    },
+    {
+     "ad": "ad_87",
+     "scope": "scope_78",
+     "score": 0.2875,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_89",
+     "scope": "scope_09",
+     "score": 0.21428571428571427,
+     "blocked": []
+    },
+    {
+     "ad": "ad_89",
+     "scope": "scope_18",
+     "score": 0.36923076923076925,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_89",
+     "scope": "scope_34",
+     "score": 0.20588235294117646,
+     "blocked": []
+    },
+    {
+     "ad": "ad_89",
+     "scope": "scope_78",
+     "score": 0.43661971830985913,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_90",
+     "scope": "scope_09",
+     "score": 0.3387096774193548,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_90",
+     "scope": "scope_18",
+     "score": 0.2857142857142857,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_90",
+     "scope": "scope_34",
+     "score": 0.3709677419354839,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_90",
+     "scope": "scope_78",
+     "score": 0.38961038961038963,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 12426,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1956,
+    "output_tokens_details": {
+     "thinking_tokens": 1456
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_87 in both scopes: scope_34 Hyderabad ($94) and scope_09 Pune ($74). It costs the least among the options that clear the 11% limit, at $2.80 and $3.56 per order, with delivery failures of 4.76% and 5.26%. Delivered share of order starts is 95.24% (20 of 21) in Hyderabad and 94.74% (18 of 19) in Pune. At those costs the bookings project to about 33 and 20 paid, delivered first orders. ad_85 is still pending on its delivery-failure report, ad_90 fails the limit, and ad_86 and ad_89 cost more per order.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_87",
+      "element": "image offer overlay",
+      "reference": "Black polo on a white background with no on-image text",
+      "proposed_change": "Add a short on-image line such as “First-order offer in the app” so the image repeats the offer the copy mentions.",
+      "reason": "The image carries no offer or delivery message, so the copy does all the work. Measure the change on completed paid, delivered orders.",
+      "source_id": "ad_87"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_87",
+      "detail": "Image shows a black Nike polo on a white background with no text; copy reads “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_20",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_87\", \"scope\": {\"scope_id\": \"scope_34\"}, \"allocation_usd\": 94}, {\"ad_variant_id\": \"ad_87\", \"scope\": {\"scope_id\": \"scope_09\"}, \"allocation_usd\": 74}]",
+  "unallocated_budget_usd": 23,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_87\", \"scope\": {\"scope_id\": \"scope_09\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.56, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_87\", \"scope\": {\"scope_id\": \"scope_34\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_09\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_09\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_89\", \"scope\": {\"scope_id\": \"scope_09\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_90\", \"scope\": {\"scope_id\": \"scope_09\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 19.23, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_34\"}, \"spend_usd\": 61, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_34\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_89\", \"scope\": {\"scope_id\": \"scope_34\"}, \"spend_usd\": 68, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_90\", \"scope\": {\"scope_id\": \"scope_34\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"value\": 17.86, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_87\", \"element\": \"image offer overlay\", \"proposed_change\": \"Add a short on-image line such as “First-order offer in the app” so the image repeats the offer the copy mentions.\", \"reference\": \"Black polo on a white background with no on-image text\", \"reason\": \"The image carries no offer or delivery message, so the copy does all the work. Measure the change on completed paid, delivered orders.\", \"source_id\": \"ad_87\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_20\", \"detail\": \"Budget $191, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_delivery_failure_rate <= 11%, cutoff 2026-11-27.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_09\", \"detail\": \"Pune placement, eligible=True, cap $74.\"}, {\"source_id\": \"outcome-report_658\", \"detail\": \"Pune first_paid_delivered_eligible_app_order report for ad_85: 16 on $72 spend.\"}, {\"source_id\": \"secondary-report_367\", \"detail\": \"ad_85 Pune: first_delivery_failure_rate pending at cutoff.\"}, {\"source_id\": \"scope_34\", \"detail\": \"Hyderabad placement, eligible=True, cap $94.\"}, {\"source_id\": \"outcome-report_638\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 17 on $61 spend.\"}, {\"source_id\": \"secondary-report_356\", \"detail\": \"ad_85 Hyderabad: first_delivery_failure_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_662\", \"detail\": \"Pune first_paid_delivered_eligible_app_order report for ad_86: 9 on $70 spend.\"}, {\"source_id\": \"secondary-report_370\", \"detail\": \"ad_86 Pune: first_delivery_failure_rate 1 of 10 (10%).\"}, {\"source_id\": \"outcome-report_642\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 9 on $52 spend.\"}, {\"source_id\": \"secondary-report_359\", \"detail\": \"ad_86 Hyderabad: first_delivery_failure_rate 1 of 10 (10%).\"}, {\"source_id\": \"outcome-report_656\", \"detail\": \"Pune first_paid_delivered_eligible_app_order report for ad_87: 18 on $64 spend.\"}, {\"source_id\": \"secondary-report_366\", \"detail\": \"ad_87 Pune: first_delivery_failure_rate 1 of 19 (5.26%).\"}, {\"source_id\": \"outcome-report_636\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_87: 20 on $56 spend.\"}, {\"source_id\": \"secondary-report_355\", \"detail\": \"ad_87 Hyderabad: first_delivery_failure_rate 1 of 21 (4.76%).\"}, {\"source_id\": \"outcome-report_660\", \"detail\": \"Pune first_paid_delivered_eligible_app_order report for ad_89: 12 on $56 spend.\"}, {\"source_id\": \"secondary-report_369\", \"detail\": \"ad_89 Pune: first_delivery_failure_rate 1 of 13 (7.69%).\"}, {\"source_id\": \"outcome-report_640\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_89: 14 on $68 spend.\"}, {\"source_id\": \"secondary-report_358\", \"detail\": \"ad_89 Hyderabad: first_delivery_failure_rate 1 of 15 (6.67%).\"}, {\"source_id\": \"outcome-report_654\", \"detail\": \"Pune first_paid_delivered_eligible_app_order report for ad_90: 21 on $62 spend.\"}, {\"source_id\": \"secondary-report_365\", \"detail\": \"ad_90 Pune: first_delivery_failure_rate 5 of 26 (19.23%).\"}, {\"source_id\": \"outcome-report_634\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_90: 23 on $62 spend.\"}, {\"source_id\": \"secondary-report_354\", \"detail\": \"ad_90 Hyderabad: first_delivery_failure_rate 5 of 28 (17.86%).\"}, {\"source_id\": \"ad_87\", \"detail\": \"Image shows a black Nike polo on a white background with no text; copy reads “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.”\"}]",
+  "rationale": "Book ad_87 in both scopes: scope_34 Hyderabad ($94) and scope_09 Pune ($74). It costs the least among the options that clear the 11% limit, at $2.80 and $3.56 per order, with delivery failures of 4.76% and 5.26%. Delivered share of order starts is 95.24% (20 of 21) in Hyderabad and 94.74% (18 of 19) in Pune. At those costs the bookings project to about 33 and 20 paid, delivered first orders. ad_85 is still pending on its delivery-failure report, ad_90 fails the limit, and ad_86 and ad_89 cost more per order."
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "case_id": "case_85",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_213",
+    "scope_214"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_85"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 786,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-21",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_213"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_174",
+     "scope": "scope_213",
+     "score": 0.3082795067527892,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_213",
+     "score": 0.17615971814445097,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_214",
+     "score": 0.4489725436021412,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5976,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1498,
+    "output_tokens_details": {
+     "thinking_tokens": 855
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Keep ad_97 in Colorado at $130, because its 9.47% uninstall rate is confirmed and under the 10% limit. ad_174 is cheaper at $3.24 per fulfilled order versus $5.68, but its uninstall report is still pending, so it can't be booked today. ad_98 is out because its Texas scope is ineligible.",
+    "analyzed_findings": {
+     "ab-test_85": {
+      "varied": [
+       "added opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA label",
+       "arm spend"
+      ],
+      "finding": "Each arm spent $476.84. ad_174, with the added opening line, got 147 fulfilled first orders at $3.24, and its uninstall rate is pending. ad_97, the control, got 84 orders at $5.68 with 9.47% uninstalls (63/665), which meets the 10% limit. The test credits the opening line “Check the PUMA app for products you can order during the drop.” with the lower cost per order, but it cannot show the edit meets the uninstall limit until secondary-report_749 publishes."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "element": "opening line of copy",
+      "reference": "“Check the PUMA app for products you can order during the drop.”",
+      "proposed_change": "Add this line above the existing caption in Colorado only after ad_174's uninstall rate is confirmed at or below 10%.",
+      "reason": "It was the only change between the arms, and it cut cost per fulfilled order from $5.68 to $3.24, but the uninstall check is still open.",
+      "source_id": "ab-test_85"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "secondary-report_749",
+      "detail": "ad_174 seven-day uninstall rate still pending as of 2026-10-17; no settle date is in the pack"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_85",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_213\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_213\"}, \"spend_usd\": 476.84, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 9.47, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_174\", \"scope\": {\"scope_id\": \"scope_213\"}, \"spend_usd\": 476.84, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_97\", \"element\": \"opening line of copy\", \"proposed_change\": \"Add this line above the existing caption in Colorado only after ad_174's uninstall rate is confirmed at or below 10%.\", \"reference\": \"“Check the PUMA app for products you can order during the drop.”\", \"reason\": \"It was the only change between the arms, and it cut cost per fulfilled order from $5.68 to $3.24, but the uninstall check is still open.\", \"source_id\": \"ab-test_85\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_85\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"added opening line\"], \"held_fixed\": [\"audience\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"body copy\", \"CTA label\", \"arm spend\"], \"finding\": \"Each arm spent $476.84. ad_174, with the added opening line, got 147 fulfilled first orders at $3.24, and its uninstall rate is pending. ad_97, the control, got 84 orders at $5.68 with 9.47% uninstalls (63/665), which meets the 10% limit. The test credits the opening line “Check the PUMA app for products you can order during the drop.” with the lower cost per order, but it cannot show the edit meets the uninstall limit until secondary-report_749 publishes.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_654\"], \"spend_usd\": 476.84, \"qualifying_outcomes\": 84, \"cost_per_outcome\": 5.68, \"secondary_rate_pct\": 9.47, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_655\"], \"spend_usd\": 476.84, \"qualifying_outcomes\": 147, \"cost_per_outcome\": 3.24, \"secondary_rate_pct\": null, \"meets_limit\": null}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_85\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-17.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_213\", \"detail\": \"Colorado placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1366\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_174: 147 on $476.84 spend.\"}, {\"source_id\": \"secondary-report_749\", \"detail\": \"ad_174 Colorado: seven_day_uninstall_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_1364\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 84 on $476.84 spend.\"}, {\"source_id\": \"secondary-report_748\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 63 of 665 (9.47%).\"}, {\"source_id\": \"ab-test_85\", \"detail\": \"Completed comparison reported 2026-10-15 with arms arm_01, arm_02.\"}]",
+  "rationale": "Keep ad_97 in Colorado at $130, because its 9.47% uninstall rate is confirmed and under the 10% limit. ad_174 is cheaper at $3.24 per fulfilled order versus $5.68, but its uninstall report is still pending, so it can't be booked today. ad_98 is out because its Texas scope is ineligible."
+ }
+}

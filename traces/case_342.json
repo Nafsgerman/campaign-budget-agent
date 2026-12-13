@@ -1,0 +1,173 @@
+{
+ "case_id": "case_342",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_859",
+    "scope_860",
+    "scope_861"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 825,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 232,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 135.0,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request specifies budget_usd of 135 for this case; brief states total budget 480 with testing allowance up to 240"
+    },
+    "result_needed_by": "2026-07-27",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/channel delivers the most efficient cost per fulfilled paid featured tiramisu drink order, subject to paid_pickup_cancellation_rate <= 8%, using 135 USD budget. Explain which breakdown (region, audience, age, OS) matters most for this outcome."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_860"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_859",
+     "score": 0.05563945632302678,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_860",
+     "score": 0.15102138144821556,
+     "blocked": []
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_861",
+     "score": 0.11362201742204267,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_859",
+     "score": 0.11922740640648596,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_860",
+     "score": 0.047690962562594384,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_861",
+     "score": 0.05365446524382973,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7088,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1346,
+    "output_tokens_details": {
+     "thinking_tokens": 886
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_101 on Los Angeles web: $6.62 per fulfilled order across 152 orders, with 5.58% paid pickup cancellations against the 8% limit. ad_102 on the same web scope costs $20.97 per order, and the cheaper-looking iOS and Android rows are blocked by a $0 cap or an ineligible scope. OS is the breakdown that matters, because region, audience and age are identical across the Los Angeles rows.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "element": "image drink lineup",
+      "reference": "Image shows only the two matcha cups, labelled “tea’ramisu Matcha Latte” and “tea’ramisu Matcha Latte with Cap”",
+      "proposed_change": "Add the Da Hong Pao tiramisu cup to the image so it matches the copy line “Choose Da Hong Pao oolong or matcha.”",
+      "reason": "The copy offers two drinks but the image shows only matcha. No completed test isolates the image, so measure completed orders before crediting it.",
+      "source_id": "ad_101"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_101",
+      "detail": "Copy offers Da Hong Pao oolong or matcha, but the image shows only the matcha cups"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_342",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_860\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_860\"}, \"spend_usd\": 1006.48, \"qualifying_outcomes\": 152, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.58, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_859\"}, \"spend_usd\": 1006.48, \"qualifying_outcomes\": 56, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 17.97, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_859\"}, \"spend_usd\": 1006.48, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.39, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_860\"}, \"spend_usd\": 1006.48, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 20.97, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_101\", \"element\": \"image drink lineup\", \"proposed_change\": \"Add the Da Hong Pao tiramisu cup to the image so it matches the copy line “Choose Da Hong Pao oolong or matcha.”\", \"reference\": \"Image shows only the two matcha cups, labelled “tea’ramisu Matcha Latte” and “tea’ramisu Matcha Latte with Cap”\", \"reason\": \"The copy offers two drinks but the image shows only matcha. No completed test isolates the image, so measure completed orders before crediting it.\", \"source_id\": \"ad_101\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_342\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_859\", \"detail\": \"Los Angeles placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3431\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 56 on $1006.48 spend.\"}, {\"source_id\": \"secondary-report_1700\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 66 of 1200 (5.5%).\"}, {\"source_id\": \"scope_860\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_3435\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 152 on $1006.48 spend.\"}, {\"source_id\": \"secondary-report_1702\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 65 of 1165 (5.58%).\"}, {\"source_id\": \"outcome-report_3429\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 120 on $1006.48 spend.\"}, {\"source_id\": \"secondary-report_1699\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 24 of 472 (5.08%).\"}, {\"source_id\": \"outcome-report_3433\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 48 on $1006.48 spend.\"}, {\"source_id\": \"secondary-report_1701\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 24 of 464 (5.17%).\"}, {\"source_id\": \"ad_101\", \"detail\": \"Copy offers Da Hong Pao oolong or matcha, but the image shows only the matcha cups\"}]",
+  "rationale": "Book ad_101 on Los Angeles web: $6.62 per fulfilled order across 152 orders, with 5.58% paid pickup cancellations against the 8% limit. ad_102 on the same web scope costs $20.97 per order, and the cheaper-looking iOS and Android rows are blocked by a $0 cap or an ineligible scope. OS is the breakdown that matters, because region, audience and age are identical across the Los Angeles rows."
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "case_id": "case_425",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_1286",
+    "scope_1287",
+    "scope_1288"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 833,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-22",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1287"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1286",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_1287",
+     "score": 0.17658930373360243,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1287",
+     "score": 0.12613521695257315,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1288",
+     "score": 0.25706940874035994,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5202,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1279,
+    "output_tokens_details": {
+     "thinking_tokens": 842
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_97 in scope_1287 at $130: it costs $5.66 per fulfilled first order and its 8.51% uninstall rate is within the 10% limit. ad_98 in the same scope also passes (7.84%) but costs $7.93. The reference extract delivery_2248 has no order or uninstall results, and the stronger-looking $3.89 Texas Android report is in an ineligible scope, so neither is a usable benchmark.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2248",
+      "detail": "ad_97 Colorado iOS scope_1286: $898.44 spend and 2,148 clicks, but orders and uninstalls are unavailable and the scope is not eligible."
+     },
+     {
+      "source_id": "delivery_2247",
+      "detail": "ad_98 Texas Android scope_1288: $3.89 per order and 7.5% uninstalls, but different region and OS and scope not eligible, so it is not a benchmark."
+     },
+     {
+      "source_id": "outcome-report_4718",
+      "detail": "ad_97 scope_1287: 168 confirmed orders on $951.36 spend, $5.66 each; 48 of 564 uninstalls (8.51%)."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_425",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1287\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1287\"}, \"spend_usd\": 951.36, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.51, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_1287\"}, \"spend_usd\": 951.36, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_425\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_1287\", \"detail\": \"Colorado placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4718\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 168 on $951.36 spend.\"}, {\"source_id\": \"secondary-report_2272\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 48 of 564 (8.51%).\"}, {\"source_id\": \"outcome-report_4720\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_98: 120 on $951.36 spend.\"}, {\"source_id\": \"secondary-report_2273\", \"detail\": \"ad_98 Colorado: seven_day_uninstall_rate 48 of 612 (7.84%).\"}, {\"source_id\": \"delivery_2248\", \"detail\": \"ad_97 Colorado iOS scope_1286: $898.44 spend and 2,148 clicks, but orders and uninstalls are unavailable and the scope is not eligible.\"}, {\"source_id\": \"delivery_2247\", \"detail\": \"ad_98 Texas Android scope_1288: $3.89 per order and 7.5% uninstalls, but different region and OS and scope not eligible, so it is not a benchmark.\"}]",
+  "rationale": "Book ad_97 in scope_1287 at $130: it costs $5.66 per fulfilled first order and its 8.51% uninstall rate is within the 10% limit. ad_98 in the same scope also passes (7.84%) but costs $7.93. The reference extract delivery_2248 has no order or uninstall results, and the stronger-looking $3.89 Texas Android report is in an ineligible scope, so neither is a usable benchmark."
+ }
+}

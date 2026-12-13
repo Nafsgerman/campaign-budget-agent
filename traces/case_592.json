@@ -1,0 +1,181 @@
+{
+ "case_id": "case_592",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_315",
+    "scope_316"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 862,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 311,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 1,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 28,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "A/B test of booking cue clarity; minimum $28 media per arm required for useful comparison. Test slot in Greater London uses balance after rollout allocations to Greater London (cap $103) and West Midlands (cap $78)."
+    },
+    "result_needed_by": "2026-04-26",
+    "asks_for": [
+     "propose_test",
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Allocate $810 total budget: fund rollout placements in Greater London (up to $103 cap) and West Midlands (up to $78 cap) using mature evidence; reserve up to $420 for testing; assess separate test slot in Greater London with remaining balance after rollout allocations, ensuring at least $28 per arm for A/B test. Specify test comparison, switching criteria, and whether budget and 2026-04-26 deadline support the test."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_315"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_316"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 57.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_315",
+     "score": 0.22115384615384615,
+     "blocked": []
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_315",
+     "score": 0.28846153846153844,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_316",
+     "score": 0.15384615384615385,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5982,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2040,
+    "output_tokens_details": {
+     "thinking_tokens": 1269
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_75 in Greater London at $69, its signed cap, because it costs $4.52 per attended test drive with 16% no-shows, inside the 18% limit; cheaper ad_76 fails there at 20.69%. Book ad_76 in West Midlands at $78 (cap), where it costs $6.50 per drive with 15.22% no-shows. The $57 balance covers two $28 test arms ($56), but the pack gives no settlement date, so the Apr 26 deadline is unconfirmed.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_75 current copy",
+       "B: ad_168 with booking line added first"
+      ],
+      "varied": [
+       "booking line in copy"
+      ],
+      "held_fixed": [
+       "Greater London audience",
+       "image",
+       "Learn More CTA",
+       "rest of copy",
+       "placement",
+       "$28 media per arm"
+      ],
+      "decision_rule": "Switch if cost per attended eligible test drive improves and dealer no-show rate stays <= 18% after both arms settle.",
+      "estimated_cost_usd": 56,
+      "fits_deadline": null,
+      "timing_note": "Budget fits: $56 of the $57 balance. The pack gives no settlement date for attended drives or no-shows, so finishing by Apr 26 cannot be confirmed; a result after that date cannot change this booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "opening booking line",
+      "reference": "“Get a closer look at the van before you book a test drive.”",
+      "proposed_change": "Put “Ask a participating dealer to book a Kangoo E-Tech electric test drive.” before the current copy, as in ad_168.",
+      "reason": "The current copy only hints at booking, so a direct dealer booking step may raise attended drives; the test isolates this one line.",
+      "source_id": "ad_168"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_168",
+      "detail": "Same image, copy and Learn More CTA as ad_75, plus the first line “Ask a participating dealer to book a Kangoo E-Tech electric test drive.”"
+     },
+     {
+      "source_id": "ad-limit_52",
+      "detail": "Signed Apr 21 cap of $69 for ad_75 in scope_315 replaces the provisional $95 limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_592",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_315\"}, \"allocation_usd\": 69}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_316\"}, \"allocation_usd\": 78}]",
+  "unallocated_budget_usd": 57,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_315\"}, \"spend_usd\": 104, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.52, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 16, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_316\"}, \"spend_usd\": 104, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.22, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_315\"}, \"spend_usd\": 104, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 20.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_75\", \"element\": \"opening booking line\", \"proposed_change\": \"Put “Ask a participating dealer to book a Kangoo E-Tech electric test drive.” before the current copy, as in ad_168.\", \"reference\": \"“Get a closer look at the van before you book a test drive.”\", \"reason\": \"The current copy only hints at booking, so a direct dealer booking step may raise attended drives; the test isolates this one line.\", \"source_id\": \"ad_168\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_75 current copy\", \"B: ad_168 with booking line added first\"], \"varied\": [\"booking line in copy\"], \"held_fixed\": [\"Greater London audience\", \"image\", \"Learn More CTA\", \"rest of copy\", \"placement\", \"$28 media per arm\"], \"decision_rule\": \"Switch if cost per attended eligible test drive improves and dealer no-show rate stays <= 18% after both arms settle.\", \"estimated_cost_usd\": 56, \"available_for_test_usd\": 57, \"fits_budget\": true, \"timing_note\": \"Budget fits: $56 of the $57 balance. The pack gives no settlement date for attended drives or no-shows, so finishing by Apr 26 cannot be confirmed; a result after that date cannot change this booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_592\", \"detail\": \"Budget $204, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-22.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_315\", \"detail\": \"Greater London placement, eligible=True, cap $103.\"}, {\"source_id\": \"outcome-report_1583\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 23 on $104 spend.\"}, {\"source_id\": \"secondary-report_861\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 8 of 50 (16%).\"}, {\"source_id\": \"ad-limit_52\", \"detail\": \"ad_75 limit in scope_315: max $69.0, capacity None. Signed placement clearance for the current rollout.\"}, {\"source_id\": \"outcome-report_1587\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 30 on $104 spend.\"}, {\"source_id\": \"secondary-report_863\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 12 of 58 (20.69%).\"}, {\"source_id\": \"scope_316\", \"detail\": \"West Midlands placement, eligible=True, cap $78.\"}, {\"source_id\": \"outcome-report_1585\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_76: 16 on $104 spend.\"}, {\"source_id\": \"secondary-report_862\", \"detail\": \"ad_76 West Midlands: dealer_no_show_rate 7 of 46 (15.22%).\"}, {\"source_id\": \"ad_168\", \"detail\": \"Same image, copy and Learn More CTA as ad_75, plus the first line “Ask a participating dealer to book a Kangoo E-Tech electric test drive.”\"}]",
+  "rationale": "Book ad_75 in Greater London at $69, its signed cap, because it costs $4.52 per attended test drive with 16% no-shows, inside the 18% limit; cheaper ad_76 fails there at 20.69%. Book ad_76 in West Midlands at $78 (cap), where it costs $6.50 per drive with 15.22% no-shows. The $57 balance covers two $28 test arms ($56), but the pack gives no settlement date, so the Apr 26 deadline is unconfirmed."
+ }
+}

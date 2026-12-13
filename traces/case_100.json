@@ -1,0 +1,174 @@
+{
+ "case_id": "case_100",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_1383",
+    "scope_1384"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 866,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 179,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-09",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Split $160 across two approved markets (scope_1383 Northeast and scope_1384 Midwest) for retained orders containing featured Creme Bar. Evaluate whether proposed creative comparison (isolated first-flavor shot improving qualified orders) should affect today's spend. Provide current rollout allocation and recommend comparison if it addresses the creative question."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1383"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_1384"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_1383",
+     "score": 0.21157304559399132,
+     "blocked": []
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_1384",
+     "score": 0.13752247963609435,
+     "blocked": []
+    },
+    {
+     "ad": "ad_129",
+     "scope": "scope_1383",
+     "score": 0.2962022638315878,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6764,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2215,
+    "output_tokens_details": {
+     "thinking_tokens": 1588
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_127 at $95 in the Northeast and ad_128 at $65 in the Midwest. Cheaper ad_129 ($3.38 per order) fails the limit with 15.38% featured-bar substitutions against 10%. The first-flavor shot test is unapproved and has no results, so it does not change today's split.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "current opening",
+       "first-flavor bar close-up opening"
+      ],
+      "varied": [
+       "opening shot"
+      ],
+      "held_fixed": [
+       "copy",
+       "Shop Now CTA",
+       "Northeast iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per retained order with a featured Creme Bar improves and featured bar substitution rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and all $160 is booked today, so the test cannot be funded now. The earliest start is the May 10 window, after the May 9 deadline."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "element": "video opening shot",
+      "reference": "Frame shows the bar held at arm's length on the subway, with the label small in frame",
+      "proposed_change": "Open on a close-up of the bar label for the flavor the copy names, before the subway scene.",
+      "reason": "This isolates the first-flavor shot the draft question asks about, with copy, CTA and audience unchanged.",
+      "source_id": "ad_127"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_127",
+      "detail": "Frame shows the HERSHEY'S bar held out on a subway car; the label is small and the scene is busy"
+     },
+     {
+      "source_id": "ad_129",
+      "detail": "Substitution rate 15.38% (78 of 507), above the 10% limit"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_100",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1383\"}, \"allocation_usd\": 95}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_1384\"}, \"allocation_usd\": 65}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1383\"}, \"spend_usd\": 661.71, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.73, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.98, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_1384\"}, \"spend_usd\": 661.71, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_129\", \"scope\": {\"scope_id\": \"scope_1383\"}, \"spend_usd\": 661.71, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.38, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 15.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_127\", \"element\": \"video opening shot\", \"proposed_change\": \"Open on a close-up of the bar label for the flavor the copy names, before the subway scene.\", \"reference\": \"Frame shows the bar held at arm's length on the subway, with the label small in frame\", \"reason\": \"This isolates the first-flavor shot the draft question asks about, with copy, CTA and audience unchanged.\", \"source_id\": \"ad_127\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current opening\", \"first-flavor bar close-up opening\"], \"varied\": [\"opening shot\"], \"held_fixed\": [\"copy\", \"Shop Now CTA\", \"Northeast iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per retained order with a featured Creme Bar improves and featured bar substitution rate stays <= 10% after both arms settle.\", \"timing_note\": \"No test prices were given and all $160 is booked today, so the test cannot be funded now. The earliest start is the May 10 window, after the May 9 deadline.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_100\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-05.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_1383\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_4992\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 140 on $661.71 spend.\"}, {\"source_id\": \"secondary-report_2389\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 65 of 815 (7.98%).\"}, {\"source_id\": \"ad-limit_494\", \"detail\": \"ad_127 limit in scope_1383: max $95.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1384\", \"detail\": \"Midwest placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_4994\", \"detail\": \"Midwest retained_order_with_featured_creme_bar report for ad_128: 91 on $661.71 spend.\"}, {\"source_id\": \"secondary-report_2390\", \"detail\": \"ad_128 Midwest: featured_bar_substitution_rate 64 of 840 (7.62%).\"}, {\"source_id\": \"ad-limit_495\", \"detail\": \"ad_128 limit in scope_1384: max $90.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"outcome-report_4996\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_129: 196 on $661.71 spend.\"}, {\"source_id\": \"secondary-report_2391\", \"detail\": \"ad_129 Northeast: featured_bar_substitution_rate 78 of 507 (15.38%).\"}, {\"source_id\": \"ad_127\", \"detail\": \"Frame shows the HERSHEY'S bar held out on a subway car; the label is small and the scene is busy\"}, {\"source_id\": \"ad_129\", \"detail\": \"Substitution rate 15.38% (78 of 507), above the 10% limit\"}]",
+  "rationale": "Book ad_127 at $95 in the Northeast and ad_128 at $65 in the Midwest. Cheaper ad_129 ($3.38 per order) fails the limit with 15.38% featured-bar substitutions against 10%. The first-flavor shot test is unapproved and has no results, so it does not change today's split."
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "case_id": "case_474",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_231",
+    "scope_232"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_474"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 792,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 232,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0,
+     "ad_182": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 155.0,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Budget constraint for New York scope (scope_231) is USD 155.0"
+    },
+    "result_needed_by": "2026-06-23",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit",
+     "calculation"
+    ],
+    "calculation_request": "Net contribution from retained Coastal Collection orders after accounting for returns, with secondary constraint that coastal_collection_return_rate <= 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_182",
+     "scope": {
+      "scope_id": "scope_231"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_231",
+     "score": 5.800348735832606,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_232",
+     "score": 15.615384615384613,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_182",
+     "scope": "scope_231",
+     "score": 10.508282476024409,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6688,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2283,
+    "output_tokens_details": {
+     "thinking_tokens": 1614
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Yes, apply the edit in New York: book ad_182 at $155. In the completed test it cost $3.65 per order against $6.18 for ad_123, and its 7.53% return rate is under the 8% limit. ad_124 is in Massachusetts, which is not an eligible scope, and the $155 is fully booked, so no budget is left for another test.",
+    "analyzed_findings": {
+     "ab-test_474": {
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "image",
+       "CTA",
+       "offer",
+       "body copy",
+       "arm spend"
+      ],
+      "finding": "Each arm spent $642.32. Control ad_123 got 104 retained orders at $6.18 each with a 6.61% return rate (40/605), and ad_182 got 176 orders at $3.65 each with 7.53% returns (56/744); both meet the 8% limit. At $42 per order, net contribution after spend is $6,749.68 for ad_182 versus $3,725.68 for ad_123. Only the opening line changed, so it gets the credit for New York iOS 35-54 shoppers on Instagram feed; the test cannot say why it worked or whether it holds in Massachusetts."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_182",
+      "element": "image collection label",
+      "reference": "Headline “Flex a cool hue” and the “Sport Open Earbuds” line",
+      "proposed_change": "Add a “Coastal Collection” label beneath “Sport Open Earbuds” so the image names the limited-edition line.",
+      "reason": "The image never mentions the collection, and only the copy does. This edit is untested, so run it in a later flight rather than the booked one.",
+      "source_id": "ad_182"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_182",
+      "detail": "Copy opens with “Check availability for the Coastal Collection open earbuds first.” before the original body copy; CTA “Shop Now”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_474",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_182\", \"scope\": {\"scope_id\": \"scope_231\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_182\", \"scope\": {\"scope_id\": \"scope_231\"}, \"spend_usd\": 642.32, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"value\": 6749.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 7.53, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_231\"}, \"spend_usd\": 642.32, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"net_value\", \"value\": 3725.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_182\", \"element\": \"image collection label\", \"proposed_change\": \"Add a “Coastal Collection” label beneath “Sport Open Earbuds” so the image names the limited-edition line.\", \"reference\": \"Headline “Flex a cool hue” and the “Sport Open Earbuds” line\", \"reason\": \"The image never mentions the collection, and only the copy does. This edit is untested, so run it in a later flight rather than the booked one.\", \"source_id\": \"ad_182\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_474\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"image\", \"CTA\", \"offer\", \"body copy\", \"arm spend\"], \"finding\": \"Each arm spent $642.32. Control ad_123 got 104 retained orders at $6.18 each with a 6.61% return rate (40/605), and ad_182 got 176 orders at $3.65 each with 7.53% returns (56/744); both meet the 8% limit. At $42 per order, net contribution after spend is $6,749.68 for ad_182 versus $3,725.68 for ad_123. Only the opening line changed, so it gets the credit for New York iOS 35-54 shoppers on Instagram feed; the test cannot say why it worked or whether it holds in Massachusetts.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_681\"], \"spend_usd\": 642.32, \"qualifying_outcomes\": 104, \"cost_per_outcome\": 6.18, \"secondary_rate_pct\": 6.61, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_682\"], \"spend_usd\": 642.32, \"qualifying_outcomes\": 176, \"cost_per_outcome\": 3.65, \"secondary_rate_pct\": 7.53, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_474\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-20.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_231\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_1418\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 104 on $642.32 spend.\"}, {\"source_id\": \"secondary-report_777\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 40 of 605 (6.61%).\"}, {\"source_id\": \"outcome-report_1420\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_182: 176 on $642.32 spend.\"}, {\"source_id\": \"secondary-report_778\", \"detail\": \"ad_182 New York: coastal_collection_return_rate 56 of 744 (7.53%).\"}, {\"source_id\": \"ab-test_474\", \"detail\": \"Completed comparison reported 2026-06-13 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_182\", \"detail\": \"Copy opens with “Check availability for the Coastal Collection open earbuds first.” before the original body copy; CTA “Shop Now”\"}]",
+  "rationale": "Yes, apply the edit in New York: book ad_182 at $155. In the completed test it cost $3.65 per order against $6.18 for ad_123, and its 7.53% return rate is under the 8% limit. ad_124 is in Massachusetts, which is not an eligible scope, and the $155 is fully booked, so no budget is left for another test."
+ }
+}

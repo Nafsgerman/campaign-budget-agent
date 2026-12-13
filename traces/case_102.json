@@ -1,0 +1,137 @@
+{
+ "case_id": "case_102",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_361"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 849,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-04",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_361"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_361",
+     "score": 0.17569941884038384,
+     "blocked": []
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_361",
+     "score": 0.29733747803757266,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3346,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 454,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Use ad_13. It delivers 22 confirmed first fulfilled orders at $3.36 per outcome, beating ad_12's 13 outcomes at $5.69. Both meet the 10% uninstall limit. Ad_13 has no ad cap and the $130 allocation exhausts the available budget; no test funding remains.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_13",
+      "varied": [
+       "ad creative and media"
+      ],
+      "held_fixed": [
+       "scope (Seattle, iPhone, age 35–44)",
+       "placement",
+       "audience",
+       "budget allocation"
+      ],
+      "finding": "Ad_13 (video: {Order in the Starbucks app and choose a pickup time at a participating store.}) achieved 22 confirmed first fulfilled orders on $73.99 spend, costing $3.36 per outcome and 7.38% seven-day uninstalls. Ad_12 (text only, same copy) delivered 13 outcomes at $5.69 per outcome and 7.84% uninstalls. Both meet the ≤10% secondary limit. Ad_13 is 49% cheaper per outcome and exceeds the 11-outcome minimum. The video asset drives the performance lift."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1744",
+      "detail": "Ad_13 final unique qualifying outcomes after reconciliation: 22 confirmed first fulfilled attributed app orders."
+     },
+     {
+      "source_id": "secondary-report_932",
+      "detail": "Ad_13 seven-day uninstall rate: 9 uninstalls ÷ 122 installs = 7.38%, within the 10% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_102",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_361\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_361\"}, \"spend_usd\": 73.99, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.36, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_361\"}, \"spend_usd\": 73.99, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_102\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-02.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_361\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1742\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 13 on $73.99 spend.\"}, {\"source_id\": \"secondary-report_933\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 4 of 51 (7.84%).\"}, {\"source_id\": \"ad-limit_78\", \"detail\": \"ad_12 limit in scope_361: max $65.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"outcome-report_1744\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 22 on $73.99 spend.\"}, {\"source_id\": \"secondary-report_932\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 9 of 122 (7.38%).\"}]",
+  "rationale": "Use ad_13. It delivers 22 confirmed first fulfilled orders at $3.36 per outcome, beating ad_12's 13 outcomes at $5.69. Both meet the 10% uninstall limit. Ad_13 has no ad cap and the $130 allocation exhausts the available budget; no test funding remains."
+ }
+}

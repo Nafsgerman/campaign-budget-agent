@@ -1,0 +1,186 @@
+{
+ "case_id": "case_539",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_127",
+    "scope_128"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_539"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 774,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 135,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-02",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Identify which single creative edit drove the improvement in verified eligible kit requests; quantify the lift; determine where the edit can be repeated within budget and scope constraints."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_143",
+     "scope": {
+      "scope_id": "scope_127"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_127",
+     "score": 0.12574662055957248,
+     "blocked": []
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_128",
+     "score": 0.38214990138067056,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_143",
+     "scope": "scope_127",
+     "score": 0.272451011212407,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6612,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2910,
+    "output_tokens_details": {
+     "thinking_tokens": 1976
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_143 in scope_127 at $120. It costs $3.67 per confirmed eligible request against $7.95 for ad_01, and its 11.02% rejection rate is inside the 12% limit. ad_05 is cheaper at $2.62 but sits in Chicago scope_128, which is not eligible and has no cap.",
+    "analyzed_findings": {
+     "ab-test_539": {
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience",
+       "image",
+       "body copy",
+       "CTA",
+       "placement",
+       "dates",
+       "spend"
+      ],
+      "finding": "Both arms spent $668.01 on Instagram feed in New York City. Control ad_01 got 84 confirmed requests at $7.95 with 10.71% rejections (63/588). Adding “Check your dresser model before requesting the free anchoring kit.” in ad_143 got 182 at $3.67 (about 54% cheaper) with 11.02% rejections (78/708), and both arms meet the 12% limit. Only the opening line changed, so the lift can be credited to it, but only for New York City iOS dresser owners; Chicago, Android and other creatives are untested."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current image headline",
+       "B: check-model headline on image"
+      ],
+      "varied": [
+       "image headline"
+      ],
+      "held_fixed": [
+       "New York City iOS audience",
+       "opening caption line",
+       "body copy",
+       "Learn More CTA",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per confirmed eligible kit request improves and kit eligibility rejection rate stays <= 12% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and no budget is unallocated after the $120 booking, so this cannot run before the Feb 2 deadline unless it is funded separately."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_143",
+      "element": "image headline",
+      "reference": "Image overlay “Anchoring furniture keeps homes safer”",
+      "proposed_change": "Test replacing it with “Check your dresser model, then request your free kit.”",
+      "reason": "The model-check line is the only edit shown to lift confirmed requests, so repeating it on the image is the next thing to test.",
+      "source_id": "ab-test_539"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_539",
+      "detail": "Added opening line “Check your dresser model before requesting the free anchoring kit.” moved cost per confirmed request from $7.95 to $3.67, with rejections at 10.71% and 11.02%."
+     },
+     {
+      "source_id": "ad_05",
+      "detail": "Chicago Android scope_128 is not eligible, so its $2.62 cost per request cannot be used as a benchmark or booked."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_539",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_143\", \"scope\": {\"scope_id\": \"scope_127\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_143\", \"scope\": {\"scope_id\": \"scope_127\"}, \"spend_usd\": 668.01, \"qualifying_outcomes\": 182, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 11.02, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_127\"}, \"spend_usd\": 668.01, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 10.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_143\", \"element\": \"image headline\", \"proposed_change\": \"Test replacing it with “Check your dresser model, then request your free kit.”\", \"reference\": \"Image overlay “Anchoring furniture keeps homes safer”\", \"reason\": \"The model-check line is the only edit shown to lift confirmed requests, so repeating it on the image is the next thing to test.\", \"source_id\": \"ab-test_539\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_539\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening caption line\"], \"held_fixed\": [\"audience\", \"image\", \"body copy\", \"CTA\", \"placement\", \"dates\", \"spend\"], \"finding\": \"Both arms spent $668.01 on Instagram feed in New York City. Control ad_01 got 84 confirmed requests at $7.95 with 10.71% rejections (63/588). Adding “Check your dresser model before requesting the free anchoring kit.” in ad_143 got 182 at $3.67 (about 54% cheaper) with 11.02% rejections (78/708), and both arms meet the 12% limit. Only the opening line changed, so the lift can be credited to it, but only for New York City iOS dresser owners; Chicago, Android and other creatives are untested.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_523\"], \"spend_usd\": 668.01, \"qualifying_outcomes\": 84, \"cost_per_outcome\": 7.95, \"secondary_rate_pct\": 10.71, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_524\"], \"spend_usd\": 668.01, \"qualifying_outcomes\": 182, \"cost_per_outcome\": 3.67, \"secondary_rate_pct\": 11.02, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current image headline\", \"B: check-model headline on image\"], \"varied\": [\"image headline\"], \"held_fixed\": [\"New York City iOS audience\", \"opening caption line\", \"body copy\", \"Learn More CTA\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per confirmed eligible kit request improves and kit eligibility rejection rate stays <= 12% after both arms settle.\", \"timing_note\": \"No test prices were given and no budget is unallocated after the $120 booking, so this cannot run before the Feb 2 deadline unless it is funded separately.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_539\", \"detail\": \"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_127\", \"detail\": \"New York City placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_1102\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: 84 on $668.01 spend.\"}, {\"source_id\": \"secondary-report_612\", \"detail\": \"ad_01 New York City: kit_eligibility_rejection_rate 63 of 588 (10.71%).\"}, {\"source_id\": \"outcome-report_1104\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_143: 182 on $668.01 spend.\"}, {\"source_id\": \"secondary-report_613\", \"detail\": \"ad_143 New York City: kit_eligibility_rejection_rate 78 of 708 (11.02%).\"}, {\"source_id\": \"ab-test_539\", \"detail\": \"Completed comparison reported 2025-12-15 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_05\", \"detail\": \"Chicago Android scope_128 is not eligible, so its $2.62 cost per request cannot be used as a benchmark or booked.\"}]",
+  "rationale": "Book ad_143 in scope_127 at $120. It costs $3.67 per confirmed eligible request against $7.95 for ad_01, and its 11.02% rejection rate is inside the 12% limit. ad_05 is cheaper at $2.62 but sits in Chicago scope_128, which is not eligible and has no cap."
+ }
+}

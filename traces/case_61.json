@@ -1,0 +1,172 @@
+{
+ "case_id": "case_61",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_1087",
+    "scope_1088"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 790,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 184,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-19",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which existing ad (ad_164, ad_63, or ad_64) is eligible to run under placement review requiring football-season first-app-session explainer creative. Calculate cost per eligible attributed first app open for the USD 140 budget allocated to scope_1087 (designated area A, iOS, 18+, eligible=1)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1087"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_164",
+     "scope": "scope_1088",
+     "score": 0.14736678817963236,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_63",
+     "scope": "scope_1087",
+     "score": 0.12280370300396751,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1087",
+     "score": 0.12280370300396751,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5524,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2280,
+    "output_tokens_details": {
+     "thinking_tokens": 1498
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_63 in scope_1087 at $140: it costs $8.14 per eligible first open, with 1.67% install rejections against the 5% limit, about 17 expected opens. ad_64 ties at $8.14 but has a higher 2.27% rejection rate, and ad_164 is blocked because scope_1088 is not eligible. Caveat: ad_63 uses Battle Royale art and copy, while only ad_64 uses the football-season creative, so confirm placement approval before launch.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current Battle Royale copy",
+       "B: first-session explainer copy"
+      ],
+      "varied": [
+       "copy"
+      ],
+      "held_fixed": [
+       "image",
+       "Install Now CTA",
+       "designated area A iOS audience",
+       "18+ eligibility",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per eligible first open improves and install eligibility rejections stay at or below 5% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains and no test prices were given, so results cannot settle by Sep 19."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_63",
+      "element": "copy explaining the first session",
+      "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+      "proposed_change": "Replace it with “New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.” and keep the 18+ eligibility and help-line footer visible.",
+      "reason": "Placement approval requires a football-season first-session explainer, and the current line describes Battle Royale instead.",
+      "source_id": "ad_64"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_64",
+      "detail": "Copy: “New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.” on football-season image"
+     },
+     {
+      "source_id": "outcome-report_4136",
+      "detail": "ad_63 in scope_1087: 78 confirmed outcomes on $635.16 spend, $8.14 each"
+     },
+     {
+      "source_id": "secondary-report_2035",
+      "detail": "ad_63 rejection rate 6 of 360, 1.67%"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_61",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1087\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1087\"}, \"spend_usd\": 635.16, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 1.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1087\"}, \"spend_usd\": 635.16, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.27, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_63\", \"element\": \"copy explaining the first session\", \"proposed_change\": \"Replace it with “New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.” and keep the 18+ eligibility and help-line footer visible.\", \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\", \"reason\": \"Placement approval requires a football-season first-session explainer, and the current line describes Battle Royale instead.\", \"source_id\": \"ad_64\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current Battle Royale copy\", \"B: first-session explainer copy\"], \"varied\": [\"copy\"], \"held_fixed\": [\"image\", \"Install Now CTA\", \"designated area A iOS audience\", \"18+ eligibility\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per eligible first open improves and install eligibility rejections stay at or below 5% after both arms settle.\", \"timing_note\": \"No unallocated budget remains and no test prices were given, so results cannot settle by Sep 19.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_61\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-17.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_1087\", \"detail\": \"designated area A placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_4136\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 78 on $635.16 spend.\"}, {\"source_id\": \"secondary-report_2035\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 6 of 360 (1.67%).\"}, {\"source_id\": \"outcome-report_4138\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_64: 78 on $635.16 spend.\"}, {\"source_id\": \"secondary-report_2036\", \"detail\": \"ad_64 designated area A: install_eligibility_rejection_rate 6 of 264 (2.27%).\"}, {\"source_id\": \"ad_64\", \"detail\": \"Copy: “New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.” on football-season image\"}]",
+  "rationale": "Fund ad_63 in scope_1087 at $140: it costs $8.14 per eligible first open, with 1.67% install rejections against the 5% limit, about 17 expected opens. ad_64 ties at $8.14 but has a higher 2.27% rejection rate, and ad_164 is blocked because scope_1088 is not eligible. Caveat: ad_63 uses Battle Royale art and copy, while only ad_64 uses the football-season creative, so confirm placement approval before launch."
+ }
+}

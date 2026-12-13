@@ -1,0 +1,161 @@
+{
+ "case_id": "case_639",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_1455",
+    "scope_1456",
+    "scope_1457"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_639"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 914,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 163,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-24",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": "Verify storefront image address matches Panchvati, Nashik location and confirm no alternate crops or text-only versions are used. Count one eligible paid parlour purchase per campaign code verified by store receipt. Determine rollout eligibility based on production rule compliance and historical test isolation."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_188",
+     "scope": {
+      "scope_id": "scope_1455"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_188",
+     "scope": "scope_1455",
+     "score": 0.233523611831863,
+     "blocked": []
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_1455",
+     "score": 0.13838436256702993,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1456",
+     "score": 0.32563345883789563,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7076,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1556,
+    "output_tokens_details": {
+     "thinking_tokens": 880
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Ad_188 is the booked ad: Marathi copy at $4.28 per verified purchase and 8.41% invalid codes, inside the 10% limit and ahead of ad_71 at $7.23. Its storefront image shows a Waluj, Sambhajinagar address, not Panchvati, and production is locked past May 24, so it fails the production rule and cannot go live as is. Ad_72 is a Parbhani ad in an ineligible scope, and ad_71, ad_167 and ad_74 use the same image.",
+    "analyzed_findings": {
+     "ab-test_639": {
+      "varied": [
+       "copy language"
+      ],
+      "held_fixed": [
+       "image",
+       "audience",
+       "placement",
+       "dates",
+       "offer",
+       "CTA",
+       "arm spend"
+      ],
+      "finding": "Marathi ad_188 spent $115.62 for 27 purchases at $4.28 with 8.41% invalid codes (9/107). English ad_71 spent $115.62 for 16 purchases at $7.23 with 9.17% (10/109). Both meet the 10% limit, but the test credits only the Marathi copy, not the image or its address."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_188",
+      "element": "storefront image address line",
+      "reference": "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+      "proposed_change": "Once production unlocks, replace the address with the confirmed Panchvati, Nashik address or remove it, keeping the Marathi copy.",
+      "reason": "The shown address is a different store, so shoppers could go to the wrong parlour and the image breaks the production rule.",
+      "source_id": "ad_188"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_188",
+      "detail": "Image footer shows a Waluj Mahanagar, Sambhajinagar address (431136), not Panchvati, Nashik"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_639",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_188\", \"scope\": {\"scope_id\": \"scope_1455\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_188\", \"scope\": {\"scope_id\": \"scope_1455\"}, \"spend_usd\": 115.62, \"qualifying_outcomes\": 27, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1455\"}, \"spend_usd\": 115.62, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 9.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_188\", \"element\": \"storefront image address line\", \"proposed_change\": \"Once production unlocks, replace the address with the confirmed Panchvati, Nashik address or remove it, keeping the Marathi copy.\", \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\", \"reason\": \"The shown address is a different store, so shoppers could go to the wrong parlour and the image breaks the production rule.\", \"source_id\": \"ad_188\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_639\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"copy language\"], \"held_fixed\": [\"image\", \"audience\", \"placement\", \"dates\", \"offer\", \"CTA\", \"arm spend\"], \"finding\": \"Marathi ad_188 spent $115.62 for 27 purchases at $4.28 with 8.41% invalid codes (9/107). English ad_71 spent $115.62 for 16 purchases at $7.23 with 9.17% (10/109). Both meet the 10% limit, but the test credits only the Marathi copy, not the image or its address.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2472\"], \"spend_usd\": 115.62, \"qualifying_outcomes\": 16, \"cost_per_outcome\": 7.23, \"secondary_rate_pct\": 9.17, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2473\", \"delivery_2475\"], \"spend_usd\": 115.62, \"qualifying_outcomes\": 27, \"cost_per_outcome\": 4.28, \"secondary_rate_pct\": 8.41, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_639\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_1455\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_5182\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_188: 27 on $115.62 spend.\"}, {\"source_id\": \"outcome-report_5186\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_188: 27 on $115.62 spend.\"}, {\"source_id\": \"secondary-report_2484\", \"detail\": \"ad_188 Nashik: invalid_campaign_code_rate 9 of 107 (8.41%).\"}, {\"source_id\": \"secondary-report_2486\", \"detail\": \"ad_188 Nashik: invalid_campaign_code_rate 9 of 107 (8.41%).\"}, {\"source_id\": \"outcome-report_5180\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 16 on $115.62 spend.\"}, {\"source_id\": \"secondary-report_2483\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 10 of 109 (9.17%).\"}, {\"source_id\": \"ab-test_639\", \"detail\": \"Completed comparison reported 2026-05-20 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_188\", \"detail\": \"Image footer shows a Waluj Mahanagar, Sambhajinagar address (431136), not Panchvati, Nashik\"}]",
+  "rationale": "Ad_188 is the booked ad: Marathi copy at $4.28 per verified purchase and 8.41% invalid codes, inside the 10% limit and ahead of ad_71 at $7.23. Its storefront image shows a Waluj, Sambhajinagar address, not Panchvati, and production is locked past May 24, so it fails the production rule and cannot go live as is. Ad_72 is a Parbhani ad in an ineligible scope, and ad_71, ad_167 and ad_74 use the same image."
+ }
+}

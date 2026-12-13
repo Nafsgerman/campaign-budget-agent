@@ -1,0 +1,169 @@
+{
+ "case_id": "case_331",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_1243",
+    "scope_1244"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 822,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 145,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-24",
+    "asks_for": [
+     "propose_test",
+     "peer_benchmark",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine which client spend level remains viable for first paid delivered eligible app orders given the USD 120 budget allocation and cost_per_outcome objective"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1243"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_1243",
+     "score": 0.18879798615481436,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1243",
+     "score": 0.15283646498246875,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1244",
+     "score": 0.2366412213740458,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6593,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2435,
+    "output_tokens_details": {
+     "thinking_tokens": 1696
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_85 at the full $120 scope cap in Hyderabad: it costs $5.30 per order (about 22 orders) with 6.25% delivery failures, inside the 10% limit. ad_86 costs $6.54 per order, and its Pune scope is ineligible. Meesho cannot set an engagement target: the peer ads carry no metrics, and delivery_2187 is not in the pack.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current offer wording",
+       "B: names the 10% off offer"
+      ],
+      "varied": [
+       "offer wording in copy"
+      ],
+      "held_fixed": [
+       "image",
+       "Shop Now CTA",
+       "Hyderabad iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first paid delivered eligible app order improves and first-order delivery failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains after the $120 booking and no test prices were given, so this cannot be funded or priced now. Results would need to settle by 2026-11-24 to count for this decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "element": "offer wording in copy",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "proposed_change": "Replace “Check the first-order offer in the app” with “Get 10% off upto Rs 100 on your first order in the app.”",
+      "reason": "Meesho’s “Get up to 35% off on your first order!” names a concrete discount. Flipkart’s own ad_89 supports the same 10% offer wording. This is an idea to test, not a proven lift.",
+      "source_id": "ad_91"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_91",
+      "detail": "Meesho copy: “Get up to 35% off on your first order!” (peer idea only, no metrics in pack)"
+     },
+     {
+      "source_id": "ad_89",
+      "detail": "Flipkart copy: “New user offer: Get 10% off upto Rs 100 on your first order!”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_331",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1243\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1243\"}, \"spend_usd\": 778.61, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1243\"}, \"spend_usd\": 778.61, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 6.9, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_85\", \"element\": \"offer wording in copy\", \"proposed_change\": \"Replace “Check the first-order offer in the app” with “Get 10% off upto Rs 100 on your first order in the app.”\", \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"reason\": \"Meesho’s “Get up to 35% off on your first order!” names a concrete discount. Flipkart’s own ad_89 supports the same 10% offer wording. This is an idea to test, not a proven lift.\", \"source_id\": \"ad_91\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current offer wording\", \"B: names the 10% off offer\"], \"varied\": [\"offer wording in copy\"], \"held_fixed\": [\"image\", \"Shop Now CTA\", \"Hyderabad iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first paid delivered eligible app order improves and first-order delivery failure rate stays <= 10% after both arms settle.\", \"timing_note\": \"No unallocated budget remains after the $120 booking and no test prices were given, so this cannot be funded or priced now. Results would need to settle by 2026-11-24 to count for this decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_331\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_1243\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4588\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 147 on $778.61 spend.\"}, {\"source_id\": \"secondary-report_2221\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 14 of 224 (6.25%).\"}, {\"source_id\": \"outcome-report_4590\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 119 on $778.61 spend.\"}, {\"source_id\": \"secondary-report_2222\", \"detail\": \"ad_86 Hyderabad: first_order_delivery_failure_rate 28 of 406 (6.9%).\"}, {\"source_id\": \"ad_91\", \"detail\": \"Meesho copy: “Get up to 35% off on your first order!” (peer idea only, no metrics in pack)\"}, {\"source_id\": \"ad_89\", \"detail\": \"Flipkart copy: “New user offer: Get 10% off upto Rs 100 on your first order!”\"}]",
+  "rationale": "Book ad_85 at the full $120 scope cap in Hyderabad: it costs $5.30 per order (about 22 orders) with 6.25% delivery failures, inside the 10% limit. ad_86 costs $6.54 per order, and its Pune scope is ineligible. Meesho cannot set an engagement target: the peer ads carry no metrics, and delivery_2187 is not in the pack."
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "case_id": "case_171",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_1151",
+    "scope_1152"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 782,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 190,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-21",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "video_timestamp"
+    ],
+    "calculation_request": "Determine which existing ad (ad_67, ad_68, or ad_70) can be funded under placement review requiring weekend retailer availability multipack video. Confirm cost per fulfilled featured multipack order within USD 145 budget allocation for scope_1151 (Greater London, iOS, 18-24 adults). Track stock-related cancellation rate at or below 8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1151"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_1151",
+     "score": 0.21755822882006653,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1151",
+     "score": 0.21755822882006653,
+     "blocked": []
+    },
+    {
+     "ad": "ad_70",
+     "scope": "scope_1152",
+     "score": 0.24787153788123722,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6070,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1459,
+    "output_tokens_details": {
+     "thinking_tokens": 944
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_67 in Greater London iOS (scope_1151) with the full $145. It matches ad_68 at $4.60 per fulfilled multipack order but has the lower stock-related cancellation rate, 5.0% against 6.0%, and both are under the 8% limit. ad_70 is blocked because its West Midlands Android scope is not eligible and has no cap. Putting retailer availability before the montage is untested, and the pack has no video timestamps, so I recommend it as an edit and not as a measured result.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "element": "opening availability card",
+      "reference": "Frame shows only dancers and reindeer holding cans, with no retailer or weekend text; copy line “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.”",
+      "proposed_change": "Open with a card reading “Weekend drinks? Check the featured Red Bull multipack is available at your retailer” before the festive montage, since placement approval needs weekend retailer availability visible.",
+      "reason": "The current copy and frame never mention the weekend, so the placement requirement is not clearly met. No video-segment timestamps were published, so no timestamp can be cited.",
+      "source_id": "ad_67"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_67",
+      "detail": "Frame shows illustrated dancers and reindeer with cans, with no retailer name or multipack visible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_171",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1151\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1151\"}, \"spend_usd\": 546.98, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1151\"}, \"spend_usd\": 546.98, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_67\", \"element\": \"opening availability card\", \"proposed_change\": \"Open with a card reading “Weekend drinks? Check the featured Red Bull multipack is available at your retailer” before the festive montage, since placement approval needs weekend retailer availability visible.\", \"reference\": \"Frame shows only dancers and reindeer holding cans, with no retailer or weekend text; copy line “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.”\", \"reason\": \"The current copy and frame never mention the weekend, so the placement requirement is not clearly met. No video-segment timestamps were published, so no timestamp can be cited.\", \"source_id\": \"ad_67\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_171\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-18.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_1151\", \"detail\": \"Greater London placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_4325\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 119 on $546.98 spend.\"}, {\"source_id\": \"secondary-report_2113\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 21 of 420 (5%).\"}, {\"source_id\": \"outcome-report_4327\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_68: 119 on $546.98 spend.\"}, {\"source_id\": \"secondary-report_2114\", \"detail\": \"ad_68 Greater London: stock_related_cancellation_rate 21 of 350 (6%).\"}, {\"source_id\": \"ad_67\", \"detail\": \"Frame shows illustrated dancers and reindeer with cans, with no retailer name or multipack visible\"}]",
+  "rationale": "Fund ad_67 in Greater London iOS (scope_1151) with the full $145. It matches ad_68 at $4.60 per fulfilled multipack order but has the lower stock-related cancellation rate, 5.0% against 6.0%, and both are under the 8% limit. ad_70 is blocked because its West Midlands Android scope is not eligible and has no cap. Putting retailer availability before the montage is untested, and the pack has no video timestamps, so I recommend it as an edit and not as a measured result."
+ }
+}

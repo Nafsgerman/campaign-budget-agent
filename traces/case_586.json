@@ -1,0 +1,176 @@
+{
+ "case_id": "case_586",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_638",
+    "scope_639"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 3,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 835,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 327,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request asks to compare two fixed reservation blocks; book at most one complete block at signed amount. No partial blocks. Project count by: (block_budget / historical_spend) × qualifying_outcomes, rounded down. Check eligibility against settled historical secondary rate (dealer_no_show_rate ≤ 18%). Scope constraint: only scope_638 (Greater London, iOS, eligible=1) qualifies."
+    },
+    "result_needed_by": "2026-04-28",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "For each of two fixed reservation blocks: divide quoted budget by historical spend on that ad, multiply by qualifying outcomes from that delivery, round down to whole number. Compare projected attended eligible test drive counts. Select the block yielding the larger qualifying count while respecting dealer_no_show_rate ≤ 18% ceiling. Confirm which single block to book at its signed amount within USD 155 budget constraint and USD 420 testing allowance."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_638"
+     },
+     "allocation_usd": 139
+    }
+   ],
+   "unallocated": 16.0,
+   "fixed_booking": {
+    "mode": "block",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_728",
+      "ad_id": "ad_75",
+      "scope_id": "scope_638",
+      "price_usd": 139.0,
+      "projected_outcomes": 29,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_730",
+      "ad_id": "ad_76",
+      "scope_id": "scope_638",
+      "price_usd": 73.0,
+      "projected_outcomes": 19,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_638",
+     "score": 0.21108179419525067,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_639",
+     "score": 0.40897097625329815,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_638",
+     "score": 0.2638522427440633,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6510,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 990,
+    "output_tokens_details": {
+     "thinking_tokens": 568
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_75 in Greater London at its signed $139. It projects 29 attended test drives (139/454.80 × 96, rounded down), against 19 for ad_76 at $73. Both clear the 18% no-show limit (15.66% vs 15.31%), so the larger count decides it. The earlier $145 quote is superseded and the Lyon scope is ineligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "image headline and grille text",
+      "reference": "Image headline “RENAULT KANGOO VAN”",
+      "proposed_change": "Change the headline to “RENAULT KANGOO E-TECH ELECTRIC” so the image names the featured trim.",
+      "reason": "The image never names the electric trim, and outcome-report_2708 excludes wrong-trim attendance. Naming the trim may cut those exclusions.",
+      "source_id": "outcome-report_2708"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2708",
+      "detail": "Signed review replacing the cumulative snapshot; exclusions include wrong trim, duplicate business, or no attendance at a rescheduled slot."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_586",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_638\"}, \"allocation_usd\": 139}]",
+  "unallocated_budget_usd": 16,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_638\"}, \"spend_usd\": 454.8, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 96, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.66, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_638\"}, \"spend_usd\": 454.8, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 120, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.31, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_75\", \"element\": \"image headline and grille text\", \"proposed_change\": \"Change the headline to “RENAULT KANGOO E-TECH ELECTRIC” so the image names the featured trim.\", \"reference\": \"Image headline “RENAULT KANGOO VAN”\", \"reason\": \"The image never names the electric trim, and outcome-report_2708 excludes wrong-trim attendance. Naming the trim may cut those exclusions.\", \"source_id\": \"outcome-report_2708\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_586\", \"detail\": \"Budget $155, objective max_confirmed_outcomes on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-24.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_638\", \"detail\": \"Greater London placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2708\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 96 on $454.8 spend.\"}, {\"source_id\": \"secondary-report_1356\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 65 of 415 (15.66%).\"}, {\"source_id\": \"ad-limit_728\", \"detail\": \"ad_75 limit in scope_638: max $139.0, capacity None. Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, {\"source_id\": \"outcome-report_2707\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 120 on $454.8 spend.\"}, {\"source_id\": \"secondary-report_1357\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 60 of 392 (15.31%).\"}, {\"source_id\": \"ad-limit_730\", \"detail\": \"ad_76 limit in scope_638: max $73.0, capacity None. Signed indivisible booking for the next flight: $73 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}]",
+  "rationale": "Book ad_75 in Greater London at its signed $139. It projects 29 attended test drives (139/454.80 × 96, rounded down), against 19 for ad_76 at $73. Both clear the 18% no-show limit (15.66% vs 15.31%), so the larger count decides it. The earlier $145 quote is superseded and the Lyon scope is ineligible."
+ }
+}

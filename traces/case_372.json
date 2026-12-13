@@ -1,0 +1,169 @@
+{
+ "case_id": "case_372",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_885",
+    "scope_886",
+    "scope_887"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 817,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 152,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-20",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Count paid, fulfilled Soundgear Clips orders retained through return window; identify which breakdown (region, audience, age, OS, or eligible status) drives most efficient qualified delivery for cost-per-retained-order optimization within $150 spend constraint and ≤10% return rate secondary limit"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_886"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_885",
+     "score": 0.16840687100033683,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_117",
+     "scope": "scope_886",
+     "score": 0.06736274840013473,
+     "blocked": []
+    },
+    {
+     "ad": "ad_117",
+     "scope": "scope_887",
+     "score": 0.0757862826828344,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_885",
+     "score": 0.07858987313349051,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_886",
+     "score": 0.21331536993375996,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_887",
+     "score": 0.16048502139800283,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7266,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1214,
+    "output_tokens_details": {
+     "thinking_tokens": 795
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_118 in the California web scope, the only eligible scope with a cap. It costs $4.69 per retained order with a 6.00% return rate, inside the 10% limit. Eligibility is the breakdown that matters: ad_117 on iOS ($5.94) and ad_118 in Florida on Android ($6.23) are cheaper than ad_117 here but ineligible with no cap. In the eligible scope, ad_117 cost $14.84.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_118",
+      "element": "on-screen caption placement",
+      "reference": "“Signed up for a 5K with my runner sister… accidentally joined training camp”",
+      "proposed_change": "Move the caption off her hand and phone so the earbud near her ear stays visible with the text.",
+      "reason": "The copy promises to show how the clips sit on the ear, but the caption overlaps her hands in the frame.",
+      "source_id": "ad_118"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_118",
+      "detail": "Caption “Signed up for a 5K with my runner sister… accidentally joined training camp” sits over her hand and phone in the opening frame"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_372",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_886\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_886\"}, \"spend_usd\": 979.77, \"qualifying_outcomes\": 209, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_886\"}, \"spend_usd\": 979.77, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 14.84, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 8.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_118\", \"element\": \"on-screen caption placement\", \"proposed_change\": \"Move the caption off her hand and phone so the earbud near her ear stays visible with the text.\", \"reference\": \"“Signed up for a 5K with my runner sister… accidentally joined training camp”\", \"reason\": \"The copy promises to show how the clips sit on the ear, but the caption overlaps her hands in the frame.\", \"source_id\": \"ad_118\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_372\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_886\", \"detail\": \"California placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_3515\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 66 on $979.77 spend.\"}, {\"source_id\": \"secondary-report_1741\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 33 of 407 (8.11%).\"}, {\"source_id\": \"outcome-report_3517\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_118: 209 on $979.77 spend.\"}, {\"source_id\": \"secondary-report_1742\", \"detail\": \"ad_118 California: eligible_soundgear_clips_return_rate 33 of 550 (6%).\"}, {\"source_id\": \"ad_118\", \"detail\": \"Caption “Signed up for a 5K with my runner sister… accidentally joined training camp” sits over her hand and phone in the opening frame\"}]",
+  "rationale": "Book ad_118 in the California web scope, the only eligible scope with a cap. It costs $4.69 per retained order with a 6.00% return rate, inside the 10% limit. Eligibility is the breakdown that matters: ad_117 on iOS ($5.94) and ad_118 in Florida on Android ($6.23) are cheaper than ad_117 here but ineligible with no cap. In the eligible scope, ad_117 cost $14.84."
+ }
+}

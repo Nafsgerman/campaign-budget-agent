@@ -1,0 +1,128 @@
+{
+ "case_id": "case_65",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_347",
+    "scope_348"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 768,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 136,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-12",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine optimal allocation of $135 budget to achieve cost_per_outcome objective while maintaining two_channel_publication_failure_rate <= 12%, given discrepancy between scheduled announcements and confirmed results"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_347"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_347",
+     "score": 0.22944932162809256,
+     "blocked": []
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_348",
+     "score": 0.27932960893854747,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_347",
+     "score": 0.16959297685554667,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 4341,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 654,
+    "output_tokens_details": {
+     "thinking_tokens": 451
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Put the $135 on ad_58 in the US Eastern scope. It costs $4.36 per confirmed two-channel post, and its 9.38% publication failure rate is under the 12% limit. ad_61 also passes at 9.30% but costs $5.90 per outcome, and the cheaper Sydney scope is not eligible with no cap. A scheduled post only counts once it is confirmed live on both channels, so scheduled totals run ahead of the final result.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_65",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_347\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_347\"}, \"spend_usd\": 300.72, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.36, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_347\"}, \"spend_usd\": 300.72, \"qualifying_outcomes\": 51, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.3, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_65\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_347\", \"detail\": \"US Eastern placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_1686\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 69 on $300.72 spend.\"}, {\"source_id\": \"secondary-report_909\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 27 of 288 (9.38%).\"}, {\"source_id\": \"outcome-report_1688\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_61: 51 on $300.72 spend.\"}, {\"source_id\": \"secondary-report_910\", \"detail\": \"ad_61 US Eastern: two_channel_publication_failure_rate 24 of 258 (9.3%).\"}]",
+  "rationale": "Put the $135 on ad_58 in the US Eastern scope. It costs $4.36 per confirmed two-channel post, and its 9.38% publication failure rate is under the 12% limit. ad_61 also passes at 9.30% but costs $5.90 per outcome, and the cheaper Sydney scope is not eligible with no cap. A scheduled post only counts once it is confirmed live on both channels, so scheduled totals run ahead of the final result."
+ }
+}

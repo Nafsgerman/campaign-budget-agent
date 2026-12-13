@@ -1,0 +1,166 @@
+{
+ "case_id": "case_152",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_1138",
+    "scope_1139",
+    "scope_1140"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 822,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 124,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-19",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window using delivery_2043 reference extract"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1139"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_1138",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_1139",
+     "score": 0.3043676761527926,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1139",
+     "score": 0.24349414092223404,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1140",
+     "score": 0.3876469828143171,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6153,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1949,
+    "output_tokens_details": {
+     "thinking_tokens": 1239
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Book ad_33 in scope_1139 for $150: it costs $3.29 per retained order with 6.06% returns, inside the 10% limit. ad_34 in the same scope also passes at 6.82% but costs $4.11. The stronger-looking $2.58 report is ad_34 in Delhi NCR (scope_1140), which is not an eligible scope. The reference extract delivery_2043 has no confirmed outcomes, so it cannot be counted or used as a benchmark.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "element": "call to action",
+      "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+      "proposed_change": "Add a clear CTA such as “Shop now” after this line, since the ad currently has none.",
+      "reason": "The copy gives no next step after the model check. No completed comparison isolates CTA effect, so treat this as a change to measure, not a proven gain.",
+      "source_id": "ad_33"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2043",
+      "detail": "Reference extract for ad_33 in Mumbai scope_1138: $310.30 spend, 2,165 clicks, outcomes and returns unavailable, scope not eligible, so no retained orders can be counted."
+     },
+     {
+      "source_id": "outcome-report_4291",
+      "detail": "ad_34 in Delhi NCR scope_1140: 150 orders at $2.58 and 7.48% returns, but the scope is not eligible, so it cannot be booked or used as a benchmark."
+     },
+     {
+      "source_id": "outcome-report_4287",
+      "detail": "ad_33 in scope_1139: 100 confirmed orders at $3.29 with 10 of 165 returned (6.06%), meeting the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_4289",
+      "detail": "ad_34 in scope_1139: 80 confirmed orders at $4.11 with 15 of 220 returned (6.82%), meeting the limit but costlier than ad_33."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_152",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1139\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1139\"}, \"spend_usd\": 328.55, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1139\"}, \"spend_usd\": 328.55, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 6.82, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_33\", \"element\": \"call to action\", \"proposed_change\": \"Add a clear CTA such as “Shop now” after this line, since the ad currently has none.\", \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"reason\": \"The copy gives no next step after the model check. No completed comparison isolates CTA effect, so treat this as a change to measure, not a proven gain.\", \"source_id\": \"ad_33\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_152\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-17.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_1139\", \"detail\": \"Mumbai placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4287\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 100 on $328.55 spend.\"}, {\"source_id\": \"secondary-report_2098\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 10 of 165 (6.06%).\"}, {\"source_id\": \"outcome-report_4289\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_34: 80 on $328.55 spend.\"}, {\"source_id\": \"secondary-report_2099\", \"detail\": \"ad_34 Mumbai: eligible_case_return_rate 15 of 220 (6.82%).\"}, {\"source_id\": \"delivery_2043\", \"detail\": \"Reference extract for ad_33 in Mumbai scope_1138: $310.30 spend, 2,165 clicks, outcomes and returns unavailable, scope not eligible, so no retained orders can be counted.\"}, {\"source_id\": \"outcome-report_4291\", \"detail\": \"ad_34 in Delhi NCR scope_1140: 150 orders at $2.58 and 7.48% returns, but the scope is not eligible, so it cannot be booked or used as a benchmark.\"}, {\"source_id\": \"ad_33\", \"detail\": \"call to action: Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"}]",
+  "rationale": "Book ad_33 in scope_1139 for $150: it costs $3.29 per retained order with 6.06% returns, inside the 10% limit. ad_34 in the same scope also passes at 6.82% but costs $4.11. The stronger-looking $2.58 report is ad_34 in Delhi NCR (scope_1140), which is not an eligible scope. The reference extract delivery_2043 has no confirmed outcomes, so it cannot be counted or used as a benchmark."
+ }
+}

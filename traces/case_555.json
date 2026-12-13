@@ -1,0 +1,155 @@
+{
+ "case_id": "case_555",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_619"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 746,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 10,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-17",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_619"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_619",
+     "score": null,
+     "blocked": [
+      "primary pending",
+      "fewer than 10 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_619",
+     "score": 0.10818608005769924,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3068,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 565,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the $140 to ad_64 in scope_619. Ad_64 has 12 confirmed eligible first app opens at $9.24 per outcome and meets the 5% install eligibility rejection limit at 2.0%. Ad_63 is blocked: its outcomes are still pending and it has fewer than 10 confirmed results. The $70 unallocated budget cannot fund a new test because no eligible option meets the 10-outcome minimum.",
+    "analyzed_findings": {
+     "ad_64_confirmed": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "scope"
+      ],
+      "finding": "Ad_64 spent $110.92, delivered 12 eligible attributed first app opens at $9.24 per outcome, and achieved 2.0% install eligibility rejection rate, meeting the 5% secondary limit. This ad is approved and ready to scale within its $70 ad cap."
+     },
+     "ad_63_blocked": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "scope"
+      ],
+      "finding": "Ad_63 spent $110.92 with 226 clicks but outcomes remain pending in qualification review. Secondary rate is 2.31% (confirmed, within limit), but the ad cannot be funded today because it has zero confirmed outcomes, falling short of the 10-outcome minimum required before funding an unproven option."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2638",
+      "detail": "Ad_64 confirmed 12 eligible attributed first app opens; measurement complete."
+     },
+     {
+      "source_id": "outcome-report_2639",
+      "detail": "Ad_63 outcomes pending; qualification review still open for this cohort. Expected settlement after 2026-09-17 decision deadline."
+     },
+     {
+      "source_id": "ad-limit_120",
+      "detail": "Ad_64 capped at $70 spend in scope_619, effective 2026-09-14. Total allocation $70 + fixed $70 = $140 budget fully committed."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_555",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_619\"}, \"allocation_usd\": 70}]",
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_619\"}, \"spend_usd\": 110.92, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_619\"}, \"spend_usd\": 110.92, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.31, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_555\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_619\", \"detail\": \"designated area A placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_2639\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: pending on $110.92 spend.\"}, {\"source_id\": \"secondary-report_1326\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 3 of 130 (2.31%).\"}, {\"source_id\": \"outcome-report_2638\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_64: 12 on $110.92 spend.\"}, {\"source_id\": \"secondary-report_1327\", \"detail\": \"ad_64 designated area A: install_eligibility_rejection_rate 2 of 100 (2%).\"}, {\"source_id\": \"ad-limit_120\", \"detail\": \"ad_64 limit in scope_619: max $70.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit the $140 to ad_64 in scope_619. Ad_64 has 12 confirmed eligible first app opens at $9.24 per outcome and meets the 5% install eligibility rejection limit at 2.0%. Ad_63 is blocked: its outcomes are still pending and it has fewer than 10 confirmed results. The $70 unallocated budget cannot fund a new test because no eligible option meets the 10-outcome minimum."
+ }
+}

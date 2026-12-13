@@ -1,0 +1,175 @@
+{
+ "case_id": "case_138",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_295",
+    "scope_296"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 873,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 127,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-13",
+    "asks_for": [
+     "allocation",
+     "propose_test",
+     "calculation"
+    ],
+    "calculation_request": "Price the London video experiment from the signed production note and determine whether both arms can settle by December 13"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_295"
+     },
+     "allocation_usd": 58
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_296"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 46.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_295",
+     "score": 0.21428571428571427,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_295",
+     "score": 0.2767857142857143,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_296",
+     "score": 0.16071428571428573,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6671,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2242,
+    "output_tokens_details": {
+     "thinking_tokens": 1489
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_21 in London at $58 and ad_23 in the West Midlands at $77. In London, ad_23 is cheaper at $3.61 per claim but its 10.17% rejected-area rate misses the 8% limit, while ad_21 passes at 5.88% and $4.67. The $46 left funds the London video test at $23 per arm with no setup charge, and both arms settle Dec 13.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current booth cut",
+       "B: booth cut with poster-prompt overlay"
+      ],
+      "varied": [
+       "opening overlay"
+      ],
+      "held_fixed": [
+       "London audience",
+       "copy",
+       "Learn More CTA",
+       "offer",
+       "placement",
+       "media budget per arm"
+      ],
+      "decision_rule": "Switch to B if cost per confirmed gift claim improves and rejected eligible area claim rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": 46,
+      "fits_deadline": true,
+      "timing_note": "Overlay clearance starts Dec 10 (day zero). 19 people per arm at 21 per day is 1 delivery day, plus 2 review days, so results land Dec 13."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_21",
+      "element": "opening poster-finding prompt",
+      "reference": "Opening booth frame, with the purple sign “Send a free gift secretly” and the Secret Santa Postal Service header",
+      "proposed_change": "Overlay “Find a participating Secret Santa poster to start your gift claim.” on the opening seconds of the booth cut.",
+      "reason": "It asks viewers to look for a poster before the gift message. Test whether that lowers cost per confirmed claim without raising rejected-area claims.",
+      "source_id": "ad_21"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_22",
+      "detail": "Media is $23 per arm with no setup charge. 19 people per arm are needed, 21 can be assigned per day, and the claims review takes 2 days. London talent clearance for the new overlay begins 2026-12-10."
+     },
+     {
+      "source_id": "ad_147",
+      "detail": "Existing copy line “Find a participating Secret Santa poster to start your gift claim.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_138",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_295\"}, \"allocation_usd\": 58}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_296\"}, \"allocation_usd\": 77}]",
+  "unallocated_budget_usd": 46,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_295\"}, \"spend_usd\": 112, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_296\"}, \"spend_usd\": 112, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.22, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_295\"}, \"spend_usd\": 112, \"qualifying_outcomes\": 31, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.61, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 10.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_21\", \"element\": \"opening poster-finding prompt\", \"proposed_change\": \"Overlay “Find a participating Secret Santa poster to start your gift claim.” on the opening seconds of the booth cut.\", \"reference\": \"Opening booth frame, with the purple sign “Send a free gift secretly” and the Secret Santa Postal Service header\", \"reason\": \"It asks viewers to look for a poster before the gift message. Test whether that lowers cost per confirmed claim without raising rejected-area claims.\", \"source_id\": \"ad_21\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current booth cut\", \"B: booth cut with poster-prompt overlay\"], \"varied\": [\"opening overlay\"], \"held_fixed\": [\"London audience\", \"copy\", \"Learn More CTA\", \"offer\", \"placement\", \"media budget per arm\"], \"decision_rule\": \"Switch to B if cost per confirmed gift claim improves and rejected eligible area claim rate stays <= 8% after both arms settle.\", \"estimated_cost_usd\": 46, \"available_for_test_usd\": 46, \"fits_budget\": true, \"fits_deadline\": true, \"timing_note\": \"Overlay clearance starts Dec 10 (day zero). 19 people per arm at 21 per day is 1 delivery day, plus 2 review days, so results land Dec 13.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_138\", \"detail\": \"Budget $181, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-09.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_295\", \"detail\": \"Greater London placement, eligible=True, cap $76.\"}, {\"source_id\": \"outcome-report_1523\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 24 on $112 spend.\"}, {\"source_id\": \"secondary-report_831\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 3 of 51 (5.88%).\"}, {\"source_id\": \"ad-limit_22\", \"detail\": \"ad_21 limit in scope_295: max $58.0, capacity None. Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"}, {\"source_id\": \"outcome-report_1527\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 31 on $112 spend.\"}, {\"source_id\": \"secondary-report_833\", \"detail\": \"ad_23 Greater London: rejected_eligible_area_claim_rate 6 of 59 (10.17%).\"}, {\"source_id\": \"scope_296\", \"detail\": \"West Midlands placement, eligible=True, cap $77.\"}, {\"source_id\": \"outcome-report_1525\", \"detail\": \"West Midlands confirmed_eligible_gift_claim report for ad_23: 18 on $112 spend.\"}, {\"source_id\": \"secondary-report_832\", \"detail\": \"ad_23 West Midlands: rejected_eligible_area_claim_rate 3 of 48 (6.25%).\"}, {\"source_id\": \"ad_147\", \"detail\": \"Existing copy line “Find a participating Secret Santa poster to start your gift claim.”\"}, {\"source_id\": \"ad_21\", \"detail\": \"opening poster-finding prompt: Opening booth frame, with the purple sign “Send a free gift secretly” and the Secret Santa Postal Service header\"}]",
+  "rationale": "Book ad_21 in London at $58 and ad_23 in the West Midlands at $77. In London, ad_23 is cheaper at $3.61 per claim but its 10.17% rejected-area rate misses the 8% limit, while ad_21 passes at 5.88% and $4.67. The $46 left funds the London video test at $23 per arm with no setup charge, and both arms settle Dec 13."
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_424",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_165",
+    "scope_166"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_424"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 764,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-25",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_157",
+     "scope": {
+      "scope_id": "scope_165"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_157",
+     "scope": "scope_165",
+     "score": 0.19844186388358076,
+     "blocked": []
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_165",
+     "score": 0.09554608261061297,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_166",
+     "score": 0.2766969303934284,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6771,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1906,
+    "output_tokens_details": {
+     "thinking_tokens": 1039
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_157 in the Northeast: $5.04 per confirmed download with a 7.07% failed-delivery rate, inside the 8% limit. ad_46 is within the limit but costs $10.47 per download. ad_47 is cheaper at $3.61 but its West Coast Android scope is ineligible with no cap.",
+    "analyzed_findings": {
+     "ab-test_424": {
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "dates",
+       "image",
+       "body copy",
+       "CTA",
+       "spend"
+      ],
+      "finding": "At $544.24 per arm, ad_157 with the opening line “Start here if you are planning AI factory infrastructure.” got 108 downloads at $5.04 and 7.07% failed delivery (28/396). Control ad_46 got 52 at $10.47 and 7.14% (24/336); both meet the 8% limit. Only the added line differed, so it can be credited in Northeast iOS on Facebook feed, but not for West Coast, Android, other CTAs or other images."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_49 copy as is",
+       "B: ad_49 with the added opening line"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "Northeast iOS audience",
+       "image",
+       "Learn more CTA",
+       "body copy",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per unique confirmed guide download improves and failed guide delivery stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices are given and no unallocated budget remains, so this needs new funds. Results cannot settle by the Aug 25 decision date."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_49",
+      "element": "opening line of the copy",
+      "reference": "Build your AI factory on NVIDIA DGX SuperPOD™, powered by GPU-driven NVIDIA DGX™ systems and Intel® Xeon® CPUs.",
+      "proposed_change": "Add “Start here if you are planning AI factory infrastructure.” above the existing copy, leaving the image and Learn more CTA unchanged.",
+      "reason": "The same single-line addition roughly halved cost per download in ab-test_424, so test whether it repeats on this ad.",
+      "source_id": "ab-test_424"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_424",
+      "detail": "Only the opening line differed between ad_46 and ad_157: 52 vs 108 downloads at equal $544.24 spend"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_424",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_157\", \"scope\": {\"scope_id\": \"scope_165\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_157\", \"scope\": {\"scope_id\": \"scope_165\"}, \"spend_usd\": 544.24, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 7.07, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_165\"}, \"spend_usd\": 544.24, \"qualifying_outcomes\": 52, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_49\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Add “Start here if you are planning AI factory infrastructure.” above the existing copy, leaving the image and Learn more CTA unchanged.\", \"reference\": \"Build your AI factory on NVIDIA DGX SuperPOD™, powered by GPU-driven NVIDIA DGX™ systems and Intel® Xeon® CPUs.\", \"reason\": \"The same single-line addition roughly halved cost per download in ab-test_424, so test whether it repeats on this ad.\", \"source_id\": \"ab-test_424\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_424\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\"], \"held_fixed\": [\"audience\", \"platform and placement\", \"dates\", \"image\", \"body copy\", \"CTA\", \"spend\"], \"finding\": \"At $544.24 per arm, ad_157 with the opening line “Start here if you are planning AI factory infrastructure.” got 108 downloads at $5.04 and 7.07% failed delivery (28/396). Control ad_46 got 52 at $10.47 and 7.14% (24/336); both meet the 8% limit. Only the added line differed, so it can be credited in Northeast iOS on Facebook feed, but not for West Coast, Android, other CTAs or other images.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_581\"], \"spend_usd\": 544.24, \"qualifying_outcomes\": 52, \"cost_per_outcome\": 10.47, \"secondary_rate_pct\": 7.14, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_582\"], \"spend_usd\": 544.24, \"qualifying_outcomes\": 108, \"cost_per_outcome\": 5.04, \"secondary_rate_pct\": 7.07, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_49 copy as is\", \"B: ad_49 with the added opening line\"], \"varied\": [\"opening line\"], \"held_fixed\": [\"Northeast iOS audience\", \"image\", \"Learn more CTA\", \"body copy\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per unique confirmed guide download improves and failed guide delivery stays <= 8% after both arms settle.\", \"timing_note\": \"No test prices are given and no unallocated budget remains, so this needs new funds. Results cannot settle by the Aug 25 decision date.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_424\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_165\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_1220\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_157: 108 on $544.24 spend.\"}, {\"source_id\": \"secondary-report_673\", \"detail\": \"ad_157 Northeast: failed_guide_delivery_rate 28 of 396 (7.07%).\"}, {\"source_id\": \"outcome-report_1218\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 52 on $544.24 spend.\"}, {\"source_id\": \"secondary-report_672\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 24 of 336 (7.14%).\"}, {\"source_id\": \"ab-test_424\", \"detail\": \"Completed comparison reported 2026-04-06 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_157 in the Northeast: $5.04 per confirmed download with a 7.07% failed-delivery rate, inside the 8% limit. ad_46 is within the limit but costs $10.47 per download. ad_47 is cheaper at $3.61 but its West Coast Android scope is ineligible with no cap."
+ }
+}

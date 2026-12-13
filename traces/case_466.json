@@ -1,0 +1,156 @@
+{
+ "case_id": "case_466",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_562",
+    "scope_563"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 824,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 124,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-23",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which creative earns the next $125 increment when optimizing for net fulfilled featured Apple units, subject to late gift fulfillment rate capped at 6%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 125.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_562",
+     "score": 0.24466192170818507,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_09",
+     "scope": "scope_563",
+     "score": 0.249088159416422,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_562",
+     "score": 0.18905693950177938,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3979,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 536,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "No allocation is possible. Ad_09 (Apple Watch) fails the 6% late gift fulfillment cap at 7.0% in Twin Cities iOS, and the Chicago Android scope is ineligible. Ad_11 (AirPods Max) passes the secondary limit at 4.0% but costs $5.29 per unit—higher than ad_09's $4.09—and both creatives face missing scope caps that block booking. The deterministic solver has fixed zero allocation; the $125 remains unallocated until scope caps are set or a new eligible arm is tested.",
+    "analyzed_findings": {
+     "ad_09_twin_cities_ios": {
+      "varied": [
+       "product creative: Apple Watch Series 12"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "offer",
+       "audience",
+       "region",
+       "OS",
+       "age band"
+      ],
+      "finding": "Spend $809.28, 198 net fulfilled units, $4.09 cost per unit. Late gift fulfillment rate 7.0% (49 of 700) exceeds the 6% cap. Does not meet limit."
+     },
+     "ad_11_twin_cities_ios": {
+      "varied": [
+       "product creative: AirPods Max 2"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "offer",
+       "audience",
+       "region",
+       "OS",
+       "age band"
+      ],
+      "finding": "Spend $809.28, 153 net fulfilled units, $5.29 cost per unit. Late gift fulfillment rate 4.0% (30 of 750) meets the 6% cap. Passes secondary limit but higher cost per outcome than ad_09."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "detail": "Both ad_09 and ad_11 are blocked by missing scope caps in the fixed allocation. Ad_09 is also blocked by secondary metric failure (7.0% > 6.0% limit). Ad_11 meets the secondary limit but is more expensive per unit. No test is proposed because the budget cannot be deployed until scope caps are defined or an ineligible scope becomes eligible."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_466",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_562\"}, \"spend_usd\": 809.28, \"qualifying_outcomes\": 198, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 198, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 7, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_562\"}, \"spend_usd\": 809.28, \"qualifying_outcomes\": 153, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 153, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 4, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_466\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_562\", \"detail\": \"Twin Cities placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2443\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 198 on $809.28 spend.\"}, {\"source_id\": \"secondary-report_1238\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 49 of 700 (7%).\"}, {\"source_id\": \"outcome-report_2445\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 153 on $809.28 spend.\"}, {\"source_id\": \"secondary-report_1239\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 30 of 750 (4%).\"}]",
+  "rationale": "No allocation is possible. Ad_09 (Apple Watch) fails the 6% late gift fulfillment cap at 7.0% in Twin Cities iOS, and the Chicago Android scope is ineligible. Ad_11 (AirPods Max) passes the secondary limit at 4.0% but costs $5.29 per unit—higher than ad_09's $4.09—and both creatives face missing scope caps that block booking. The deterministic solver has fixed zero allocation; the $125 remains unallocated until scope caps are set or a new eligible arm is tested."
+ }
+}

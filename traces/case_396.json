@@ -1,0 +1,151 @@
+{
+ "case_id": "case_396",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_898",
+    "scope_899"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 778,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 224,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Testing allowance of USD 400 available from USD 800 total budget; USD 120 allocated to this case"
+    },
+    "result_needed_by": "2026-08-23",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which creative version (ad_46 or ad_47) to fund, allocation across approved markets (Northeast scope_898, West Coast scope_899), and funding amounts, optimizing for cost per unique confirmed AI factory guide download with failed guide delivery rate constraint ≤8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_898"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_899"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_898",
+     "score": 0.27802165642376353,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_898",
+     "score": 0.19022534386889084,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_899",
+     "score": 0.13772207684891888,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5952,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1764,
+    "output_tokens_details": {
+     "thinking_tokens": 1316
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_46 in the Northeast at $60 and ad_47 in the West Coast at $35. In the Northeast, ad_46 cost $3.60 per confirmed download against $5.26 for ad_47, and both pass the 8% failed-delivery limit (6.06% and 5.84%). ad_47 is the only ad with West Coast results ($7.26 per download, 4.84% failed), so it takes that market's $35 cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_47",
+      "element": "West Coast image",
+      "reference": "Empty server corridor photo in media/nvidia/ai-factory-roi-1124811817134233.jpg",
+      "proposed_change": "Try the ad_46 photo of a person opening a DGX rack node as a West Coast variant, keeping the ad_47 copy and Download CTA.",
+      "reason": "In the Northeast the full ad_46 beat the full ad_47, but the two ads differ in image, copy and CTA, so the image is not credited and this needs a clean test.",
+      "source_id": "ad_46"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_46",
+      "detail": "Image shows a person opening a DGX rack node. ad_47’s image is an empty server aisle."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_396",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_898\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_899\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_898\"}, \"spend_usd\": 478.38, \"qualifying_outcomes\": 133, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_899\"}, \"spend_usd\": 508.27, \"qualifying_outcomes\": 70, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 4.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_898\"}, \"spend_usd\": 478.38, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_47\", \"element\": \"West Coast image\", \"proposed_change\": \"Try the ad_46 photo of a person opening a DGX rack node as a West Coast variant, keeping the ad_47 copy and Download CTA.\", \"reference\": \"Empty server corridor photo in media/nvidia/ai-factory-roi-1124811817134233.jpg\", \"reason\": \"In the Northeast the full ad_46 beat the full ad_47, but the two ads differ in image, copy and CTA, so the image is not credited and this needs a clean test.\", \"source_id\": \"ad_46\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_396\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_898\", \"detail\": \"Northeast placement, eligible=True, cap $60.\"}, {\"source_id\": \"outcome-report_3558\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 133 on $478.38 spend.\"}, {\"source_id\": \"secondary-report_1762\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 28 of 462 (6.06%).\"}, {\"source_id\": \"ad-limit_318\", \"detail\": \"ad_46 limit in scope_898: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3560\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 91 on $478.38 spend.\"}, {\"source_id\": \"secondary-report_1763\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 48 of 822 (5.84%).\"}, {\"source_id\": \"ad-limit_319\", \"detail\": \"ad_47 limit in scope_898: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_899\", \"detail\": \"West Coast placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3562\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_47: 70 on $508.27 spend.\"}, {\"source_id\": \"secondary-report_1764\", \"detail\": \"ad_47 West Coast: failed_guide_delivery_rate 21 of 434 (4.84%).\"}, {\"source_id\": \"ad_46\", \"detail\": \"Image shows a person opening a DGX rack node. ad_47’s image is an empty server aisle.\"}]",
+  "rationale": "Fund ad_46 in the Northeast at $60 and ad_47 in the West Coast at $35. In the Northeast, ad_46 cost $3.60 per confirmed download against $5.26 for ad_47, and both pass the 8% failed-delivery limit (6.06% and 5.84%). ad_47 is the only ad with West Coast results ($7.26 per download, 4.84% failed), so it takes that market's $35 cap."
+ }
+}

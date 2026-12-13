@@ -1,0 +1,167 @@
+{
+ "case_id": "case_200",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_200",
+    "scope_201"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_200"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 744,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-08",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_200"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_170",
+     "scope": "scope_200",
+     "score": 0.16702095353780747,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_200",
+     "score": 0.09869419981779531,
+     "blocked": []
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_201",
+     "score": 0.24113601857640438,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6880,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1386,
+    "output_tokens_details": {
+     "thinking_tokens": 737
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Keep ad_81 booked at $160. ad_170 is cheaper at $5.99 per order versus $10.13, but its substitution rate is still pending, so it can't be shown to meet the 10% limit. The edit should not go live in Atlanta before the July 8 deadline unless that report lands and clears; the pack gives no settle date. ad_82 is out because its Chicago scope is ineligible.",
+    "analyzed_findings": {
+     "ab-test_200": {
+      "varied": [
+       "opening line of copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend"
+      ],
+      "finding": "At $790.32 per arm, the control ad_81 got 78 orders ($10.13 each) with 8.85% substitution (60/678), which meets the 10% limit. The treatment ad_170 got 132 orders ($5.99 each), but its substitution rate is pending. Only the added opening line differs, so it can be credited for the cost gap, but it cannot be called safe until substitution settles."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_81",
+      "element": "opening line of caption",
+      "reference": "Check grocery delivery for your ZIP code before building a basket.",
+      "proposed_change": "Add this as the first caption line above the existing “Planning dinners for the week?” copy, but only after ad_170's substitution rate settles at or below 10%.",
+      "reason": "The line was the only change in the test and came with 132 versus 78 orders at equal spend.",
+      "source_id": "ad_170"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1326",
+      "detail": "ad_170: 132 confirmed orders at $790.32 spend, $5.99 per order"
+     },
+     {
+      "source_id": "secondary-report_728",
+      "detail": "ad_170 substitution rate still pending, so the 10% limit is unconfirmed"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_200",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_200\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_200\"}, \"spend_usd\": 790.32, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 8.85, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_170\", \"scope\": {\"scope_id\": \"scope_200\"}, \"spend_usd\": 790.32, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.99, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_81\", \"element\": \"opening line of caption\", \"proposed_change\": \"Add this as the first caption line above the existing “Planning dinners for the week?” copy, but only after ad_170's substitution rate settles at or below 10%.\", \"reference\": \"Check grocery delivery for your ZIP code before building a basket.\", \"reason\": \"The line was the only change in the test and came with 132 versus 78 orders at equal spend.\", \"source_id\": \"ad_170\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_200\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line of copy\"], \"held_fixed\": [\"audience\", \"placement\", \"dates\", \"media asset\", \"offer\", \"body copy\", \"CTA\", \"spend\"], \"finding\": \"At $790.32 per arm, the control ad_81 got 78 orders ($10.13 each) with 8.85% substitution (60/678), which meets the 10% limit. The treatment ad_170 got 132 orders ($5.99 each), but its substitution rate is pending. Only the added opening line differs, so it can be credited for the cost gap, but it cannot be called safe until substitution settles.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_634\"], \"spend_usd\": 790.32, \"qualifying_outcomes\": 78, \"cost_per_outcome\": 10.13, \"secondary_rate_pct\": 8.85, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_635\"], \"spend_usd\": 790.32, \"qualifying_outcomes\": 132, \"cost_per_outcome\": 5.99, \"secondary_rate_pct\": null, \"meets_limit\": null}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_200\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-04.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_200\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_1326\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_170: 132 on $790.32 spend.\"}, {\"source_id\": \"secondary-report_728\", \"detail\": \"ad_170 Atlanta: substitution_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_1324\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 78 on $790.32 spend.\"}, {\"source_id\": \"secondary-report_727\", \"detail\": \"ad_81 Atlanta: substitution_rate 60 of 678 (8.85%).\"}, {\"source_id\": \"ab-test_200\", \"detail\": \"Completed comparison reported 2026-07-02 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_170\", \"detail\": \"opening line of caption: Check grocery delivery for your ZIP code before building a basket.\"}]",
+  "rationale": "Keep ad_81 booked at $160. ad_170 is cheaper at $5.99 per order versus $10.13, but its substitution rate is still pending, so it can't be shown to meet the 10% limit. The edit should not go live in Atlanta before the July 8 deadline unless that report lands and clears; the pack gives no settle date. ad_82 is out because its Chicago scope is ineligible."
+ }
+}

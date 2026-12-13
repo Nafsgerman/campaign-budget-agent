@@ -1,0 +1,138 @@
+{
+ "case_id": "case_400",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_902",
+    "scope_903"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 753,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 141,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-23",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for unique confirmed AI factory guide downloads given USD 120 budget, USD 800 total campaign budget, USD 400 testing allowance, and cost_per_outcome objective before 2026-08-23 decision deadline"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_903"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_902",
+     "score": 0.170923938847213,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_903",
+     "score": 0.11394929256480865,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4284,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 511,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 60 to ad_47 (West Coast, Android, scope_903). Ad_46 (Northeast, iOS, scope_902) is blocked because its scope cap is USD 0 or missing, so no additional spend can be deployed there before the 2026-08-23 deadline. The unallocated USD 60 cannot be used: ad_47's scope cap is USD 95 but its ad cap is USD 60 (already booked), and ad_46 has no scope cap to draw from. No test is viable within budget and timeline.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "allocation_fixed",
+      "detail": "ad_47 allocated USD 60 to scope_903 (West Coast, Android). Unallocated budget USD 60 remains."
+     },
+     {
+      "source_id": "ad_limit_325",
+      "detail": "ad_46 scope_902 ad cap USD 120 effective 2026-08-19, but scope cap is USD 0 or missing—blocks any spend."
+     },
+     {
+      "source_id": "ad_limit_327",
+      "detail": "ad_47 scope_903 ad cap USD 60 effective 2026-08-19; scope cap USD 95. Ad cap is the binding constraint; no room to add spend before deadline."
+     },
+     {
+      "source_id": "ad_46_metrics",
+      "detail": "ad_46: 108 outcomes, USD 5.85 cost per outcome, 5.56% failed delivery rate (meets 8% limit). Blocked by missing scope cap."
+     },
+     {
+      "source_id": "ad_47_metrics",
+      "detail": "ad_47: 72 outcomes, USD 8.78 cost per outcome, 5.73% failed delivery rate (meets 8% limit). Ad cap USD 60 already allocated."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_400",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_903\"}, \"allocation_usd\": 60}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_903\"}, \"spend_usd\": 631.86, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.73, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_902\"}, \"spend_usd\": 631.86, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.85, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_400\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_902\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3569\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 108 on $631.86 spend.\"}, {\"source_id\": \"secondary-report_1767\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 24 of 432 (5.56%).\"}, {\"source_id\": \"ad-limit_325\", \"detail\": \"ad_46 limit in scope_902: max $120.0, capacity None. Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_903\", \"detail\": \"West Coast placement, eligible=True, cap $95.\"}, {\"source_id\": \"outcome-report_3571\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_47: 72 on $631.86 spend.\"}, {\"source_id\": \"secondary-report_1768\", \"detail\": \"ad_47 West Coast: failed_guide_delivery_rate 33 of 576 (5.73%).\"}, {\"source_id\": \"ad-limit_327\", \"detail\": \"ad_47 limit in scope_903: max $60.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "The deterministic solver has allocated USD 60 to ad_47 (West Coast, Android, scope_903). Ad_46 (Northeast, iOS, scope_902) is blocked because its scope cap is USD 0 or missing, so no additional spend can be deployed there before the 2026-08-23 deadline. The unallocated USD 60 cannot be used: ad_47's scope cap is USD 95 but its ad cap is USD 60 (already booked), and ad_46 has no scope cap to draw from. No test is viable within budget and timeline."
+ }
+}

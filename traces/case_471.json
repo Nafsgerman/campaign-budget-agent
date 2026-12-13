@@ -1,0 +1,164 @@
+{
+ "case_id": "case_471",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_152",
+    "scope_153"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_471"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 786,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 116,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-18",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Count eligible Stack Leatherette orders in Mumbai that were paid for, fulfilled, and retained after the return window"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_153",
+     "scope": {
+      "scope_id": "scope_152"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_153",
+     "scope": "scope_152",
+     "score": 0.18744906275468623,
+     "blocked": []
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_152",
+     "score": 0.11409942950285248,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_153",
+     "score": 0.2684563758389262,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6634,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2562,
+    "output_tokens_details": {
+     "thinking_tokens": 1782
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Book ad_153 in Mumbai at $150 and apply the edit, since ad_153 already carries it. It costs $5.33 per retained order against $8.76 for ad_33, with returns at 9.2% against the 10% limit. ad_34 is cheaper at $3.73 but is blocked because Delhi NCR has no eligible scope or cap. All results are confirmed, so nothing is pending before the May 18 deadline.",
+    "analyzed_findings": {
+     "ab-test_471": {
+      "varied": [
+       "opening line of copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "arm spend"
+      ],
+      "finding": "Control ad_33 spent $981.60 for 112 retained orders ($8.76 each) with 8.74% returns (72/824). Treatment ad_153 spent $981.60 for 184 retained orders ($5.33 each) with 9.2% returns (64/696). Both arms meet the 10% limit, so the gain is credited to the added opening line “Check your iPhone model before choosing a Stack Leatherette color.” Mumbai retained eligible orders total 296 across both arms, 184 of them from ad_153. The test says nothing about CTA or image, and Delhi NCR's 224 orders are excluded from the count."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_153",
+      "element": "missing CTA label",
+      "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+      "proposed_change": "Add a “Shop now” CTA label after the copy, as ad_32 and ad_35 use.",
+      "reason": "The ad has no CTA, so viewers get no clear next step; this is untested, so measure it before treating it as a gain.",
+      "source_id": "ad_153"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_471",
+      "detail": "Arm B opening line “Check your iPhone model before choosing a Stack Leatherette color.” delivered 184 retained orders at $5.33 and 9.2% returns."
+     },
+     {
+      "source_id": "ad_34",
+      "detail": "Delhi NCR ad_34 shows a burgundy case in hand with 224 orders at $3.73, but scope_153 is not eligible and has no cap."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_471",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_153\", \"scope\": {\"scope_id\": \"scope_152\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_153\", \"scope\": {\"scope_id\": \"scope_152\"}, \"spend_usd\": 981.6, \"qualifying_outcomes\": 184, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 9.2, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_152\"}, \"spend_usd\": 981.6, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 8.74, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_153\", \"element\": \"missing CTA label\", \"proposed_change\": \"Add a “Shop now” CTA label after the copy, as ad_32 and ad_35 use.\", \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"reason\": \"The ad has no CTA, so viewers get no clear next step; this is untested, so measure it before treating it as a gain.\", \"source_id\": \"ad_153\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_471\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line of copy\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"media asset\", \"offer\", \"body copy\", \"arm spend\"], \"finding\": \"Control ad_33 spent $981.60 for 112 retained orders ($8.76 each) with 8.74% returns (72/824). Treatment ad_153 spent $981.60 for 184 retained orders ($5.33 each) with 9.2% returns (64/696). Both arms meet the 10% limit, so the gain is credited to the added opening line “Check your iPhone model before choosing a Stack Leatherette color.” Mumbai retained eligible orders total 296 across both arms, 184 of them from ad_153. The test says nothing about CTA or image, and Delhi NCR's 224 orders are excluded from the count.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_561\"], \"spend_usd\": 981.6, \"qualifying_outcomes\": 112, \"cost_per_outcome\": 8.76, \"secondary_rate_pct\": 8.74, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_562\"], \"spend_usd\": 981.6, \"qualifying_outcomes\": 184, \"cost_per_outcome\": 5.33, \"secondary_rate_pct\": 9.2, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_471\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-16.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_152\", \"detail\": \"Mumbai placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_1180\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_153: 184 on $981.6 spend.\"}, {\"source_id\": \"secondary-report_652\", \"detail\": \"ad_153 Mumbai: eligible_case_return_rate 64 of 696 (9.2%).\"}, {\"source_id\": \"outcome-report_1178\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 112 on $981.6 spend.\"}, {\"source_id\": \"secondary-report_651\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 72 of 824 (8.74%).\"}, {\"source_id\": \"ab-test_471\", \"detail\": \"Completed comparison reported 2025-12-23 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_34\", \"detail\": \"Delhi NCR ad_34 shows a burgundy case in hand with 224 orders at $3.73, but scope_153 is not eligible and has no cap.\"}, {\"source_id\": \"ad_153\", \"detail\": \"missing CTA label: Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"}]",
+  "rationale": "Book ad_153 in Mumbai at $150 and apply the edit, since ad_153 already carries it. It costs $5.33 per retained order against $8.76 for ad_33, with returns at 9.2% against the 10% limit. ad_34 is cheaper at $3.73 but is blocked because Delhi NCR has no eligible scope or cap. All results are confirmed, so nothing is pending before the May 18 deadline."
+ }
+}

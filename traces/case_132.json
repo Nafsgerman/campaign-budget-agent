@@ -1,0 +1,147 @@
+{
+ "case_id": "case_132",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_1127",
+    "scope_1128"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 838,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 143,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-21",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "calculation"
+    ],
+    "calculation_request": "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted, to determine net_fulfilled_featured_apple_unit outcome for placement approval decision."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_1127"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1127",
+     "score": 0.21497218007081437,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1127",
+     "score": 0.21497218007081437,
+     "blocked": []
+    },
+    {
+     "ad": "ad_145",
+     "scope": "scope_1128",
+     "score": 0.25103689150840425,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5781,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1831,
+    "output_tokens_details": {
+     "thinking_tokens": 1310
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_09 at $125 in Twin Cities. It shows the Apple Watch close-up that placement approval requires, and it has 170 confirmed net units at $4.65 each, about 26 units at $125. Its 4.17% late-gift rate is under the 6% limit. ad_11 ties on cost but shows AirPods Max, and ad_145 is cheaper at $3.98 but its Chicago scope is ineligible. Do not lead with pickup, because no test isolates that line.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "element": "pickup availability line",
+      "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+      "proposed_change": "Keep the watch close-up and heart-rate headline first, and add the pickup line as a secondary line after “Apple Watch Series 12.” rather than leading with it.",
+      "reason": "The line appears only on ad_145, which ran in a different region and OS, so its effect is untested. Placing it second keeps the close-up that approval requires.",
+      "source_id": "ad_145"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_145",
+      "detail": "Pickup line “Check holiday pickup availability for this Apple Watch before you order.” on the same watch image, in an ineligible Chicago Android scope"
+     },
+     {
+      "source_id": "ad_11",
+      "detail": "AirPods Max 2 image with no Apple Watch close-up, so it fails the placement requirement"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_132",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1127\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1127\"}, \"spend_usd\": 790.8, \"qualifying_outcomes\": 170, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 170, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 4.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_1127\"}, \"spend_usd\": 790.8, \"qualifying_outcomes\": 170, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 170, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 2.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_09\", \"element\": \"pickup availability line\", \"proposed_change\": \"Keep the watch close-up and heart-rate headline first, and add the pickup line as a secondary line after “Apple Watch Series 12.” rather than leading with it.\", \"reference\": \"Check holiday pickup availability for this Apple Watch before you order.\", \"reason\": \"The line appears only on ad_145, which ran in a different region and OS, so its effect is untested. Placing it second keeps the close-up that approval requires.\", \"source_id\": \"ad_145\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_132\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-18.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_1127\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4255\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 170 on $790.8 spend.\"}, {\"source_id\": \"secondary-report_2086\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 20 of 480 (4.17%).\"}, {\"source_id\": \"outcome-report_4257\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 170 on $790.8 spend.\"}, {\"source_id\": \"secondary-report_2087\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 9 of 306 (2.94%).\"}, {\"source_id\": \"ad_145\", \"detail\": \"Pickup line “Check holiday pickup availability for this Apple Watch before you order.” on the same watch image, in an ineligible Chicago Android scope\"}, {\"source_id\": \"ad_11\", \"detail\": \"AirPods Max 2 image with no Apple Watch close-up, so it fails the placement requirement\"}]",
+  "rationale": "Fund ad_09 at $125 in Twin Cities. It shows the Apple Watch close-up that placement approval requires, and it has 170 confirmed net units at $4.65 each, about 26 units at $125. Its 4.17% late-gift rate is under the 6% limit. ad_11 ties on cost but shows AirPods Max, and ad_145 is cheaper at $3.98 but its Chicago scope is ineligible. Do not lead with pickup, because no test isolates that line."
+ }
+}

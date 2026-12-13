@@ -1,0 +1,144 @@
+{
+ "case_id": "case_468",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_947",
+    "scope_948"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 782,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 166,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-21",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Calculate additional spend available for net contribution from retained Coastal Collection orders using budget USD 155, outcome value USD 42.0 per order, and return rate constraint of 8% maximum, accounting for paid fulfilled orders after returns before next operating cutoff."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_947"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_947",
+     "score": 12.214774281805743,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_948",
+     "score": 8.767441860465116,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3298,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 506,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 155 to ad_123 (New York, iOS, age 25–34). This ad delivered 253 confirmed retained Coastal Collection orders at USD 3.18 per order and a 4.76% return rate, both meeting limits. No unallocated budget remains for additional spend; the USD 155 scope cap and ad limit are binding. The calculation shows net contribution of USD 625.26 after returns (253 orders × USD 42.0 value − USD 625.74 ad spend), but no further spend capacity exists before the 2026-06-21 cutoff.",
+    "analyzed_findings": {
+     "ad_123_new_york_ios": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "spend"
+      ],
+      "finding": "Ad_123 spent USD 155.00 and delivered 253 confirmed retained orders at USD 3.18 per order. Return rate was 4.76% (16 returns from 336 units), meeting the 8% limit. Net contribution after ad spend and returns: USD 625.26. No budget remains for additional spend; scope cap and ad limit are exhausted."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_365",
+      "detail": "Updated operations approval effective 2026-06-17 confirms USD 155.0 max spend for ad_123 in scope_947. Local availability cannot be transferred."
+     },
+     {
+      "source_id": "outcome-report_3707",
+      "detail": "253 confirmed retained eligible Coastal Collection orders from ad_123 at USD 3.18 cost per order."
+     },
+     {
+      "source_id": "secondary-report_1833",
+      "detail": "Return rate 4.76% (16 returns / 336 units) for ad_123, within 8% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_468",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_947\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_947\"}, \"spend_usd\": 804.1, \"qualifying_outcomes\": 253, \"primary\": {\"name\": \"net_value\", \"value\": 9821.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_948\"}, \"spend_usd\": 804.1, \"qualifying_outcomes\": 187, \"primary\": {\"name\": \"net_value\", \"value\": 7049.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_468\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-18.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_947\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_3707\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 253 on $804.1 spend.\"}, {\"source_id\": \"secondary-report_1833\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 16 of 336 (4.76%).\"}, {\"source_id\": \"ad-limit_365\", \"detail\": \"ad_123 limit in scope_947: max $155.0, capacity None. Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_948\", \"detail\": \"Massachusetts placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_3709\", \"detail\": \"Massachusetts retained_eligible_coastal_collection_order report for ad_124: 187 on $804.1 spend.\"}, {\"source_id\": \"secondary-report_1834\", \"detail\": \"ad_124 Massachusetts: coastal_collection_return_rate 11 of 253 (4.35%).\"}, {\"source_id\": \"ad-limit_367\", \"detail\": \"ad_124 limit in scope_948: max $77.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "The deterministic solver has allocated USD 155 to ad_123 (New York, iOS, age 25–34). This ad delivered 253 confirmed retained Coastal Collection orders at USD 3.18 per order and a 4.76% return rate, both meeting limits. No unallocated budget remains for additional spend; the USD 155 scope cap and ad limit are binding. The calculation shows net contribution of USD 625.26 after returns (253 orders × USD 42.0 value − USD 625.74 ad spend), but no further spend capacity exists before the 2026-06-21 cutoff."
+ }
+}

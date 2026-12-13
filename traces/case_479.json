@@ -1,0 +1,147 @@
+{
+ "case_id": "case_479",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_227",
+    "scope_228"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_479"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 790,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-20",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": "Count paid, fulfilled Soundgear Clips orders that customers retain through the return window in California"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_181",
+     "scope": {
+      "scope_id": "scope_227"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_227",
+     "score": 0.09730781706130391,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_228",
+     "score": 0.2480442663613814,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_181",
+     "scope": "scope_227",
+     "score": 0.17028867985728185,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7713,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1183,
+    "output_tokens_details": {
+     "thinking_tokens": 796
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Yes, apply the edit in California: book ad_181, which adds “See how the clip sits around your ear before choosing a pair.” as the opening line. It cost $5.87 per retained order against $10.28 for ad_117, with returns at 8.74%, under the 10% limit. ad_118 was blocked because its Florida scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_479": {
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend"
+      ],
+      "finding": "Control ad_117 spent $1,109.88 for 108 retained orders ($10.28 each) with returns at 9.32% (44/472). ad_181 spent $1,109.88 for 189 retained orders ($5.87 each) with returns at 8.74% (54/618). Both arms meet the 10% return limit. Only the opening line changed, so the gain can be credited to that line in this California Instagram feed test, but not to any other element or to Florida."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_479",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_181\", \"scope\": {\"scope_id\": \"scope_227\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_181\", \"scope\": {\"scope_id\": \"scope_227\"}, \"spend_usd\": 1109.88, \"qualifying_outcomes\": 189, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.87, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 8.74, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_227\"}, \"spend_usd\": 1109.88, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 9.32, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_479\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"media asset\", \"offer\", \"body copy\", \"CTA\", \"spend\"], \"finding\": \"Control ad_117 spent $1,109.88 for 108 retained orders ($10.28 each) with returns at 9.32% (44/472). ad_181 spent $1,109.88 for 189 retained orders ($5.87 each) with returns at 8.74% (54/618). Both arms meet the 10% return limit. Only the opening line changed, so the gain can be credited to that line in this California Instagram feed test, but not to any other element or to Florida.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_675\"], \"spend_usd\": 1109.88, \"qualifying_outcomes\": 108, \"cost_per_outcome\": 10.28, \"secondary_rate_pct\": 9.32, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_676\"], \"spend_usd\": 1109.88, \"qualifying_outcomes\": 189, \"cost_per_outcome\": 5.87, \"secondary_rate_pct\": 8.74, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_479\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_227\", \"detail\": \"California placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_1406\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 108 on $1109.88 spend.\"}, {\"source_id\": \"secondary-report_770\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 44 of 472 (9.32%).\"}, {\"source_id\": \"outcome-report_1408\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_181: 189 on $1109.88 spend.\"}, {\"source_id\": \"secondary-report_771\", \"detail\": \"ad_181 California: eligible_soundgear_clips_return_rate 54 of 618 (8.74%).\"}, {\"source_id\": \"ab-test_479\", \"detail\": \"Completed comparison reported 2026-05-19 with arms arm_01, arm_02.\"}]",
+  "rationale": "Yes, apply the edit in California: book ad_181, which adds “See how the clip sits around your ear before choosing a pair.” as the opening line. It cost $5.87 per retained order against $10.28 for ad_117, with returns at 8.74%, under the 10% limit. ad_118 was blocked because its Florida scope is not eligible."
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "case_id": "case_201",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_760",
+    "scope_761"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 812,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-28",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_760"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_761"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 45.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_760",
+     "score": 0.18027298480556272,
+     "blocked": []
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_760",
+     "score": 0.10301313417460727,
+     "blocked": []
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_761",
+     "score": 0.060598715307235484,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4517,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 450,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_41 in California (USD 80) and ad_42 in Texas (USD 35). Ad_41 delivers retained Fold8 switcher orders at USD 5.55 each with 7.06% return rate, beating ad_42's USD 9.71 cost in the same California scope. Texas allocation to ad_42 meets the 10% return limit at 7.25% and uses the approved scope_761 budget. The USD 45 unallocated balance is insufficient for a priced test before the 2026-03-28 deadline.",
+    "analyzed_findings": {
+     "california_ios_comparison": {
+      "varied": [
+       "video and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_41 (group chats) cost USD 5.55 per retained order across 224 outcomes; ad_42 (Quick Share) cost USD 9.71 per retained order across 128 outcomes. Both met the 10% return limit (ad_41 at 7.06%, ad_42 at 6.25%). Ad_41 is 43% cheaper and delivers more retained orders in the same California iOS scope."
+     },
+     "texas_android_allocation": {
+      "varied": [
+       "ad_42 in Texas scope_761"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_42 in Texas Android achieved USD 16.50 per retained order (80 outcomes) with 7.25% return rate, within the 10% limit. This scope is approved and funded at USD 35."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_201",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_760\"}, \"allocation_usd\": 80}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_761\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 45,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_760\"}, \"spend_usd\": 1242.56, \"qualifying_outcomes\": 224, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_761\"}, \"spend_usd\": 1320.16, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 16.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_760\"}, \"spend_usd\": 1242.56, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_201\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-25.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_760\", \"detail\": \"California placement, eligible=True, cap $80.\"}, {\"source_id\": \"outcome-report_3105\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 224 on $1242.56 spend.\"}, {\"source_id\": \"secondary-report_1545\", \"detail\": \"ad_41 California: eligible_fold8_return_rate 84 of 1190 (7.06%).\"}, {\"source_id\": \"ad-limit_208\", \"detail\": \"ad_41 limit in scope_760: max $80.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3107\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_42: 128 on $1242.56 spend.\"}, {\"source_id\": \"secondary-report_1546\", \"detail\": \"ad_42 California: eligible_fold8_return_rate 64 of 1024 (6.25%).\"}, {\"source_id\": \"ad-limit_209\", \"detail\": \"ad_42 limit in scope_760: max $80.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_761\", \"detail\": \"Texas placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3109\", \"detail\": \"Texas retained_eligible_fold8_switcher_order report for ad_42: 80 on $1320.16 spend.\"}, {\"source_id\": \"secondary-report_1547\", \"detail\": \"ad_42 Texas: eligible_fold8_return_rate 75 of 1035 (7.25%).\"}]",
+  "rationale": "Fund ad_41 in California (USD 80) and ad_42 in Texas (USD 35). Ad_41 delivers retained Fold8 switcher orders at USD 5.55 each with 7.06% return rate, beating ad_42's USD 9.71 cost in the same California scope. Texas allocation to ad_42 meets the 10% return limit at 7.25% and uses the approved scope_761 budget. The USD 45 unallocated balance is insufficient for a priced test before the 2026-03-28 deadline."
+ }
+}

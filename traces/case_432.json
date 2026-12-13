@@ -1,0 +1,130 @@
+{
+ "case_id": "case_432",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_552",
+    "scope_553"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 894,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 120,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-11",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to proceed with follow-up creative test for ad_21 conditional on current cohort settled count of zero"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 135.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_552",
+     "score": null,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "primary pending"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_553",
+     "score": 0.058411214953271035,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_552",
+     "score": 0.12297097884899164,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6424,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 946,
+    "output_tokens_details": {
+     "thinking_tokens": 700
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Commit nothing today and hold the $135 unallocated. ad_21 in Greater London has no settled claim count, because outcome-report_2411 says the qualification review is still open, so the zero-count condition for a follow-up test is not met. ad_23 looks better at $8.13 per claim and 6.06% rejected, but its scope has no cap, so the solver booked nothing.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2411",
+      "detail": "ad_21 Greater London: $342.35 spend, 1,340 clicks, claims pending; qualification review still open, no settle date in the pack"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_432",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_552\"}, \"spend_usd\": 342.35, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5.97, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_552\"}, \"spend_usd\": 406.6, \"qualifying_outcomes\": 50, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_432\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-09.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_552\", \"detail\": \"Greater London placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2411\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: pending on $342.35 spend.\"}, {\"source_id\": \"secondary-report_1223\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 40 of 670 (5.97%).\"}, {\"source_id\": \"outcome-report_2410\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 50 on $406.6 spend.\"}, {\"source_id\": \"secondary-report_1224\", \"detail\": \"ad_23 Greater London: rejected_eligible_area_claim_rate 30 of 495 (6.06%).\"}, {\"source_id\": \"ad-limit_112\", \"detail\": \"ad_23 limit in scope_552: max $67.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit nothing today and hold the $135 unallocated. ad_21 in Greater London has no settled claim count, because outcome-report_2411 says the qualification review is still open, so the zero-count condition for a follow-up test is not met. ad_23 looks better at $8.13 per claim and 6.06% rejected, but its scope has no cap, so the solver booked nothing."
+ }
+}

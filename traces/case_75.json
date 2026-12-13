@@ -1,0 +1,146 @@
+{
+ "case_id": "case_75",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ramp.md",
+   "scopes": [
+    "scope_1102",
+    "scope_1103"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 808,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 131,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-19",
+    "asks_for": [
+     "creative_edit",
+     "allocation"
+    ],
+    "calculation_request": "Reconcile signed placement note with actual art and button; identify which visual cue must survive a refresh for reserved placement in Northeast Ramp account"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1102"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_161",
+     "scope": "scope_1103",
+     "score": 0.12885411872986655,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_1102",
+     "score": 0.0794912559618442,
+     "blocked": []
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_1102",
+     "score": 0.0794912559618442,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6466,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1349,
+    "output_tokens_details": {
+     "thinking_tokens": 845
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_54 in the Northeast scope at $130. It costs $12.58 per attended demo with a 17.74% no-show rate, under the 20% limit, and it keeps the Learn More button the Jan 14 note requires. ad_55 ties on cost but uses “Request a demo”, which conflicts with that note. ad_161 is blocked because its West Coast scope is not eligible. The art shows spend by model, not by team, project or key, so the refresh must show an ownership breakdown.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "element": "dashboard card breakdown",
+      "reference": "Claude Opus 4.6 bar showing $598,400",
+      "proposed_change": "Replace the model bar with rows split by team, project or key, so the cue that must survive the refresh is the ownership breakdown, and keep the Learn More button.",
+      "reason": "The Jan 14 sign-off requires team, project or key-level ownership in the artwork, but the card only shows spend by model.",
+      "source_id": "ad-limit_638"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_638",
+      "detail": "Jan 14 note: artwork must show a team, project or key-level ownership breakdown, and the Learn More action stays"
+     },
+     {
+      "source_id": "ad-limit_641",
+      "detail": "Same Jan 14 sign-off applies to ad_55, whose button is “Request a demo”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_75",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1102\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1102\"}, \"spend_usd\": 503.2, \"qualifying_outcomes\": 40, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 17.74, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_1102\"}, \"spend_usd\": 503.2, \"qualifying_outcomes\": 40, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 16.98, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_54\", \"element\": \"dashboard card breakdown\", \"proposed_change\": \"Replace the model bar with rows split by team, project or key, so the cue that must survive the refresh is the ownership breakdown, and keep the Learn More button.\", \"reference\": \"Claude Opus 4.6 bar showing $598,400\", \"reason\": \"The Jan 14 sign-off requires team, project or key-level ownership in the artwork, but the card only shows spend by model.\", \"source_id\": \"ad-limit_638\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_75\", \"detail\": \"Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-15.\"}, {\"source_id\": \"campaign_12\", \"detail\": \"Campaign brief (ramp.md).\"}, {\"source_id\": \"scope_1102\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4180\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_54: 40 on $503.2 spend.\"}, {\"source_id\": \"secondary-report_2053\", \"detail\": \"ad_54 Northeast: qualified_demo_no_show_rate 22 of 124 (17.74%).\"}, {\"source_id\": \"ad-limit_638\", \"detail\": \"ad_54 limit in scope_1102: max $130.0, capacity None. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.\"}, {\"source_id\": \"outcome-report_4182\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_55: 40 on $503.2 spend.\"}, {\"source_id\": \"secondary-report_2054\", \"detail\": \"ad_55 Northeast: qualified_demo_no_show_rate 27 of 159 (16.98%).\"}, {\"source_id\": \"ad-limit_641\", \"detail\": \"ad_55 limit in scope_1102: max $130.0, capacity None. Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.\"}]",
+  "rationale": "Book ad_54 in the Northeast scope at $130. It costs $12.58 per attended demo with a 17.74% no-show rate, under the 20% limit, and it keeps the Learn More button the Jan 14 note requires. ad_55 ties on cost but uses “Request a demo”, which conflicts with that note. ad_161 is blocked because its West Coast scope is not eligible. The art shows spend by model, not by team, project or key, so the refresh must show an ownership breakdown."
+ }
+}

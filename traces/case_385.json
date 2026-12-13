@@ -1,0 +1,140 @@
+{
+ "case_id": "case_385",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_890",
+    "scope_891"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 776,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 145,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-19",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for fulfilled first app orders before the next operating cutoff, given total budget USD 740, testing allowance up to USD 370, and current as-of date 2026-10-15 with decision deadline 2026-10-19"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_891"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_890",
+     "score": 0.17554125219426567,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_891",
+     "score": 0.12538660871018975,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3263,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 441,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The fixed allocation assigns USD 65 to ad_98 (Texas, Android), which meets both the primary cost-per-outcome limit and the 10% uninstall cap at 6.45%. Ad_97 (Colorado, iOS) is blocked: its ad limit dropped to USD 0 on 2026-10-14 and does not reset until 2026-10-20, after the decision deadline. No additional spend can be deployed before the cutoff.",
+    "analyzed_findings": {
+     "ad_98_texas_android": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "spend"
+      ],
+      "finding": "Ad_98 delivered 180 fulfilled first orders from USD 1,435.56 spend at USD 7.98 per outcome and 6.45% seven-day uninstall rate. It meets the 10% secondary limit. The fixed allocation of USD 65 is within the scope cap of USD 115 and the ad limit of USD 65 (effective 2026-10-14). No test budget remains."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_315",
+      "detail": "Ad_97 ad limit set to USD 0 on 2026-10-14 (Colorado, iOS). Next reset is 2026-10-20, after the 2026-10-19 decision deadline."
+     },
+     {
+      "source_id": "ad-limit_317",
+      "detail": "Ad_98 ad limit is USD 65 (Texas, Android), effective 2026-10-14. Allocation matches the limit exactly."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_385",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_891\"}, \"allocation_usd\": 65}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_891\"}, \"spend_usd\": 1435.56, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.98, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_890\"}, \"spend_usd\": 1435.56, \"qualifying_outcomes\": 252, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_385\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-15.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_890\", \"detail\": \"Colorado placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3530\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 252 on $1435.56 spend.\"}, {\"source_id\": \"secondary-report_1748\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 36 of 588 (6.12%).\"}, {\"source_id\": \"ad-limit_315\", \"detail\": \"ad_97 limit in scope_890: max $0.0, capacity 0. Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_891\", \"detail\": \"Texas placement, eligible=True, cap $115.\"}, {\"source_id\": \"outcome-report_3532\", \"detail\": \"Texas fulfilled_first_app_order_from_new_install report for ad_98: 180 on $1435.56 spend.\"}, {\"source_id\": \"secondary-report_1749\", \"detail\": \"ad_98 Texas: seven_day_uninstall_rate 48 of 744 (6.45%).\"}, {\"source_id\": \"ad-limit_317\", \"detail\": \"ad_98 limit in scope_891: max $65.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "The fixed allocation assigns USD 65 to ad_98 (Texas, Android), which meets both the primary cost-per-outcome limit and the 10% uninstall cap at 6.45%. Ad_97 (Colorado, iOS) is blocked: its ad limit dropped to USD 0 on 2026-10-14 and does not reset until 2026-10-20, after the decision deadline. No additional spend can be deployed before the cutoff."
+ }
+}

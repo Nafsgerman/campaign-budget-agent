@@ -1,0 +1,149 @@
+{
+ "case_id": "case_329",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_493",
+    "scope_494",
+    "scope_495"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 811,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 121,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-23",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine allocation of $150 budget across eligible scopes; investigate discrepancy between parlour directions taps and final verified purchase results"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_493"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_494",
+     "score": 0.25017869907076484,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_493",
+     "score": 0.35739814152966404,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_495",
+     "score": 0.44674767691208006,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5493,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1227,
+    "output_tokens_details": {
+     "thinking_tokens": 756
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the $150 on ad_72 in Parbhani. It costs $2.80 per verified purchase and its invalid-code rate is 8.0%, inside the 10% limit. Nashik ad_71 drew more taps (2,839 vs 1,071) but only 84 purchases at $4.00, and its scope has no cap. The cheaper $2.24 catchment is ineligible. Taps measure interest; only receipt-verified purchases count.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_72",
+      "element": "copy closing line",
+      "reference": "Drop in to see the scoops and treats available in store.",
+      "proposed_change": "Replace it with “Drop in, buy, and show your campaign code at the counter.”",
+      "reason": "Only purchases with a valid campaign code count, and the 8.0% invalid-code rate is close to the 10% limit.",
+      "source_id": "ad_72"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2209",
+      "detail": "ad_72 Parbhani: 1,071 clicks, 120 verified purchases, $2.80 per outcome"
+     },
+     {
+      "source_id": "outcome-report_2211",
+      "detail": "ad_71 Nashik: 2,839 clicks, 84 verified purchases, $4.00 per outcome, scope cap missing"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_329",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_493\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_493\"}, \"spend_usd\": 335.76, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_494\"}, \"spend_usd\": 335.76, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_72\", \"element\": \"copy closing line\", \"proposed_change\": \"Replace it with “Drop in, buy, and show your campaign code at the counter.”\", \"reference\": \"Drop in to see the scoops and treats available in store.\", \"reason\": \"Only purchases with a valid campaign code count, and the 8.0% invalid-code rate is close to the 10% limit.\", \"source_id\": \"ad_72\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_329\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-21.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_494\", \"detail\": \"Nashik placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2211\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 84 on $335.76 spend.\"}, {\"source_id\": \"secondary-report_1136\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 30 of 450 (6.67%).\"}, {\"source_id\": \"scope_493\", \"detail\": \"Parbhani placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2209\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: 120 on $335.76 spend.\"}, {\"source_id\": \"secondary-report_1135\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 26 of 325 (8%).\"}, {\"source_id\": \"ad_72\", \"detail\": \"copy closing line: Drop in to see the scoops and treats available in store.\"}]",
+  "rationale": "Put the $150 on ad_72 in Parbhani. It costs $2.80 per verified purchase and its invalid-code rate is 8.0%, inside the 10% limit. Nashik ad_71 drew more taps (2,839 vs 1,071) but only 84 purchases at $4.00, and its scope has no cap. The cheaper $2.24 catchment is ineligible. Taps measure interest; only receipt-verified purchases count."
+ }
+}

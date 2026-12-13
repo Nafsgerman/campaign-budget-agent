@@ -1,0 +1,157 @@
+{
+ "case_id": "case_334",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_850",
+    "scope_851"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 881,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-12",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_850"
+     },
+     "allocation_usd": 67
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_851"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 33.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_850",
+     "score": 0.09290442457322029,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_850",
+     "score": 0.16258274300313552,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_851",
+     "score": 0.0546448087431694,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 5021,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 400,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_23 in both scopes. It costs $6.15 per confirmed claim in Greater London versus ad_21's $10.76, and meets the 8% rejection limit at 5.26%. The West Midlands allocation to ad_23 is already fixed. No test fits the deadline or budget.",
+    "analyzed_findings": {
+     "greater_london_comparison": {
+      "varied": [
+       "video creative"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "offer",
+       "audience",
+       "placement",
+       "spend",
+       "age band 35–54",
+       "iOS",
+       "en-GB"
+      ],
+      "finding": "Ad_23 (shushing Santa) delivered 182 confirmed claims at $6.15 per outcome; ad_21 (postal service) delivered 104 claims at $10.76 per outcome. Both meet the 8% rejection limit (ad_23 at 5.26%, ad_21 at 4.08%). Ad_23 is 43% cheaper and qualifies for the $67 Greater London budget."
+     },
+     "west_midlands_allocation": {
+      "varied": [],
+      "held_fixed": [
+       "ad_23",
+       "Android audience",
+       "age band 35–54",
+       "en-GB",
+       "spend $35"
+      ],
+      "finding": "Ad_23 in West Midlands (Android) achieved 65 confirmed claims at $18.30 per outcome and 6.12% rejection rate, within the 8% limit. This allocation is fixed by the solver."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_334",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_850\"}, \"allocation_usd\": 67}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_851\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 33,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_850\"}, \"spend_usd\": 1119.43, \"qualifying_outcomes\": 182, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_851\"}, \"spend_usd\": 1189.5, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 18.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_850\"}, \"spend_usd\": 1119.43, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 4.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_334\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-10.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_850\", \"detail\": \"Greater London placement, eligible=True, cap $67.\"}, {\"source_id\": \"outcome-report_3399\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 104 on $1119.43 spend.\"}, {\"source_id\": \"secondary-report_1685\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 26 of 637 (4.08%).\"}, {\"source_id\": \"ad-limit_280\", \"detail\": \"ad_21 limit in scope_850: max $67.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3401\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 182 on $1119.43 spend.\"}, {\"source_id\": \"secondary-report_1686\", \"detail\": \"ad_23 Greater London: rejected_eligible_area_claim_rate 52 of 988 (5.26%).\"}, {\"source_id\": \"ad-limit_281\", \"detail\": \"ad_23 limit in scope_850: max $67.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_851\", \"detail\": \"West Midlands placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3403\", \"detail\": \"West Midlands confirmed_eligible_gift_claim report for ad_23: 65 on $1189.5 spend.\"}, {\"source_id\": \"secondary-report_1687\", \"detail\": \"ad_23 West Midlands: rejected_eligible_area_claim_rate 39 of 637 (6.12%).\"}]",
+  "rationale": "Fund ad_23 in both scopes. It costs $6.15 per confirmed claim in Greater London versus ad_21's $10.76, and meets the 8% rejection limit at 5.26%. The West Midlands allocation to ad_23 is already fixed. No test fits the deadline or budget."
+ }
+}

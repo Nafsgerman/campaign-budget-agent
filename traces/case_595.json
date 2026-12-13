@@ -1,0 +1,152 @@
+{
+ "case_id": "case_595",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_1355",
+    "scope_1356",
+    "scope_1357"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 846,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 180,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-23",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which existing ad (ad_71, ad_72, or ad_73) is eligible to fund under placement review requiring Panchvati, Nashik parlour wording and storefront creative. Verify one eligible paid parlour purchase per campaign code against store receipt. Assess whether displaying correct parlour name first reduces location errors."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1355"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_1355",
+     "score": 0.19249278152069296,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1356",
+     "score": 0.19249278152069296,
+     "blocked": []
+    },
+    {
+     "ad": "ad_73",
+     "scope": "scope_1357",
+     "score": 0.22845275181723781,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6135,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1702,
+    "output_tokens_details": {
+     "thinking_tokens": 1040
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_71 at $150: it names Panchvati, Nashik, uses a storefront image, costs $5.20 per verified purchase, and its invalid-code rate of 7.69% is within the 10% limit. ad_72 is a Parbhani ad, so it fails the Panchvati placement requirement. ad_73 is cheaper at $4.38 but its scope is not eligible and its cap is $0. No comparison exists on parlour-name-first wording, so its effect on location errors is untested.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_71",
+      "element": "address line on image",
+      "reference": "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+      "proposed_change": "Replace this Sambhajinagar address with the Panchvati, Nashik parlour name and address, and keep the copy line “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” as the lead text.",
+      "reason": "The copy says Panchvati but the image shows a Sambhajinagar address, which conflicts with placement approval and can send shoppers to the wrong parlour.",
+      "source_id": "ad_71"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_71",
+      "detail": "Image address line reads Waluj Mahanagar, Sambhajinagar, 431136 while the copy names Panchvati, Nashik"
+     },
+     {
+      "source_id": "outcome-report_4912",
+      "detail": "ad_71: 48 confirmed outcomes on $249.36 spend, $5.20 per outcome"
+     },
+     {
+      "source_id": "secondary-report_2353",
+      "detail": "ad_71: 12 of 156 invalid campaign codes, 7.69%"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_595",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1355\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1355\"}, \"spend_usd\": 249.36, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1356\"}, \"spend_usd\": 249.36, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_71\", \"element\": \"address line on image\", \"proposed_change\": \"Replace this Sambhajinagar address with the Panchvati, Nashik parlour name and address, and keep the copy line “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” as the lead text.\", \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\", \"reason\": \"The copy says Panchvati but the image shows a Sambhajinagar address, which conflicts with placement approval and can send shoppers to the wrong parlour.\", \"source_id\": \"ad_71\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_595\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-21.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_1355\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4912\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 48 on $249.36 spend.\"}, {\"source_id\": \"secondary-report_2353\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 12 of 156 (7.69%).\"}, {\"source_id\": \"scope_1356\", \"detail\": \"Parbhani placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4914\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: 48 on $249.36 spend.\"}, {\"source_id\": \"secondary-report_2354\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 12 of 150 (8%).\"}, {\"source_id\": \"ad_71\", \"detail\": \"Image address line reads Waluj Mahanagar, Sambhajinagar, 431136 while the copy names Panchvati, Nashik\"}]",
+  "rationale": "Fund ad_71 at $150: it names Panchvati, Nashik, uses a storefront image, costs $5.20 per verified purchase, and its invalid-code rate of 7.69% is within the 10% limit. ad_72 is a Parbhani ad, so it fails the Panchvati placement requirement. ad_73 is cheaper at $4.38 but its scope is not eligible and its cap is $0. No comparison exists on parlour-name-first wording, so its effect on location errors is untested."
+ }
+}

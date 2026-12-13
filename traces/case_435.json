@@ -1,0 +1,202 @@
+{
+ "case_id": "case_435",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_1289",
+    "scope_1290"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_435"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 856,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 234,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request asks for analysis of served playback windows and trial measurement, not budget allocation for a new test"
+    },
+    "result_needed_by": "2026-07-07",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "video_timestamp",
+     "image_detail",
+     "copy_line"
+    ],
+    "calculation_request": "Identify what ran in the trial, what the trial measured, report completed arms and what changed, and propose one follow-up A/B test with a single variable change while holding cue, audience, placement, offer, destination, and CTA fixed"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_220",
+     "scope": {
+      "scope_id": "scope_1289"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_220",
+     "scope": "scope_1289",
+     "score": 0.1656426936513673,
+     "blocked": []
+    },
+    {
+     "ad": "ad_221",
+     "scope": "scope_1289",
+     "score": 0.12347909890374653,
+     "blocked": []
+    },
+    {
+     "ad": "ad_83",
+     "scope": "scope_1290",
+     "score": 0.2883173797716526,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8628,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3684,
+    "output_tokens_details": {
+     "thinking_tokens": 2623
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_220 in Atlanta at $160. It cost $6.04 per fulfilled first order against $8.10 for ad_221, and its 7.41% substitution rate is inside the 10% limit. The signed handoff requires the solo kitchen-counter footage for this placement, so ad_221’s family-table video cannot substitute; ad_83 is a Chicago scope that is not eligible.",
+    "analyzed_findings": {
+     "ab-test_435": {
+      "varied": [
+       "video footage"
+      ],
+      "held_fixed": [
+       "copy",
+       "Shop Now CTA",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "dates"
+      ],
+      "finding": "Each arm spent $664.08. ad_221 (family-table video) had 82 fulfilled first orders at $8.10 and 6.38% substitutions (24/376), and ad_220 (solo kitchen-counter video) had 110 at $6.04 and 7.41% (32/432). Both meet the 10% limit. Only the video differed, so the gap belongs to the full video and cannot be credited to any single scene or line."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ZIP-check line",
+       "B: pantry-restock line"
+      ],
+      "varied": [
+       "caption copy"
+      ],
+      "held_fixed": [
+       "ad_220 solo kitchen video",
+       "Shop Now CTA",
+       "Atlanta audience",
+       "placement",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch if cost per fulfilled first grocery order improves and substitution rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and the full $160 is booked, so the test needs separate funding; results are needed by 2026-07-07."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_220",
+      "element": "caption copy",
+      "reference": "Check delivery for your ZIP code before building your first Amazon Grocery basket.",
+      "proposed_change": "Test this caption against “Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.” on the same video.",
+      "reason": "The current line does not mention pantry restock, which is what this placement is cleared for, and the single copy swap keeps the test clean.",
+      "source_id": "ad_220"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_946",
+      "detail": "Signed 2026-07-02 handoff: the pantry-restock placement requires the solo kitchen-counter sequence, and the family table version cannot substitute"
+     },
+     {
+      "source_id": "ad_220",
+      "detail": "Frame shows a man drinking a green drink at a kitchen counter with sliced cucumber and strawberries beside him"
+     },
+     {
+      "source_id": "video-segment_626",
+      "detail": "ad_220 at 00:08.895–00:10.5: 0.98 CTA clicks per 100 starts, 6,759 playbacks falling to 5,996"
+     },
+     {
+      "source_id": "video-segment_624",
+      "detail": "ad_220 at 00:04.9–00:06.7: 0.46 CTA clicks per 100 starts, 10,902 playbacks falling to 8,612"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_435",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_220\", \"scope\": {\"scope_id\": \"scope_1289\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_220\", \"scope\": {\"scope_id\": \"scope_1289\"}, \"spend_usd\": 664.08, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_221\", \"scope\": {\"scope_id\": \"scope_1289\"}, \"spend_usd\": 664.08, \"qualifying_outcomes\": 82, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 6.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_220\", \"element\": \"caption copy\", \"proposed_change\": \"Test this caption against “Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.” on the same video.\", \"reference\": \"Check delivery for your ZIP code before building your first Amazon Grocery basket.\", \"reason\": \"The current line does not mention pantry restock, which is what this placement is cleared for, and the single copy swap keeps the test clean.\", \"source_id\": \"ad_220\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_435\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"video footage\"], \"held_fixed\": [\"copy\", \"Shop Now CTA\", \"audience\", \"placement\", \"offer\", \"destination\", \"dates\"], \"finding\": \"Each arm spent $664.08. ad_221 (family-table video) had 82 fulfilled first orders at $8.10 and 6.38% substitutions (24/376), and ad_220 (solo kitchen-counter video) had 110 at $6.04 and 7.41% (32/432). Both meet the 10% limit. Only the video differed, so the gap belongs to the full video and cannot be credited to any single scene or line.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2249\"], \"spend_usd\": 664.08, \"qualifying_outcomes\": 82, \"cost_per_outcome\": 8.1, \"secondary_rate_pct\": 6.38, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2250\"], \"spend_usd\": 664.08, \"qualifying_outcomes\": 110, \"cost_per_outcome\": 6.04, \"secondary_rate_pct\": 7.41, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ZIP-check line\", \"B: pantry-restock line\"], \"varied\": [\"caption copy\"], \"held_fixed\": [\"ad_220 solo kitchen video\", \"Shop Now CTA\", \"Atlanta audience\", \"placement\", \"offer\", \"destination\"], \"decision_rule\": \"Switch if cost per fulfilled first grocery order improves and substitution rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"No test prices were given and the full $160 is booked, so the test needs separate funding; results are needed by 2026-07-07.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_435\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-03.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_1289\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_5277\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_220: 110 on $664.08 spend.\"}, {\"source_id\": \"secondary-report_2276\", \"detail\": \"ad_220 Atlanta: substitution_rate 32 of 432 (7.41%).\"}, {\"source_id\": \"ad-limit_946\", \"detail\": \"ad_220 limit in scope_1289: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5276\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_221: 82 on $664.08 spend.\"}, {\"source_id\": \"secondary-report_2275\", \"detail\": \"ad_221 Atlanta: substitution_rate 24 of 376 (6.38%).\"}, {\"source_id\": \"ad-limit_945\", \"detail\": \"ad_221 limit in scope_1289: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_435\", \"detail\": \"Completed comparison reported 2026-07-02 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_220\", \"detail\": \"Frame shows a man drinking a green drink at a kitchen counter with sliced cucumber and strawberries beside him\"}, {\"source_id\": \"video-segment_626\", \"detail\": \"ad_220 at 00:08.895–00:10.5: 0.98 CTA clicks per 100 starts, 6,759 playbacks falling to 5,996\"}, {\"source_id\": \"video-segment_624\", \"detail\": \"ad_220 at 00:04.9–00:06.7: 0.46 CTA clicks per 100 starts, 10,902 playbacks falling to 8,612\"}]",
+  "rationale": "Book ad_220 in Atlanta at $160. It cost $6.04 per fulfilled first order against $8.10 for ad_221, and its 7.41% substitution rate is inside the 10% limit. The signed handoff requires the solo kitchen-counter footage for this placement, so ad_221’s family-table video cannot substitute; ad_83 is a Chicago scope that is not eligible."
+ }
+}

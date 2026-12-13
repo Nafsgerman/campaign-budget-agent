@@ -1,0 +1,136 @@
+{
+ "case_id": "case_590",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_640",
+    "scope_641"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 767,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 130,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-01",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which creative earns the next $120 when optimizing for verified first sandbox campaigns published with a cap on first sandbox publish failure rate at 10%, counting each eligible organization once at first campaign verification."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_640"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_640",
+     "score": 0.20145044319097502,
+     "blocked": []
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_641",
+     "score": 0.20950846091861403,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_640",
+     "score": 0.15108783239323126,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3685,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 371,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $120 to ad_131 in Texas (scope_640). It costs $4.96 per verified first campaign published and meets the 10% failure-rate cap at exactly 10.0%. Ad_132 costs more at $6.62 per outcome despite lower failure rate, making it the rejected option. New York scope is ineligible.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_131",
+      "chosen_scope": "scope_640 (Texas)",
+      "primary_metric": "cost_per_outcome",
+      "primary_value": 4.96,
+      "secondary_metric": "first_sandbox_publish_failure_rate",
+      "secondary_value_pct": 10.0,
+      "secondary_limit_pct": 10.0,
+      "meets_limit": true,
+      "finding": "Ad_131 delivered 80 verified first campaigns from $397.12 spend at $4.96 per outcome. Failure rate was 10.0% (21 failures of 210 eligible organizations), meeting the cap exactly. Ad_132 in the same scope cost $6.62 per outcome—33% more expensive—despite a lower 8.0% failure rate, making it suboptimal for the cost-per-outcome objective. New York scope_641 is ineligible."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_590",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_640\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_640\"}, \"spend_usd\": 397.12, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.96, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_640\"}, \"spend_usd\": 397.12, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_590\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_640\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_2712\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 80 on $397.12 spend.\"}, {\"source_id\": \"secondary-report_1359\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 21 of 210 (10%).\"}, {\"source_id\": \"outcome-report_2714\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 60 on $397.12 spend.\"}, {\"source_id\": \"secondary-report_1360\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 32 of 400 (8%).\"}]",
+  "rationale": "Allocate the $120 to ad_131 in Texas (scope_640). It costs $4.96 per verified first campaign published and meets the 10% failure-rate cap at exactly 10.0%. Ad_132 costs more at $6.62 per outcome despite lower failure rate, making it the rejected option. New York scope is ineligible."
+ }
+}

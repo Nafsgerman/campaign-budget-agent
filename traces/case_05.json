@@ -1,0 +1,275 @@
+{
+ "case_id": "case_05",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_33",
+    "scope_67",
+    "scope_88",
+    "scope_117"
+   ],
+   "deliveries": 20,
+   "outcome_reports": 40,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 20,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 40
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 953,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 138,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-09",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Convert confirmed gift claims to claims per $100 of observed ad spend for two selected placements (scope_88 and scope_117). Account for reviewed rejection counts against the 11% rejection rate limit and identify which booking has binding capacity constraints."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_117"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_88"
+     },
+     "allocation_usd": 74
+    }
+   ],
+   "unallocated": 21.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_18",
+     "scope": "scope_117",
+     "score": 0.25,
+     "blocked": []
+    },
+    {
+     "ad": "ad_18",
+     "scope": "scope_33",
+     "score": 0.5636363636363636,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_18",
+     "scope": "scope_67",
+     "score": 0.42857142857142855,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_18",
+     "scope": "scope_88",
+     "score": 0.23943661971830985,
+     "blocked": []
+    },
+    {
+     "ad": "ad_19",
+     "scope": "scope_117",
+     "score": 0.3333333333333333,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_19",
+     "scope": "scope_33",
+     "score": 0.3698630136986301,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_19",
+     "scope": "scope_67",
+     "score": 0.4246575342465753,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_19",
+     "scope": "scope_88",
+     "score": 0.3287671232876712,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_117",
+     "score": 0.41509433962264153,
+     "blocked": []
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_33",
+     "score": 0.3287671232876712,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_67",
+     "score": 0.6363636363636364,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_88",
+     "score": 0.25,
+     "blocked": []
+    },
+    {
+     "ad": "ad_22",
+     "scope": "scope_117",
+     "score": 0.22413793103448276,
+     "blocked": []
+    },
+    {
+     "ad": "ad_22",
+     "scope": "scope_33",
+     "score": 0.5806451612903226,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_22",
+     "scope": "scope_67",
+     "score": 0.509090909090909,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_22",
+     "scope": "scope_88",
+     "score": 0.2638888888888889,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_117",
+     "score": 0.3880597014925373,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_33",
+     "score": 0.417910447761194,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_67",
+     "score": 0.2857142857142857,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_88",
+     "score": 0.2857142857142857,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 16883,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1692,
+    "output_tokens_details": {
+     "thinking_tokens": 1400
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Call ad_21 in West Midlands (scope_117) first: 22 confirmed claims on $53 is 41.51 claims per $100, against 28.57 for ad_23 in Greater London (scope_88) at 22 claims on $77. Both pass the 11% rejection limit at 1 of 23 (4.35%), and both bookings are at their caps, $87 for ad_21 and $74 for ad_23, so there is no room to add spend. The other options lost: ad_23 in scope_117 (18.75%) and ad_19 in scope_88 (20.0%) fail the limit, and ad_19 in scope_117 and ad_22 in scope_88 have rejection reports still pending, so they cannot change today’s booking.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_05",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_117\"}, \"allocation_usd\": 87}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_88\"}, \"allocation_usd\": 74}]",
+  "unallocated_budget_usd": 21,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_117\"}, \"spend_usd\": 53, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.41, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": 4.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_88\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": 4.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_18\", \"scope\": {\"scope_id\": \"scope_117\"}, \"spend_usd\": 68, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_19\", \"scope\": {\"scope_id\": \"scope_117\"}, \"spend_usd\": 57, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_22\", \"scope\": {\"scope_id\": \"scope_117\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_117\"}, \"spend_usd\": 67, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": 18.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_18\", \"scope\": {\"scope_id\": \"scope_88\"}, \"spend_usd\": 71, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_19\", \"scope\": {\"scope_id\": \"scope_88\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": 20, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_88\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_22\", \"scope\": {\"scope_id\": \"scope_88\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"gift_claim_rejection_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 11, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_05\", \"detail\": \"Budget $182, objective cost_per_outcome on confirmed_eligible_gift_claim, gift_claim_rejection_rate <= 11%, cutoff 2026-12-07.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_117\", \"detail\": \"West Midlands placement, eligible=True, cap $87.\"}, {\"source_id\": \"outcome-report_156\", \"detail\": \"West Midlands confirmed_eligible_gift_claim report for ad_18: 17 on $68 spend.\"}, {\"source_id\": \"secondary-report_87\", \"detail\": \"ad_18 West Midlands: gift_claim_rejection_rate 1 of 18 (5.56%).\"}, {\"source_id\": \"scope_88\", \"detail\": \"Greater London placement, eligible=True, cap $74.\"}, {\"source_id\": \"outcome-report_136\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_18: 17 on $71 spend.\"}, {\"source_id\": \"secondary-report_76\", \"detail\": \"ad_18 Greater London: gift_claim_rejection_rate 1 of 18 (5.56%).\"}, {\"source_id\": \"outcome-report_154\", \"detail\": \"West Midlands confirmed_eligible_gift_claim report for ad_19: 19 on $57 spend.\"}, {\"source_id\": \"secondary-report_85\", \"detail\": \"ad_19 West Midlands: gift_claim_rejection_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_130\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_19: 24 on $73 spend.\"}, {\"source_id\": \"secondary-report_72\", \"detail\": \"ad_19 Greater London: gift_claim_rejection_rate 6 of 30 (20%).\"}, {\"source_id\": \"outcome-report_152\", \"detail\": \"West Midlands confirmed_eligible_gift_claim report for ad_21: 22 on $53 spend.\"}, {\"source_id\": \"secondary-report_84\", \"detail\": \"ad_21 West Midlands: gift_claim_rejection_rate 1 of 23 (4.35%).\"}, {\"source_id\": \"outcome-report_138\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 14 on $56 spend.\"}, {\"source_id\": \"secondary-report_77\", \"detail\": \"ad_21 Greater London: gift_claim_rejection_rate 1 of 15 (6.67%).\"}, {\"source_id\": \"outcome-report_158\", \"detail\": \"West Midlands confirmed_eligible_gift_claim report for ad_22: 13 on $58 spend.\"}, {\"source_id\": \"secondary-report_88\", \"detail\": \"ad_22 West Midlands: gift_claim_rejection_rate 1 of 14 (7.14%).\"}, {\"source_id\": \"outcome-report_134\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_22: 19 on $72 spend.\"}, {\"source_id\": \"secondary-report_74\", \"detail\": \"ad_22 Greater London: gift_claim_rejection_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_150\", \"detail\": \"West Midlands confirmed_eligible_gift_claim report for ad_23: 26 on $67 spend.\"}, {\"source_id\": \"secondary-report_83\", \"detail\": \"ad_23 West Midlands: gift_claim_rejection_rate 6 of 32 (18.75%).\"}, {\"source_id\": \"outcome-report_132\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 22 on $77 spend.\"}, {\"source_id\": \"secondary-report_73\", \"detail\": \"ad_23 Greater London: gift_claim_rejection_rate 1 of 23 (4.35%).\"}]",
+  "rationale": "Call ad_21 in West Midlands (scope_117) first: 22 confirmed claims on $53 is 41.51 claims per $100, against 28.57 for ad_23 in Greater London (scope_88) at 22 claims on $77. Both pass the 11% rejection limit at 1 of 23 (4.35%), and both bookings are at their caps, $87 for ad_21 and $74 for ad_23, so there is no room to add spend. The other options lost: ad_23 in scope_117 (18.75%) and ad_19 in scope_88 (20.0%) fail the limit, and ad_19 in scope_117 and ad_22 in scope_88 have rejection reports still pending, so they cannot change today’s booking."
+ }
+}

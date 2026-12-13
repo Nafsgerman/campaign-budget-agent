@@ -1,0 +1,166 @@
+{
+ "case_id": "case_166",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_223",
+    "scope_224"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_166"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 766,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 138,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [
+     "ad_179"
+    ],
+    "test_prices": null,
+    "result_needed_by": "2026-02-10",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine cost per verified first published working project and identify which creative edit drove the improvement; calculate where the approach can be repeated within the USD 145 case budget and USD 600 total campaign budget"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_223"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_223",
+     "score": 0.09425878320479864,
+     "blocked": []
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_224",
+     "score": 0.3024498437342474,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_179",
+     "scope": "scope_223",
+     "score": 0.21422450728363326,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6823,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2885,
+    "output_tokens_details": {
+     "thinking_tokens": 2181
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_113 for the full $145 in the Northeast iOS scope: ad_179 is excluded by request and ad_114's scope is ineligible. ad_113 costs $10.61 per verified project with 8.8% failures against the 10% limit, so $145 buys about 13 projects. The opening-line edit cut cost to $4.67 in the test, which would mean about 31 projects at $145 or 128 at $600, but only on ad_179 and only if that rate holds at smaller spend.",
+    "analyzed_findings": {
+     "ab-test_166": {
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "media",
+       "offer",
+       "body copy",
+       "CTA",
+       "dates",
+       "arm spend"
+      ],
+      "finding": "Each arm spent $1,050.30. Control ad_113 got 99 verified projects at $10.61 with 8.8% failures (99/1,125). ad_179 got 225 at $4.67 with 8.54% (63/738), and both arms meet the 10% limit. Only the added line “Run the required workflow before publishing your first project.” changed, so the gain credits that edit, but only for Northeast iOS 35-44 on YouTube feed."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_114",
+      "element": "opening line of the copy",
+      "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+      "proposed_change": "Add “Run the required workflow before publishing your first project.” as the first line, and treat it as unproven for West Coast Android.",
+      "reason": "This is the only edit the test isolated. ad_114 lacks it, but its scope is ineligible today and the test never covered that audience.",
+      "source_id": "ab-test_166"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_166",
+      "detail": "ad_179 added the opening line “Run the required workflow before publishing your first project.” to the ad_113 copy; $4.67 versus $10.61 per verified project, with failure rates of 8.54% versus 8.8%"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_166",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_223\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_223\"}, \"spend_usd\": 1050.3, \"qualifying_outcomes\": 99, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.61, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 8.8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_179\", \"scope\": {\"scope_id\": \"scope_223\"}, \"spend_usd\": 1050.3, \"qualifying_outcomes\": 225, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 8.54, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_114\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Add “Run the required workflow before publishing your first project.” as the first line, and treat it as unproven for West Coast Android.\", \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\", \"reason\": \"This is the only edit the test isolated. ad_114 lacks it, but its scope is ineligible today and the test never covered that audience.\", \"source_id\": \"ab-test_166\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_166\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\"], \"held_fixed\": [\"audience\", \"platform\", \"placement\", \"media\", \"offer\", \"body copy\", \"CTA\", \"dates\", \"arm spend\"], \"finding\": \"Each arm spent $1,050.30. Control ad_113 got 99 verified projects at $10.61 with 8.8% failures (99/1,125). ad_179 got 225 at $4.67 with 8.54% (63/738), and both arms meet the 10% limit. Only the added line “Run the required workflow before publishing your first project.” changed, so the gain credits that edit, but only for Northeast iOS 35-44 on YouTube feed.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_669\"], \"spend_usd\": 1050.3, \"qualifying_outcomes\": 99, \"cost_per_outcome\": 10.61, \"secondary_rate_pct\": 8.8, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_670\"], \"spend_usd\": 1050.3, \"qualifying_outcomes\": 225, \"cost_per_outcome\": 4.67, \"secondary_rate_pct\": 8.54, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_166\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_223\", \"detail\": \"Northeast placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_1394\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 99 on $1050.3 spend.\"}, {\"source_id\": \"secondary-report_764\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 99 of 1125 (8.8%).\"}, {\"source_id\": \"outcome-report_1396\", \"detail\": \"Northeast verified_first_published_working_project report for ad_179: 225 on $1050.3 spend.\"}, {\"source_id\": \"secondary-report_765\", \"detail\": \"ad_179 Northeast: post_publish_verification_failure_rate 63 of 738 (8.54%).\"}, {\"source_id\": \"ab-test_166\", \"detail\": \"Completed comparison reported 2025-12-12 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_113 for the full $145 in the Northeast iOS scope: ad_179 is excluded by request and ad_114's scope is ineligible. ad_113 costs $10.61 per verified project with 8.8% failures against the 10% limit, so $145 buys about 13 projects. The opening-line edit cut cost to $4.67 in the test, which would mean about 31 projects at $145 or 128 at $600, but only on ad_179 and only if that rate holds at smaller spend."
+ }
+}

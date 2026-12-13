@@ -1,0 +1,195 @@
+{
+ "case_id": "case_397",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_1277",
+    "scope_1278"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_397"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 907,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 188,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-11",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "image_detail",
+     "copy_line",
+     "video_timestamp"
+    ],
+    "calculation_request": "Verify cost per retained order with featured Creme Bar; confirm featured_bar_substitution_rate ≤ 10%; identify what changed between completed A/B arms; propose one follow-up A/B test holding cue, audience, placement, offer, destination, and CTA constant."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_208",
+     "scope": {
+      "scope_id": "scope_1277"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_130",
+     "scope": "scope_1278",
+     "score": 0.21712158808933005,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_208",
+     "scope": "scope_1277",
+     "score": 0.12761548569695744,
+     "blocked": []
+    },
+    {
+     "ad": "ad_209",
+     "scope": "scope_1277",
+     "score": 0.09476397452744365,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8630,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3864,
+    "output_tokens_details": {
+     "thinking_tokens": 2820
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_208: it costs $7.84 per retained order versus $10.55 for ad_209, and its 6.52% substitution rate is under the 10% limit. ad_209 loses on cost and opens on an Affogato pack shot, not the Salted Caramel wrapper the May 6 handoff requires; ad_130 sits in an ineligible Midwest scope. ad_208’s opening shows the rider but the wrapper is not legible, so recut that opening before partner sign-off.",
+    "analyzed_findings": {
+     "ab-test_397": {
+      "varied": [
+       "video file and length",
+       "opening shot"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "offer",
+       "destination",
+       "audience",
+       "placement",
+       "delivery dates"
+      ],
+      "finding": "ad_208 (15s rider-on-train opening) spent $791.44 for 101 retained orders, $7.84 each, with 24/368 substitutions (6.52%). ad_209 (6s Affogato pack close-up) spent $791.44 for 75 orders, $10.55 each, with 32/432 substitutions (7.41%). Both meet the 10% limit, but the arms differ in video file, length and opening shot, so the result favors the full ad_208 and cannot be credited to any single element."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current rider opening",
+       "B: rider holds legible Salted Caramel wrapper"
+      ],
+      "varied": [
+       "opening shot"
+      ],
+      "held_fixed": [
+       "Northeast iOS 55+ audience",
+       "copy",
+       "Shop Now CTA",
+       "offer",
+       "destination",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per retained order with a featured Creme Bar improves and featured bar substitution rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices given and $0 is unallocated, so it needs separate funding; results are needed by 2026-05-11."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_208",
+      "element": "opening shot",
+      "reference": "00:00–00:01, rider standing on the train with the bar too small to read",
+      "proposed_change": "Recut the opening so the rider holds the bar toward camera with the Salted Caramel Creme wrapper fully legible, as in the ad_130 frame.",
+      "reason": "The May 6 handoff requires a legible Salted Caramel wrapper in the opening second, and the current opening does not show one.",
+      "source_id": "video-segment_609"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_873",
+      "detail": "May 6 handoff requires a legible Salted Caramel Creme wrapper in the opening second; an uncertain flavor label is insufficient"
+     },
+     {
+      "source_id": "video-segment_609",
+      "detail": "ad_208 opening 00:00–00:01 drops from 15,070 to 11,905 playbacks with 47 CTA clicks"
+     },
+     {
+      "source_id": "ad_130",
+      "detail": "Frame shows a rider holding a HERSHEY’S Creme Bar with the wrapper readable"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_397",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_208\", \"scope\": {\"scope_id\": \"scope_1277\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_208\", \"scope\": {\"scope_id\": \"scope_1277\"}, \"spend_usd\": 791.44, \"qualifying_outcomes\": 101, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.84, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 6.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_209\", \"scope\": {\"scope_id\": \"scope_1277\"}, \"spend_usd\": 791.44, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_208\", \"element\": \"opening shot\", \"proposed_change\": \"Recut the opening so the rider holds the bar toward camera with the Salted Caramel Creme wrapper fully legible, as in the ad_130 frame.\", \"reference\": \"00:00–00:01, rider standing on the train with the bar too small to read\", \"reason\": \"The May 6 handoff requires a legible Salted Caramel wrapper in the opening second, and the current opening does not show one.\", \"source_id\": \"video-segment_609\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_397\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"video file and length\", \"opening shot\"], \"held_fixed\": [\"copy\", \"CTA\", \"offer\", \"destination\", \"audience\", \"placement\", \"delivery dates\"], \"finding\": \"ad_208 (15s rider-on-train opening) spent $791.44 for 101 retained orders, $7.84 each, with 24/368 substitutions (6.52%). ad_209 (6s Affogato pack close-up) spent $791.44 for 75 orders, $10.55 each, with 32/432 substitutions (7.41%). Both meet the 10% limit, but the arms differ in video file, length and opening shot, so the result favors the full ad_208 and cannot be credited to any single element.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2232\"], \"spend_usd\": 791.44, \"qualifying_outcomes\": 101, \"cost_per_outcome\": 7.84, \"secondary_rate_pct\": 6.52, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2233\"], \"spend_usd\": 791.44, \"qualifying_outcomes\": 75, \"cost_per_outcome\": 10.55, \"secondary_rate_pct\": 7.41, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current rider opening\", \"B: rider holds legible Salted Caramel wrapper\"], \"varied\": [\"opening shot\"], \"held_fixed\": [\"Northeast iOS 55+ audience\", \"copy\", \"Shop Now CTA\", \"offer\", \"destination\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per retained order with a featured Creme Bar improves and featured bar substitution rate stays at or below 10% after both arms settle.\", \"timing_note\": \"No test prices given and $0 is unallocated, so it needs separate funding; results are needed by 2026-05-11.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_397\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-07.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_1277\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_5252\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_208: 101 on $791.44 spend.\"}, {\"source_id\": \"secondary-report_2260\", \"detail\": \"ad_208 Northeast: featured_bar_substitution_rate 24 of 368 (6.52%).\"}, {\"source_id\": \"ad-limit_873\", \"detail\": \"ad_208 limit in scope_1277: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5253\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_209: 75 on $791.44 spend.\"}, {\"source_id\": \"secondary-report_2261\", \"detail\": \"ad_209 Northeast: featured_bar_substitution_rate 32 of 432 (7.41%).\"}, {\"source_id\": \"ad-limit_874\", \"detail\": \"ad_209 limit in scope_1277: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_397\", \"detail\": \"Completed comparison reported 2026-05-06 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_609\", \"detail\": \"ad_208 opening 00:00–00:01 drops from 15,070 to 11,905 playbacks with 47 CTA clicks\"}, {\"source_id\": \"ad_130\", \"detail\": \"Frame shows a rider holding a HERSHEY’S Creme Bar with the wrapper readable\"}]",
+  "rationale": "Book ad_208: it costs $7.84 per retained order versus $10.55 for ad_209, and its 6.52% substitution rate is under the 10% limit. ad_209 loses on cost and opens on an Affogato pack shot, not the Salted Caramel wrapper the May 6 handoff requires; ad_130 sits in an ineligible Midwest scope. ad_208’s opening shows the rider but the wrapper is not legible, so recut that opening before partner sign-off."
+ }
+}

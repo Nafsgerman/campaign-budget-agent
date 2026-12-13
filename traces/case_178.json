@@ -1,0 +1,190 @@
+{
+ "case_id": "case_178",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_744",
+    "scope_745",
+    "scope_746"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 793,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 137,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-25",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine optimal spend allocation across eligible scopes (scope_744, scope_745) to achieve lowest cost per unique confirmed AI factory guide download, subject to failed_guide_delivery_rate <= 8%, within USD 120 budget"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_744"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_744",
+     "score": 0.21220821370615403,
+     "blocked": []
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_745",
+     "score": 0.09986268880289602,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_746",
+     "score": 0.09362419249133976,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_744",
+     "score": 0.11234552490325803,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_745",
+     "score": 0.26213955810760203,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_746",
+     "score": 0.1916595069724407,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4828,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 733,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Use ad_46 in scope_744 (Northeast iOS). It delivers confirmed guides at $4.71 per download, the lowest cost among eligible options, and meets the 8% failed delivery limit at 4.76%. The allocation of $120 is fixed by the solver and exhausts the available budget; no reallocation is possible.",
+    "analyzed_findings": {
+     "ad_46_scope_744": {
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "scope"
+      ],
+      "finding": "Ad_46 (Northeast iOS, scope_744) cost $4.71 per confirmed guide download across 68 outcomes from 909 clicks, with a failed delivery rate of 4.76% (12 failures of 252 deliveries), meeting the ≤8% limit. Ad_47 in the same scope cost $8.90 per outcome (36 outcomes, 6.25% failure rate), making ad_46 the more efficient choice by $4.19 per download."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_46",
+      "element": "call-to-action text",
+      "reference": "Current CTA: {Learn more}",
+      "proposed_change": "Change CTA from {Learn more} to {Download} to align messaging with the primary success event (confirmed guide download) and match the intent signaled by ad_47's higher-intent CTA.",
+      "reason": "Ad_47 uses {Download} and achieves a 6.25% failure rate versus ad_46's 4.76%, suggesting the CTA alone does not drive the cost difference. However, aligning the CTA to the outcome (download) may reinforce user intent and sustain or improve the confirmed delivery rate."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3055",
+      "detail": "Ad_46, scope_744: 68 confirmed unique guide downloads from 909 clicks, $320.44 spend, $4.71 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_1521",
+      "detail": "Ad_46, scope_744: 12 failed deliveries of 252 total delivery attempts, 4.76% failure rate, within ≤8% limit."
+     },
+     {
+      "source_id": "outcome-report_3057",
+      "detail": "Ad_47, scope_744: 36 confirmed unique guide downloads from 733 clicks, $320.44 spend, $8.90 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_1522",
+      "detail": "Ad_47, scope_744: 12 failed deliveries of 192 total delivery attempts, 6.25% failure rate, within ≤8% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_178",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_744\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_744\"}, \"spend_usd\": 320.44, \"qualifying_outcomes\": 68, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_744\"}, \"spend_usd\": 320.44, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_745\"}, \"spend_usd\": 320.44, \"qualifying_outcomes\": 32, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.63, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_745\"}, \"spend_usd\": 320.44, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.81, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_46\", \"element\": \"call-to-action text\", \"proposed_change\": \"Change CTA from {Learn more} to {Download} to align messaging with the primary success event (confirmed guide download) and match the intent signaled by ad_47's higher-intent CTA.\", \"reference\": \"Current CTA: {Learn more}\", \"reason\": \"Ad_47 uses {Download} and achieves a 6.25% failure rate versus ad_46's 4.76%, suggesting the CTA alone does not drive the cost difference. However, aligning the CTA to the outcome (download) may reinforce user intent and sustain or improve the confirmed delivery rate.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_178\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_744\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_3055\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 68 on $320.44 spend.\"}, {\"source_id\": \"secondary-report_1521\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 12 of 252 (4.76%).\"}, {\"source_id\": \"scope_745\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3059\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 32 on $320.44 spend.\"}, {\"source_id\": \"secondary-report_1523\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 32 of 568 (5.63%).\"}, {\"source_id\": \"outcome-report_3057\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 36 on $320.44 spend.\"}, {\"source_id\": \"secondary-report_1522\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 12 of 192 (6.25%).\"}, {\"source_id\": \"outcome-report_3061\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 84 on $320.44 spend.\"}, {\"source_id\": \"secondary-report_1524\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 27 of 429 (6.29%).\"}]",
+  "rationale": "Use ad_46 in scope_744 (Northeast iOS). It delivers confirmed guides at $4.71 per download, the lowest cost among eligible options, and meets the 8% failed delivery limit at 4.76%. The allocation of $120 is fixed by the solver and exhausts the available budget; no reallocation is possible."
+ }
+}

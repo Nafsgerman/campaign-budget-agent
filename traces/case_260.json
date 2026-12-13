@@ -1,0 +1,135 @@
+{
+ "case_id": "case_260",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_457",
+    "scope_458"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 798,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-22",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to proceed with follow-up creative test for ad_46 conditional on current cohort settled count equaling zero"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_457"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_457",
+     "score": null,
+     "blocked": [
+      "primary pending"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_458",
+     "score": 0.07485029940119761,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_457",
+     "score": 0.18906570033086498,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5734,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 727,
+    "output_tokens_details": {
+     "thinking_tokens": 471
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_47 at $60 in scope_457: it has 36 confirmed downloads at $5.29 each, and its 5.31% failed delivery rate is under the 8% limit. ad_46 in the same scope has no settled count because its qualification review is still open, so it cannot be treated as zero and the ad_46 follow-up test is not triggered. The other $60 stays unspent, and ad_46's West Coast scope is ineligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2082",
+      "detail": "Qualification review still open for the ad_46 Northeast cohort, so its outcome count is pending rather than zero"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_260",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_457\"}, \"allocation_usd\": 60}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_457\"}, \"spend_usd\": 190.41, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.31, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_457\"}, \"spend_usd\": 160.35, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_260\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_457\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_2082\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: pending on $160.35 spend.\"}, {\"source_id\": \"secondary-report_1079\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 16 of 290 (5.52%).\"}, {\"source_id\": \"outcome-report_2081\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 36 on $190.41 spend.\"}, {\"source_id\": \"secondary-report_1080\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 12 of 226 (5.31%).\"}, {\"source_id\": \"ad-limit_98\", \"detail\": \"ad_47 limit in scope_457: max $60.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Book ad_47 at $60 in scope_457: it has 36 confirmed downloads at $5.29 each, and its 5.31% failed delivery rate is under the 8% limit. ad_46 in the same scope has no settled count because its qualification review is still open, so it cannot be treated as zero and the ad_46 follow-up test is not triggered. The other $60 stays unspent, and ad_46's West Coast scope is ineligible."
+ }
+}

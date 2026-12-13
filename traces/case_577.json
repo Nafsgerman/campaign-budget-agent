@@ -1,0 +1,158 @@
+{
+ "case_id": "case_577",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_630",
+    "scope_631"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 800,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 145,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-23",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Which creative earns the next $125 when optimizing for net contribution from retained eligible playsets with late gift delivery rate capped at 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_630"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_630",
+     "score": 3.975825946817084,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_631",
+     "score": 4.23771152296535,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_630",
+     "score": 2.666398066075746,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4127,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 382,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $125 to ad_51. Ad_50 fails the 8% late delivery cap at 9.0%, making it ineligible. Ad_51 meets the limit at 6.0% and delivers 168 retained orders at $7.09 per outcome, generating $1,191.92 net contribution after spend.",
+    "analyzed_findings": {
+     "ad_50_scope_630": {
+      "varied": [
+       "creative and copy"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "scope"
+      ],
+      "finding": "Ad_50 (Cozy Cottage) spent $1,191.36 and delivered 228 confirmed retained orders at $5.23 per outcome. Late gift delivery rate was 9.0% (81 of 900), exceeding the 8% cap. Ineligible for allocation."
+     },
+     "ad_51_scope_630": {
+      "varied": [
+       "creative and copy"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "scope"
+      ],
+      "finding": "Ad_51 (Country Home) spent $1,191.36 and delivered 168 confirmed retained orders at $7.09 per outcome. Late gift delivery rate was 6.0% (72 of 1,200), meeting the 8% cap. Qualifies for the $125 allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_577",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_630\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_630\"}, \"spend_usd\": 1191.36, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"net_value\", \"value\": 3176.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_630\"}, \"spend_usd\": 1191.36, \"qualifying_outcomes\": 228, \"primary\": {\"name\": \"net_value\", \"value\": 4736.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 9, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_577\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-20.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_630\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_2679\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 228 on $1191.36 spend.\"}, {\"source_id\": \"secondary-report_1344\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 81 of 900 (9%).\"}, {\"source_id\": \"outcome-report_2681\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 168 on $1191.36 spend.\"}, {\"source_id\": \"secondary-report_1345\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 72 of 1200 (6%).\"}]",
+  "rationale": "Allocate the $125 to ad_51. Ad_50 fails the 8% late delivery cap at 9.0%, making it ineligible. Ad_51 meets the limit at 6.0% and delivers 168 retained orders at $7.09 per outcome, generating $1,191.92 net contribution after spend."
+ }
+}

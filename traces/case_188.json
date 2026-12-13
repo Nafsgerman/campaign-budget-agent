@@ -1,0 +1,155 @@
+{
+ "case_id": "case_188",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_1156",
+    "scope_1157"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 794,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 137,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-17",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit",
+     "calculation"
+    ],
+    "calculation_request": "Count only eligible Stack Leatherette orders that are paid, fulfilled, and retained after returns close as of 2026-05-15"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1156"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_153",
+     "scope": "scope_1157",
+     "score": 0.26780279975654286,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_1156",
+     "score": 0.2372479240806643,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1156",
+     "score": 0.2372479240806643,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6421,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2223,
+    "output_tokens_details": {
+     "thinking_tokens": 1571
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Book ad_33 at $150 in Mumbai, running only the single in-hand dark-red still (image 03), because the multi-colour gallery cover is not the accepted render. ad_33 ties ad_34 at $4.21 per retained order (128 orders on $539.52) and its 8.00% return rate meets the 10% limit, while ad_34 is capped at $118 and ad_153 sits in an ineligible Delhi NCR scope. At $4.21, $150 should buy about 35 retained orders; no completed A/B exists, so no single element is credited.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "element": "framing of the new still",
+      "reference": "Dark-red case held in the right hand, three-lens camera cutout at upper right of the case",
+      "proposed_change": "Keep the real hand, dark-red case and visible camera cutout as one single image, and crop closer so the case fills more of the frame at mobile size.",
+      "reason": "The sign-off requires one image with a hand holding the dark-red case and the camera cutout visible, so only the crop is free to change.",
+      "source_id": "ad-limit_662"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_662",
+      "detail": "Paid unit accepts exactly one image; real hand holding dark-red case, camera cutout visible; multi-colorway cover not accepted"
+     },
+     {
+      "source_id": "outcome-report_4340",
+      "detail": "ad_33: 128 confirmed retained orders on $539.52, $4.21 per order"
+     },
+     {
+      "source_id": "secondary-report_2119",
+      "detail": "ad_33 return rate 32 of 400 = 8.00%, within the 10% limit"
+     },
+     {
+      "source_id": "outcome-report_4342",
+      "detail": "ad_34: 128 orders on $539.52, $4.21 per order, capped at $118 by ad-limit_662"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_188",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1156\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1156\"}, \"spend_usd\": 539.52, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1156\"}, \"spend_usd\": 539.52, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_33\", \"element\": \"framing of the new still\", \"proposed_change\": \"Keep the real hand, dark-red case and visible camera cutout as one single image, and crop closer so the case fills more of the frame at mobile size.\", \"reference\": \"Dark-red case held in the right hand, three-lens camera cutout at upper right of the case\", \"reason\": \"The sign-off requires one image with a hand holding the dark-red case and the camera cutout visible, so only the crop is free to change.\", \"source_id\": \"ad-limit_662\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_188\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-15.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_1156\", \"detail\": \"Mumbai placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4340\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 128 on $539.52 spend.\"}, {\"source_id\": \"secondary-report_2119\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 32 of 400 (8%).\"}, {\"source_id\": \"ad-limit_665\", \"detail\": \"ad_33 limit in scope_1156: max $150.0, capacity None. Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\"}, {\"source_id\": \"outcome-report_4342\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_34: 128 on $539.52 spend.\"}, {\"source_id\": \"secondary-report_2120\", \"detail\": \"ad_34 Mumbai: eligible_case_return_rate 32 of 424 (7.55%).\"}, {\"source_id\": \"ad-limit_662\", \"detail\": \"ad_34 limit in scope_1156: max $118.0, capacity None. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\"}]",
+  "rationale": "Book ad_33 at $150 in Mumbai, running only the single in-hand dark-red still (image 03), because the multi-colour gallery cover is not the accepted render. ad_33 ties ad_34 at $4.21 per retained order (128 orders on $539.52) and its 8.00% return rate meets the 10% limit, while ad_34 is capped at $118 and ad_153 sits in an ineligible Delhi NCR scope. At $4.21, $150 should buy about 35 retained orders; no completed A/B exists, so no single element is credited."
+ }
+}

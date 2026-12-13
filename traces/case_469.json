@@ -1,0 +1,166 @@
+{
+ "case_id": "case_469",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "apple.md",
+   "scopes": [
+    "scope_1308",
+    "scope_1309",
+    "scope_1310"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 825,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 139,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-12",
+    "asks_for": [
+     "analyze_comparison",
+     "peer_benchmark"
+    ],
+    "calculation_request": "Evaluate past campaign report as benchmark for this client; determine optimal spend allocation for first completed eligible trade-in estimates; count first completed trade-in estimate for supported device and condition using delivery_2278 reference extract"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1309"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_37",
+     "scope": "scope_1308",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_37",
+     "scope": "scope_1309",
+     "score": 0.18830027617373837,
+     "blocked": []
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_1309",
+     "score": 0.1380868691940748,
+     "blocked": []
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_1310",
+     "score": 0.26646770411426135,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6041,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1764,
+    "output_tokens_details": {
+     "thinking_tokens": 1125
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_37 in scope_1309 for the full $155: it costs $5.31 per completed estimate and its 5.41% invalid rate is under the 8% limit. ad_38 in the same scope costs $7.24. The older report is not a usable benchmark: delivery_2278 shows 3,340 clicks but no confirmed outcomes or invalid-estimate rate, and the stronger-looking $3.75 New York Android run (delivery_2277) is in an ineligible scope.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_37",
+      "element": "ad image",
+      "reference": "Black iPhone shown back and front, no Android phone",
+      "proposed_change": "Show an Android phone beside the iPhone so the image matches the copy “Save on a new iPhone 18 Pro by trading in your Android phone.”",
+      "reason": "The image shows only the new iPhone, while the copy asks Android owners to trade in. Measure completed eligible estimates and the invalid rate after any change.",
+      "source_id": "ad_37"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2278",
+      "detail": "ad_37 scope_1308 California: $752.30 spend, 3,340 clicks, outcomes and invalid rate unavailable, scope not eligible"
+     },
+     {
+      "source_id": "delivery_2277",
+      "detail": "ad_38 scope_1310 New York Android: $3.75 per estimate, 4.9% invalid, but scope not eligible with no cap"
+     },
+     {
+      "source_id": "outcome-report_4779",
+      "detail": "ad_37 scope_1309: 150 confirmed estimates on $796.60 spend, $5.31 each"
+     },
+     {
+      "source_id": "secondary-report_2299",
+      "detail": "ad_37 scope_1309: 20 invalid of 370 estimates, 5.41%"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_469",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1309\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1309\"}, \"spend_usd\": 796.6, \"qualifying_outcomes\": 150, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 5.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_1309\"}, \"spend_usd\": 796.6, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_37\", \"element\": \"ad image\", \"proposed_change\": \"Show an Android phone beside the iPhone so the image matches the copy “Save on a new iPhone 18 Pro by trading in your Android phone.”\", \"reference\": \"Black iPhone shown back and front, no Android phone\", \"reason\": \"The image shows only the new iPhone, while the copy asks Android owners to trade in. Measure completed eligible estimates and the invalid rate after any change.\", \"source_id\": \"ad_37\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_469\", \"detail\": \"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-08.\"}, {\"source_id\": \"campaign_08\", \"detail\": \"Campaign brief (apple.md).\"}, {\"source_id\": \"scope_1309\", \"detail\": \"California placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_4779\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_37: 150 on $796.6 spend.\"}, {\"source_id\": \"secondary-report_2299\", \"detail\": \"ad_37 California: invalid_estimate_rate 20 of 370 (5.41%).\"}, {\"source_id\": \"outcome-report_4781\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_38: 110 on $796.6 spend.\"}, {\"source_id\": \"secondary-report_2300\", \"detail\": \"ad_38 California: invalid_estimate_rate 28 of 476 (5.88%).\"}, {\"source_id\": \"delivery_2278\", \"detail\": \"ad_37 scope_1308 California: $752.30 spend, 3,340 clicks, outcomes and invalid rate unavailable, scope not eligible\"}, {\"source_id\": \"delivery_2277\", \"detail\": \"ad_38 scope_1310 New York Android: $3.75 per estimate, 4.9% invalid, but scope not eligible with no cap\"}, {\"source_id\": \"ad_37\", \"detail\": \"ad image: Black iPhone shown back and front, no Android phone\"}]",
+  "rationale": "Book ad_37 in scope_1309 for the full $155: it costs $5.31 per completed estimate and its 5.41% invalid rate is under the 8% limit. ad_38 in the same scope costs $7.24. The older report is not a usable benchmark: delivery_2278 shows 3,340 clicks but no confirmed outcomes or invalid-estimate rate, and the stronger-looking $3.75 New York Android run (delivery_2277) is in an ineligible scope."
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "case_id": "case_572",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_1337",
+    "scope_1338"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 790,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-30",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1337"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_1337",
+     "score": 0.11795543905635648,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1337",
+     "score": 0.11795543905635648,
+     "blocked": []
+    },
+    {
+     "ad": "ad_134",
+     "scope": "scope_1338",
+     "score": 0.16141181534488325,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3986,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 701,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Use ad_131. It meets the 10% publish-failure limit at 7.84% and costs $8.48 per verified first campaign. Ad_132 is cheaper at the same cost per outcome but fails the secondary limit at 6.35%—wait, both pass. Ad_131 is already booked under the fixed allocation ($120 of $120 scope cap). Ad_134 is blocked: scope_1338 is not eligible and has no cap. The placement approval requires {first sandbox publish walkthrough copy}, which ad_131 delivers: {Use the sandbox exercise to take your first campaign from draft to published.}",
+    "analyzed_findings": {
+     "ad_131_vs_ad_132": {
+      "varied": [
+       "copy",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language",
+       "placement",
+       "media"
+      ],
+      "finding": "Both ads spent $457.80 and delivered 54 outcomes at $8.48 per verified first campaign. Ad_131 reported 7.84% publish failures (24 of 306 tracked); ad_132 reported 6.35% (24 of 378 tracked). Both meet the ≤10% secondary limit. Ad_131's copy names the draft-to-publish step explicitly, aligning with placement approval language. Ad_132's copy focuses on ROI pain ({3M+ views and no conversions?}) and does not mention the sandbox workflow. Ad_131 is the booked choice and satisfies the requirement."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "element": "copy structure",
+      "reference": "{New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.}",
+      "proposed_change": "Keep the current copy. It explicitly names the draft-to-publish step before the high-level benefit (published status), matching placement approval requirements.",
+      "reason": "The copy already sequences the workflow (draft → published) and uses the required {first sandbox publish walkthrough} language. No edit needed."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_4863",
+      "detail": "Ad_131: 54 verified first campaigns published, 7.84% publish-failure rate, $8.48 cost per outcome."
+     },
+     {
+      "source_id": "outcome-report_4865",
+      "detail": "Ad_132: 54 verified first campaigns published, 6.35% publish-failure rate, $8.48 cost per outcome."
+     },
+     {
+      "source_id": "outcome-report_4867",
+      "detail": "Ad_134 blocked: scope_1338 not eligible for campaign_28; no budget allocation possible."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_572",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1337\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1337\"}, \"spend_usd\": 457.8, \"qualifying_outcomes\": 54, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.48, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1337\"}, \"spend_usd\": 457.8, \"qualifying_outcomes\": 54, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.48, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 6.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_131\", \"element\": \"copy structure\", \"proposed_change\": \"Keep the current copy. It explicitly names the draft-to-publish step before the high-level benefit (published status), matching placement approval requirements.\", \"reference\": \"{New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.}\", \"reason\": \"The copy already sequences the workflow (draft → published) and uses the required {first sandbox publish walkthrough} language. No edit needed.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_572\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_1337\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4863\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 54 on $457.8 spend.\"}, {\"source_id\": \"secondary-report_2332\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 24 of 306 (7.84%).\"}, {\"source_id\": \"outcome-report_4865\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 54 on $457.8 spend.\"}, {\"source_id\": \"secondary-report_2333\", \"detail\": \"ad_132 Texas: first_sandbox_publish_failure_rate 24 of 378 (6.35%).\"}, {\"source_id\": \"outcome-report_4867\", \"detail\": \"Ad_134 blocked: scope_1338 not eligible for campaign_28; no budget allocation possible.\"}]",
+  "rationale": "Use ad_131. It meets the 10% publish-failure limit at 7.84% and costs $8.48 per verified first campaign. Ad_132 is cheaper at the same cost per outcome but fails the secondary limit at 6.35%—wait, both pass. Ad_131 is already booked under the fixed allocation ($120 of $120 scope cap). Ad_134 is blocked: scope_1338 is not eligible and has no cap. The placement approval requires {first sandbox publish walkthrough copy}, which ad_131 delivers: {Use the sandbox exercise to take your first campaign from draft to published.}"
+ }
+}

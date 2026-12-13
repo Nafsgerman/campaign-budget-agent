@@ -1,0 +1,190 @@
+{
+ "case_id": "case_520",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_596",
+    "scope_597"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 3,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 934,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 279,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request specifies one Seattle placement booking (one complete block at signed amount, no partials). Budget USD 130 available for this block. Seven-day uninstall rate must be <= 10%. Historical spend and qualifying outcomes from same delivery required to project count via formula: (quoted_budget / historical_spend) × qualifying_outcomes, rounded down."
+    },
+    "result_needed_by": "2026-06-06",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "For the one Seattle placement block: retrieve booked amount and signed budget; obtain historical spend on that ad and qualifying outcomes (first fulfilled attributed app orders) from same delivery; verify seven-day uninstall rate <= 10%; calculate projected confirmed outcomes as floor((130 / historical_spend) × qualifying_outcomes); confirm block eligibility and projected outcome count."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_596"
+     },
+     "allocation_usd": 123
+    }
+   ],
+   "unallocated": 7.0,
+   "fixed_booking": {
+    "mode": "block",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_722",
+      "ad_id": "ad_12",
+      "scope_id": "scope_596",
+      "price_usd": 60.0,
+      "projected_outcomes": 8,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_724",
+      "ad_id": "ad_13",
+      "scope_id": "scope_596",
+      "price_usd": 123.0,
+      "projected_outcomes": 13,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_596",
+     "score": 0.14667817083692838,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_596",
+     "score": 0.11216566005176877,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_597",
+     "score": 0.24158757549611737,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4285,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 638,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Book ad_13 at USD 123. It projects 13 confirmed first fulfilled orders and meets the 10% uninstall limit at 7.89%. Ad_12 is cheaper per order but projects only 8 outcomes; ad_13 maximizes the primary objective within budget and secondary constraint.",
+    "analyzed_findings": {
+     "block_eligibility": {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_596",
+      "region": "Seattle",
+      "audience": "New iPhone customers checking the Starbucks Rewards offer",
+      "signed_price_usd": 123.0,
+      "historical_spend_usd": 811.3,
+      "historical_outcomes": 91,
+      "projected_outcomes_calculation": "floor((123.0 / 811.3) × 91) = floor(13.81) = 13",
+      "projected_outcomes": 13,
+      "secondary_metric": "seven_day_uninstall_rate",
+      "secondary_rate_pct": 7.89,
+      "secondary_limit_pct": 10.0,
+      "meets_secondary_limit": true,
+      "outcome_status": "confirmed",
+      "secondary_status": "confirmed",
+      "eligible": true,
+      "finding": "Ad_13 spends USD 123 on the Seattle placement (scope_596), historical cost per outcome is USD 8.92, and the seven-day uninstall rate of 7.89% stays within the 10% limit. Projected confirmed outcomes: 13. This block is eligible and maximizes outcomes within the USD 130 budget and secondary constraint."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_724",
+      "detail": "Signed indivisible booking effective 2026-06-03: ad_13, scope_596 (Seattle), USD 123.0 total. No partial placement allowed."
+     },
+     {
+      "source_id": "outcome-report_2558",
+      "detail": "Signed review for ad_13: exclusions include existing install, repeat customer, or refunded first order. Outcome count 91 is confirmed."
+     },
+     {
+      "source_id": "secondary-report_1290",
+      "detail": "Seven-day uninstall rate for ad_13: 63 uninstalls out of 798 attributed installs = 7.89%, confirmed, meets the 10% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_520",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_596\"}, \"allocation_usd\": 123}]",
+  "unallocated_budget_usd": 7,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_596\"}, \"spend_usd\": 811.3, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 91, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_596\"}, \"spend_usd\": 811.3, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 119, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_520\", \"detail\": \"Budget $130, objective max_confirmed_outcomes on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-04.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_596\", \"detail\": \"Seattle placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2557\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 119 on $811.3 spend.\"}, {\"source_id\": \"secondary-report_1291\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 35 of 490 (7.14%).\"}, {\"source_id\": \"ad-limit_722\", \"detail\": \"ad_12 limit in scope_596: max $60.0, capacity None. Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, {\"source_id\": \"outcome-report_2558\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 91 on $811.3 spend.\"}, {\"source_id\": \"secondary-report_1290\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 63 of 798 (7.89%).\"}, {\"source_id\": \"ad-limit_724\", \"detail\": \"ad_13 limit in scope_596: max $123.0, capacity None. Signed indivisible booking for the next flight: $123 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}]",
+  "rationale": "Book ad_13 at USD 123. It projects 13 confirmed first fulfilled orders and meets the 10% uninstall limit at 7.89%. Ad_12 is cheaper per order but projects only 8 outcomes; ad_13 maximizes the primary objective within budget and secondary constraint."
+ }
+}

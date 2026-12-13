@@ -1,0 +1,184 @@
+{
+ "case_id": "case_107",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_160",
+    "scope_161"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_107"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 815,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 182,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-30",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Determine which Fold8 version earns next California booking; specify rerun requirements based on experiment delivery and household eligibility audit; count first paid and fulfilled switcher orders retained after return window, once per eligible household; calculate cost per retained eligible Fold8 switcher order within USD 160 allocation; ensure eligible Fold8 return rate does not exceed 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_156",
+     "scope": {
+      "scope_id": "scope_160"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_156",
+     "scope": "scope_160",
+     "score": 0.288421920065925,
+     "blocked": []
+    },
+    {
+     "ad": "ad_41",
+     "scope": "scope_160",
+     "score": 0.1373437714599643,
+     "blocked": []
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_161",
+     "score": 0.498848810437452,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7068,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2645,
+    "output_tokens_details": {
+     "thinking_tokens": 1739
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_156 in California. It cost $3.47 per retained order against $7.28 for ad_41, and its 8.55% return rate is under the 10% limit. ad_42 is out because its Texas Android scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_107": {
+      "varied": [
+       "opening caption sentence"
+      ],
+      "held_fixed": [
+       "video",
+       "CTA",
+       "offer",
+       "original body copy",
+       "California iOS audience",
+       "dates",
+       "spend"
+      ],
+      "finding": "With $582.48 spent per arm, ad_156 (added caption sentence) got 168 retained orders at $3.47 and an 8.55% return rate (80/936). ad_41 (original caption) got 80 orders at $7.28 and 8.7% (48/552). Both arms meet the 10% limit, and the audit found one eligible assignment per household with disjoint arms. Only the added opening sentence changed, so the gain is credited to it, for California iOS 25-34 only."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: original caption (ad_41)",
+       "B: added opening sentence (ad_156)"
+      ],
+      "varied": [
+       "opening caption sentence"
+      ],
+      "held_fixed": [
+       "video",
+       "CTA",
+       "offer",
+       "original body copy",
+       "California iOS 25-34 audience",
+       "dates",
+       "spend per arm",
+       "household roster rules"
+      ],
+      "decision_rule": "Switch if cost per retained eligible Fold8 switcher order improves and eligible Fold8 return rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and no budget is left after the $160 booking. Orders count only after the return window closes, and the pack gives no settle date, so a rerun cannot change the Mar 30 booking. The rerun needs a preassigned roster with disjoint households, one eligible assignment per household, distinct household keys across both arms, and a matched audit window."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_156",
+      "element": "repeated second caption sentence",
+      "reference": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+      "proposed_change": "Drop the “Curious what happens to your group chats when you switch?” question and keep “See how conversations carry over to the Galaxy Z Fold8.” as the follow-up line.",
+      "reason": "The added opener and the question now say nearly the same thing. This trim is untested, so run it only in a later test.",
+      "source_id": "ad_156"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_156",
+      "detail": "Caption opens with “See what happens to your group chats when you switch to the Fold8.” before the original first sentence"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_107",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_156\", \"scope\": {\"scope_id\": \"scope_160\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_156\", \"scope\": {\"scope_id\": \"scope_160\"}, \"spend_usd\": 582.48, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 8.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_160\"}, \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 8.7, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_156\", \"element\": \"repeated second caption sentence\", \"proposed_change\": \"Drop the “Curious what happens to your group chats when you switch?” question and keep “See how conversations carry over to the Galaxy Z Fold8.” as the follow-up line.\", \"reference\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\", \"reason\": \"The added opener and the question now say nearly the same thing. This trim is untested, so run it only in a later test.\", \"source_id\": \"ad_156\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_107\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening caption sentence\"], \"held_fixed\": [\"video\", \"CTA\", \"offer\", \"original body copy\", \"California iOS audience\", \"dates\", \"spend\"], \"finding\": \"With $582.48 spent per arm, ad_156 (added caption sentence) got 168 retained orders at $3.47 and an 8.55% return rate (80/936). ad_41 (original caption) got 80 orders at $7.28 and 8.7% (48/552). Both arms meet the 10% limit, and the audit found one eligible assignment per household with disjoint arms. Only the added opening sentence changed, so the gain is credited to it, for California iOS 25-34 only.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_573\"], \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"cost_per_outcome\": 7.28, \"secondary_rate_pct\": 8.7, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_574\", \"delivery_575\"], \"spend_usd\": 582.48, \"qualifying_outcomes\": 168, \"cost_per_outcome\": 3.47, \"secondary_rate_pct\": 8.55, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: original caption (ad_41)\", \"B: added opening sentence (ad_156)\"], \"varied\": [\"opening caption sentence\"], \"held_fixed\": [\"video\", \"CTA\", \"offer\", \"original body copy\", \"California iOS 25-34 audience\", \"dates\", \"spend per arm\", \"household roster rules\"], \"decision_rule\": \"Switch if cost per retained eligible Fold8 switcher order improves and eligible Fold8 return rate stays <= 10% after both arms settle.\", \"timing_note\": \"No test prices were given and no budget is left after the $160 booking. Orders count only after the return window closes, and the pack gives no settle date, so a rerun cannot change the Mar 30 booking. The rerun needs a preassigned roster with disjoint households, one eligible assignment per household, distinct household keys across both arms, and a matched audit window.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_107\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-27.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_160\", \"detail\": \"California placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_1204\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_156: 168 on $582.48 spend.\"}, {\"source_id\": \"outcome-report_1206\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_156: 168 on $582.48 spend.\"}, {\"source_id\": \"secondary-report_665\", \"detail\": \"ad_156 California: eligible_fold8_return_rate 80 of 936 (8.55%).\"}, {\"source_id\": \"secondary-report_666\", \"detail\": \"ad_156 California: eligible_fold8_return_rate 80 of 936 (8.55%).\"}, {\"source_id\": \"outcome-report_1202\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 80 on $582.48 spend.\"}, {\"source_id\": \"secondary-report_664\", \"detail\": \"ad_41 California: eligible_fold8_return_rate 48 of 552 (8.7%).\"}, {\"source_id\": \"ab-test_107\", \"detail\": \"Completed comparison reported 2026-03-27 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_156\", \"detail\": \"Caption opens with “See what happens to your group chats when you switch to the Fold8.” before the original first sentence\"}]",
+  "rationale": "Book ad_156 in California. It cost $3.47 per retained order against $7.28 for ad_41, and its 8.55% return rate is under the 10% limit. ad_42 is out because its Texas Android scope is not eligible."
+ }
+}

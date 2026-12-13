@@ -1,0 +1,167 @@
+{
+ "case_id": "case_117",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_706",
+    "scope_707",
+    "scope_708"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 888,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 142,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-14",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/breakdown (region, audience, age, OS, eligibility) delivers the most efficient cost per confirmed eligible gift claim for the next USD 135 spend allocation, subject to rejected eligible area claim rate ≤ 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_706"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_706",
+     "score": 0.24372759856630824,
+     "blocked": []
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_707",
+     "score": 0.11469534050179211,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_708",
+     "score": 0.1075384449940854,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_706",
+     "score": 0.12903225806451613,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_707",
+     "score": 0.3010752688172043,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_708",
+     "score": 0.22014727093296896,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7279,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1129,
+    "output_tokens_details": {
+     "thinking_tokens": 703
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_21 in scope_706 (Greater London, iOS gift shoppers): $4.10 per confirmed claim (153 claims on $627.75), with 4.92% rejected eligible-area claims against the 8% limit. The breakdown that matters is the eligible scope with a funded cap, because cheaper ad_23 on web (scope_707, $3.32) has a $0 cap and West Midlands Android (scope_708) is not eligible. In the one open scope, ad_23 on iOS cost $7.75 per claim.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_21",
+      "element": "held card text",
+      "reference": "Frame: purple card reads “Send a free … ift secretly”, partly hidden by the window ledge",
+      "proposed_change": "Move the card higher so the full line “Send a free gift secretly” is readable.",
+      "reason": "The cut-off line hides the offer in the booked video, so a clear version is worth testing against confirmed claims.",
+      "source_id": "ad_21"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_21",
+      "detail": "Frame shows the card line “Send a free gift secretly” cropped at the window ledge"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_117",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_706\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_706\"}, \"spend_usd\": 627.75, \"qualifying_outcomes\": 153, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 4.92, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_706\"}, \"spend_usd\": 627.75, \"qualifying_outcomes\": 81, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 3.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_707\"}, \"spend_usd\": 627.75, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_707\"}, \"spend_usd\": 627.75, \"qualifying_outcomes\": 189, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 3.51, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_21\", \"element\": \"held card text\", \"proposed_change\": \"Move the card higher so the full line “Send a free gift secretly” is readable.\", \"reference\": \"Frame: purple card reads “Send a free … ift secretly”, partly hidden by the window ledge\", \"reason\": \"The cut-off line hides the offer in the booked video, so a clear version is worth testing against confirmed claims.\", \"source_id\": \"ad_21\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_117\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_706\", \"detail\": \"Greater London placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_2934\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 153 on $627.75 spend.\"}, {\"source_id\": \"secondary-report_1462\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 24 of 488 (4.92%).\"}, {\"source_id\": \"scope_707\", \"detail\": \"Greater London placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2938\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 72 on $627.75 spend.\"}, {\"source_id\": \"secondary-report_1464\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 30 of 534 (5.62%).\"}, {\"source_id\": \"outcome-report_2936\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 81 on $627.75 spend.\"}, {\"source_id\": \"secondary-report_1463\", \"detail\": \"ad_23 Greater London: rejected_eligible_area_claim_rate 9 of 261 (3.45%).\"}, {\"source_id\": \"outcome-report_2940\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 189 on $627.75 spend.\"}, {\"source_id\": \"secondary-report_1465\", \"detail\": \"ad_23 Greater London: rejected_eligible_area_claim_rate 18 of 513 (3.51%).\"}, {\"source_id\": \"ad_21\", \"detail\": \"Frame shows the card line “Send a free gift secretly” cropped at the window ledge\"}]",
+  "rationale": "Book ad_21 in scope_706 (Greater London, iOS gift shoppers): $4.10 per confirmed claim (153 claims on $627.75), with 4.92% rejected eligible-area claims against the 8% limit. The breakdown that matters is the eligible scope with a funded cap, because cheaper ad_23 on web (scope_707, $3.32) has a $0 cap and West Midlands Android (scope_708) is not eligible. In the one open scope, ad_23 on iOS cost $7.75 per claim."
+ }
+}

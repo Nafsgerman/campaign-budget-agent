@@ -1,0 +1,169 @@
+{
+ "case_id": "case_55",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_338",
+    "scope_339"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 798,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-22",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to proceed with follow-up creative test for ad_46 conditional on current cohort settled count equaling zero"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_338"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_338",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_339",
+     "score": 0.0749344323716748,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_338",
+     "score": 0.18930430667297682,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5742,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1691,
+    "output_tokens_details": {
+     "thinking_tokens": 1059
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_47 at its $60 limit in scope_338, where it cost $5.28 per download with a 5.31% failed-delivery rate, under the 8% limit. ad_46 was rejected because its reconciled count is zero downloads on $266.90 spend. That zero is final, so the follow-up creative test for ad_46 goes ahead, funded from the $60 unallocated.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current “Learn more” CTA",
+       "B: “Download” CTA"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "held_fixed": [
+       "copy",
+       "image",
+       "Northeast iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per unique confirmed guide download improves and failed guide delivery stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": null
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_46",
+      "element": "call-to-action button",
+      "reference": "CTA “Learn more”",
+      "proposed_change": "Change the button to “Download” and keep the copy and image unchanged so the result is credited to the CTA alone.",
+      "reason": "ad_46 drew 1,558 clicks and no confirmed downloads, and “Learn more” does not name the guide download. ad_47 differs in copy, CTA and image, so its result cannot be credited to the CTA.",
+      "source_id": "ad_46"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1661",
+      "detail": "ad_46 in scope_338: 0 final unique qualifying outcomes after reconciliation, $266.90 spend"
+     },
+     {
+      "source_id": "outcome-report_1659",
+      "detail": "ad_47 in scope_338: 60 confirmed downloads at $5.28 each"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_55",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_338\"}, \"allocation_usd\": 60}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_338\"}, \"spend_usd\": 316.95, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.31, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_338\"}, \"spend_usd\": 266.9, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_46\", \"element\": \"call-to-action button\", \"proposed_change\": \"Change the button to “Download” and keep the copy and image unchanged so the result is credited to the CTA alone.\", \"reference\": \"CTA “Learn more”\", \"reason\": \"ad_46 drew 1,558 clicks and no confirmed downloads, and “Learn more” does not name the guide download. ad_47 differs in copy, CTA and image, so its result cannot be credited to the CTA.\", \"source_id\": \"ad_46\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current “Learn more” CTA\", \"B: “Download” CTA\"], \"varied\": [\"CTA\"], \"held_fixed\": [\"copy\", \"image\", \"Northeast iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per unique confirmed guide download improves and failed guide delivery stays <= 8% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_55\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_338\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_1661\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 0 on $266.9 spend.\"}, {\"source_id\": \"secondary-report_897\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 40 of 725 (5.52%).\"}, {\"source_id\": \"outcome-report_1659\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 60 on $316.95 spend.\"}, {\"source_id\": \"secondary-report_898\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 30 of 565 (5.31%).\"}, {\"source_id\": \"ad-limit_72\", \"detail\": \"ad_47 limit in scope_338: max $60.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"ad_46\", \"detail\": \"call-to-action button: CTA “Learn more”\"}]",
+  "rationale": "Book ad_47 at its $60 limit in scope_338, where it cost $5.28 per download with a 5.31% failed-delivery rate, under the 8% limit. ad_46 was rejected because its reconciled count is zero downloads on $266.90 spend. That zero is final, so the follow-up creative test for ad_46 goes ahead, funded from the $60 unallocated."
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "case_id": "case_434",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_915",
+    "scope_916",
+    "scope_917",
+    "scope_918"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 824,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 169,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-20",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine optimal spend allocation across eligible scopes (scope_916 and scope_918, both web-based with eligible=1 and cap=140.0 USD each) to minimize cost per eligible attributed first app open, subject to install eligibility rejection rate ≤ 5%. Identify which breakdown (region, OS, audience segment) drives efficiency."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_918"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_915",
+     "score": 0.1995539382556638,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_63",
+     "scope": "scope_916",
+     "score": 0.10564620260593967,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_917",
+     "score": 0.1408616034745862,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_918",
+     "score": 0.17607700434323276,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5486,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 330,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the full $140 on ad_64 in scope_918. It is the cheapest eligible option at $5.68 per eligible first app open, with a 2.63% rejection rate against the 5% limit. ad_63 in scope_916 costs $9.47 per open, and the cheaper iOS and Android scopes are not eligible and have no cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_64",
+      "element": "footer fine print",
+      "reference": "“Could your lineup be next? Play for BIG weekly prizes.”",
+      "proposed_change": "Add a short line such as “Install, then open the app to see your first contest.” so the ad points to the first app open rather than to prizes.",
+      "reason": "The image promotes prizes, while the success event is the first app open after install. A clearer next step may raise eligible opens without changing the audience.",
+      "source_id": "ad_64"
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_434",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_918\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_918\"}, \"spend_usd\": 1107.47, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.63, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_916\"}, \"spend_usd\": 1107.47, \"qualifying_outcomes\": 117, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_64\", \"element\": \"footer fine print\", \"proposed_change\": \"Add a short line such as “Install, then open the app to see your first contest.” so the ad points to the first app open rather than to prizes.\", \"reference\": \"“Could your lineup be next? Play for BIG weekly prizes.”\", \"reason\": \"The image promotes prizes, while the success event is the first app open after install. A clearer next step may raise eligible opens without changing the audience.\", \"source_id\": \"ad_64\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_434\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-18.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_916\", \"detail\": \"designated area A placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_3609\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 117 on $1107.47 spend.\"}, {\"source_id\": \"secondary-report_1786\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 13 of 546 (2.38%).\"}, {\"source_id\": \"scope_918\", \"detail\": \"designated area B placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_3613\", \"detail\": \"designated area B eligible_attributed_first_app_open report for ad_64: 195 on $1107.47 spend.\"}, {\"source_id\": \"secondary-report_1788\", \"detail\": \"ad_64 designated area B: install_eligibility_rejection_rate 13 of 494 (2.63%).\"}, {\"source_id\": \"ad_64\", \"detail\": \"footer fine print: “Could your lineup be next? Play for BIG weekly prizes.”\"}]",
+  "rationale": "Put the full $140 on ad_64 in scope_918. It is the cheapest eligible option at $5.68 per eligible first app open, with a 2.63% rejection rate against the 5% limit. ad_63 in scope_916 costs $9.47 per open, and the cheaper iOS and Android scopes are not eligible and have no cap."
+ }
+}

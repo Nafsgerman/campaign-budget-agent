@@ -1,0 +1,244 @@
+{
+ "case_id": "case_249",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_792",
+    "scope_793",
+    "scope_794"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 14,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_249"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 991,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 220,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-07",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit",
+     "propose_test",
+     "image_detail",
+     "copy_line",
+     "video_timestamp"
+    ],
+    "calculation_request": "Determine cost per first fulfilled attributed app order for scope_792 (Seattle, 35-44, iOS) within USD 130 budget; identify which delivered Starbucks creative should run next; report what comparison established; cite specific timestamp, image detail, or copy line for go-live decision; propose one follow-up A/B test holding cue, audience, placement, offer, destination, and CTA fixed."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_193",
+     "scope": {
+      "scope_id": "scope_792"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_793",
+     "score": 0.3100566190347802,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_794",
+     "score": 0.22122314993220582,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_793",
+     "score": 0.13480722566729575,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_794",
+     "score": 0.11121221312304115,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_192",
+     "scope": "scope_792",
+     "score": 0.04718252898355351,
+     "blocked": []
+    },
+    {
+     "ad": "ad_193",
+     "scope": "scope_792",
+     "score": 0.06403343219196549,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan_json_repair",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 1005,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1171,
+    "output_tokens_details": {
+     "thinking_tokens": 202
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "error": "Expecting ',' delimiter: line 1 column 2230 (char 2229)"
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 10428,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4000,
+    "output_tokens_details": {
+     "thinking_tokens": 3090
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_193 at $130 in scope_792: it cost $15.62 per first fulfilled order against $21.19 for ad_192, and its 6.54% uninstalls are under the 10% limit. It played 10.005 seconds against the 4-second slot, so it can go live today only after trimming to a 4-second cut that shows the order-ahead line. Both arms are settled, and the Boston and ad_12/ad_13 options are not eligible for this scope.",
+    "analyzed_findings": {
+     "ab-test_249": {
+      "varied": [
+       "video length",
+       "CTA"
+      ],
+      "held_fixed": [
+       "copy",
+       "media file",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "spend"
+      ],
+      "finding": "ad_192 (3.9-second cut, Learn More) spent $593.44 for 28 orders at $21.19 with 5.13% uninstalls (16/312). ad_193 (10-second cut, Install Now) spent $593.44 for 38 orders at $15.62 with 6.54% uninstalls (35/535). Both meet the 10% limit, but the arms differ in cut length and CTA, so the result applies to the full ads and credits neither element alone."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy",
+       "B: “On a tight break?” opener"
+      ],
+      "varied": [
+       "copy opener"
+      ],
+      "held_fixed": [
+       "4-second cut",
+       "Install Now CTA",
+       "Seattle audience",
+       "placement",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch to B if cost per first fulfilled attributed app order improves and seven-day uninstalls stay at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": null
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_193",
+      "element": "video length and order-ahead shot",
+      "reference": "ad_192 phone-in-hand shot with “Order ahead in the app” inside its 00:00–00:03.9 played window",
+      "proposed_change": "Trim the 10-second video to a cut of 4 seconds or less that includes the phone shot with “Order ahead in the app.”",
+      "reason": "The signed handoff requires the played footage to fit the 4-second slot and show the order-ahead message, and the ad_193 frame (coffee swirl with legal text) does not show it.",
+      "source_id": "ad_192"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_772",
+      "detail": "Signed handoff: maximum 4-second video slot, played portion must show the order-ahead message"
+     },
+     {
+      "source_id": "video-segment_512",
+      "detail": "ad_193 played through 00:10.005, beyond the 4-second slot"
+     },
+     {
+      "source_id": "video-segment_509",
+      "detail": "ad_192 played 00:00–00:03.9, within the 4-second slot, and includes the phone-in-hand shot with “Order ahead in the app”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_249",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_193\", \"scope\": {\"scope_id\": \"scope_792\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_193\", \"scope\": {\"scope_id\": \"scope_792\"}, \"spend_usd\": 593.44, \"qualifying_outcomes\": 38, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 15.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.54, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_192\", \"scope\": {\"scope_id\": \"scope_792\"}, \"spend_usd\": 593.44, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 21.19, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_193\", \"element\": \"video length and order-ahead shot\", \"proposed_change\": \"Trim the 10-second video to a cut of 4 seconds or less that includes the phone shot with “Order ahead in the app.”\", \"reference\": \"ad_192 phone-in-hand shot with “Order ahead in the app” inside its 00:00–00:03.9 played window\", \"reason\": \"The signed handoff requires the played footage to fit the 4-second slot and show the order-ahead message, and the ad_193 frame (coffee swirl with legal text) does not show it.\", \"source_id\": \"ad_192\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_249\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"video length\", \"CTA\"], \"held_fixed\": [\"copy\", \"media file\", \"audience\", \"placement\", \"offer\", \"destination\", \"spend\"], \"finding\": \"ad_192 (3.9-second cut, Learn More) spent $593.44 for 28 orders at $21.19 with 5.13% uninstalls (16/312). ad_193 (10-second cut, Install Now) spent $593.44 for 38 orders at $15.62 with 6.54% uninstalls (35/535). Both meet the 10% limit, but the arms differ in cut length and CTA, so the result applies to the full ads and credits neither element alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_1531\"], \"spend_usd\": 593.44, \"qualifying_outcomes\": 28, \"cost_per_outcome\": 21.19, \"secondary_rate_pct\": 5.13, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_1532\"], \"spend_usd\": 593.44, \"qualifying_outcomes\": 38, \"cost_per_outcome\": 15.62, \"secondary_rate_pct\": 6.54, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy\", \"B: “On a tight break?” opener\"], \"varied\": [\"copy opener\"], \"held_fixed\": [\"4-second cut\", \"Install Now CTA\", \"Seattle audience\", \"placement\", \"offer\", \"destination\"], \"decision_rule\": \"Switch to B if cost per first fulfilled attributed app order improves and seven-day uninstalls stay at or below 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_249\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_792\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_5218\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_192: 28 on $593.44 spend.\"}, {\"source_id\": \"secondary-report_1600\", \"detail\": \"ad_192 Seattle: seven_day_uninstall_rate 16 of 312 (5.13%).\"}, {\"source_id\": \"ad-limit_771\", \"detail\": \"ad_192 limit in scope_792: max $130.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5219\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_193: 38 on $593.44 spend.\"}, {\"source_id\": \"secondary-report_1601\", \"detail\": \"ad_193 Seattle: seven_day_uninstall_rate 35 of 535 (6.54%).\"}, {\"source_id\": \"ad-limit_772\", \"detail\": \"ad_193 limit in scope_792: max $130.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_249\", \"detail\": \"Completed comparison reported 2026-06-04 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_512\", \"detail\": \"ad_193 played through 00:10.005, beyond the 4-second slot\"}, {\"source_id\": \"video-segment_509\", \"detail\": \"ad_192 played 00:00–00:03.9, within the 4-second slot, and includes the phone-in-hand shot with “Order ahead in the app”\"}, {\"source_id\": \"ad_192\", \"detail\": \"video length and order-ahead shot: ad_192 phone-in-hand shot with “Order ahead in the app” inside its 00:00–00:03.9 played window\"}]",
+  "rationale": "Book ad_193 at $130 in scope_792: it cost $15.62 per first fulfilled order against $21.19 for ad_192, and its 6.54% uninstalls are under the 10% limit. It played 10.005 seconds against the 4-second slot, so it can go live today only after trimming to a 4-second cut that shows the order-ahead line. Both arms are settled, and the Boston and ad_12/ad_13 options are not eligible for this scope."
+ }
+}

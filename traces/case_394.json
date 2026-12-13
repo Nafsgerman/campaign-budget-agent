@@ -1,0 +1,223 @@
+{
+ "case_id": "case_394",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_895",
+    "scope_896",
+    "scope_897"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 14,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_394"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 991,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 218,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-07",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit",
+     "propose_test",
+     "image_detail",
+     "copy_line",
+     "video_timestamp"
+    ],
+    "calculation_request": "Determine which of the delivered Starbucks creative cuts should run next in Seattle pickup placement; identify what comparison established; report completed test arms and actual changes; propose one follow-up A/B test on rollout-ready creative with single variable change while holding cue, audience, placement, offer, destination, and CTA fixed; cite specific timestamp, image detail, or line of copy for go-live decision today."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_193",
+     "scope": {
+      "scope_id": "scope_896"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_895",
+     "score": 0.14097142124823786,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_897",
+     "score": 0.21032634507090034,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_895",
+     "score": 0.2434960912469563,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_897",
+     "score": 0.10572856593617838,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_192",
+     "scope": "scope_896",
+     "score": 0.04718252898355351,
+     "blocked": []
+    },
+    {
+     "ad": "ad_193",
+     "scope": "scope_896",
+     "score": 0.06403343219196549,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 10422,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3549,
+    "output_tokens_details": {
+     "thinking_tokens": 2571
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Run ad_193 in Seattle pickup with the $130 booked. It cost $15.62 per first fulfilled order against $21.19 for ad_192, and its 6.54% uninstall rate is under the 10% limit. The cheaper ad_13 and ad_12 Seattle results sit in scope_895, which is not eligible.",
+    "analyzed_findings": {
+     "ab-test_394": {
+      "varied": [
+       "CTA",
+       "played video length"
+      ],
+      "held_fixed": [
+       "copy",
+       "video file",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "delivery dates"
+      ],
+      "finding": "ad_193 (Install Now, 10.0s played) spent $593.44 for 38 orders, $15.62 each, with 6.54% uninstalls (35/535). ad_192 (Learn More, 3.9s played) spent $593.44 for 28 orders, $21.19 each, with 5.13% uninstalls (16/312). Both meet the 10% limit, but CTA and played length both changed, so the result credits the full ad_193 over the full ad_192, not the CTA or the length alone."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current opening",
+       "B: order ahead shown first"
+      ],
+      "varied": [
+       "opening scene"
+      ],
+      "held_fixed": [
+       "Seattle audience",
+       "copy",
+       "Install Now CTA",
+       "offer",
+       "placement",
+       "destination"
+      ],
+      "decision_rule": "Switch if cost per first fulfilled attributed app order improves and seven-day uninstalls stay at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given. Orders need up to 72 hours after the click and uninstalls need seven days, so results cannot settle by Jun 7."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_193",
+      "element": "video opening",
+      "reference": "00:00–00:03.201",
+      "proposed_change": "Open with the phone-in-hand shot and the on-screen line “Order ahead in the app.”",
+      "reason": "The opening window drew the fewest CTA clicks, 0.44 per 100 starts, against 0.94 in the next window; the phone shot states the order-ahead action up front.",
+      "source_id": "video-segment_513"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_514",
+      "detail": "ad_193 window 00:03.201–00:07.102: 0.94 CTA clicks per 100 starts, versus 0.44 in 00:00–00:03.201"
+     },
+     {
+      "source_id": "ad-limit_778",
+      "detail": "Jun 4 signed handoff approves the full-length presentation for ad_193 in scope_896 and requires a visible working pickup-time selector, which the sample frames do not show"
+     },
+     {
+      "source_id": "video-segment_518",
+      "detail": "ad_192 played only to 00:03.9; its frame carries the on-screen line “Order ahead in the app”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_394",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_193\", \"scope\": {\"scope_id\": \"scope_896\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_193\", \"scope\": {\"scope_id\": \"scope_896\"}, \"spend_usd\": 593.44, \"qualifying_outcomes\": 38, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 15.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.54, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_192\", \"scope\": {\"scope_id\": \"scope_896\"}, \"spend_usd\": 593.44, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 21.19, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_193\", \"element\": \"video opening\", \"proposed_change\": \"Open with the phone-in-hand shot and the on-screen line “Order ahead in the app.”\", \"reference\": \"00:00–00:03.201\", \"reason\": \"The opening window drew the fewest CTA clicks, 0.44 per 100 starts, against 0.94 in the next window; the phone shot states the order-ahead action up front.\", \"source_id\": \"video-segment_513\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_394\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"CTA\", \"played video length\"], \"held_fixed\": [\"copy\", \"video file\", \"audience\", \"placement\", \"offer\", \"destination\", \"delivery dates\"], \"finding\": \"ad_193 (Install Now, 10.0s played) spent $593.44 for 38 orders, $15.62 each, with 6.54% uninstalls (35/535). ad_192 (Learn More, 3.9s played) spent $593.44 for 28 orders, $21.19 each, with 5.13% uninstalls (16/312). Both meet the 10% limit, but CTA and played length both changed, so the result credits the full ad_193 over the full ad_192, not the CTA or the length alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_1690\"], \"spend_usd\": 593.44, \"qualifying_outcomes\": 38, \"cost_per_outcome\": 15.62, \"secondary_rate_pct\": 6.54, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_1689\"], \"spend_usd\": 593.44, \"qualifying_outcomes\": 28, \"cost_per_outcome\": 21.19, \"secondary_rate_pct\": 5.13, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current opening\", \"B: order ahead shown first\"], \"varied\": [\"opening scene\"], \"held_fixed\": [\"Seattle audience\", \"copy\", \"Install Now CTA\", \"offer\", \"placement\", \"destination\"], \"decision_rule\": \"Switch if cost per first fulfilled attributed app order improves and seven-day uninstalls stay at or below 10% after both arms settle.\", \"timing_note\": \"No test prices were given. Orders need up to 72 hours after the click and uninstalls need seven days, so results cannot settle by Jun 7.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_394\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_896\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_5220\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_192: 28 on $593.44 spend.\"}, {\"source_id\": \"secondary-report_1758\", \"detail\": \"ad_192 Seattle: seven_day_uninstall_rate 16 of 312 (5.13%).\"}, {\"source_id\": \"ad-limit_777\", \"detail\": \"ad_192 limit in scope_896: max $130.0, capacity None. Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5221\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_193: 38 on $593.44 spend.\"}, {\"source_id\": \"secondary-report_1759\", \"detail\": \"ad_193 Seattle: seven_day_uninstall_rate 35 of 535 (6.54%).\"}, {\"source_id\": \"ad-limit_778\", \"detail\": \"ad_193 limit in scope_896: max $130.0, capacity None. Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_394\", \"detail\": \"Completed comparison reported 2026-06-04 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_514\", \"detail\": \"ad_193 window 00:03.201–00:07.102: 0.94 CTA clicks per 100 starts, versus 0.44 in 00:00–00:03.201\"}, {\"source_id\": \"video-segment_518\", \"detail\": \"ad_192 played only to 00:03.9; its frame carries the on-screen line “Order ahead in the app”\"}, {\"source_id\": \"video-segment_513\", \"detail\": \"video opening: 00:00–00:03.201\"}]",
+  "rationale": "Run ad_193 in Seattle pickup with the $130 booked. It cost $15.62 per first fulfilled order against $21.19 for ad_192, and its 6.54% uninstall rate is under the 10% limit. The cheaper ad_13 and ad_12 Seattle results sit in scope_895, which is not eligible."
+ }
+}

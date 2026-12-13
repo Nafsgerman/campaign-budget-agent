@@ -1,0 +1,170 @@
+{
+ "case_id": "case_302",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_229",
+    "scope_230"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_302"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 790,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-20",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": "Count paid, fulfilled Soundgear Clips orders that customers retain through the return window in California"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_229"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_229",
+     "score": 0.09374267635340988,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_230",
+     "score": 0.2389705882352941,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_181",
+     "scope": "scope_229",
+     "score": 0.1640496836184673,
+     "blocked": [
+      "secondary pending"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7694,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1454,
+    "output_tokens_details": {
+     "thinking_tokens": 756
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Keep ad_117 in California; it is the only option cleared to book, at $10.67 per retained order and a 9.32% return rate against the 10% limit. The edited ad_181 is cheaper at $6.10 per order, but its return report is still pending, so the edit cannot go live before the next flight. The pack gives no settle date for that report, so check it against the Jul 20 deadline. Cross-state ad_118 is cheaper still but sits in an ineligible Florida scope.",
+    "analyzed_findings": {
+     "ab-test_302": {
+      "varied": [
+       "added opening line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "dates",
+       "video",
+       "body copy",
+       "CTA",
+       "spend"
+      ],
+      "finding": "Control ad_117 spent $896.07 for 84 retained orders ($10.67 each) with a 9.32% return rate (55/590), which meets the 10% limit. Edited ad_181 spent $896.07 for 147 orders ($6.10 each), but its return rate is pending, so it has not shown it meets the limit. Only the opening line “See how the clip sits around your ear before choosing a pair.” changed, so it can be credited for the cost gap but not for returns."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_117",
+      "element": "caption opening line",
+      "reference": "See how the clip sits around your ear before choosing a pair.",
+      "proposed_change": "Add this line above the existing caption once ad_181’s return rate settles at or below 10%.",
+      "reason": "The line cut cost per retained order from $10.67 to $6.10, but returns are unconfirmed.",
+      "source_id": "ab-test_302"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1414",
+      "detail": "ad_181: 147 confirmed retained orders at $6.10 each"
+     },
+     {
+      "source_id": "secondary-report_774",
+      "detail": "ad_181 return rate still pending"
+     },
+     {
+      "source_id": "secondary-report_773",
+      "detail": "ad_117 return rate 9.32% (55/590), within the 10% limit"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_302",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_229\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_229\"}, \"spend_usd\": 896.07, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 9.32, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_181\", \"scope\": {\"scope_id\": \"scope_229\"}, \"spend_usd\": 896.07, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_117\", \"element\": \"caption opening line\", \"proposed_change\": \"Add this line above the existing caption once ad_181’s return rate settles at or below 10%.\", \"reference\": \"See how the clip sits around your ear before choosing a pair.\", \"reason\": \"The line cut cost per retained order from $10.67 to $6.10, but returns are unconfirmed.\", \"source_id\": \"ab-test_302\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_302\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"added opening line\"], \"held_fixed\": [\"audience\", \"placement\", \"dates\", \"video\", \"body copy\", \"CTA\", \"spend\"], \"finding\": \"Control ad_117 spent $896.07 for 84 retained orders ($10.67 each) with a 9.32% return rate (55/590), which meets the 10% limit. Edited ad_181 spent $896.07 for 147 orders ($6.10 each), but its return rate is pending, so it has not shown it meets the limit. Only the opening line “See how the clip sits around your ear before choosing a pair.” changed, so it can be credited for the cost gap but not for returns.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_678\"], \"spend_usd\": 896.07, \"qualifying_outcomes\": 84, \"cost_per_outcome\": 10.67, \"secondary_rate_pct\": 9.32, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_679\"], \"spend_usd\": 896.07, \"qualifying_outcomes\": 147, \"cost_per_outcome\": 6.1, \"secondary_rate_pct\": null, \"meets_limit\": null}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_302\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_229\", \"detail\": \"California placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_1412\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 84 on $896.07 spend.\"}, {\"source_id\": \"secondary-report_773\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 55 of 590 (9.32%).\"}, {\"source_id\": \"outcome-report_1414\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_181: 147 on $896.07 spend.\"}, {\"source_id\": \"secondary-report_774\", \"detail\": \"ad_181 California: eligible_soundgear_clips_return_rate pending at cutoff.\"}, {\"source_id\": \"ab-test_302\", \"detail\": \"Completed comparison reported 2026-07-15 with arms arm_01, arm_02.\"}]",
+  "rationale": "Keep ad_117 in California; it is the only option cleared to book, at $10.67 per retained order and a 9.32% return rate against the 10% limit. The edited ad_181 is cheaper at $6.10 per order, but its return report is still pending, so the edit cannot go live before the next flight. The pack gives no settle date for that report, so check it against the Jul 20 deadline. Cross-state ad_118 is cheaper still but sits in an ineligible Florida scope."
+ }
+}

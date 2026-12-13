@@ -1,0 +1,280 @@
+{
+ "case_id": "case_11",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_17",
+    "scope_21",
+    "scope_44",
+    "scope_96"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 854,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 120,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-10",
+    "asks_for": [
+     "calculation",
+     "allocation"
+    ],
+    "calculation_request": "Compute the percentage-point gap for the volume leader (Northeast) in confirmed guide downloads relative to the delivery-success floor of 92%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_17"
+     },
+     "allocation_usd": 78
+    },
+    {
+     "ad_variant_id": "ad_48",
+     "scope": {
+      "scope_id": "scope_96"
+     },
+     "allocation_usd": 66
+    }
+   ],
+   "unallocated": 56.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_17",
+     "score": 0.23214285714285715,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_21",
+     "score": 0.37681159420289856,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_44",
+     "score": 0.36538461538461536,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_96",
+     "score": 0.22950819672131148,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_17",
+     "score": 0.26785714285714285,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_21",
+     "score": 0.3559322033898305,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_44",
+     "score": 0.5192307692307693,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_96",
+     "score": 0.2345679012345679,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_48",
+     "scope": "scope_17",
+     "score": 0.24691358024691357,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_48",
+     "scope": "scope_21",
+     "score": 0.3793103448275862,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_48",
+     "scope": "scope_44",
+     "score": 0.2682926829268293,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_48",
+     "scope": "scope_96",
+     "score": 0.21621621621621623,
+     "blocked": []
+    },
+    {
+     "ad": "ad_49",
+     "scope": "scope_17",
+     "score": 0.14705882352941177,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_49",
+     "scope": "scope_21",
+     "score": 0.36363636363636365,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_49",
+     "scope": "scope_44",
+     "score": 0.38961038961038963,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_49",
+     "scope": "scope_96",
+     "score": 0.12987012987012986,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 7605,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 773,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_47 in Northeast (scope_17, $78) and ad_48 in West Coast (scope_96, $66) per the fixed allocation. Ad_47 Northeast leads confirmed downloads at 15 outcomes with 93.75% delivery success, exceeding the 92% floor by 1.75 percentage points. Ad_48 West Coast meets the secondary limit at 94.12%. Both arms have confirmed results; ad_46 and ad_49 are blocked by pending or failed secondary metrics.",
+    "analyzed_findings": {
+     "northeast_volume_leader": {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_17",
+      "region": "Northeast",
+      "spend_usd": 56.0,
+      "outcomes": 15,
+      "cost_per_outcome_usd": 3.73,
+      "secondary_rate_pct": 93.75,
+      "secondary_limit_pct": 92.0,
+      "percentage_point_gap": 1.75,
+      "finding": "Ad_47 in Northeast (scope_17) delivered 15 confirmed guide downloads at $3.73 per outcome and achieved 93.75% delivery success, exceeding the 92% floor by 1.75 percentage points. This is the highest confirmed volume among eligible Northeast and West Coast placements."
+     },
+     "west_coast_qualifier": {
+      "ad_variant_id": "ad_48",
+      "scope_id": "scope_96",
+      "region": "West Coast",
+      "spend_usd": 74.0,
+      "outcomes": 16,
+      "cost_per_outcome_usd": 4.62,
+      "secondary_rate_pct": 94.12,
+      "secondary_limit_pct": 92.0,
+      "finding": "Ad_48 in West Coast (scope_96) delivered 16 confirmed downloads at $4.62 per outcome with 94.12% delivery success, meeting the secondary limit. Ad_47 West Coast ($4.26 per outcome) failed the secondary limit at 82.61%."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "detail": "Northeast volume leader calculation: ad_47 scope_17 secondary rate 93.75% minus secondary limit 92.0% = 1.75 percentage-point gap.",
+      "source_id": "outcome-report_340"
+     },
+     {
+      "detail": "Eligible placements (scope_17 Northeast, scope_96 West Coast) with confirmed outcomes and secondary status: ad_47 scope_17 (3.73 cost per outcome, 93.75% success), ad_48 scope_96 (4.62 cost per outcome, 94.12% success). Ad_46 scope_17 and ad_46 scope_96 blocked by pending secondary. Ad_47 scope_96 blocked by failed secondary (82.61% < 92%).",
+      "source_id": "outcome-report_340, outcome-report_356"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_11",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_17\"}, \"allocation_usd\": 78}, {\"ad_variant_id\": \"ad_48\", \"scope\": {\"scope_id\": \"scope_96\"}, \"allocation_usd\": 66}]",
+  "unallocated_budget_usd": 56,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_17\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.73, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"value\": 93.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 92, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_48\", \"scope\": {\"scope_id\": \"scope_96\"}, \"spend_usd\": 74, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"value\": 94.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 92, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_17\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \">=\", \"limit\": 92, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_48\", \"scope\": {\"scope_id\": \"scope_17\"}, \"spend_usd\": 81, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"value\": 80, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 92, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_49\", \"scope\": {\"scope_id\": \"scope_17\"}, \"spend_usd\": 68, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"value\": 90.91, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 92, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_96\"}, \"spend_usd\": 61, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.36, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \">=\", \"limit\": 92, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_96\"}, \"spend_usd\": 81, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"value\": 82.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 92, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_49\", \"scope\": {\"scope_id\": \"scope_96\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"value\": 90.91, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 92, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_11\", \"detail\": \"Budget $200, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, ai_factory_guide_delivery_success_rate >= 92%, cutoff 2026-08-07.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_17\", \"detail\": \"Northeast placement, eligible=True, cap $78.\"}, {\"source_id\": \"outcome-report_342\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 13 on $56 spend.\"}, {\"source_id\": \"secondary-report_190\", \"detail\": \"ad_46 Northeast: ai_factory_guide_delivery_success_rate pending at cutoff.\"}, {\"source_id\": \"scope_96\", \"detail\": \"West Coast placement, eligible=True, cap $66.\"}, {\"source_id\": \"outcome-report_358\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_46: 14 on $61 spend.\"}, {\"source_id\": \"secondary-report_199\", \"detail\": \"ad_46 West Coast: ai_factory_guide_delivery_success_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_340\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 15 on $56 spend.\"}, {\"source_id\": \"secondary-report_189\", \"detail\": \"ad_47 Northeast: ai_factory_guide_delivery_success_rate 15 of 16 (93.75%).\"}, {\"source_id\": \"outcome-report_354\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_47: 19 on $81 spend.\"}, {\"source_id\": \"secondary-report_197\", \"detail\": \"ad_47 West Coast: ai_factory_guide_delivery_success_rate 19 of 23 (82.61%).\"}, {\"source_id\": \"outcome-report_338\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_48: 20 on $81 spend.\"}, {\"source_id\": \"secondary-report_188\", \"detail\": \"ad_48 Northeast: ai_factory_guide_delivery_success_rate 20 of 25 (80%).\"}, {\"source_id\": \"outcome-report_356\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_48: 16 on $74 spend.\"}, {\"source_id\": \"secondary-report_198\", \"detail\": \"ad_48 West Coast: ai_factory_guide_delivery_success_rate 16 of 17 (94.12%).\"}, {\"source_id\": \"outcome-report_344\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_49: 10 on $68 spend.\"}, {\"source_id\": \"secondary-report_192\", \"detail\": \"ad_49 Northeast: ai_factory_guide_delivery_success_rate 10 of 11 (90.91%).\"}, {\"source_id\": \"outcome-report_360\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_49: 10 on $77 spend.\"}, {\"source_id\": \"secondary-report_201\", \"detail\": \"ad_49 West Coast: ai_factory_guide_delivery_success_rate 10 of 11 (90.91%).\"}]",
+  "rationale": "Book ad_47 in Northeast (scope_17, $78) and ad_48 in West Coast (scope_96, $66) per the fixed allocation. Ad_47 Northeast leads confirmed downloads at 15 outcomes with 93.75% delivery success, exceeding the 92% floor by 1.75 percentage points. Ad_48 West Coast meets the secondary limit at 94.12%. Both arms have confirmed results; ad_46 and ad_49 are blocked by pending or failed secondary metrics."
+ }
+}

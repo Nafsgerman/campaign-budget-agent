@@ -1,0 +1,188 @@
+{
+ "case_id": "case_211",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_769",
+    "scope_770",
+    "scope_771"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 837,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 179,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-22",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Identify which scope breakdown (region, audience, OS, or eligibility) drives the most efficient qualified delivery for net contribution from retained eligible playset orders. Calculate net contribution per retained order for each scope and determine optimal spend allocation within USD 125 budget."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_770"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_769",
+     "score": 4.099402692341981,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_770",
+     "score": 2.01328340911117,
+     "blocked": []
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_771",
+     "score": 1.1731135702584337,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_769",
+     "score": 2.2450744405812606,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_770",
+     "score": 5.02656681822234,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_771",
+     "score": 3.1723698494359756,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6475,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2516,
+    "output_tokens_details": {
+     "thinking_tokens": 1801
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_51 in scope_770 (Northeast web) for the full $125. It costs $4.31 per retained order, so each order nets $21.69 after the $26 value, against $17.37 for ad_50, and late delivery is 4.55% against the 8% limit. Eligibility and cap are the breakdown that matters: Northeast iOS has a $0 cap and Midwest Android is ineligible, so their net figures ($17.99 and $20.90 iOS, $19.77 and $14.04 Android, for ad_51 and ad_50) cannot be booked. At $4.31, $125 should buy about 29 orders, about $754 in value and about $629 net of spend.",
+    "analyzed_findings": {
+     "scope_770_ad_50_vs_ad_51": {
+      "varied": [
+       "playset (Cozy Cottage vs Country Home)",
+       "copy",
+       "video"
+      ],
+      "held_fixed": [
+       "Northeast web scope",
+       "audience",
+       "spend"
+      ],
+      "finding": "Both arms spent $1,570.38. ad_51 won 364 orders at $4.31 each (net $21.69) with 4.55% late delivery, and ad_50 won 182 orders at $8.63 each (net $17.37) with 6.02%. Both meet the 8% limit. These are observed delivery results, not a completed A/B test, so the gap applies to the full ads and cannot be credited to any single element."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3141",
+      "detail": "ad_51 in scope_770: 364 orders at $4.31 each on $1,570.38 spend"
+     },
+     {
+      "source_id": "outcome-report_3139",
+      "detail": "ad_50 in scope_770: 182 orders at $8.63 each on $1,570.38 spend"
+     },
+     {
+      "source_id": "secondary-report_1562",
+      "detail": "ad_51 in scope_770 late gift delivery 42 of 924, 4.55%"
+     },
+     {
+      "source_id": "secondary-report_1561",
+      "detail": "ad_50 in scope_770 late gift delivery 120 of 1,992, 6.02%"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_211",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_770\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_770\"}, \"spend_usd\": 1570.38, \"qualifying_outcomes\": 364, \"primary\": {\"name\": \"net_value\", \"value\": 7893.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 4.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_769\"}, \"spend_usd\": 1570.38, \"qualifying_outcomes\": 308, \"primary\": {\"name\": \"net_value\", \"value\": 6437.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 3.57, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_769\"}, \"spend_usd\": 1570.38, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"net_value\", \"value\": 3525.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_770\"}, \"spend_usd\": 1570.38, \"qualifying_outcomes\": 182, \"primary\": {\"name\": \"net_value\", \"value\": 3161.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 6.02, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_211\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-19.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_769\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3135\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 308 on $1570.38 spend.\"}, {\"source_id\": \"secondary-report_1559\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 26 of 728 (3.57%).\"}, {\"source_id\": \"scope_770\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_3139\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 182 on $1570.38 spend.\"}, {\"source_id\": \"secondary-report_1561\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 120 of 1992 (6.02%).\"}, {\"source_id\": \"outcome-report_3137\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 196 on $1570.38 spend.\"}, {\"source_id\": \"secondary-report_1560\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 42 of 714 (5.88%).\"}, {\"source_id\": \"outcome-report_3141\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 364 on $1570.38 spend.\"}, {\"source_id\": \"secondary-report_1562\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 42 of 924 (4.55%).\"}]",
+  "rationale": "Book ad_51 in scope_770 (Northeast web) for the full $125. It costs $4.31 per retained order, so each order nets $21.69 after the $26 value, against $17.37 for ad_50, and late delivery is 4.55% against the 8% limit. Eligibility and cap are the breakdown that matters: Northeast iOS has a $0 cap and Midwest Android is ineligible, so their net figures ($17.99 and $20.90 iOS, $19.77 and $14.04 Android, for ad_51 and ad_50) cannot be booked. At $4.31, $125 should buy about 29 orders, about $754 in value and about $629 net of spend."
+ }
+}

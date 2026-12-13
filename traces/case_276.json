@@ -1,0 +1,148 @@
+{
+ "case_id": "case_276",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_1204",
+    "scope_1205"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 778,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 161,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Testing allowance of USD 400 available from USD 800 total budget"
+    },
+    "result_needed_by": "2026-08-24",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1204"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1204",
+     "score": 0.22468544038346316,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1204",
+     "score": 0.22468544038346316,
+     "blocked": []
+    },
+    {
+     "ad": "ad_49",
+     "scope": "scope_1205",
+     "score": 0.2781456953642384,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6043,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1907,
+    "output_tokens_details": {
+     "thinking_tokens": 1441
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_46 at $120 in the Northeast scope: it costs $4.45 per confirmed guide download and its 5.0% failed delivery is inside the 8% limit. ad_47 ties on cost but fails delivery more often at 6.12%, and its ROI image does not carry the AI factory build message the placement requires. ad_49 is cheaper at $3.60 but its West Coast Android scope is ineligible with no cap. No completed A/B test exists, so no creative element can be credited yet.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_46",
+      "element": "call-to-action button",
+      "reference": "Learn more",
+      "proposed_change": "Change the button to “Download” so it matches the guide-download outcome, and keep the AI factory build image and the “Planning an AI factory?” copy visible.",
+      "reason": "ad_47 uses “Download” and turned 790 clicks into 90 downloads against 90 from 1,046 clicks for ad_46, but the ads differ in image, copy and CTA, so this does not prove the button caused it.",
+      "source_id": "ad_47"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_47",
+      "detail": "Copy already names the audience: “explore cost and capacity considerations for your infrastructure team.” No audience edit is needed there."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_276",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1204\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1204\"}, \"spend_usd\": 400.56, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_1204\"}, \"spend_usd\": 400.56, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_46\", \"element\": \"call-to-action button\", \"proposed_change\": \"Change the button to “Download” so it matches the guide-download outcome, and keep the AI factory build image and the “Planning an AI factory?” copy visible.\", \"reference\": \"Learn more\", \"reason\": \"ad_47 uses “Download” and turned 790 clicks into 90 downloads against 90 from 1,046 clicks for ad_46, but the ads differ in image, copy and CTA, so this does not prove the button caused it.\", \"source_id\": \"ad_47\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_276\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-21.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_1204\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4480\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 90 on $400.56 spend.\"}, {\"source_id\": \"secondary-report_2179\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 18 of 360 (5%).\"}, {\"source_id\": \"outcome-report_4482\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 90 on $400.56 spend.\"}, {\"source_id\": \"secondary-report_2180\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 18 of 294 (6.12%).\"}, {\"source_id\": \"ad_47\", \"detail\": \"Copy already names the audience: “explore cost and capacity considerations for your infrastructure team.” No audience edit is needed there.\"}]",
+  "rationale": "Fund ad_46 at $120 in the Northeast scope: it costs $4.45 per confirmed guide download and its 5.0% failed delivery is inside the 8% limit. ad_47 ties on cost but fails delivery more often at 6.12%, and its ROI image does not carry the AI factory build message the placement requires. ad_49 is cheaper at $3.60 but its West Coast Android scope is ineligible with no cap. No completed A/B test exists, so no creative element can be credited yet."
+ }
+}

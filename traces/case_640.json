@@ -1,0 +1,146 @@
+{
+ "case_id": "case_640",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_1458",
+    "scope_1459"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_640"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 812,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 132,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-23",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Compare first-order performance (cost per outcome and delivery failure rate) between Telugu version and other versions in Hyderabad. Determine budget allocation for next phase based on Telugu version performance attribution."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_189",
+     "scope": {
+      "scope_id": "scope_1458"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_189",
+     "scope": "scope_1458",
+     "score": 0.2773100921065663,
+     "blocked": []
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_1458",
+     "score": 0.13865504605328316,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1459",
+     "score": 0.3845257515730599,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8062,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1120,
+    "output_tokens_details": {
+     "thinking_tokens": 738
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book Telugu ad_189 in Hyderabad for the full $120. It cost $3.61 per first order against $7.21 for English ad_85, with delivery failures at 9.09%, under the 10% limit. Pune ad_86 is cheaper at $2.60 but its scope is not eligible, so it cannot be booked.",
+    "analyzed_findings": {
+     "ab-test_640": {
+      "varied": [
+       "copy language, English to Telugu"
+      ],
+      "held_fixed": [
+       "audience",
+       "media asset",
+       "offer",
+       "CTA label",
+       "placement",
+       "dates",
+       "arm spend"
+      ],
+      "finding": "Each arm spent $706.79. Telugu ad_189 drove 196 first orders at $3.61 each with 9.09% delivery failures (77/847), while English ad_85 drove 98 at $7.21 with 9.09% (60/660). Both meet the 10% limit. Because only the copy language changed, the cost gain is credited to the translation, but only for Hyderabad iOS on Instagram feed. Delivery failure did not change."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_640",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_189\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_189\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"spend_usd\": 706.79, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.61, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"spend_usd\": 706.79, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_640\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"copy language, English to Telugu\"], \"held_fixed\": [\"audience\", \"media asset\", \"offer\", \"CTA label\", \"placement\", \"dates\", \"arm spend\"], \"finding\": \"Each arm spent $706.79. Telugu ad_189 drove 196 first orders at $3.61 each with 9.09% delivery failures (77/847), while English ad_85 drove 98 at $7.21 with 9.09% (60/660). Both meet the 10% limit. Because only the copy language changed, the cost gain is credited to the translation, but only for Hyderabad iOS on Instagram feed. Delivery failure did not change.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2476\"], \"spend_usd\": 706.79, \"qualifying_outcomes\": 98, \"cost_per_outcome\": 7.21, \"secondary_rate_pct\": 9.09, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2477\"], \"spend_usd\": 706.79, \"qualifying_outcomes\": 196, \"cost_per_outcome\": 3.61, \"secondary_rate_pct\": 9.09, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_640\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_1458\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_5190\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_189: 196 on $706.79 spend.\"}, {\"source_id\": \"secondary-report_2488\", \"detail\": \"ad_189 Hyderabad: first_order_delivery_failure_rate 77 of 847 (9.09%).\"}, {\"source_id\": \"outcome-report_5188\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 98 on $706.79 spend.\"}, {\"source_id\": \"secondary-report_2487\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 60 of 660 (9.09%).\"}, {\"source_id\": \"ab-test_640\", \"detail\": \"Completed comparison reported 2026-10-20 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book Telugu ad_189 in Hyderabad for the full $120. It cost $3.61 per first order against $7.21 for English ad_85, with delivery failures at 9.09%, under the 10% limit. Pune ad_86 is cheaper at $2.60 but its scope is not eligible, so it cannot be booked."
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "case_id": "case_232",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_440",
+    "scope_441"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 828,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 121,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-24",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to proceed with follow-up creative test for ad_102 conditional on current cohort settled count equaling zero"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_440"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_440",
+     "score": 0.09989178390077416,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_440",
+     "score": null,
+     "blocked": [
+      "primary pending"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_441",
+     "score": 0.039541320680110716,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6157,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1158,
+    "output_tokens_details": {
+     "thinking_tokens": 742
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_101 at $67 in Los Angeles: it delivered 48 fulfilled orders at $10.01 each, and its 5.94% pickup cancellation rate is under the 8% limit. ad_102 is blocked because its order count is still pending, and its Orange County line is ineligible. No follow-up test for ad_102, because a pending count is not a settled zero; the $68 stays unspent.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "element": "copy and image match",
+      "reference": "“Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.”",
+      "proposed_change": "Name both drinks in the image, or narrow the line to matcha, since the image shows only the two matcha lattes.",
+      "reason": "The copy offers two drinks but the image shows only matcha. This is an untested edit, since no completed comparison isolates any creative element.",
+      "source_id": "ad_101"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2018",
+      "detail": "ad_102 Los Angeles cohort: qualification review still open, so no settled order count and no settle date in the pack"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_232",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_440\"}, \"allocation_usd\": 67}]",
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 480.52, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 404.64, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_101\", \"element\": \"copy and image match\", \"proposed_change\": \"Name both drinks in the image, or narrow the line to matcha, since the image shows only the two matcha lattes.\", \"reference\": \"“Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.”\", \"reason\": \"The copy offers two drinks but the image shows only matcha. This is an untested edit, since no completed comparison isolates any creative element.\", \"source_id\": \"ad_101\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_232\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_440\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_2017\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 48 on $480.52 spend.\"}, {\"source_id\": \"secondary-report_1053\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 12 of 202 (5.94%).\"}, {\"source_id\": \"ad-limit_93\", \"detail\": \"ad_101 limit in scope_440: max $67.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"outcome-report_2018\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: pending on $404.64 spend.\"}, {\"source_id\": \"secondary-report_1052\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 11 of 198 (5.56%).\"}, {\"source_id\": \"ad_101\", \"detail\": \"copy and image match: “Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.”\"}]",
+  "rationale": "Book ad_101 at $67 in Los Angeles: it delivered 48 fulfilled orders at $10.01 each, and its 5.94% pickup cancellation rate is under the 8% limit. ad_102 is blocked because its order count is still pending, and its Orange County line is ineligible. No follow-up test for ad_102, because a pending count is not a settled zero; the $68 stays unspent."
+ }
+}

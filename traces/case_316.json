@@ -1,0 +1,168 @@
+{
+ "case_id": "case_316",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "postman.md",
+   "scopes": [
+    "scope_840",
+    "scope_841",
+    "scope_842",
+    "scope_843"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 890,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 126,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-24",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which scope breakdown (region, audience, age, OS, or eligible status) drives the most efficient cost per unique confirmed intended guide download for the next USD 140 spend allocation."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_843"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_24",
+     "scope": "scope_840",
+     "score": 0.42663698757187907,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_24",
+     "scope": "scope_841",
+     "score": 0.27824151363383415,
+     "blocked": []
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_842",
+     "score": 0.333889816360601,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_843",
+     "score": 0.3895381190873678,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4658,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 713,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the USD 140 to ad_25 in scope_843 (Canada, web, 18+). This scope delivers the lowest cost per unique confirmed guide download at USD 2.57 against the USD 140 cap, with a 5.0% failed delivery rate well below the 8% limit. The breakdown that matters is region and OS: Canada web outperforms US web (USD 2.57 vs USD 3.59) and all iOS options are blocked by zero scope cap.",
+    "analyzed_findings": {
+     "scope_breakdown_comparison": {
+      "winner": "scope_843",
+      "winner_details": "ad_25, Canada, web, 18+, en-CA",
+      "spend_usd": 269.55,
+      "clicks": 1349,
+      "outcomes": 105,
+      "cost_per_outcome": 2.57,
+      "secondary_rate_pct": 5.0,
+      "secondary_status": "confirmed",
+      "meets_secondary_limit": true,
+      "finding": "Canada web audience (scope_843) achieves USD 2.57 cost per confirmed download with 5.0% failed delivery rate, meeting the 8% limit. US web (scope_841) costs USD 3.59 per download. iOS scopes (scope_840) are blocked by zero cap. The region and OS breakdown drives efficiency: Canada's web platform engineers download at higher intent than US counterparts, and web delivery outperforms iOS."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "scope_id": "scope_843",
+      "ad_id": "ad_25",
+      "detail": "Booked allocation matches the most efficient eligible scope. Ad_25 targets financial-services platform leads with the FinServ edition copy {Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.}, which aligns with Canada's regulated-sector engineering audience."
+     },
+     {
+      "scope_id": "scope_841",
+      "ad_id": "ad_24",
+      "detail": "US web scope is eligible and meets limits (USD 3.59 cost per download, 5.56% failed delivery) but costs 40% more per outcome than the booked Canada web scope."
+     },
+     {
+      "scope_id": "scope_840",
+      "ad_id": "ad_24",
+      "detail": "US iOS scope blocked: scope cap is USD 0. Despite strong cost per download (USD 2.34), it cannot receive allocation."
+     },
+     {
+      "scope_id": "scope_842",
+      "ad_id": "ad_25",
+      "detail": "Canada Android scope blocked: scope_eligible = 0 and scope cap is USD 0. Not eligible for this campaign."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_316",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_843\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_843\"}, \"spend_usd\": 269.55, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_840\"}, \"spend_usd\": 269.55, \"qualifying_outcomes\": 115, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_841\"}, \"spend_usd\": 269.55, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_316\", \"detail\": \"Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21.\"}, {\"source_id\": \"campaign_05\", \"detail\": \"Campaign brief (postman.md).\"}, {\"source_id\": \"scope_840\", \"detail\": \"United States placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3373\", \"detail\": \"United States unique_confirmed_intended_guide_download report for ad_24: 115 on $269.55 spend.\"}, {\"source_id\": \"secondary-report_1673\", \"detail\": \"ad_24 United States: failed_guide_delivery_rate 20 of 315 (6.35%).\"}, {\"source_id\": \"scope_841\", \"detail\": \"United States placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_3375\", \"detail\": \"United States unique_confirmed_intended_guide_download report for ad_24: 75 on $269.55 spend.\"}, {\"source_id\": \"secondary-report_1674\", \"detail\": \"ad_24 United States: failed_guide_delivery_rate 25 of 450 (5.56%).\"}, {\"source_id\": \"scope_843\", \"detail\": \"Canada placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_3379\", \"detail\": \"Canada unique_confirmed_intended_guide_download report for ad_25: 105 on $269.55 spend.\"}, {\"source_id\": \"secondary-report_1676\", \"detail\": \"ad_25 Canada: failed_guide_delivery_rate 25 of 500 (5%).\"}]",
+  "rationale": "Allocate the USD 140 to ad_25 in scope_843 (Canada, web, 18+). This scope delivers the lowest cost per unique confirmed guide download at USD 2.57 against the USD 140 cap, with a 5.0% failed delivery rate well below the 8% limit. The breakdown that matters is region and OS: Canada web outperforms US web (USD 2.57 vs USD 3.59) and all iOS options are blocked by zero scope cap."
+ }
+}

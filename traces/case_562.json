@@ -1,0 +1,151 @@
+{
+ "case_id": "case_562",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ramp.md",
+   "scopes": [
+    "scope_623",
+    "scope_624"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 122,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-21",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Allocate $130 budget to creatives optimizing for cost per attended qualified demo, subject to qualified demo no-show rate ≤ 20%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_623"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_623",
+     "score": 0.2340189678531839,
+     "blocked": []
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_624",
+     "score": 0.24632968765395608,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_623",
+     "score": 0.17243502894445129,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4064,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 432,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $130 to ad_54 in scope_623 (Northeast). Ad_54 costs $4.27 per attended demo and meets the 20% no-show cap at exactly 20.0%. Ad_55 in the same scope costs $5.80 per demo—53% more expensive—and although its no-show rate is lower at 18.0%, the primary metric (cost per outcome) decides the allocation. The West Coast scope is ineligible.",
+    "analyzed_findings": {
+     "ad_54_scope_623": {
+      "varied": [
+       "creative (copy, CTA, media)"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_54 delivered 76 attended demos from $324.76 spend at $4.27 per outcome. Qualified demo no-show rate was 20.0% (78 no-shows of 390 total demo invites), meeting the 20% cap exactly. Outcome and secondary metrics are confirmed."
+     },
+     "ad_55_scope_623": {
+      "varied": [
+       "creative (copy, CTA, media)"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_55 delivered 56 attended demos from $324.76 spend at $5.80 per outcome. Qualified demo no-show rate was 18.0% (18 no-shows of 100 total demo invites), below the cap. Ad_55 is 35.6% more expensive per outcome and does not win on the primary metric."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_562",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_623\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_623\"}, \"spend_usd\": 324.76, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 20, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_623\"}, \"spend_usd\": 324.76, \"qualifying_outcomes\": 56, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_562\", \"detail\": \"Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17.\"}, {\"source_id\": \"campaign_12\", \"detail\": \"Campaign brief (ramp.md).\"}, {\"source_id\": \"scope_623\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_2654\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_54: 76 on $324.76 spend.\"}, {\"source_id\": \"secondary-report_1333\", \"detail\": \"ad_54 Northeast: qualified_demo_no_show_rate 78 of 390 (20%).\"}, {\"source_id\": \"outcome-report_2656\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_55: 56 on $324.76 spend.\"}, {\"source_id\": \"secondary-report_1334\", \"detail\": \"ad_55 Northeast: qualified_demo_no_show_rate 18 of 100 (18%).\"}]",
+  "rationale": "Allocate the $130 to ad_54 in scope_623 (Northeast). Ad_54 costs $4.27 per attended demo and meets the 20% no-show cap at exactly 20.0%. Ad_55 in the same scope costs $5.80 per demo—53% more expensive—and although its no-show rate is lower at 18.0%, the primary metric (cost per outcome) decides the allocation. The West Coast scope is ineligible."
+ }
+}

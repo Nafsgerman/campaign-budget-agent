@@ -1,0 +1,156 @@
+{
+ "case_id": "case_620",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_1068",
+    "scope_1069"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 784,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-18",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1068"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1069"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_1068",
+     "score": 0.10273972602739727,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1068",
+     "score": 0.17123287671232879,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1069",
+     "score": 0.0644676050284732,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4046,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 525,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_64 across both scopes. It delivers 5.84 cost per eligible first app open in scope_1068 (iOS, area A)—40% cheaper than ad_63's 9.73—and meets the 5% eligibility rejection limit at 2.61%. The solver has already allocated ad_64 to both scopes; no test fits the $35 unallocated budget and two-day deadline.",
+    "analyzed_findings": {
+     "scope_1068_ios_area_a": {
+      "ad_63_battle_royale": {
+       "spend_usd": 700.8,
+       "outcomes": 72,
+       "cost_per_outcome": 9.73,
+       "secondary_rate_pct": 2.56,
+       "meets_limit": true
+      },
+      "ad_64_football_season": {
+       "spend_usd": 700.8,
+       "outcomes": 120,
+       "cost_per_outcome": 5.84,
+       "secondary_rate_pct": 2.61,
+       "meets_limit": true
+      },
+      "finding": "Ad_64 wins on primary metric: 120 eligible first app opens versus 72, at $5.84 per outcome versus $9.73. Both pass the 5% eligibility rejection limit. Ad_64 is the clear choice for scope_1068."
+     },
+     "scope_1069_android_area_b": {
+      "ad_64_football_season": {
+       "spend_usd": 744.56,
+       "outcomes": 48,
+       "cost_per_outcome": 15.51,
+       "secondary_rate_pct": 1.89,
+       "meets_limit": true
+      },
+      "finding": "Ad_64 is the only eligible variant tested in scope_1069 (Android, area B). It delivers 48 outcomes at $15.51 per outcome and passes the secondary limit at 1.89%."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_620",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1068\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1069\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 35,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1068\"}, \"spend_usd\": 700.8, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.84, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.61, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1069\"}, \"spend_usd\": 744.56, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 15.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 1.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1068\"}, \"spend_usd\": 700.8, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.73, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_620\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-16.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_1068\", \"detail\": \"designated area A placement, eligible=True, cap $70.\"}, {\"source_id\": \"outcome-report_4082\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 72 on $700.8 spend.\"}, {\"source_id\": \"secondary-report_2011\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 8 of 312 (2.56%).\"}, {\"source_id\": \"ad-limit_473\", \"detail\": \"ad_63 limit in scope_1068: max $70.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_4084\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_64: 120 on $700.8 spend.\"}, {\"source_id\": \"secondary-report_2012\", \"detail\": \"ad_64 designated area A: install_eligibility_rejection_rate 24 of 920 (2.61%).\"}, {\"source_id\": \"ad-limit_474\", \"detail\": \"ad_64 limit in scope_1068: max $70.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_1069\", \"detail\": \"designated area B placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_4086\", \"detail\": \"designated area B eligible_attributed_first_app_open report for ad_64: 48 on $744.56 spend.\"}, {\"source_id\": \"secondary-report_2013\", \"detail\": \"ad_64 designated area B: install_eligibility_rejection_rate 8 of 424 (1.89%).\"}]",
+  "rationale": "Fund ad_64 across both scopes. It delivers 5.84 cost per eligible first app open in scope_1068 (iOS, area A)—40% cheaper than ad_63's 9.73—and meets the 5% eligibility rejection limit at 2.61%. The solver has already allocated ad_64 to both scopes; no test fits the $35 unallocated budget and two-day deadline."
+ }
+}

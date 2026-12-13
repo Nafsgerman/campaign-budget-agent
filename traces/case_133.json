@@ -1,0 +1,160 @@
+{
+ "case_id": "case_133",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ramp.md",
+   "scopes": [
+    "scope_1129",
+    "scope_1130",
+    "scope_1131"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 814,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 210,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Testing allowance of USD 380 available from total USD 770 budget"
+    },
+    "result_needed_by": "2026-01-21",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2031 as benchmark for cost per attended qualified demo; determine optimal spend allocation across scopes for attended qualified Token Spend Management demos with secondary constraint of qualified demo no-show rate ≤ 20%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1130"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_1129",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_1130",
+     "score": 0.21720243266724587,
+     "blocked": []
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_1130",
+     "score": 0.1737619461337967,
+     "blocked": []
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_1131",
+     "score": 0.276625172890733,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5841,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1473,
+    "output_tokens_details": {
+     "thinking_tokens": 1012
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_54 in scope_1130 for $130. It costs $4.60 per attended demo with an 18.42% no-show rate, inside the 20% limit, and beats ad_55 at $5.75. The delivery_2031 report is not a usable benchmark: it shows only $260.88 spend and 375 clicks, with no attended demos or no-show data, and its scope is ineligible. No test is funded because the $130 cap leaves nothing unallocated.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "element": "copy demo ask",
+      "reference": "See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+      "proposed_change": "End the copy with “Explore it in a demo.” and switch the CTA from Learn More to Request a demo.",
+      "reason": "The goal is attended demos, but ad_54 never asks for one. ad_55 differs from ad_54 in copy, CTA and image, so its result cannot credit any single element.",
+      "source_id": "ad_54"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2031",
+      "detail": "ad_54 in scope_1129 (Northeast): $260.88 spend, 375 clicks, outcomes and no-show rate unavailable, scope not eligible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_133",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1130\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1130\"}, \"spend_usd\": 276.24, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 18.42, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_1130\"}, \"spend_usd\": 276.24, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 15.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_54\", \"element\": \"copy demo ask\", \"proposed_change\": \"End the copy with “Explore it in a demo.” and switch the CTA from Learn More to Request a demo.\", \"reference\": \"See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\", \"reason\": \"The goal is attended demos, but ad_54 never asks for one. ad_55 differs from ad_54 in copy, CTA and image, so its result cannot credit any single element.\", \"source_id\": \"ad_54\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_133\", \"detail\": \"Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17.\"}, {\"source_id\": \"campaign_12\", \"detail\": \"Campaign brief (ramp.md).\"}, {\"source_id\": \"scope_1130\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4261\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_54: 60 on $276.24 spend.\"}, {\"source_id\": \"secondary-report_2089\", \"detail\": \"ad_54 Northeast: qualified_demo_no_show_rate 21 of 114 (18.42%).\"}, {\"source_id\": \"outcome-report_4263\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_55: 48 on $276.24 spend.\"}, {\"source_id\": \"secondary-report_2090\", \"detail\": \"ad_55 Northeast: qualified_demo_no_show_rate 16 of 102 (15.69%).\"}, {\"source_id\": \"delivery_2031\", \"detail\": \"ad_54 in scope_1129 (Northeast): $260.88 spend, 375 clicks, outcomes and no-show rate unavailable, scope not eligible\"}, {\"source_id\": \"ad_54\", \"detail\": \"copy demo ask: See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"}]",
+  "rationale": "Book ad_54 in scope_1130 for $130. It costs $4.60 per attended demo with an 18.42% no-show rate, inside the 20% limit, and beats ad_55 at $5.75. The delivery_2031 report is not a usable benchmark: it shows only $260.88 spend and 375 clicks, with no attended demos or no-show data, and its scope is ineligible. No test is funded because the $130 cap leaves nothing unallocated."
+ }
+}

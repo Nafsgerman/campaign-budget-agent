@@ -1,0 +1,137 @@
+{
+ "case_id": "case_441",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_921",
+    "scope_922"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 778,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 257,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Testing allowance of USD 400 available from USD 800 total budget; decision deadline 2026-08-23"
+    },
+    "result_needed_by": "2026-08-23",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which creative version to fund, allocation across approved markets (Northeast scope_921, West Coast scope_922), and funding amount, constrained by: USD 120 available for this decision, cost_per_outcome objective, failed_guide_delivery_rate <= 8%, and delivery-level results supporting spend in available room within each market cap (60.0 for scope_921, 35.0 for scope_922)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_921"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_922"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_921",
+     "score": 0.1892560780317368,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_921",
+     "score": 0.27660503712330764,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_922",
+     "score": 0.13702384214853386,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5985,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1335,
+    "output_tokens_details": {
+     "thinking_tokens": 1084
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_47 with $60 in Northeast (scope_921) and $35 in West Coast (scope_922), $95 of the $120, because both markets are at their caps. In the Northeast, ad_47 costs $3.62 per confirmed download versus $5.28 for ad_46, and both pass the 8% failed-delivery limit (5.84% vs 6.06%). In the West Coast, ad_47 is the only ad with results, at $7.30 and 4.84% failed delivery. The two ads differ in copy, CTA and image, so the lower cost belongs to the full ad, not to any one element.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_441",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_921\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_922\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_921\"}, \"spend_usd\": 206.07, \"qualifying_outcomes\": 57, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_922\"}, \"spend_usd\": 218.94, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 4.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_921\"}, \"spend_usd\": 206.07, \"qualifying_outcomes\": 39, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_441\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_921\", \"detail\": \"Northeast placement, eligible=True, cap $60.\"}, {\"source_id\": \"outcome-report_3619\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 39 on $206.07 spend.\"}, {\"source_id\": \"secondary-report_1791\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 6 of 99 (6.06%).\"}, {\"source_id\": \"ad-limit_344\", \"detail\": \"ad_46 limit in scope_921: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3621\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 57 on $206.07 spend.\"}, {\"source_id\": \"secondary-report_1792\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 8 of 137 (5.84%).\"}, {\"source_id\": \"ad-limit_345\", \"detail\": \"ad_47 limit in scope_921: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_922\", \"detail\": \"West Coast placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3623\", \"detail\": \"West Coast unique_confirmed_ai_factory_guide_download report for ad_47: 30 on $218.94 spend.\"}, {\"source_id\": \"secondary-report_1793\", \"detail\": \"ad_47 West Coast: failed_guide_delivery_rate 6 of 124 (4.84%).\"}]",
+  "rationale": "Fund ad_47 with $60 in Northeast (scope_921) and $35 in West Coast (scope_922), $95 of the $120, because both markets are at their caps. In the Northeast, ad_47 costs $3.62 per confirmed download versus $5.28 for ad_46, and both pass the 8% failed-delivery limit (5.84% vs 6.06%). In the West Coast, ad_47 is the only ad with results, at $7.30 and 4.84% failed delivery. The two ads differ in copy, CTA and image, so the lower cost belongs to the full ad, not to any one element."
+ }
+}

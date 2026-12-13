@@ -1,0 +1,154 @@
+{
+ "case_id": "case_57",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_1084",
+    "scope_1085",
+    "scope_1086"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 900,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 175,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-19",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Evaluate whether past campaign report (delivery_1967) provides usable benchmark for cost_per_outcome metric; determine optimal spend allocation for scope_1085 (Dallas–Fort Worth, iOS, eligible, cap 145.0 USD) targeting households with four active lines and completed ports within seven-day attribution window; secondary constraint: transfer_failure_rate <= 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_1085"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_1084",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_1085",
+     "score": 0.19613337069207062,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1085",
+     "score": 0.1587746334173905,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1086",
+     "score": 0.24583663758921492,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6017,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1635,
+    "output_tokens_details": {
+     "thinking_tokens": 1156
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_28 in scope_1085 for $145: it costs $5.10 per qualifying household (84 outcomes) against ad_29's $6.30, and its 6.67% transfer failure rate is under the 10% limit. The delivery_1967 report is not a usable benchmark because it shows $404.44 spend and 1,044 clicks but no outcomes or transfer data, and its scope is ineligible. ad_29's Houston Android result of $4.07 looks cheaper but sits in an ineligible scope, so it cannot be booked.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "element": "image eligibility line",
+      "reference": "“for 4 lines”",
+      "proposed_change": "Add “Bring 4 eligible, unlocked phones” under the price so shoppers see the device requirement before they transfer numbers.",
+      "reason": "The image promises $25/mo for 4 lines but never mentions the phone requirement that the ad copy covers, and transfer failures are the limiting metric.",
+      "source_id": "ad_28"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_1967",
+      "detail": "ad_28, scope_1084 (Dallas–Fort Worth, iOS): $404.44 spend, 1,044 clicks, outcomes and transfer failures unavailable, scope not eligible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_57",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_1085\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_1085\"}, \"spend_usd\": 428.28, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1085\"}, \"spend_usd\": 428.28, \"qualifying_outcomes\": 68, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_28\", \"element\": \"image eligibility line\", \"proposed_change\": \"Add “Bring 4 eligible, unlocked phones” under the price so shoppers see the device requirement before they transfer numbers.\", \"reference\": \"“for 4 lines”\", \"reason\": \"The image promises $25/mo for 4 lines but never mentions the phone requirement that the ad copy covers, and transfer failures are the limiting metric.\", \"source_id\": \"ad_28\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_57\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-15.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_1085\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_4128\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 84 on $428.28 spend.\"}, {\"source_id\": \"secondary-report_2032\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 12 of 180 (6.67%).\"}, {\"source_id\": \"outcome-report_4130\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 68 on $428.28 spend.\"}, {\"source_id\": \"secondary-report_2033\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 16 of 240 (6.67%).\"}, {\"source_id\": \"delivery_1967\", \"detail\": \"ad_28, scope_1084 (Dallas–Fort Worth, iOS): $404.44 spend, 1,044 clicks, outcomes and transfer failures unavailable, scope not eligible\"}, {\"source_id\": \"ad_28\", \"detail\": \"image eligibility line: “for 4 lines”\"}]",
+  "rationale": "Book ad_28 in scope_1085 for $145: it costs $5.10 per qualifying household (84 outcomes) against ad_29's $6.30, and its 6.67% transfer failure rate is under the 10% limit. The delivery_1967 report is not a usable benchmark because it shows $404.44 spend and 1,044 clicks but no outcomes or transfer data, and its scope is ineligible. ad_29's Houston Android result of $4.07 looks cheaper but sits in an ineligible scope, so it cannot be booked."
+ }
+}

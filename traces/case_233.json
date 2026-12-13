@@ -1,0 +1,177 @@
+{
+ "case_id": "case_233",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_301",
+    "scope_302"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 921,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 289,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 32,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request specifies 'at least $32 of media per arm' for comparison test in Dallas–Fort Worth using balance after rollout allocations to scope_301 (cap $114) and scope_302 (cap $75)"
+    },
+    "result_needed_by": "2026-03-15",
+    "asks_for": [
+     "propose_test",
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Allocate $215 budget: fund rollout placements in Dallas–Fort Worth (scope_301, cap $114) and Houston (scope_302, cap $75) using mature evidence; assess remaining balance for separate two-arm test in Dallas–Fort Worth with minimum $32 per arm; specify test comparison structure, switching criteria, and whether budget and 2026-03-15 deadline support execution"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_301"
+     },
+     "allocation_usd": 96
+    },
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_302"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 44.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_301",
+     "score": 0.27956989247311825,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_301",
+     "score": 0.3548387096774194,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_302",
+     "score": 0.22580645161290322,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6155,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1766,
+    "output_tokens_details": {
+     "thinking_tokens": 1103
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_28 in Dallas–Fort Worth at $96, the signed Mar 10 cap, and ad_29 in Houston at $75. In Dallas–Fort Worth ad_29 is cheaper at $2.82 per household but misses the limit at 13.11% number transfer failures, while ad_28 costs $3.58 and passes at 7.55%. The $44 balance cannot fund two $32 arms ($64), and a seven-day window means no result by Mar 15, so the test is deferred.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_28 copy",
+       "B: adds phone-count check line"
+      ],
+      "varied": [
+       "copy line about fewer phones"
+      ],
+      "held_fixed": [
+       "image",
+       "Shop Now CTA",
+       "Dallas–Fort Worth audience",
+       "placement",
+       "dates",
+       "media budget per arm"
+      ],
+      "decision_rule": "Switch if cost per household with four active lines improves and number transfer failures stay at or below 10% after both arms settle.",
+      "estimated_cost_usd": 64,
+      "fits_deadline": false,
+      "timing_note": "The $44 balance is $20 short of two $32 arms. Even if launched Mar 11, the seven-day activation window closes about Mar 18, after the Mar 15 deadline."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "element": "phone-count check line",
+      "reference": "for 4 lines",
+      "proposed_change": "Add the line “Not sure all four phones qualify? Check which of yours do, then add lines to reach four.”",
+      "reason": "Households with fewer than four eligible phones see how to reach four lines. Test it first, since the offer still requires four active lines.",
+      "source_id": "ad_28"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_31",
+      "detail": "Signed Mar 10 cap of $96 for ad_28 in scope_301 replaces the $106 provisional limit"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_233",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_301\"}, \"allocation_usd\": 96}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_302\"}, \"allocation_usd\": 75}]",
+  "unallocated_budget_usd": 44,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_301\"}, \"spend_usd\": 93, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_302\"}, \"spend_usd\": 93, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_301\"}, \"spend_usd\": 93, \"qualifying_outcomes\": 33, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.82, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 13.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_28\", \"element\": \"phone-count check line\", \"proposed_change\": \"Add the line “Not sure all four phones qualify? Check which of yours do, then add lines to reach four.”\", \"reference\": \"for 4 lines\", \"reason\": \"Households with fewer than four eligible phones see how to reach four lines. Test it first, since the offer still requires four active lines.\", \"source_id\": \"ad_28\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_28 copy\", \"B: adds phone-count check line\"], \"varied\": [\"copy line about fewer phones\"], \"held_fixed\": [\"image\", \"Shop Now CTA\", \"Dallas–Fort Worth audience\", \"placement\", \"dates\", \"media budget per arm\"], \"decision_rule\": \"Switch if cost per household with four active lines improves and number transfer failures stay at or below 10% after both arms settle.\", \"estimated_cost_usd\": 64, \"available_for_test_usd\": 44, \"fits_budget\": false, \"fits_deadline\": false, \"timing_note\": \"The $44 balance is $20 short of two $32 arms. Even if launched Mar 11, the seven-day activation window closes about Mar 18, after the Mar 15 deadline.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_233\", \"detail\": \"Budget $215, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-11.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_301\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $114.\"}, {\"source_id\": \"outcome-report_1541\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 26 on $93 spend.\"}, {\"source_id\": \"secondary-report_840\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 4 of 53 (7.55%).\"}, {\"source_id\": \"ad-limit_31\", \"detail\": \"ad_28 limit in scope_301: max $96.0, capacity None. Signed placement clearance for the current rollout.\"}, {\"source_id\": \"outcome-report_1545\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 33 on $93 spend.\"}, {\"source_id\": \"secondary-report_842\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 8 of 61 (13.11%).\"}, {\"source_id\": \"scope_302\", \"detail\": \"Houston placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_1543\", \"detail\": \"Houston four_distinct_lines_active_and_ports_complete report for ad_29: 21 on $93 spend.\"}, {\"source_id\": \"secondary-report_841\", \"detail\": \"ad_29 Houston: number_transfer_failure_rate 4 of 51 (7.84%).\"}, {\"source_id\": \"ad_28\", \"detail\": \"phone-count check line: for 4 lines\"}]",
+  "rationale": "Book ad_28 in Dallas–Fort Worth at $96, the signed Mar 10 cap, and ad_29 in Houston at $75. In Dallas–Fort Worth ad_29 is cheaper at $2.82 per household but misses the limit at 13.11% number transfer failures, while ad_28 costs $3.58 and passes at 7.55%. The $44 balance cannot fund two $32 arms ($64), and a seven-day window means no result by Mar 15, so the test is deferred."
+ }
+}

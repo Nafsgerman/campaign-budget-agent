@@ -1,0 +1,164 @@
+{
+ "case_id": "case_457",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_189",
+    "scope_190"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 2,
+   "ab_tests": [
+    "ab-test_457"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 831,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 165,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-24",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Reconcile assignment audit, paid receipts and rejected codes for Nashik receipt pilot. Count one paid receipt-verified purchase per eligible campaign code. Determine what can be credited to the new opening line. Verify signed storefront artwork clearance for next booking and state display requirements if either supplied caption is funded."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_167",
+     "scope": {
+      "scope_id": "scope_189"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_167",
+     "scope": "scope_189",
+     "score": 0.22996337620304913,
+     "blocked": []
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_189",
+     "score": 0.1362745933055106,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_190",
+     "score": 0.3344132093217682,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7212,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2572,
+    "output_tokens_details": {
+     "thinking_tokens": 1774
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_167 at $150 in Nashik. It cost $4.35 per verified purchase against $7.34 for ad_71, and its 8.41% invalid-code rate is inside the 10% limit. ad_72 is blocked because its Parbhani scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_457": {
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "offer",
+       "CTA",
+       "image",
+       "body copy",
+       "market",
+       "delivery dates",
+       "spend"
+      ],
+      "finding": "Each arm spent $352.23. ad_167 (new opening) logged 81 verified purchases at $4.35 each with 27/321 invalid codes (8.41%); ad_71 logged 48 at $7.34 with 30/327 (9.17%); both meet the 10% limit. The only change was the added line “Visit the Panchvati parlour in Nashik for this campaign.”, so the lift is credited to that line, but both arms used the full uncropped image. If either caption is funded, show only the top 76% of the storefront photo, with the Nashik caption and “Learn more” CTA unchanged and no other store address visible (ad-limit_705/706, 2026-05-21)."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_167",
+      "element": "storefront image crop",
+      "reference": "Bottom 24% of the image, including the address “WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136”",
+      "proposed_change": "Render only the top 76% of the image height, which removes the other store’s address, and keep the caption and CTA unchanged.",
+      "reason": "The clearance allows only this render for the next Nashik placement, and artwork showing another store address is excluded.",
+      "source_id": "ad-limit_706"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_706",
+      "detail": "Only cleared render is the top 76% of the photo’s height with the Nashik caption and CTA unchanged; artwork showing another store address is excluded; both historical arms used the full image."
+     },
+     {
+      "source_id": "ab-test_457",
+      "detail": "ad_167: 81 purchases, $4.35 each, 27/321 invalid; ad_71: 48 purchases, $7.34 each, 30/327 invalid; roster audit found one eligible assignment per subject."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_457",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_167\", \"scope\": {\"scope_id\": \"scope_189\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_167\", \"scope\": {\"scope_id\": \"scope_189\"}, \"spend_usd\": 352.23, \"qualifying_outcomes\": 81, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_189\"}, \"spend_usd\": 352.23, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 9.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_167\", \"element\": \"storefront image crop\", \"proposed_change\": \"Render only the top 76% of the image height, which removes the other store’s address, and keep the caption and CTA unchanged.\", \"reference\": \"Bottom 24% of the image, including the address “WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136”\", \"reason\": \"The clearance allows only this render for the next Nashik placement, and artwork showing another store address is excluded.\", \"source_id\": \"ad-limit_706\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_457\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening caption line\"], \"held_fixed\": [\"offer\", \"CTA\", \"image\", \"body copy\", \"market\", \"delivery dates\", \"spend\"], \"finding\": \"Each arm spent $352.23. ad_167 (new opening) logged 81 verified purchases at $4.35 each with 27/321 invalid codes (8.41%); ad_71 logged 48 at $7.34 with 30/327 (9.17%); both meet the 10% limit. The only change was the added line “Visit the Panchvati parlour in Nashik for this campaign.”, so the lift is credited to that line, but both arms used the full uncropped image. If either caption is funded, show only the top 76% of the storefront photo, with the Nashik caption and “Learn more” CTA unchanged and no other store address visible (ad-limit_705/706, 2026-05-21).\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_617\"], \"spend_usd\": 352.23, \"qualifying_outcomes\": 48, \"cost_per_outcome\": 7.34, \"secondary_rate_pct\": 9.17, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_618\", \"delivery_619\"], \"spend_usd\": 352.23, \"qualifying_outcomes\": 81, \"cost_per_outcome\": 4.35, \"secondary_rate_pct\": 8.41, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_457\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_189\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_1292\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_167: 81 on $352.23 spend.\"}, {\"source_id\": \"outcome-report_1294\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_167: 81 on $352.23 spend.\"}, {\"source_id\": \"secondary-report_711\", \"detail\": \"ad_167 Nashik: invalid_campaign_code_rate 27 of 321 (8.41%).\"}, {\"source_id\": \"secondary-report_712\", \"detail\": \"ad_167 Nashik: invalid_campaign_code_rate 27 of 321 (8.41%).\"}, {\"source_id\": \"ad-limit_706\", \"detail\": \"ad_167 limit in scope_189: max $150.0, capacity None. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"}, {\"source_id\": \"outcome-report_1290\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 48 on $352.23 spend.\"}, {\"source_id\": \"secondary-report_710\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 30 of 327 (9.17%).\"}, {\"source_id\": \"ad-limit_705\", \"detail\": \"ad_71 limit in scope_189: max $150.0, capacity None. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"}, {\"source_id\": \"ab-test_457\", \"detail\": \"Completed comparison reported 2026-05-22 with arms arm_01, arm_02.\"}]",
+  "rationale": "Fund ad_167 at $150 in Nashik. It cost $4.35 per verified purchase against $7.34 for ad_71, and its 8.41% invalid-code rate is inside the 10% limit. ad_72 is blocked because its Parbhani scope is not eligible."
+ }
+}

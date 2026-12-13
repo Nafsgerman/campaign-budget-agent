@@ -1,0 +1,151 @@
+{
+ "case_id": "case_299",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_478",
+    "scope_479"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 780,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 120,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-13",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Which creative earns the next $125 when optimizing for first submitted reviews of passing agent changes with first exercise test failure rate capped at 12%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_478"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_478",
+     "score": 0.22375915378356387,
+     "blocked": []
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_479",
+     "score": 0.22782750203417415,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_478",
+     "score": 0.17290480065093572,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4414,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 368,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $125 to ad_135 in scope_478 (Northeast). Ad_135 costs $4.47 per review against ad_136's $5.78, and both meet the 12% test-failure cap. The solver has already fixed this allocation; ad_136 is rejected on cost efficiency alone.",
+    "analyzed_findings": {
+     "ad_135_scope_478": {
+      "varied": [
+       "creative (copy, CTA, video)"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_135 delivered 154 reviews from $688.24 spend at $4.47 per review. Test-failure rate was 12.0% (54 failures in 450 tests), meeting the 12% cap exactly. Status confirmed."
+     },
+     "ad_136_scope_478": {
+      "varied": [
+       "creative (copy, CTA, video)"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_136 delivered 119 reviews from $688.24 spend at $5.78 per review. Test-failure rate was 10.0% (49 failures in 490 tests), meeting the cap with margin. Status confirmed. Ad_135 outperforms on cost per outcome."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_299",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_478\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_478\"}, \"spend_usd\": 688.24, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_478\"}, \"spend_usd\": 688.24, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_299\", \"detail\": \"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_478\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_2155\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 154 on $688.24 spend.\"}, {\"source_id\": \"secondary-report_1111\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 54 of 450 (12%).\"}, {\"source_id\": \"outcome-report_2157\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_136: 119 on $688.24 spend.\"}, {\"source_id\": \"secondary-report_1112\", \"detail\": \"ad_136 Northeast: first_exercise_test_failure_rate 49 of 490 (10%).\"}]",
+  "rationale": "Allocate the $125 to ad_135 in scope_478 (Northeast). Ad_135 costs $4.47 per review against ad_136's $5.78, and both meet the 12% test-failure cap. The solver has already fixed this allocation; ad_136 is rejected on cost efficiency alone."
+ }
+}

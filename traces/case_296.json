@@ -1,0 +1,135 @@
+{
+ "case_id": "case_296",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_1402"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 813,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 193,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 18,
+     "ad_124": 25
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-20",
+    "asks_for": [
+     "calculation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which product (ad_123 or ad_124) should lead the $155 Bose block by comparing signed contribution per qualifying unit ($18 for ad_123 vs $25 for ad_124) to maximize net contribution from retained eligible Coastal Collection units while maintaining return rate ≤ 8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1402"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1402",
+     "score": 2.963011889035667,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1402",
+     "score": 3.4033465433729635,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5179,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1081,
+    "output_tokens_details": {
+     "thinking_tokens": 704
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Lead with ad_124. At $25 per unit and $5.68 per order it nets about $19.32 per order, against $13.46 for ad_123 ($18 at $4.54), or about $527 versus $459 on the $155 block. Both pass the 8% return limit (4.17% versus 5.13%), so ad_123 loses on value per order.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "element": "duplicated copy line",
+      "reference": "Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+      "proposed_change": "Remove the repeated line and use “QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.” so the copy states the offer once.",
+      "reason": "The repeat adds no information and wastes space in the copy.",
+      "source_id": "ad_124"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_124",
+      "detail": "Copy repeats “Limited-edition Coastal Collection” twice; CTA is Check availability"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_296",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"spend_usd\": 1090.08, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"net_value\", \"value\": 3709.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"spend_usd\": 1090.08, \"qualifying_outcomes\": 240, \"primary\": {\"name\": \"net_value\", \"value\": 3229.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_124\", \"element\": \"duplicated copy line\", \"proposed_change\": \"Remove the repeated line and use “QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.” so the copy states the offer once.\", \"reference\": \"Limited-edition Coastal Collection. Limited-edition Coastal Collection\", \"reason\": \"The repeat adds no information and wastes space in the copy.\", \"source_id\": \"ad_124\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_296\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-17.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_1402\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_5040\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 240 on $1090.08 spend.\"}, {\"source_id\": \"secondary-report_2413\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 48 of 936 (5.13%).\"}, {\"source_id\": \"outcome-report_5042\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 192 on $1090.08 spend.\"}, {\"source_id\": \"secondary-report_2414\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 28 of 672 (4.17%).\"}, {\"source_id\": \"ad_124\", \"detail\": \"Copy repeats “Limited-edition Coastal Collection” twice; CTA is Check availability\"}]",
+  "rationale": "Lead with ad_124. At $25 per unit and $5.68 per order it nets about $19.32 per order, against $13.46 for ad_123 ($18 at $4.54), or about $527 versus $459 on the $155 block. Both pass the 8% return limit (4.17% versus 5.13%), so ad_123 loses on value per order."
+ }
+}

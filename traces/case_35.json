@@ -1,0 +1,134 @@
+{
+ "case_id": "case_35",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_126"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 772,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 144,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-19",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Calculate historical cost per attended eligible Kangoo E-Tech test drive for ad_75 and ad_76 to support recommendation on which ad route to reopen for unused budget allocation"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_126"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 20.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_126",
+     "score": 0.3333333333333333,
+     "blocked": [
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_126",
+     "score": 0.2,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5362,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 939,
+    "output_tokens_details": {
+     "thinking_tokens": 541
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book $50 on ad_76, the only ad with room today. It costs $5.00 per attended drive ($60 for 12) with 10% no-shows against the 18% limit. ad_75 is cheaper at $3.00 per attended drive ($45 for 15) with 10% no-shows, but its limit is $0 today, so ask the dealer to reopen the ad_75 route for the unused $20.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1042",
+      "detail": "ad_75: $45 spend, 15 confirmed attended drives, $3.00 per drive; no-shows 2 of 20 (10%) per secondary-report_582"
+     },
+     {
+      "source_id": "outcome-report_1044",
+      "detail": "ad_76: $60 spend, 12 confirmed attended drives, $5.00 per drive; no-shows 2 of 20 (10%) per secondary-report_583"
+     },
+     {
+      "source_id": "ad-limit_07",
+      "detail": "ad_75 limited to $0 on 2026-04-15: the dealer has no remaining eligible appointments"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_35",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_126\"}, \"allocation_usd\": 50}]",
+  "unallocated_budget_usd": 20,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_126\"}, \"spend_usd\": 60, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_126\"}, \"spend_usd\": 45, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_35\", \"detail\": \"Budget $70, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-15.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_126\", \"detail\": \"West Midlands placement, eligible=True, cap $70.\"}, {\"source_id\": \"outcome-report_1042\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_75: 15 on $45 spend.\"}, {\"source_id\": \"secondary-report_582\", \"detail\": \"ad_75 West Midlands: dealer_no_show_rate 2 of 20 (10%).\"}, {\"source_id\": \"ad-limit_07\", \"detail\": \"ad_75 limit in scope_126: max $0.0, capacity None. The dealer on this route has no remaining eligible appointments.\"}, {\"source_id\": \"outcome-report_1044\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_76: 12 on $60 spend.\"}, {\"source_id\": \"secondary-report_583\", \"detail\": \"ad_76 West Midlands: dealer_no_show_rate 2 of 20 (10%).\"}, {\"source_id\": \"ad-limit_08\", \"detail\": \"ad_76 limit in scope_126: max $50.0, capacity None. The dealer can support $50 of additional spend in this window.\"}]",
+  "rationale": "Book $50 on ad_76, the only ad with room today. It costs $5.00 per attended drive ($60 for 12) with 10% no-shows against the 18% limit. ad_75 is cheaper at $3.00 per attended drive ($45 for 15) with 10% no-shows, but its limit is $0 today, so ask the dealer to reopen the ad_75 route for the unused $20."
+ }
+}

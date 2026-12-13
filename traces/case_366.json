@@ -1,0 +1,130 @@
+{
+ "case_id": "case_366",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_517",
+    "scope_518"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 890,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 185,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Follow-up creative test for ad_28 only if current cohort has settled count of zero"
+    },
+    "result_needed_by": "2026-03-15",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to revise creative after disappointing launch; recommend follow-up test for ad_28 contingent on current cohort settled count equals zero"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 145.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_517",
+     "score": null,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "primary pending"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_518",
+     "score": 0.03856536829926726,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_517",
+     "score": 0.09743423189347192,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5801,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 763,
+    "output_tokens_details": {
+     "thinking_tokens": 532
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Commit no booking and no test today: every option lacks a scope cap, and the $145 stays unallocated. ad_28 in Dallas–Fort Worth has no settled count because its qualification review (outcome-report_2291) is still open, so the zero-count condition for a follow-up test is not met. ad_29 is the strongest read at $10.26 per household with 7.55% transfer failures against the 10% limit, but it has no scope cap, and ad_28 Houston is ineligible; no settle date is published, so recheck before Mar 15.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_366",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 145,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_517\"}, \"spend_usd\": 518.6, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.87, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_517\"}, \"spend_usd\": 615.8, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_366\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-11.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_517\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2291\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: pending on $518.6 spend.\"}, {\"source_id\": \"secondary-report_1170\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 50 of 635 (7.87%).\"}, {\"source_id\": \"outcome-report_2290\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 60 on $615.8 spend.\"}, {\"source_id\": \"secondary-report_1171\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 40 of 530 (7.55%).\"}, {\"source_id\": \"ad-limit_106\", \"detail\": \"ad_29 limit in scope_517: max $72.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit no booking and no test today: every option lacks a scope cap, and the $145 stays unallocated. ad_28 in Dallas–Fort Worth has no settled count because its qualification review (outcome-report_2291) is still open, so the zero-count condition for a follow-up test is not met. ad_29 is the strongest read at $10.26 per household with 7.55% transfer failures against the 10% limit, but it has no scope cap, and ad_28 Houston is ineligible; no settle date is published, so recheck before Mar 15."
+ }
+}

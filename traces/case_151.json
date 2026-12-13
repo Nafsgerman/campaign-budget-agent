@@ -1,0 +1,154 @@
+{
+ "case_id": "case_151",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_394",
+    "scope_395"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 793,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 161,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-24",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Which creative earns the next $155 when optimizing for net contribution from retained Coastal Collection orders with Coastal Collection return rate capped at 8%, using paid fulfilled orders for featured Coastal Collection products after accounting for returns."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_394"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_394",
+     "score": 7.691153647180547,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_395",
+     "score": 8.560269011898603,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_394",
+     "score": 4.975168132436627,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4053,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 691,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $155 to ad_124 (QuietComfort Headphones video). Ad_124 meets the 8% return-rate cap at 6.0% and costs $7.03 per retained order; ad_123 fails the cap at 9.0% return rate. The deterministic solver has already fixed this allocation.",
+    "analyzed_findings": {
+     "allocation_decision": {
+      "chosen_ad": "ad_124",
+      "region": "New York",
+      "audience": "Shoppers looking for Bose Coastal Collection stock, age 25–44, iOS",
+      "spend_usd": 155.0,
+      "outcomes": 22,
+      "cost_per_outcome_usd": 7.03,
+      "secondary_rate_pct": 6.0,
+      "meets_secondary_limit": true,
+      "rejected_ad": "ad_123",
+      "rejected_reason": "Return rate 9.0% exceeds 8% cap; ad_123 fails secondary limit despite lower cost per outcome (4.83 vs 7.03)."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "element": "copy clarity",
+      "reference": "Current copy: {QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection}",
+      "proposed_change": "Remove the duplicate {Limited-edition Coastal Collection} line and replace with a single benefit statement, e.g., {QuietComfort Headphones (2nd Gen). Premium noise cancellation in the limited-edition Coastal Collection.}",
+      "reason": "The duplicate phrase reduces clarity and wastes ad space. A benefit statement may improve engagement and order quality, lowering returns."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "detail": "Ad_123 (Sport Open Earbuds image) delivered 112 outcomes at 4.83 cost per outcome but recorded 36 returns from 400 tracked orders (9.0% return rate), exceeding the 8% cap. Ad_124 (QuietComfort Headphones video) delivered 77 outcomes at 7.03 cost per outcome with 18 returns from 300 tracked orders (6.0% return rate), meeting the cap. Both are in scope_394 (New York, iOS, age 25–44). The $155 allocation to ad_124 yields an estimated 22 retained orders (77 × 6% return rate = 72.2 net retained; at $7.03 per outcome, net contribution is approximately $506 gross minus $155 spend). Ad_123 would yield approximately 102 net retained orders but violates the secondary constraint."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_151",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_394\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_394\"}, \"spend_usd\": 541.24, \"qualifying_outcomes\": 77, \"primary\": {\"name\": \"net_value\", \"value\": 2692.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_394\"}, \"spend_usd\": 541.24, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"net_value\", \"value\": 4162.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 9, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_124\", \"element\": \"copy clarity\", \"proposed_change\": \"Remove the duplicate {Limited-edition Coastal Collection} line and replace with a single benefit statement, e.g., {QuietComfort Headphones (2nd Gen). Premium noise cancellation in the limited-edition Coastal Collection.}\", \"reference\": \"Current copy: {QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection}\", \"reason\": \"The duplicate phrase reduces clarity and wastes ad space. A benefit statement may improve engagement and order quality, lowering returns.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_151\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-21.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_394\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_1859\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 112 on $541.24 spend.\"}, {\"source_id\": \"secondary-report_983\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 36 of 400 (9%).\"}, {\"source_id\": \"outcome-report_1861\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 77 on $541.24 spend.\"}, {\"source_id\": \"secondary-report_984\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 18 of 300 (6%).\"}]",
+  "rationale": "Allocate the $155 to ad_124 (QuietComfort Headphones video). Ad_124 meets the 8% return-rate cap at 6.0% and costs $7.03 per retained order; ad_123 fails the cap at 9.0% return rate. The deterministic solver has already fixed this allocation."
+ }
+}

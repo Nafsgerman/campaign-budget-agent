@@ -1,0 +1,165 @@
+{
+ "case_id": "case_340",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_854",
+    "scope_855",
+    "scope_856"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-10",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which scope (scope_854, scope_855, or scope_856) offers the most efficient qualified delivery for verified first published working projects given the $145 budget constraint and eligible audience caps."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_854"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_854",
+     "score": 0.16833525294586693,
+     "blocked": []
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_855",
+     "score": 0.08859750155045627,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_856",
+     "score": 0.07309455777792544,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_854",
+     "score": 0.0974572517055019,
+     "blocked": []
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_855",
+     "score": 0.20377425356604942,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_856",
+     "score": 0.14541019747642947,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4021,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 301,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the full $145 to ad_113 in scope_854 (Northeast iOS). This scope delivers verified first published projects at $5.94 per outcome, the lowest cost among eligible options, and meets the 10% verification failure limit at 6.45%. Scope_855 (web) is blocked by a $0 cap; scope_856 (West Coast Android) is ineligible and blocked.",
+    "analyzed_findings": {
+     "scope_854_ad_113": {
+      "varied": [
+       "scope and region"
+      ],
+      "held_fixed": [
+       "ad_113 copy and media",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "success event definition"
+      ],
+      "finding": "Ad_113 in scope_854 (Northeast iOS) achieved 152 verified first published projects at $5.94 per outcome and 6.45% post-publish verification failure rate, meeting the ≤10% limit. This is the most efficient eligible allocation. Scope_855 (web, $0 cap) and scope_856 (West Coast Android, ineligible) cannot receive budget."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_340",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_854\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_854\"}, \"spend_usd\": 902.96, \"qualifying_outcomes\": 152, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.94, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_854\"}, \"spend_usd\": 902.96, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_855\"}, \"spend_usd\": 902.96, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.87, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_855\"}, \"spend_usd\": 902.96, \"qualifying_outcomes\": 184, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.91, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_340\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_854\", \"detail\": \"Northeast placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_3410\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 152 on $902.96 spend.\"}, {\"source_id\": \"secondary-report_1690\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 32 of 496 (6.45%).\"}, {\"source_id\": \"scope_855\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3414\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 80 on $902.96 spend.\"}, {\"source_id\": \"secondary-report_1692\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 56 of 712 (7.87%).\"}, {\"source_id\": \"outcome-report_3412\", \"detail\": \"Northeast verified_first_published_working_project report for ad_114: 88 on $902.96 spend.\"}, {\"source_id\": \"secondary-report_1691\", \"detail\": \"ad_114 Northeast: post_publish_verification_failure_rate 64 of 840 (7.62%).\"}, {\"source_id\": \"outcome-report_3416\", \"detail\": \"Northeast verified_first_published_working_project report for ad_114: 184 on $902.96 spend.\"}, {\"source_id\": \"secondary-report_1693\", \"detail\": \"ad_114 Northeast: post_publish_verification_failure_rate 24 of 360 (6.67%).\"}]",
+  "rationale": "Allocate the full $145 to ad_113 in scope_854 (Northeast iOS). This scope delivers verified first published projects at $5.94 per outcome, the lowest cost among eligible options, and meets the 10% verification failure limit at 6.45%. Scope_855 (web) is blocked by a $0 cap; scope_856 (West Coast Android) is ineligible and blocked."
+ }
+}

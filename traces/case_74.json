@@ -1,0 +1,123 @@
+{
+ "case_id": "case_74",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_352"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 791,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-09",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 160.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_352",
+     "score": 0.28365136668385765,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_352",
+     "score": 0.16761217122227953,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3195,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 370,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Both ad_127 and ad_128 are blocked by missing scope cap data, so neither can be booked today. Ad_127 shows stronger performance (3.53 cost per outcome vs. 5.97) and meets the 10% substitution limit at 7.27%, but the scope eligibility cannot be confirmed without the cap. Defer allocation until scope_352 cap is documented.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad_127",
+      "detail": "22 confirmed retained orders, $77.56 spend, $3.53 cost per outcome, 7.27% substitution rate (4 of 55 orders). Meets secondary limit. Blocked: scope cap missing."
+     },
+     {
+      "source_id": "ad_128",
+      "detail": "13 confirmed retained orders, $77.56 spend, $5.97 cost per outcome, 8.11% substitution rate (6 of 74 orders). Meets secondary limit. Ad cap $80.00 set. Blocked: scope cap missing."
+     },
+     {
+      "source_id": "allocation_note",
+      "detail": "Unallocated budget $160.00 cannot be committed. Both eligible ads require scope_352 cap confirmation before booking. Request scope cap value from media operations; decision deadline is 2026-05-09."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_74",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 160,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_352\"}, \"spend_usd\": 77.56, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.53, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.27, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_352\"}, \"spend_usd\": 77.56, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.97, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_74\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-05.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_352\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_1708\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 22 on $77.56 spend.\"}, {\"source_id\": \"secondary-report_917\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 4 of 55 (7.27%).\"}, {\"source_id\": \"outcome-report_1706\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_128: 13 on $77.56 spend.\"}, {\"source_id\": \"secondary-report_918\", \"detail\": \"ad_128 Northeast: featured_bar_substitution_rate 6 of 74 (8.11%).\"}, {\"source_id\": \"ad-limit_74\", \"detail\": \"ad_128 limit in scope_352: max $80.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"ad_127\", \"detail\": \"22 confirmed retained orders, $77.56 spend, $3.53 cost per outcome, 7.27% substitution rate (4 of 55 orders). Meets secondary limit. Blocked: scope cap missing.\"}, {\"source_id\": \"ad_128\", \"detail\": \"13 confirmed retained orders, $77.56 spend, $5.97 cost per outcome, 8.11% substitution rate (6 of 74 orders). Meets secondary limit. Ad cap $80.00 set. Blocked: scope cap missing.\"}]",
+  "rationale": "Both ad_127 and ad_128 are blocked by missing scope cap data, so neither can be booked today. Ad_127 shows stronger performance (3.53 cost per outcome vs. 5.97) and meets the 10% substitution limit at 7.27%, but the scope eligibility cannot be confirmed without the cap. Defer allocation until scope_352 cap is documented."
+ }
+}

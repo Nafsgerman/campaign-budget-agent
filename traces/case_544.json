@@ -1,0 +1,134 @@
+{
+ "case_id": "case_544",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_1006",
+    "scope_1007"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 160,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-18",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for retained Soundgear Clips orders before next operating cutoff, given total budget USD 570, testing allowance up to USD 280, and current case budget USD 150. Count paid, fulfilled orders retained through return window with secondary constraint: eligible_soundgear_clips_return_rate <= 10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 150.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1006",
+     "score": 0.2131979695431472,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1007",
+     "score": 0.15228426395939088,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3716,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 563,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The budget allocation is already fixed by operations: USD 150 for ad_117 (California, iOS) and USD 75 for ad_118 (Florida, Android). Both ads meet the 10% return-rate limit and deliver confirmed retained-order outcomes. No additional spend is available before the next operating cutoff on 2026-07-19; the current ad limits expire 2026-07-18, one day before the decision deadline passes.",
+    "analyzed_findings": {
+     "current_allocation": {
+      "ad_117_california_ios": "Spend USD 150.0, 147 retained orders confirmed, cost per outcome USD 4.69, return rate 7.41% (36 returns of 486 eligible orders), meets 10% limit.",
+      "ad_118_florida_android": "Spend USD 75.0, 105 retained orders confirmed, cost per outcome USD 6.57, return rate 4.76% (14 returns of 294 eligible orders), meets 10% limit.",
+      "total_allocated": "USD 225.0 of USD 570 total budget. Testing allowance USD 280 remains available but cannot be deployed before 2026-07-18 cutoff."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_419",
+      "detail": "ad_117 cap USD 150.0 effective 2026-07-14, local stock constraint, cannot be increased before next release 2026-07-19."
+     },
+     {
+      "source_id": "ad-limit_421",
+      "detail": "ad_118 cap USD 75.0 effective 2026-07-14, approved local backup capacity, no expansion available."
+     },
+     {
+      "source_id": "outcome-report_3882",
+      "detail": "ad_117: 147 retained Soundgear Clips orders, outcome status confirmed as of 2026-07-15."
+     },
+     {
+      "source_id": "outcome-report_3884",
+      "detail": "ad_118: 105 retained Soundgear Clips orders, outcome status confirmed as of 2026-07-15."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_544",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 150,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1006\"}, \"spend_usd\": 689.5, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1007\"}, \"spend_usd\": 689.5, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_544\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-15.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_1006\", \"detail\": \"California placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3882\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 147 on $689.5 spend.\"}, {\"source_id\": \"secondary-report_1916\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 36 of 486 (7.41%).\"}, {\"source_id\": \"ad-limit_419\", \"detail\": \"ad_117 limit in scope_1006: max $150.0, capacity None. Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_1007\", \"detail\": \"Florida placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3884\", \"detail\": \"Florida retained_eligible_soundgear_clips_order report for ad_118: 105 on $689.5 spend.\"}, {\"source_id\": \"secondary-report_1917\", \"detail\": \"ad_118 Florida: eligible_soundgear_clips_return_rate 14 of 294 (4.76%).\"}, {\"source_id\": \"ad-limit_421\", \"detail\": \"ad_118 limit in scope_1007: max $75.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "The budget allocation is already fixed by operations: USD 150 for ad_117 (California, iOS) and USD 75 for ad_118 (Florida, Android). Both ads meet the 10% return-rate limit and deliver confirmed retained-order outcomes. No additional spend is available before the next operating cutoff on 2026-07-19; the current ad limits expire 2026-07-18, one day before the decision deadline passes."
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "case_id": "case_215",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_780",
+    "scope_781",
+    "scope_782"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 777,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 170,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-08",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine optimal spend allocation across eligible scopes (scope_781 only, as scopes 780 and 782 are ineligible) to achieve lowest cost per fulfilled first grocery order, subject to substitution_rate <= 10%. Budget available: USD 160 for this case against campaign total of USD 640 with USD 320 testing allowance."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_781"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_780",
+     "score": 0.19801980198019803,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_781",
+     "score": 0.10422094841063054,
+     "blocked": []
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_782",
+     "score": 0.0859778020947319,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_780",
+     "score": 0.1146430432516936,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_781",
+     "score": 0.23970818134445024,
+     "blocked": []
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_782",
+     "score": 0.1710439196645332,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6649,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1211,
+    "output_tokens_details": {
+     "thinking_tokens": 816
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the full $160 on ad_82 in scope_781 (Atlanta web): it costs $4.17 per fulfilled first order, with substitutions at 7.55% against the 10% limit. The breakdown that matters is scope: ad_81 on Atlanta iOS ($5.05) and ad_82 on Chicago Android ($5.85) look cheaper than ad_81's eligible $9.60, but both scopes are ineligible. No test is funded because the $160 is fully booked.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_82",
+      "element": "second sentence of the copy",
+      "reference": "See which grocery staples are available for delivery where you live.",
+      "proposed_change": "Replace it with “Enter your ZIP code to see which grocery staples can be delivered to you.”",
+      "reason": "Orders only count in eligible delivery ZIP codes, so a ZIP-check prompt may cut clicks that cannot become fulfilled orders. No completed comparison supports this yet, so measure it before relying on it.",
+      "source_id": "ad_82"
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_215",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_781\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_781\"}, \"spend_usd\": 479.75, \"qualifying_outcomes\": 115, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_781\"}, \"spend_usd\": 479.75, \"qualifying_outcomes\": 50, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.32, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_82\", \"element\": \"second sentence of the copy\", \"proposed_change\": \"Replace it with “Enter your ZIP code to see which grocery staples can be delivered to you.”\", \"reference\": \"See which grocery staples are available for delivery where you live.\", \"reason\": \"Orders only count in eligible delivery ZIP codes, so a ZIP-check prompt may cut clicks that cannot become fulfilled orders. No completed comparison supports this yet, so measure it before relying on it.\", \"source_id\": \"ad_82\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_215\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-04.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_781\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_3182\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 50 on $479.75 spend.\"}, {\"source_id\": \"secondary-report_1582\", \"detail\": \"ad_81 Atlanta: substitution_rate 15 of 205 (7.32%).\"}, {\"source_id\": \"outcome-report_3184\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_82: 115 on $479.75 spend.\"}, {\"source_id\": \"secondary-report_1583\", \"detail\": \"ad_82 Atlanta: substitution_rate 20 of 265 (7.55%).\"}, {\"source_id\": \"ad_82\", \"detail\": \"second sentence of the copy: See which grocery staples are available for delivery where you live.\"}]",
+  "rationale": "Put the full $160 on ad_82 in scope_781 (Atlanta web): it costs $4.17 per fulfilled first order, with substitutions at 7.55% against the 10% limit. The breakdown that matters is scope: ad_81 on Atlanta iOS ($5.05) and ad_82 on Chicago Android ($5.85) look cheaper than ad_81's eligible $9.60, but both scopes are ineligible. No test is funded because the $160 is fully booked."
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "case_id": "case_521",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_598",
+    "scope_599"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 788,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 139,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-30",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which creative earns the next $155 budget allocation while maintaining dealer no-show rate ≤ 18% and optimizing for cost per attended eligible Kangoo E-Tech test drive (featured trim, one per eligible business)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_598"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_598",
+     "score": 0.22720231333264485,
+     "blocked": []
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_599",
+     "score": 0.2313475997686524,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_598",
+     "score": 0.17556542393886193,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4047,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 446,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the next $155 to ad_75. It delivers attended test drives at $4.40 per outcome and holds the dealer no-show rate at exactly 18.0%, meeting the secondary limit. Ad_76 costs $5.70 per outcome—29.5% more expensive—and although its no-show rate is lower at 16.0%, the primary metric (cost per outcome) is the optimization target. Ad_75 is the only eligible scope that fits the $155 cap.",
+    "analyzed_findings": {
+     "ad_75_scope_598": {
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "placement",
+       "scope"
+      ],
+      "finding": "Ad_75 (Greater London, iOS, small fleet buyers 45–54) spent $484.15 to deliver 110 attended eligible test drives at $4.40 per outcome. Dealer no-show rate was 90 no-shows out of 500 interactions (18.0%), meeting the ≤18% limit. Outcome and secondary metrics are confirmed."
+     },
+     "ad_76_scope_598": {
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "placement",
+       "scope"
+      ],
+      "finding": "Ad_76 (same scope) spent $484.15 to deliver 85 attended eligible test drives at $5.70 per outcome. Dealer no-show rate was 68 no-shows out of 425 interactions (16.0%), below the limit. Ad_76 is 29.5% more expensive per outcome and does not meet the primary optimization goal."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_521",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_598\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_598\"}, \"spend_usd\": 484.15, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_598\"}, \"spend_usd\": 484.15, \"qualifying_outcomes\": 85, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 16, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_521\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-26.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_598\", \"detail\": \"Greater London placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_2562\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 110 on $484.15 spend.\"}, {\"source_id\": \"secondary-report_1293\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 90 of 500 (18%).\"}, {\"source_id\": \"outcome-report_2564\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 85 on $484.15 spend.\"}, {\"source_id\": \"secondary-report_1294\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 68 of 425 (16%).\"}]",
+  "rationale": "Allocate the next $155 to ad_75. It delivers attended test drives at $4.40 per outcome and holds the dealer no-show rate at exactly 18.0%, meeting the secondary limit. Ad_76 costs $5.70 per outcome—29.5% more expensive—and although its no-show rate is lower at 16.0%, the primary metric (cost per outcome) is the optimization target. Ad_75 is the only eligible scope that fits the $155 cap."
+ }
+}

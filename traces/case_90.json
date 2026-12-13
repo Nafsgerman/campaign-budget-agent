@@ -1,0 +1,175 @@
+{
+ "case_id": "case_90",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_683",
+    "scope_684",
+    "scope_685"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 849,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 164,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-22",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Identify which channel/scope breakdown (region, audience, OS, device) delivers the most efficient qualified delivery (cost per net fulfilled featured Apple unit) for the next USD 125 spend allocation. Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units. Constraint: late gift fulfillment rate must not exceed 6%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_683"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_683",
+     "score": 0.20146325946347152,
+     "blocked": []
+    },
+    {
+     "ad": "ad_09",
+     "scope": "scope_684",
+     "score": 0.10603329445445869,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_09",
+     "scope": "scope_685",
+     "score": 0.08747862738081037,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_683",
+     "score": 0.11663662389990456,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_684",
+     "score": 0.243876577245255,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_685",
+     "score": 0.17403020266097793,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4093,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 420,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the USD 125 to ad_09 in scope_683 (Twin Cities, iOS, Target Circle members aged 25–34). This scope delivers 4.96 USD per net fulfilled featured Apple unit—the lowest cost among eligible options—and meets the 6% late gift fulfillment constraint at 3.28%. Web and Android scopes are ineligible; no budget remains for testing.",
+    "analyzed_findings": {
+     "scope_683_ios": {
+      "varied": [
+       "OS platform"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "ad creative",
+       "language"
+      ],
+      "finding": "Ad_09 on iOS (scope_683) cost USD 4.96 per net fulfilled unit with 3.28% late fulfillment rate (8 late of 244 units, confirmed). Web (scope_684) and Android (scope_685) scopes are ineligible per the fixed allocation and cap rules. iOS is the only eligible platform for the next USD 125 spend."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2861",
+      "detail": "Ad_09, scope_683 (Twin Cities iOS): 38 confirmed net fulfilled featured Apple units from USD 188.62 historical spend; cost per outcome USD 4.96."
+     },
+     {
+      "source_id": "secondary-report_1427",
+      "detail": "Ad_09, scope_683: 8 late fulfillments of 244 total units = 3.28% late gift fulfillment rate, within 6% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_90",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_683\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_683\"}, \"spend_usd\": 188.62, \"qualifying_outcomes\": 38, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 38, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.28, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_683\"}, \"spend_usd\": 188.62, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 22, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.36, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_90\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-19.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_683\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_2861\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 38 on $188.62 spend.\"}, {\"source_id\": \"secondary-report_1427\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 8 of 244 (3.28%).\"}, {\"source_id\": \"outcome-report_2863\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 22 on $188.62 spend.\"}, {\"source_id\": \"secondary-report_1428\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 8 of 238 (3.36%).\"}]",
+  "rationale": "Allocate the USD 125 to ad_09 in scope_683 (Twin Cities, iOS, Target Circle members aged 25–34). This scope delivers 4.96 USD per net fulfilled featured Apple unit—the lowest cost among eligible options—and meets the 6% late gift fulfillment constraint at 3.28%. Web and Android scopes are ineligible; no budget remains for testing."
+ }
+}

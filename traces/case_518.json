@@ -1,0 +1,192 @@
+{
+ "case_id": "case_518",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_594",
+    "scope_595"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 920,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 188,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-11",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Compare two Northeast Creme Bar placement options: for each, multiply reservation price by (historical outcomes per historical ad dollar), round down to get projected qualifying outcomes. Calculate net value as (signed contribution per qualifying order minus $0.70 incentive cost minus reservation price) times projected outcomes. Apply substitution ceiling of 10% to check eligibility. Rank by positive net contribution and select at most one option if net value is positive, otherwise leave budget unallocated."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_594"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": {
+    "mode": "reservation",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_764",
+      "ad_id": "ad_127",
+      "scope_id": "scope_594",
+      "price_usd": 160.0,
+      "projected_outcomes": 31,
+      "net_value_usd": 70.95,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_766",
+      "ad_id": "ad_128",
+      "scope_id": "scope_594",
+      "price_usd": 160.0,
+      "projected_outcomes": 39,
+      "net_value_usd": 50.6,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_594",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_595",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_594",
+     "score": null,
+     "blocked": [
+      "no positive primary result"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6520,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1895,
+    "output_tokens_details": {
+     "thinking_tokens": 1185
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_127 for the full $160. It projects 31 retained orders and $70.95 net value, against $50.60 for ad_128 (39 orders). Both pass the 10% substitution limit, but ad_128's lower $6.10 contribution per order loses to ad_127's $8.15.",
+    "analyzed_findings": {
+     "ad_127_vs_ad_128_reservations": {
+      "varied": [
+       "video length",
+       "copy",
+       "flavor named"
+      ],
+      "held_fixed": [
+       "Northeast iOS audience",
+       "historical spend",
+       "reservation price",
+       "CTA"
+      ],
+      "finding": "Each ad had $630.14 of historical spend. ad_127 had 126 orders at $5.00 each with 7.69% substitution; ad_128 had 154 orders at $4.09 each with 7.46%. Both meet the 10% limit and ad_127 nets more after the $0.70 incentive. These are different ads, not an isolated test, so the result cannot be credited to any one element."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "element": "flavor named in copy",
+      "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.",
+      "proposed_change": "Change the line to “Pick up a Salted Caramel or Affogato HERSHEY’S Creme Bar on your next grocery order.”",
+      "reason": "The frame shows a Salted Caramel Creme bar while the copy names only Affogato, so naming both flavors matches the visual and the brief.",
+      "source_id": "ad_127"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_127",
+      "detail": "Frame shows a HERSHEY’S Salted Caramel Creme bar held on a subway, while the copy names only Affogato"
+     },
+     {
+      "source_id": "ad-limit_764",
+      "detail": "Signed contribution $8.15 per qualifying order for ad_127 at the $160 reservation"
+     },
+     {
+      "source_id": "ad-limit_766",
+      "detail": "Signed contribution $6.10 per qualifying order for ad_128 at the $160 reservation"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_518",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_594\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_594\"}, \"spend_usd\": 630.14, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_594\"}, \"spend_usd\": 630.14, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"net_value\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_127\", \"element\": \"flavor named in copy\", \"proposed_change\": \"Change the line to “Pick up a Salted Caramel or Affogato HERSHEY’S Creme Bar on your next grocery order.”\", \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\", \"reason\": \"The frame shows a Salted Caramel Creme bar while the copy names only Affogato, so naming both flavors matches the visual and the brief.\", \"source_id\": \"ad_127\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_518\", \"detail\": \"Budget $160, objective net_value on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-07.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_594\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_2551\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 126 on $630.14 spend.\"}, {\"source_id\": \"secondary-report_1287\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 44 of 572 (7.69%).\"}, {\"source_id\": \"ad-limit_764\", \"detail\": \"ad_127 limit in scope_594: max $160.0, capacity None. Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, {\"source_id\": \"outcome-report_2550\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_128: 154 on $630.14 spend.\"}, {\"source_id\": \"secondary-report_1288\", \"detail\": \"ad_128 Northeast: featured_bar_substitution_rate 35 of 469 (7.46%).\"}, {\"source_id\": \"ad-limit_766\", \"detail\": \"ad_128 limit in scope_594: max $160.0, capacity None. Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, {\"source_id\": \"ad_127\", \"detail\": \"Frame shows a HERSHEY’S Salted Caramel Creme bar held on a subway, while the copy names only Affogato\"}]",
+  "rationale": "Book ad_127 for the full $160. It projects 31 retained orders and $70.95 net value, against $50.60 for ad_128 (39 orders). Both pass the 10% substitution limit, but ad_128's lower $6.10 contribution per order loses to ad_127's $8.15."
+ }
+}

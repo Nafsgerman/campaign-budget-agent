@@ -1,0 +1,133 @@
+{
+ "case_id": "case_487",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_576"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 751,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 9,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-30",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 120.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_576",
+     "score": null,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "primary pending",
+      "fewer than 9 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_576",
+     "score": 0.12311135982092894,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3273,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 492,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the $120 to ad_05. It is the only option that meets all gates: confirmed 11 eligible kit requests at $8.12 per outcome, 9.88% rejection rate within the 12% limit, and sufficient data to decide today. ad_01 is blocked by pending outcomes and cannot settle by the 2026-01-30 deadline. The $120 fits within ad_05's $60 ad cap, so book $60 to that ad and hold $60 in reserve pending any new eligible scope.",
+    "analyzed_findings": {
+     "ad_05_confirmed": {
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "scope (NYC dresser owners, 45–54, iOS, en-US)",
+       "placement",
+       "measurement window"
+      ],
+      "finding": "ad_05 delivered 11 confirmed eligible kit requests on $89.35 spend, costing $8.12 per outcome. Kit eligibility rejection rate was 9.88% (8 rejections of 81 requests), meeting the 12% limit. This ad has a $60 ad cap; the remaining $120 can fund $60 of additional spend on this ad within its cap."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad_05",
+      "detail": "Copy: {Anchoring furniture keeps homes safer Make your home safer Safer homes start here}. Media: wall-anchoring-general-959169843241535-preview-1881889356124209.jpg. Delivery ID delivery_1191, outcome-report_2490, secondary-report_1260."
+     },
+     {
+      "source_id": "ad_01_blocked",
+      "detail": "ad_01 has pending outcome status (outcome-report_2491 qualification review still open) and zero confirmed outcomes. Cannot meet the 9-outcome minimum or settle by 2026-01-30."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_487",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 120,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_576\"}, \"spend_usd\": 89.35, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_576\"}, \"spend_usd\": 89.35, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_487\", \"detail\": \"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-27.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_576\", \"detail\": \"New York City placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2491\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: pending on $89.35 spend.\"}, {\"source_id\": \"secondary-report_1259\", \"detail\": \"ad_01 New York City: kit_eligibility_rejection_rate 10 of 105 (9.52%).\"}, {\"source_id\": \"outcome-report_2490\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_05: 11 on $89.35 spend.\"}, {\"source_id\": \"secondary-report_1260\", \"detail\": \"ad_05 New York City: kit_eligibility_rejection_rate 8 of 81 (9.88%).\"}, {\"source_id\": \"ad-limit_114\", \"detail\": \"ad_05 limit in scope_576: max $60.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"ad_05\", \"detail\": \"Copy: {Anchoring furniture keeps homes safer Make your home safer Safer homes start here}. Media: wall-anchoring-general-959169843241535-preview-1881889356124209.jpg. Delivery ID delivery_1191, outcome-report_2490, secondary-report_1260.\"}]",
+  "rationale": "Allocate the $120 to ad_05. It is the only option that meets all gates: confirmed 11 eligible kit requests at $8.12 per outcome, 9.88% rejection rate within the 12% limit, and sufficient data to decide today. ad_01 is blocked by pending outcomes and cannot settle by the 2026-01-30 deadline. The $120 fits within ad_05's $60 ad cap, so book $60 to that ad and hold $60 in reserve pending any new eligible scope."
+ }
+}

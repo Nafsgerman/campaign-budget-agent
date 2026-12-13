@@ -1,0 +1,166 @@
+{
+ "case_id": "case_274",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_1201",
+    "scope_1202",
+    "scope_1203"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 819,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-03",
+    "asks_for": [
+     "analyze_comparison",
+     "peer_benchmark"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_1202"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_1201",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_1202",
+     "score": 0.15868293166716255,
+     "blocked": []
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_1202",
+     "score": 0.11901219875037192,
+     "blocked": []
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_1203",
+     "score": 0.21894736842105264,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5760,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1927,
+    "output_tokens_details": {
+     "thinking_tokens": 1174
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_01 in scope_1202 for the full $120: 80 confirmed eligible requests at $6.30 each, with a 9.09% rejection rate against the 12% limit. ad_05 in the same scope cost $8.40 per request. The stronger-looking report is not a usable benchmark: delivery_2132 has no confirmed outcomes, and the $4.57 Chicago Android result sits in a scope that is not eligible and has a $0 cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "element": "copy opening line",
+      "reference": "Own an eligible IKEA dresser and need a replacement wall anchor?",
+      "proposed_change": "Put “Check your dresser model before requesting the free anchoring kit.” ahead of the current first line.",
+      "reason": "Rejections are within the limit at 9.09%, but stating the model check first may cut ineligible requests. This is untested, so measure the rejection rate on confirmed requests.",
+      "source_id": "ad_143"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2132",
+      "detail": "ad_01 in scope_1201 (New York City, iOS): $476.15 spend, 1,180 clicks, outcomes and rejection rate unavailable, scope not eligible. It cannot serve as a benchmark."
+     },
+     {
+      "source_id": "outcome-report_4476",
+      "detail": "ad_05 in Chicago Android scope_1203: 130 outcomes, $4.57 per outcome, 9.45% rejection. The region and OS differ from the booked New York City iOS scope, and the scope is ineligible with a $0 cap, so it cannot be booked or used as a peer benchmark."
+     },
+     {
+      "source_id": "outcome-report_4472",
+      "detail": "ad_01 in scope_1202: 80 confirmed requests at $6.30 each, with a 9.09% rejection rate (20 of 220)."
+     },
+     {
+      "source_id": "outcome-report_4474",
+      "detail": "ad_05 in scope_1202: 60 confirmed requests at $8.40 each, with a 9.23% rejection rate (30 of 325). It meets the limit but costs more than ad_01."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_274",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_1202\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_1202\"}, \"spend_usd\": 504.15, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_1202\"}, \"spend_usd\": 504.15, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.23, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_01\", \"element\": \"copy opening line\", \"proposed_change\": \"Put “Check your dresser model before requesting the free anchoring kit.” ahead of the current first line.\", \"reference\": \"Own an eligible IKEA dresser and need a replacement wall anchor?\", \"reason\": \"Rejections are within the limit at 9.09%, but stating the model check first may cut ineligible requests. This is untested, so measure the rejection rate on confirmed requests.\", \"source_id\": \"ad_143\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_274\", \"detail\": \"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-31.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_1202\", \"detail\": \"New York City placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4472\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: 80 on $504.15 spend.\"}, {\"source_id\": \"secondary-report_2176\", \"detail\": \"ad_01 New York City: kit_eligibility_rejection_rate 20 of 220 (9.09%).\"}, {\"source_id\": \"outcome-report_4474\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_05: 60 on $504.15 spend.\"}, {\"source_id\": \"secondary-report_2177\", \"detail\": \"ad_05 New York City: kit_eligibility_rejection_rate 30 of 325 (9.23%).\"}, {\"source_id\": \"delivery_2132\", \"detail\": \"ad_01 in scope_1201 (New York City, iOS): $476.15 spend, 1,180 clicks, outcomes and rejection rate unavailable, scope not eligible. It cannot serve as a benchmark.\"}, {\"source_id\": \"outcome-report_4476\", \"detail\": \"ad_05 in Chicago Android scope_1203: 130 outcomes, $4.57 per outcome, 9.45% rejection. The region and OS differ from the booked New York City iOS scope, and the scope is ineligible with a $0 cap, so it cannot be booked or used as a peer benchmark.\"}, {\"source_id\": \"ad_143\", \"detail\": \"copy opening line: Own an eligible IKEA dresser and need a replacement wall anchor?\"}]",
+  "rationale": "Book ad_01 in scope_1202 for the full $120: 80 confirmed eligible requests at $6.30 each, with a 9.09% rejection rate against the 12% limit. ad_05 in the same scope cost $8.40 per request. The stronger-looking report is not a usable benchmark: delivery_2132 has no confirmed outcomes, and the $4.57 Chicago Android result sits in a scope that is not eligible and has a $0 cap."
+ }
+}

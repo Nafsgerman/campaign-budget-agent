@@ -1,0 +1,129 @@
+{
+ "case_id": "case_418",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_542",
+    "scope_543"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 801,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 89,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 8,
+    "value_per_outcome_usd": null,
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-21",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_542"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_543",
+     "score": 0.13919821826280623,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_542",
+     "score": 0.2644766146993318,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3152,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 405,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the USD 150 to ad_72 in Parbhani. It delivered 19 confirmed outcomes at USD 3.78 per purchase and 7.56% invalid codes, both meeting limits. Ad_71 in Nashik cost USD 7.18 per outcome—nearly double—and reached only 10 outcomes, below the 8-outcome threshold for unproven options. The allocation is fixed and both arms have settled.",
+    "analyzed_findings": {
+     "allocation_decision": {
+      "chosen_ad": "ad_72",
+      "chosen_scope": "scope_542",
+      "region": "Parbhani",
+      "spend_usd": 71.84,
+      "outcomes": 19,
+      "cost_per_outcome_usd": 3.78,
+      "secondary_rate_pct": 7.56,
+      "secondary_limit_pct": 10,
+      "meets_primary": true,
+      "meets_secondary": true,
+      "finding": "Ad_72 (iOS, Parbhani) achieved USD 3.78 per verified in-store purchase with 7.56% invalid campaign codes, both within limits. Ad_71 (Android, Nashik) cost USD 7.18 per outcome at 7.96% invalid codes; although it meets the secondary limit, its 10 confirmed outcomes barely exceed the minimum threshold for unproven options and its primary cost is 90% higher. Ad_72 is the proven, lower-cost choice."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_418",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_542\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_542\"}, \"spend_usd\": 71.84, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_543\"}, \"spend_usd\": 71.84, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 7.96, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_418\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-19.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_543\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2375\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 10 on $71.84 spend.\"}, {\"source_id\": \"secondary-report_1209\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 9 of 113 (7.96%).\"}, {\"source_id\": \"ad-limit_109\", \"detail\": \"ad_71 limit in scope_543: max $75.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"scope_542\", \"detail\": \"Parbhani placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_2377\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: 19 on $71.84 spend.\"}, {\"source_id\": \"secondary-report_1208\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 9 of 119 (7.56%).\"}]",
+  "rationale": "Commit the USD 150 to ad_72 in Parbhani. It delivered 19 confirmed outcomes at USD 3.78 per purchase and 7.56% invalid codes, both meeting limits. Ad_71 in Nashik cost USD 7.18 per outcome—nearly double—and reached only 10 outcomes, below the 8-outcome threshold for unproven options. The allocation is fixed and both arms have settled."
+ }
+}

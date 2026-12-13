@@ -1,0 +1,163 @@
+{
+ "case_id": "case_285",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_1212",
+    "scope_1213",
+    "scope_1214"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 827,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 212,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-24",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Determine if past campaign report (delivery_2147) provides usable benchmark for this client. Calculate net contribution from retained Coastal Collection orders (paid, fulfilled orders after returns) and recommend spending allocation. Budget constraint: USD 155 available for eligible scope; total campaign budget USD 690 with USD 340 testing allowance. Target: net_value objective with outcome value USD 42.0 per retained eligible order. Secondary constraint: coastal_collection_return_rate <= 8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1213"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1212",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_1213",
+     "score": 8.75788701393984,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1213",
+     "score": 6.703595011005136,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1214",
+     "score": 11.64797507788162,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5808,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1605,
+    "output_tokens_details": {
+     "thinking_tokens": 1014
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_123 in scope_1213 for $155: it costs $4.30 per retained order with a 4.55% return rate, inside the 8% limit. ad_124 in the same scope costs $5.45 per order at 6.35%, so it loses on cost. The delivery_2147 report is not a usable benchmark: it shows 3,360 clicks but no confirmed orders or returns, and its scope is not eligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_123",
+      "element": "collection name on image",
+      "reference": "Caption “Sport Open Earbuds” beside the Bose logo",
+      "proposed_change": "Add the line “Limited-edition Coastal Collection” under the product name so the image names the collection the way the copy does.",
+      "reason": "The image never names the collection and has no scarcity cue. This is untested, so measure it before crediting any change.",
+      "source_id": "ad_123"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2147",
+      "detail": "ad_123 in scope_1212 (New York): $772.20 spend and 3,360 clicks, but orders and return rate unavailable and scope not eligible"
+     },
+     {
+      "source_id": "delivery_2146",
+      "detail": "ad_124 in Massachusetts Android scope_1214 shows $3.32 per order at 5.61% returns, but the scope is ineligible and the audience is Android rather than the booked New York iOS audience"
+     },
+     {
+      "source_id": "outcome-report_4503",
+      "detail": "ad_123 in scope_1213: 190 confirmed orders on $817.80 spend, $4.30 per order; secondary-report_2188 shows 17 of 374 returned (4.55%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_285",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1213\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1213\"}, \"spend_usd\": 817.8, \"qualifying_outcomes\": 190, \"primary\": {\"name\": \"net_value\", \"value\": 7162.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1213\"}, \"spend_usd\": 817.8, \"qualifying_outcomes\": 150, \"primary\": {\"name\": \"net_value\", \"value\": 5482.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_123\", \"element\": \"collection name on image\", \"proposed_change\": \"Add the line “Limited-edition Coastal Collection” under the product name so the image names the collection the way the copy does.\", \"reference\": \"Caption “Sport Open Earbuds” beside the Bose logo\", \"reason\": \"The image never names the collection and has no scarcity cue. This is untested, so measure it before crediting any change.\", \"source_id\": \"ad_123\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_285\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-21.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_1213\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_4503\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 190 on $817.8 spend.\"}, {\"source_id\": \"secondary-report_2188\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 17 of 374 (4.55%).\"}, {\"source_id\": \"outcome-report_4505\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 150 on $817.8 spend.\"}, {\"source_id\": \"secondary-report_2189\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 28 of 441 (6.35%).\"}, {\"source_id\": \"delivery_2147\", \"detail\": \"ad_123 in scope_1212 (New York): $772.20 spend and 3,360 clicks, but orders and return rate unavailable and scope not eligible\"}, {\"source_id\": \"delivery_2146\", \"detail\": \"ad_124 in Massachusetts Android scope_1214 shows $3.32 per order at 5.61% returns, but the scope is ineligible and the audience is Android rather than the booked New York iOS audience\"}, {\"source_id\": \"ad_123\", \"detail\": \"collection name on image: Caption “Sport Open Earbuds” beside the Bose logo\"}]",
+  "rationale": "Book ad_123 in scope_1213 for $155: it costs $4.30 per retained order with a 4.55% return rate, inside the 8% limit. ad_124 in the same scope costs $5.45 per order at 6.35%, so it loses on cost. The delivery_2147 report is not a usable benchmark: it shows 3,360 clicks but no confirmed orders or returns, and its scope is not eligible."
+ }
+}

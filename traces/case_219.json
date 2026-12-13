@@ -1,0 +1,196 @@
+{
+ "case_id": "case_219",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_137",
+    "scope_138",
+    "scope_139"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_219"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 924,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 141,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-07",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Evaluate whether the new store opening can be credited and promoted within the existing ad assignment, or if a different test assignment is required. Analyze the two delivery blocks behind the reported caption lift."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_137"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_138",
+     "score": 0.31016042780748665,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_137",
+     "score": 0.11816033448463915,
+     "blocked": []
+    },
+    {
+     "ad": "ad_146",
+     "scope": "scope_137",
+     "score": 0.0908953188910771,
+     "blocked": []
+    },
+    {
+     "ad": "ad_146",
+     "scope": "scope_139",
+     "score": 0.40899795501022496,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7330,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2797,
+    "output_tokens_details": {
+     "thinking_tokens": 1857
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_13 in Seattle scope_137 at $130. The caption lift is not creditable: ad_146 inside the eligible audience cost $11.00 per order against ad_13's $8.46. Its $4.58 blended cost leans on delivery_541, an ineligible expanded audience at $2.44.",
+    "analyzed_findings": {
+     "ab-test_219": {
+      "varied": [
+       "caption first line",
+       "audience mix after expansion"
+      ],
+      "held_fixed": [
+       "offer",
+       "CTA",
+       "media",
+       "body copy",
+       "market",
+       "delivery dates"
+      ],
+      "finding": "Control ad_13 spent $880.16 for 104 orders at $8.46 each with 8.73% uninstalls (88/1008). The caption arm ad_146 spent $880.16 for 192 orders at $4.58 with 8.89% uninstalls (64/720); both meet the 10% limit. But 144 of those orders ($352.08, $2.44 each) came from delivery_541, which was refilled from the general Seattle pool outside the first-install roster. The roster-eligible block was $528.08, 48 orders, $11.00, 8.0% (32/400), so the test cannot credit the new caption line and shows it costlier in the eligible audience."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_13 caption",
+       "B: added pickup-time line first"
+      ],
+      "varied": [
+       "caption first line"
+      ],
+      "held_fixed": [
+       "same video",
+       "Install Now CTA",
+       "first-install roster audience",
+       "no audience expansion",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first fulfilled attributed app order improves and seven-day uninstall rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains after this booking, so it needs new funds. Install, order and seven-day uninstall windows cannot settle by Jun 7."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_146",
+      "element": "added caption opening line",
+      "reference": "“Choose a pickup time in the Starbucks app before you leave.”",
+      "proposed_change": "Retest this line as the only change against ad_13, with both arms randomly assigned from the same first-install roster and no audience expansion.",
+      "reason": "The reported lift came from an out-of-roster block, so the line is unproven.",
+      "source_id": "ad_146"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_541",
+      "detail": "ad_146 scope_139 open prospecting outside the eligibility cohort: $352.08, 144 orders, $2.44, scope not eligible"
+     },
+     {
+      "source_id": "outcome-report_1136",
+      "detail": "ad_146 in eligible scope_137: $528.08, 48 orders, $11.00 per order"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_219",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_137\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_137\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.73, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_137\"}, \"spend_usd\": 528.08, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_146\", \"element\": \"added caption opening line\", \"proposed_change\": \"Retest this line as the only change against ad_13, with both arms randomly assigned from the same first-install roster and no audience expansion.\", \"reference\": \"“Choose a pickup time in the Starbucks app before you leave.”\", \"reason\": \"The reported lift came from an out-of-roster block, so the line is unproven.\", \"source_id\": \"ad_146\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_219\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"caption first line\", \"audience mix after expansion\"], \"held_fixed\": [\"offer\", \"CTA\", \"media\", \"body copy\", \"market\", \"delivery dates\"], \"finding\": \"Control ad_13 spent $880.16 for 104 orders at $8.46 each with 8.73% uninstalls (88/1008). The caption arm ad_146 spent $880.16 for 192 orders at $4.58 with 8.89% uninstalls (64/720); both meet the 10% limit. But 144 of those orders ($352.08, $2.44 each) came from delivery_541, which was refilled from the general Seattle pool outside the first-install roster. The roster-eligible block was $528.08, 48 orders, $11.00, 8.0% (32/400), so the test cannot credit the new caption line and shows it costlier in the eligible audience.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_539\"], \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"cost_per_outcome\": 8.46, \"secondary_rate_pct\": 8.73, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_540\", \"delivery_541\"], \"spend_usd\": 880.16, \"qualifying_outcomes\": 192, \"cost_per_outcome\": 4.58, \"secondary_rate_pct\": 8.89, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_13 caption\", \"B: added pickup-time line first\"], \"varied\": [\"caption first line\"], \"held_fixed\": [\"same video\", \"Install Now CTA\", \"first-install roster audience\", \"no audience expansion\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first fulfilled attributed app order improves and seven-day uninstall rate stays <= 10% after both arms settle.\", \"timing_note\": \"No unallocated budget remains after this booking, so it needs new funds. Install, order and seven-day uninstall windows cannot settle by Jun 7.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_219\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_137\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1134\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 104 on $880.16 spend.\"}, {\"source_id\": \"secondary-report_629\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 88 of 1008 (8.73%).\"}, {\"source_id\": \"outcome-report_1136\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_146: 48 on $528.08 spend.\"}, {\"source_id\": \"secondary-report_630\", \"detail\": \"ad_146 Seattle: seven_day_uninstall_rate 32 of 400 (8%).\"}, {\"source_id\": \"ab-test_219\", \"detail\": \"Completed comparison reported 2026-06-05 with arms arm_01, arm_02.\"}, {\"source_id\": \"delivery_541\", \"detail\": \"ad_146 scope_139 open prospecting outside the eligibility cohort: $352.08, 144 orders, $2.44, scope not eligible\"}, {\"source_id\": \"ad_146\", \"detail\": \"added caption opening line: “Choose a pickup time in the Starbucks app before you leave.”\"}]",
+  "rationale": "Book ad_13 in Seattle scope_137 at $130. The caption lift is not creditable: ad_146 inside the eligible audience cost $11.00 per order against ad_13's $8.46. Its $4.58 blended cost leans on delivery_541, an ineligible expanded audience at $2.44."
+ }
+}

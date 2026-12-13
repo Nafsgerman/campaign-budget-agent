@@ -1,0 +1,154 @@
+{
+ "case_id": "case_288",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_1219",
+    "scope_1220",
+    "scope_1221"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 900,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 130,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-19",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Evaluate delivery_2155 as a benchmark for cost_per_outcome; determine spending allocation for households with four active lines and completed ports within seven days of ad click"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_1220"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_1219",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_1220",
+     "score": 0.1853486319505737,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1220",
+     "score": 0.1500441306266549,
+     "blocked": []
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1221",
+     "score": 0.23231414868105513,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5935,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1517,
+    "output_tokens_details": {
+     "thinking_tokens": 1079
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_28 in scope_1220: $5.40 per qualifying household, with 6.67% number-transfer failures against the 10% limit. ad_29 in the same scope also passes but costs $6.66 per household, and Houston Android ad_29 ($4.30) has no eligible scope or cap. delivery_2155 is not a usable benchmark: that Dallas–Fort Worth extract shows $535.00 spend and 880 clicks but no confirmed outcomes or transfer data, and its scope is not eligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "element": "copy opening line",
+      "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+      "proposed_change": "Add “Check all four devices before you start switching your household.” above it, as ad_151 does.",
+      "reason": "Transfer failures are the limit to watch, and this line prompts a compatibility check before porting. It is untested, since the pack has no results for ad_151.",
+      "source_id": "ad_151"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_151",
+      "detail": "Copy opens with “Check all four devices before you start switching your household.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_288",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_1220\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_1220\"}, \"spend_usd\": 566.5, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_1220\"}, \"spend_usd\": 566.5, \"qualifying_outcomes\": 85, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_28\", \"element\": \"copy opening line\", \"proposed_change\": \"Add “Check all four devices before you start switching your household.” above it, as ad_151 does.\", \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\", \"reason\": \"Transfer failures are the limit to watch, and this line prompts a compatibility check before porting. It is untested, since the pack has no results for ad_151.\", \"source_id\": \"ad_151\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_288\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-15.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_1220\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_4520\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 105 on $566.5 spend.\"}, {\"source_id\": \"secondary-report_2194\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 15 of 225 (6.67%).\"}, {\"source_id\": \"outcome-report_4522\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 85 on $566.5 spend.\"}, {\"source_id\": \"secondary-report_2195\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 20 of 300 (6.67%).\"}, {\"source_id\": \"ad_151\", \"detail\": \"Copy opens with “Check all four devices before you start switching your household.”\"}]",
+  "rationale": "Book ad_28 in scope_1220: $5.40 per qualifying household, with 6.67% number-transfer failures against the 10% limit. ad_29 in the same scope also passes but costs $6.66 per household, and Houston Android ad_29 ($4.30) has no eligible scope or cap. delivery_2155 is not a usable benchmark: that Dallas–Fort Worth extract shows $535.00 spend and 880 clicks but no confirmed outcomes or transfer data, and its scope is not eligible."
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "case_id": "case_325",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_1237",
+    "scope_1238",
+    "scope_1239"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 137,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-26",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2180 as a benchmark for campaign_10; determine optimal spend allocation across eligible scopes for unique confirmed AI factory guide downloads under 8% failed guide delivery rate constraint"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1238"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1237",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_1238",
+     "score": 0.20593080724876442,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1238",
+     "score": 0.16474464579901152,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1239",
+     "score": 0.26226068712300027,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5909,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1532,
+    "output_tokens_details": {
+     "thinking_tokens": 907
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_46 in scope_1238 for the full $120: it costs $4.86 per confirmed download with a 4.08% failed delivery rate, under the 8% limit. ad_47 in the same scope passes at 6.12% but costs $6.07. The past report (delivery_2180) is not a usable benchmark because it has no confirmed downloads or failure data, and its scope is ineligible with no cap. ad_47's $3.81 in West Coast Android is also ineligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_46",
+      "element": "call-to-action wording",
+      "reference": "Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+      "proposed_change": "Change “Read the NVIDIA DGX guide” to “Download the NVIDIA DGX guide” and set the CTA to Download.",
+      "reason": "The success event is a confirmed download, and the current copy asks only for a read. This is untested, since ad_46 and ad_47 differ in copy, CTA and image, so ad_47's results cannot be credited to wording.",
+      "source_id": "ad_46"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2180",
+      "detail": "ad_46, scope_1237 (Northeast iOS): $275.16 spend and 474 clicks, but outcomes and failed-delivery data unavailable, scope not eligible and cap missing"
+     },
+     {
+      "source_id": "outcome-report_4573",
+      "detail": "ad_46 in scope_1238: 60 confirmed downloads on $291.36 spend, $4.86 each"
+     },
+     {
+      "source_id": "secondary-report_2215",
+      "detail": "ad_46 in scope_1238: 4 failed of 98 deliveries, 4.08%"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_325",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1238\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1238\"}, \"spend_usd\": 291.36, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 4.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_1238\"}, \"spend_usd\": 291.36, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_46\", \"element\": \"call-to-action wording\", \"proposed_change\": \"Change “Read the NVIDIA DGX guide” to “Download the NVIDIA DGX guide” and set the CTA to Download.\", \"reference\": \"Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\", \"reason\": \"The success event is a confirmed download, and the current copy asks only for a read. This is untested, since ad_46 and ad_47 differ in copy, CTA and image, so ad_47's results cannot be credited to wording.\", \"source_id\": \"ad_46\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_325\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-23.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_1238\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4573\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 60 on $291.36 spend.\"}, {\"source_id\": \"secondary-report_2215\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 4 of 98 (4.08%).\"}, {\"source_id\": \"outcome-report_4575\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 48 on $291.36 spend.\"}, {\"source_id\": \"secondary-report_2216\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 9 of 147 (6.12%).\"}, {\"source_id\": \"delivery_2180\", \"detail\": \"ad_46, scope_1237 (Northeast iOS): $275.16 spend and 474 clicks, but outcomes and failed-delivery data unavailable, scope not eligible and cap missing\"}, {\"source_id\": \"ad_46\", \"detail\": \"call-to-action wording: Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\"}]",
+  "rationale": "Book ad_46 in scope_1238 for the full $120: it costs $4.86 per confirmed download with a 4.08% failed delivery rate, under the 8% limit. ad_47 in the same scope passes at 6.12% but costs $6.07. The past report (delivery_2180) is not a usable benchmark because it has no confirmed downloads or failure data, and its scope is ineligible with no cap. ad_47's $3.81 in West Coast Android is also ineligible."
+ }
+}

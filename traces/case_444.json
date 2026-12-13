@@ -1,0 +1,204 @@
+{
+ "case_id": "case_444",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_925",
+    "scope_926"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 806,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-21",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_925"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_926"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_925",
+     "score": 0.2612265207115313,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_925",
+     "score": 0.18659037193680805,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_926",
+     "score": 0.14048232264106766,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 5271,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1167,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_85 in Hyderabad (USD 60) and ad_86 in Pune (USD 35) as fixed by the solver. Ad_85 delivers first paid orders at USD 3.83 per outcome with 7.65% delivery failures, both meeting limits. Ad_86 in Pune costs USD 7.12 per outcome at 7.41% failures, also compliant. The apparel creative (ad_85) outperforms the pet accessory creative (ad_86) in the same Hyderabad scope by USD 1.53 per order, justifying the allocation split across regions and product categories.",
+    "analyzed_findings": {
+     "ad_85_hyderabad_ios": {
+      "varied": [
+       "apparel creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "OS",
+       "language",
+       "offer",
+       "CTA"
+      ],
+      "finding": "Ad_85 (apparel polo) achieved 147 outcomes from USD 562.73 spend at USD 3.83 cost per first paid delivered eligible app order, with 7.65% delivery failure rate (91 failures of 1,190 orders). Meets the 10% secondary limit. Outcome and secondary metrics confirmed."
+     },
+     "ad_86_hyderabad_ios": {
+      "varied": [
+       "pet accessory creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "OS",
+       "language",
+       "offer",
+       "CTA"
+      ],
+      "finding": "Ad_86 (red massage disc) achieved 105 outcomes from USD 562.73 spend at USD 5.36 cost per first paid delivered eligible app order, with 7.14% delivery failure rate (54 failures of 756 orders). Meets the 10% secondary limit. Ad_85 is USD 1.53 cheaper per outcome in the same scope."
+     },
+     "ad_86_pune_android": {
+      "varied": [
+       "pet accessory creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "OS",
+       "language",
+       "offer",
+       "CTA"
+      ],
+      "finding": "Ad_86 (red massage disc) achieved 84 outcomes from USD 597.94 spend at USD 7.12 cost per first paid delivered eligible app order, with 7.41% delivery failure rate (42 failures of 567 orders). Meets the 10% secondary limit. Android and Pune market show higher cost per outcome than iOS Hyderabad."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "element": "product category in media",
+      "reference": "Black Nike polo shirt on model",
+      "proposed_change": "Test apparel creative (current ad_85) against a home/lifestyle product shot in the same Hyderabad iOS scope to isolate whether apparel category drives the USD 1.53 per-order advantage over ad_86's pet accessory.",
+      "reason": "Ad_85 outperforms ad_86 by USD 1.53 per outcome in identical Hyderabad iOS conditions. The product category (apparel vs. pet accessory) is the primary creative difference; isolating it will confirm whether to prioritize apparel in future campaigns or if copy/offer framing drives the gap."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3632",
+      "detail": "Ad_85 Hyderabad iOS: 147 confirmed first paid delivered eligible app orders, 4,408 clicks, USD 562.73 spend."
+     },
+     {
+      "source_id": "secondary-report_1797",
+      "detail": "Ad_85 Hyderabad iOS: 91 delivery failures of 1,190 orders = 7.65% failure rate, confirmed."
+     },
+     {
+      "source_id": "outcome-report_3630",
+      "detail": "Ad_86 Hyderabad iOS: 105 confirmed first paid delivered eligible app orders, 2,167 clicks, USD 562.73 spend."
+     },
+     {
+      "source_id": "secondary-report_1796",
+      "detail": "Ad_86 Hyderabad iOS: 54 delivery failures of 756 orders = 7.14% failure rate, confirmed."
+     },
+     {
+      "source_id": "outcome-report_3634",
+      "detail": "Ad_86 Pune Android: 84 confirmed first paid delivered eligible app orders, 4,192 clicks, USD 597.94 spend."
+     },
+     {
+      "source_id": "secondary-report_1798",
+      "detail": "Ad_86 Pune Android: 42 delivery failures of 567 orders = 7.41% failure rate, confirmed."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_444",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_925\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_926\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_925\"}, \"spend_usd\": 562.73, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.83, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.65, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_926\"}, \"spend_usd\": 597.94, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_925\"}, \"spend_usd\": 562.73, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.36, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_85\", \"element\": \"product category in media\", \"proposed_change\": \"Test apparel creative (current ad_85) against a home/lifestyle product shot in the same Hyderabad iOS scope to isolate whether apparel category drives the USD 1.53 per-order advantage over ad_86's pet accessory.\", \"reference\": \"Black Nike polo shirt on model\", \"reason\": \"Ad_85 outperforms ad_86 by USD 1.53 per outcome in identical Hyderabad iOS conditions. The product category (apparel vs. pet accessory) is the primary creative difference; isolating it will confirm whether to prioritize apparel in future campaigns or if copy/offer framing drives the gap.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_444\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-18.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_925\", \"detail\": \"Hyderabad placement, eligible=True, cap $60.\"}, {\"source_id\": \"outcome-report_3632\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 147 on $562.73 spend.\"}, {\"source_id\": \"secondary-report_1797\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 91 of 1190 (7.65%).\"}, {\"source_id\": \"ad-limit_351\", \"detail\": \"ad_85 limit in scope_925: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3630\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 105 on $562.73 spend.\"}, {\"source_id\": \"secondary-report_1796\", \"detail\": \"ad_86 Hyderabad: first_order_delivery_failure_rate 54 of 756 (7.14%).\"}, {\"source_id\": \"ad-limit_350\", \"detail\": \"ad_86 limit in scope_925: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_926\", \"detail\": \"Pune placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3634\", \"detail\": \"Pune first_paid_delivered_eligible_app_order report for ad_86: 84 on $597.94 spend.\"}, {\"source_id\": \"secondary-report_1798\", \"detail\": \"ad_86 Pune: first_order_delivery_failure_rate 42 of 567 (7.41%).\"}]",
+  "rationale": "Fund ad_85 in Hyderabad (USD 60) and ad_86 in Pune (USD 35) as fixed by the solver. Ad_85 delivers first paid orders at USD 3.83 per outcome with 7.65% delivery failures, both meeting limits. Ad_86 in Pune costs USD 7.12 per outcome at 7.41% failures, also compliant. The apparel creative (ad_85) outperforms the pet accessory creative (ad_86) in the same Hyderabad scope by USD 1.53 per order, justifying the allocation split across regions and product categories."
+ }
+}

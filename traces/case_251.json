@@ -1,0 +1,165 @@
+{
+ "case_id": "case_251",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_235",
+    "scope_236"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_251"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 817,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-12",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_183",
+     "scope": {
+      "scope_id": "scope_235"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_235",
+     "score": 0.1643192488262911,
+     "blocked": []
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_236",
+     "score": 0.38663352665009665,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_183",
+     "scope": "scope_235",
+     "score": 0.2699530516431925,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6903,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1753,
+    "output_tokens_details": {
+     "thinking_tokens": 1093
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Yes, apply the edit: book ad_183 in Northeast with the full $160. Its added opening line cost $3.70 per retained order against $6.09 for ad_127, and substitution was 8.77%, within the 10% limit. ad_128 is blocked because its Midwest scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_251": {
+      "arms": [
+       "ad_127 control",
+       "ad_183 opening line added"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "dates",
+       "video",
+       "offer",
+       "body copy",
+       "CTA",
+       "spend"
+      ],
+      "finding": "Control (ad_127) spent $596.40 for 98 retained orders, $6.09 each, with 8.79% substitution (40/455). Treatment (ad_183) spent $596.40 for 161 orders, $3.70 each, with 8.77% substitution (35/399). Both arms meet the 10% limit and both are confirmed. The test credits the added opening line “Look for the Affogato Creme Bar in your retailer’s current stock.” and nothing else."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_183",
+      "element": "opening line product naming",
+      "reference": "Look for the Affogato Creme Bar in your retailer’s current stock.",
+      "proposed_change": "After the next flight, try “Look for Salted Caramel or Affogato Creme Bars in your retailer’s current stock.” as a separate edit.",
+      "reason": "The brief features both bars, and either one counts as a retained outcome. The current line names only Affogato, and this wording is untested, so keep the tested line for the next flight.",
+      "source_id": "ad_183"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_183",
+      "detail": "Opening line “Look for the Affogato Creme Bar in your retailer’s current stock.” added above the ad_127 body copy; CTA “Shop Now” unchanged"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_251",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_183\", \"scope\": {\"scope_id\": \"scope_235\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_183\", \"scope\": {\"scope_id\": \"scope_235\"}, \"spend_usd\": 596.4, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.77, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_235\"}, \"spend_usd\": 596.4, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.09, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.79, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_183\", \"element\": \"opening line product naming\", \"proposed_change\": \"After the next flight, try “Look for Salted Caramel or Affogato Creme Bars in your retailer’s current stock.” as a separate edit.\", \"reference\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\", \"reason\": \"The brief features both bars, and either one counts as a retained outcome. The current line names only Affogato, and this wording is untested, so keep the tested line for the next flight.\", \"source_id\": \"ad_183\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_251\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"audience\", \"placement\", \"dates\", \"video\", \"offer\", \"body copy\", \"CTA\", \"spend\"], \"finding\": \"Control (ad_127) spent $596.40 for 98 retained orders, $6.09 each, with 8.79% substitution (40/455). Treatment (ad_183) spent $596.40 for 161 orders, $3.70 each, with 8.77% substitution (35/399). Both arms meet the 10% limit and both are confirmed. The test credits the added opening line “Look for the Affogato Creme Bar in your retailer’s current stock.” and nothing else.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_687\"], \"spend_usd\": 596.4, \"qualifying_outcomes\": 98, \"cost_per_outcome\": 6.09, \"secondary_rate_pct\": 8.79, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_688\"], \"spend_usd\": 596.4, \"qualifying_outcomes\": 161, \"cost_per_outcome\": 3.7, \"secondary_rate_pct\": 8.77, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_251\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_235\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_1430\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 98 on $596.4 spend.\"}, {\"source_id\": \"secondary-report_784\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 40 of 455 (8.79%).\"}, {\"source_id\": \"outcome-report_1432\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_183: 161 on $596.4 spend.\"}, {\"source_id\": \"secondary-report_785\", \"detail\": \"ad_183 Northeast: featured_bar_substitution_rate 35 of 399 (8.77%).\"}, {\"source_id\": \"ab-test_251\", \"detail\": \"Completed comparison reported 2026-05-01 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_183\", \"detail\": \"Opening line “Look for the Affogato Creme Bar in your retailer’s current stock.” added above the ad_127 body copy; CTA “Shop Now” unchanged\"}]",
+  "rationale": "Yes, apply the edit: book ad_183 in Northeast with the full $160. Its added opening line cost $3.70 per retained order against $6.09 for ad_127, and substitution was 8.77%, within the 10% limit. ad_128 is blocked because its Midwest scope is not eligible."
+ }
+}

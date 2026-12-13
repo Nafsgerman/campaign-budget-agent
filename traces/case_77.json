@@ -1,0 +1,182 @@
+{
+ "case_id": "case_77",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_167",
+    "scope_168"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_77"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 764,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-25",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_158",
+     "scope": {
+      "scope_id": "scope_167"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_158",
+     "scope": "scope_167",
+     "score": 0.2249625062489585,
+     "blocked": []
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_167",
+     "score": 0.10831528078653557,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_168",
+     "score": 0.3136639874534405,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6800,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2094,
+    "output_tokens_details": {
+     "thinking_tokens": 1308
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_158 in scope_167 at $120. It costs $4.45 per confirmed download against $9.23 for ad_46, and its 7.14% failed delivery rate is under the 8% limit. ad_47 is cheaper at $3.19 but its West Coast Android scope is not eligible, so it cannot be booked.",
+    "analyzed_findings": {
+     "ab-test_77": {
+      "varied": [
+       "opening line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "image",
+       "body copy",
+       "spend",
+       "dates"
+      ],
+      "finding": "At $720.12 per arm, ad_158 drove 162 downloads at $4.45 with 7.14% failed delivery (48/672). ad_46 drove 78 at $9.23 with 7.14% (36/504). Both meet the 8% limit. Two things changed together (the added opening “Start here if you are planning AI factory infrastructure.” and the CTA “Learn more” to “See Details”), so the gain belongs to the full ad, not to one edit."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: opening line with “Learn more”",
+       "B: opening line with “See Details”"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "held_fixed": [
+       "opening line",
+       "body copy",
+       "image",
+       "Northeast iOS audience",
+       "placement",
+       "spend"
+      ],
+      "decision_rule": "Switch if cost per unique confirmed guide download improves and failed guide delivery stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and no budget is unallocated today, so results cannot settle by 2026-08-25."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_157",
+      "element": "button label",
+      "reference": "Learn more",
+      "proposed_change": "Use “See Details” in the test arm and keep the opening line and body copy unchanged.",
+      "reason": "ad_157 already carries the new opening line with the old button, so it isolates whether the CTA drove the gain.",
+      "source_id": "ab-test_77"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_77",
+      "detail": "ad_158 added an opening line and changed the CTA to “See Details”: 162 downloads at $4.45 versus 78 at $9.23 for ad_46, both at 7.14% failed delivery"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_77",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_158\", \"scope\": {\"scope_id\": \"scope_167\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_158\", \"scope\": {\"scope_id\": \"scope_167\"}, \"spend_usd\": 720.12, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_167\"}, \"spend_usd\": 720.12, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_157\", \"element\": \"button label\", \"proposed_change\": \"Use “See Details” in the test arm and keep the opening line and body copy unchanged.\", \"reference\": \"Learn more\", \"reason\": \"ad_157 already carries the new opening line with the old button, so it isolates whether the CTA drove the gain.\", \"source_id\": \"ab-test_77\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_77\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\", \"CTA\"], \"held_fixed\": [\"audience\", \"placement\", \"image\", \"body copy\", \"spend\", \"dates\"], \"finding\": \"At $720.12 per arm, ad_158 drove 162 downloads at $4.45 with 7.14% failed delivery (48/672). ad_46 drove 78 at $9.23 with 7.14% (36/504). Both meet the 8% limit. Two things changed together (the added opening “Start here if you are planning AI factory infrastructure.” and the CTA “Learn more” to “See Details”), so the gain belongs to the full ad, not to one edit.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_584\"], \"spend_usd\": 720.12, \"qualifying_outcomes\": 78, \"cost_per_outcome\": 9.23, \"secondary_rate_pct\": 7.14, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_585\"], \"spend_usd\": 720.12, \"qualifying_outcomes\": 162, \"cost_per_outcome\": 4.45, \"secondary_rate_pct\": 7.14, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: opening line with “Learn more”\", \"B: opening line with “See Details”\"], \"varied\": [\"CTA\"], \"held_fixed\": [\"opening line\", \"body copy\", \"image\", \"Northeast iOS audience\", \"placement\", \"spend\"], \"decision_rule\": \"Switch if cost per unique confirmed guide download improves and failed guide delivery stays <= 8% after both arms settle.\", \"timing_note\": \"No test prices were given and no budget is unallocated today, so results cannot settle by 2026-08-25.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_77\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_167\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_1226\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_158: 162 on $720.12 spend.\"}, {\"source_id\": \"secondary-report_676\", \"detail\": \"ad_158 Northeast: failed_guide_delivery_rate 48 of 672 (7.14%).\"}, {\"source_id\": \"outcome-report_1224\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 78 on $720.12 spend.\"}, {\"source_id\": \"secondary-report_675\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 36 of 504 (7.14%).\"}, {\"source_id\": \"ab-test_77\", \"detail\": \"Completed comparison reported 2026-04-08 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_158 in scope_167 at $120. It costs $4.45 per confirmed download against $9.23 for ad_46, and its 7.14% failed delivery rate is under the 8% limit. ad_47 is cheaper at $3.19 but its West Coast Android scope is not eligible, so it cannot be booked."
+ }
+}

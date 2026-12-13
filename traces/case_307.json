@@ -1,0 +1,189 @@
+{
+ "case_id": "case_307",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_480",
+    "scope_481"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 3,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 861,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 204,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-29",
+    "asks_for": [
+     "allocation",
+     "calculation"
+    ],
+    "calculation_request": "For each of the two fixed media bookings (ad_41, ad_42): divide quoted budget by historical spend on that ad, multiply by qualifying outcomes from that delivery, round down to whole number. Select one complete block at signed amount (no partial blocks). Constraint: eligible_fold8_return_rate <= 10%. Budget cap: USD 160. Objective: maximize retained eligible Fold8 switcher orders. Scope: California, iOS, ages 35-54, phone switchers (scope_480 eligible)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_480"
+     },
+     "allocation_usd": 151
+    }
+   ],
+   "unallocated": 9.0,
+   "fixed_booking": {
+    "mode": "block",
+    "candidates": [
+     {
+      "limit_id": "ad-limit_716",
+      "ad_id": "ad_41",
+      "scope_id": "scope_480",
+      "price_usd": 75.0,
+      "projected_outcomes": 13,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     },
+     {
+      "limit_id": "ad-limit_718",
+      "ad_id": "ad_42",
+      "scope_id": "scope_480",
+      "price_usd": 151.0,
+      "projected_outcomes": 18,
+      "net_value_usd": null,
+      "eligible": true,
+      "blocked": []
+     }
+    ]
+   },
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_480",
+     "score": 0.18242918867018723,
+     "blocked": []
+    },
+    {
+     "ad": "ad_41",
+     "scope": "scope_481",
+     "score": 0.23043686989918388,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_480",
+     "score": 0.12481997119539126,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4985,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 665,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_42 at USD 151. It delivers 18 retained switcher orders against the USD 160 scope cap, meeting the 7.41% return rate limit. Ad_41 projects only 13 outcomes at USD 75, leaving USD 85 unspent; ad_42 maximizes confirmed outcomes within budget and eligibility.",
+    "analyzed_findings": {
+     "ad_41_scope_480": {
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "California region",
+       "iOS",
+       "ages 35–54",
+       "phone switchers",
+       "scope_480"
+      ],
+      "finding": "Historical spend USD 1,041.50 delivered 190 confirmed retained switcher orders (5.48 cost per outcome). Return rate 7.63% (81 returns / 1,062 eligible orders) meets the 10% limit. Projected allocation: (USD 75 / USD 1,041.50) × 190 = 13 outcomes, rounded down."
+     },
+     "ad_42_scope_480": {
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "California region",
+       "iOS",
+       "ages 35–54",
+       "phone switchers",
+       "scope_480"
+      ],
+      "finding": "Historical spend USD 1,041.50 delivered 130 confirmed retained switcher orders (8.01 cost per outcome). Return rate 7.41% (60 returns / 810 eligible orders) meets the 10% limit. Projected allocation: (USD 151 / USD 1,041.50) × 130 = 18 outcomes, rounded down."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "detail": "Ad_41 (group chats): 13 projected outcomes × USD 5.48 cost per outcome = USD 71.24 effective spend; USD 9 unallocated remains but cannot fund a second block.",
+      "source_id": "ad-limit_716"
+     },
+     {
+      "detail": "Ad_42 (Quick Share): 18 projected outcomes × USD 8.01 cost per outcome = USD 144.18 effective spend; uses USD 151 signed block, leaving USD 9 unallocated.",
+      "source_id": "ad-limit_718"
+     },
+     {
+      "detail": "Both ads' secondary rates (7.63% and 7.41%) are confirmed and below the 10% eligible return limit, so both remain eligible. Ad_42 maximizes outcomes within the USD 160 scope cap.",
+      "source_id": "secondary-report_1114, secondary-report_1115"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_307",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_480\"}, \"allocation_usd\": 151}]",
+  "unallocated_budget_usd": 9,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_480\"}, \"spend_usd\": 1041.5, \"qualifying_outcomes\": 130, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 130, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_480\"}, \"spend_usd\": 1041.5, \"qualifying_outcomes\": 190, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 190, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.63, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_307\", \"detail\": \"Budget $160, objective max_confirmed_outcomes on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-26.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_480\", \"detail\": \"California placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_2161\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 190 on $1041.5 spend.\"}, {\"source_id\": \"secondary-report_1114\", \"detail\": \"ad_41 California: eligible_fold8_return_rate 81 of 1062 (7.63%).\"}, {\"source_id\": \"ad-limit_716\", \"detail\": \"ad_41 limit in scope_480: max $75.0, capacity None. Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, {\"source_id\": \"outcome-report_2163\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_42: 130 on $1041.5 spend.\"}, {\"source_id\": \"secondary-report_1115\", \"detail\": \"ad_42 California: eligible_fold8_return_rate 60 of 810 (7.41%).\"}, {\"source_id\": \"ad-limit_718\", \"detail\": \"ad_42 limit in scope_480: max $151.0, capacity None. Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}]",
+  "rationale": "Book ad_42 at USD 151. It delivers 18 retained switcher orders against the USD 160 scope cap, meeting the 7.41% return rate limit. Ad_41 projects only 13 outcomes at USD 75, leaving USD 85 unspent; ad_42 maximizes confirmed outcomes within budget and eligibility."
+ }
+}

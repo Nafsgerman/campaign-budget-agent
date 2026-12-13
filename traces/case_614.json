@@ -1,0 +1,166 @@
+{
+ "case_id": "case_614",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_1373",
+    "scope_1374"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 7
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 866,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 154,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-13",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit",
+     "calculation"
+    ],
+    "calculation_request": "Count only eligible gift claims confirmed for dispatch in Greater London. Calculate cost per confirmed eligible gift claim using USD 135 budget and confirmed claim count. Determine rejected eligible area claim rate and verify it does not exceed 8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 116
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 19
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_18",
+     "scope": "scope_1374",
+     "score": 0.22564874012786762,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_1373",
+     "score": 0.18695471541337766,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_1373",
+     "score": 0.18695471541337766,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8455,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2469,
+    "output_tokens_details": {
+     "thinking_tokens": 1712
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Run ad_21, the live booth cut showing the Postal Service sign and the presenter’s gift board, with $116 of the $135. It costs $5.35 per confirmed claim, about 25 claims at $135, and its 5.0% rejected-area rate is inside the 8% limit. ad_23 passes at 4.55% but is the animated-only card the Dec 10 sign-off excludes, so confirm its $19 before it runs; ad_18 is West Midlands and not eligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_21",
+      "element": "shorter cut structure",
+      "reference": "00:03.3–00:04.8",
+      "proposed_change": "Drop the weak 00:01.5–00:03.3 stretch and build the short cut around the 00:03.3–00:04.8 window, keeping the Postal Service sign and the “Send a free gift secretly” board in frame.",
+      "reason": "That window drew the most CTA clicks at 1.47 per 100 starts, against 0.42 for the stretch cut. The sign-off requires both the sign and the board to stay visible.",
+      "source_id": "video-segment_465"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_465",
+      "detail": "00:03.3–00:04.8 had 220 CTA clicks, 1.47 per 100 starts, the best window in ad_21"
+     },
+     {
+      "source_id": "video-segment_464",
+      "detail": "00:01.5–00:03.3 had 0.42 CTA clicks per 100 starts, the weakest window"
+     },
+     {
+      "source_id": "ad-limit_680",
+      "detail": "Dec 10 sign-off: keep the Postal Service sign and the presenter’s purple gift message board visible; animated-only card not in this booking; ad_21 capped at $116"
+     },
+     {
+      "source_id": "ad-limit_683",
+      "detail": "ad_23 is the animated Santa card, which the same sign-off excludes"
+     },
+     {
+      "source_id": "outcome-report_4962",
+      "detail": "ad_21 in Greater London: 144 confirmed claims on $770.24 spend, $5.35 each; rejected-area claims 24 of 480 (5.0%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_614",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"allocation_usd\": 116}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"allocation_usd\": 19}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"spend_usd\": 770.24, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"spend_usd\": 770.24, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 4.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_21\", \"element\": \"shorter cut structure\", \"proposed_change\": \"Drop the weak 00:01.5–00:03.3 stretch and build the short cut around the 00:03.3–00:04.8 window, keeping the Postal Service sign and the “Send a free gift secretly” board in frame.\", \"reference\": \"00:03.3–00:04.8\", \"reason\": \"That window drew the most CTA clicks at 1.47 per 100 starts, against 0.42 for the stretch cut. The sign-off requires both the sign and the board to stay visible.\", \"source_id\": \"video-segment_465\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_614\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_1373\", \"detail\": \"Greater London placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_4962\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 144 on $770.24 spend.\"}, {\"source_id\": \"secondary-report_2374\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 24 of 480 (5%).\"}, {\"source_id\": \"ad-limit_680\", \"detail\": \"ad_21 limit in scope_1373: max $116.0, capacity None. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.\"}, {\"source_id\": \"outcome-report_4964\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 144 on $770.24 spend.\"}, {\"source_id\": \"secondary-report_2375\", \"detail\": \"ad_23 Greater London: rejected_eligible_area_claim_rate 16 of 352 (4.55%).\"}, {\"source_id\": \"ad-limit_683\", \"detail\": \"ad_23 limit in scope_1373: max $135.0, capacity None. Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.\"}, {\"source_id\": \"video-segment_465\", \"detail\": \"00:03.3–00:04.8 had 220 CTA clicks, 1.47 per 100 starts, the best window in ad_21\"}, {\"source_id\": \"video-segment_464\", \"detail\": \"00:01.5–00:03.3 had 0.42 CTA clicks per 100 starts, the weakest window\"}]",
+  "rationale": "Run ad_21, the live booth cut showing the Postal Service sign and the presenter’s gift board, with $116 of the $135. It costs $5.35 per confirmed claim, about 25 claims at $135, and its 5.0% rejected-area rate is inside the 8% limit. ad_23 passes at 4.55% but is the animated-only card the Dec 10 sign-off excludes, so confirm its $19 before it runs; ad_18 is West Midlands and not eligible."
+ }
+}

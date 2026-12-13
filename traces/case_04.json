@@ -1,0 +1,328 @@
+{
+ "case_id": "case_04",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_04",
+    "scope_32",
+    "scope_69",
+    "scope_103"
+   ],
+   "deliveries": 20,
+   "outcome_reports": 40,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 20,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 958,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 183,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [
+     "ad_12",
+     "ad_13",
+     "ad_14",
+     "ad_15",
+     "ad_16"
+    ],
+    "test_prices": null,
+    "result_needed_by": "2026-05-28",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Using today's evidence (2026-05-26), identify the pickup ad with lowest cost per fulfilled order for scope_69 (Seattle new eligible iPhone customers). Then determine whether the pending variant arriving tomorrow would beat that ad on cost per fulfilled order if the variant's seven-day uninstall rate clears the 14% limit."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 165.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_04",
+     "score": 0.26666666666666666,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_103",
+     "score": 0.2328767123287671,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_32",
+     "score": 0.30864197530864196,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_69",
+     "score": 0.08823529411764706,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_04",
+     "score": 0.4074074074074074,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_103",
+     "score": 0.225,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad excluded by request",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_32",
+     "score": 0.38461538461538464,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_69",
+     "score": 0.16129032258064516,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_14",
+     "scope": "scope_04",
+     "score": 0.2222222222222222,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_14",
+     "scope": "scope_103",
+     "score": 0.09722222222222222,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_14",
+     "scope": "scope_32",
+     "score": 0.2692307692307692,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_14",
+     "scope": "scope_69",
+     "score": 0.296875,
+     "blocked": [
+      "ad excluded by request",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_15",
+     "scope": "scope_04",
+     "score": 0.4225352112676056,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_15",
+     "scope": "scope_103",
+     "score": 0.15384615384615385,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad excluded by request",
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_15",
+     "scope": "scope_32",
+     "score": 0.35294117647058826,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_15",
+     "scope": "scope_69",
+     "score": 0.17105263157894737,
+     "blocked": [
+      "ad excluded by request",
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_16",
+     "scope": "scope_04",
+     "score": 0.5,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_16",
+     "scope": "scope_103",
+     "score": 0.2,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_16",
+     "scope": "scope_32",
+     "score": 0.4067796610169492,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_16",
+     "scope": "scope_69",
+     "score": 0.2537313432835821,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 16137,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2890,
+    "output_tokens_details": {
+     "thinking_tokens": 2124
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "No Seattle booking today. The fixed plan books $0 of the $165 because ad_13, ad_15 and every other measured pickup ad are on the request's excluded list. Of the pickup ads, ad_13 is cheapest among those that pass at $6.20 per fulfilled order and 2.56% uninstalls. ad_15 shows $5.85 per order, but its uninstall report lands May 27 and cannot change today's booking.",
+    "analyzed_findings": {
+     "ad_13_vs_ad_15_scope_69": {
+      "varied": [
+       "copy wording",
+       "spend"
+      ],
+      "held_fixed": [
+       "video",
+       "CTA",
+       "Seattle audience"
+      ],
+      "finding": "ad_13 spent $62 for 10 fulfilled orders ($6.20 each) with 2.56% uninstalls (1 of 39), so it meets the 14% limit. ad_15 spent $76 for 13 orders ($5.85 each) with uninstalls pending. If ad_15 clears 14% tomorrow it would be $0.35 cheaper per order, but these are separate deliveries with different copy and spend, so the gap cannot be credited to any one element."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_15",
+      "element": "video opening overlay",
+      "reference": "00:00–00:02.033",
+      "proposed_change": "Add the on-screen line “Choose a pickup time” over the opening phone shot, which currently shows only the Starbucks Rewards logo.",
+      "reason": "The opening window of the Seattle new-customer delivery drew only 0.81 CTA clicks per 100 starts, and the opening frame carries no pickup message.",
+      "source_id": "video-segment_07"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_07",
+      "detail": "ad_15, delivery_47 (Seattle new customers): 0.81 CTA clicks per 100 starts at 00:00–00:02.033, 0.58 at 00:02.033–00:04.033"
+     },
+     {
+      "source_id": "video-segment_09",
+      "detail": "ad_13, delivery_48 (Seattle new customers): 0.39 CTA clicks per 100 starts at 00:00–00:02.033, 1.10 at 00:02.033–00:04.033"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_04",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 165,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_103\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 2.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_103\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 17.24, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_14\", \"scope\": {\"scope_id\": \"scope_103\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 2.78, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_15\", \"scope\": {\"scope_id\": \"scope_103\"}, \"spend_usd\": 78, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_16\", \"scope\": {\"scope_id\": \"scope_103\"}, \"spend_usd\": 55, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 2.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_69\"}, \"spend_usd\": 68, \"qualifying_outcomes\": 6, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 2.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_69\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 2.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_14\", \"scope\": {\"scope_id\": \"scope_69\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.37, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 18.42, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_15\", \"scope\": {\"scope_id\": \"scope_69\"}, \"spend_usd\": 76, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.85, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_16\", \"scope\": {\"scope_id\": \"scope_69\"}, \"spend_usd\": 67, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.94, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 3.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 14, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_15\", \"element\": \"video opening overlay\", \"proposed_change\": \"Add the on-screen line “Choose a pickup time” over the opening phone shot, which currently shows only the Starbucks Rewards logo.\", \"reference\": \"00:00–00:02.033\", \"reason\": \"The opening window of the Seattle new-customer delivery drew only 0.81 CTA clicks per 100 starts, and the opening frame carries no pickup message.\", \"source_id\": \"video-segment_07\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_04\", \"detail\": \"Budget $165, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 14%, cutoff 2026-05-26.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_103\", \"detail\": \"Boston placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_112\", \"detail\": \"Boston first_fulfilled_attributed_app_order report for ad_12: 17 on $73 spend.\"}, {\"source_id\": \"secondary-report_62\", \"detail\": \"ad_12 Boston: seven_day_uninstall_rate 1 of 40 (2.5%).\"}, {\"source_id\": \"scope_69\", \"detail\": \"Seattle placement, eligible=True, cap $81.\"}, {\"source_id\": \"outcome-report_98\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 6 on $68 spend.\"}, {\"source_id\": \"secondary-report_55\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 1 of 39 (2.56%).\"}, {\"source_id\": \"outcome-report_110\", \"detail\": \"Boston first_fulfilled_attributed_app_order report for ad_13: 18 on $80 spend.\"}, {\"source_id\": \"secondary-report_61\", \"detail\": \"ad_13 Boston: seven_day_uninstall_rate 5 of 29 (17.24%).\"}, {\"source_id\": \"outcome-report_96\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 10 on $62 spend.\"}, {\"source_id\": \"secondary-report_54\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 1 of 39 (2.56%).\"}, {\"source_id\": \"outcome-report_118\", \"detail\": \"Boston first_fulfilled_attributed_app_order report for ad_14: 7 on $72 spend.\"}, {\"source_id\": \"secondary-report_66\", \"detail\": \"ad_14 Boston: seven_day_uninstall_rate 1 of 36 (2.78%).\"}, {\"source_id\": \"outcome-report_90\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_14: 19 on $64 spend.\"}, {\"source_id\": \"secondary-report_50\", \"detail\": \"ad_14 Seattle: seven_day_uninstall_rate 7 of 38 (18.42%).\"}, {\"source_id\": \"outcome-report_114\", \"detail\": \"Boston first_fulfilled_attributed_app_order report for ad_15: 12 on $78 spend.\"}, {\"source_id\": \"secondary-report_63\", \"detail\": \"ad_15 Boston: seven_day_uninstall_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_94\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_15: 13 on $76 spend.\"}, {\"source_id\": \"secondary-report_52\", \"detail\": \"ad_15 Seattle: seven_day_uninstall_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_116\", \"detail\": \"Boston first_fulfilled_attributed_app_order report for ad_16: 11 on $55 spend.\"}, {\"source_id\": \"secondary-report_65\", \"detail\": \"ad_16 Boston: seven_day_uninstall_rate 1 of 47 (2.13%).\"}, {\"source_id\": \"outcome-report_92\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_16: 17 on $67 spend.\"}, {\"source_id\": \"secondary-report_51\", \"detail\": \"ad_16 Seattle: seven_day_uninstall_rate 1 of 30 (3.33%).\"}, {\"source_id\": \"video-segment_07\", \"detail\": \"ad_15, delivery_47 (Seattle new customers): 0.81 CTA clicks per 100 starts at 00:00–00:02.033, 0.58 at 00:02.033–00:04.033\"}, {\"source_id\": \"video-segment_09\", \"detail\": \"ad_13, delivery_48 (Seattle new customers): 0.39 CTA clicks per 100 starts at 00:00–00:02.033, 1.10 at 00:02.033–00:04.033\"}]",
+  "rationale": "No Seattle booking today. The fixed plan books $0 of the $165 because ad_13, ad_15 and every other measured pickup ad are on the request's excluded list. Of the pickup ads, ad_13 is cheapest among those that pass at $6.20 per fulfilled order and 2.56% uninstalls. ad_15 shows $5.85 per order, but its uninstall report lands May 27 and cannot change today's booking."
+ }
+}

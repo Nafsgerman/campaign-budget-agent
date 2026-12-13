@@ -1,0 +1,198 @@
+{
+ "case_id": "case_379",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_1268",
+    "scope_1269"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_379"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 868,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 320,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [
+     "ad_206",
+     "ad_207"
+    ],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request asks to interpret existing experiment and propose one testable change, but does not specify test budget allocation, arm count, or per-arm spend."
+    },
+    "result_needed_by": "2026-10-11",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "video_timestamp",
+     "image_detail",
+     "copy_line",
+     "calculation"
+    ],
+    "calculation_request": "Determine cost per first submitted review of assigned agent change that passes starter tests, constrained to scope_1268 (Northeast, macOS, 18+, cap USD 125). Secondary constraint: first exercise test failure rate ≤ 12%. Identify which ad (ad_137 only eligible) can go live today with specific timestamp, image detail, or copy line. Report both completed experiment arms and single proposed change for follow-up A/B test, keeping cue, audience, placement, offer, destination, and CTA fixed."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 125.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_137",
+     "scope": "scope_1269",
+     "score": 0.18840740330267094,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_206",
+     "scope": "scope_1268",
+     "score": 0.0655169498689661,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_207",
+     "scope": "scope_1268",
+     "score": 0.0887648998224702,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8880,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3317,
+    "output_tokens_details": {
+     "thinking_tokens": 2317
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Nothing can be booked today. ad_137 has the cheapest cost ($5.31 per review, 10.31% failures), but its West Coast scope is ineligible and has no cap. In the Northeast, ad_206 played a green-sweater discussion shot that the Oct 7 handoff rules out, and ad_207 ($11.27, 8.7%) is excluded by the request.",
+    "analyzed_findings": {
+     "ab-test_379": {
+      "varied": [
+       "opening video footage",
+       "CTA"
+      ],
+      "held_fixed": [
+       "copy",
+       "Northeast macOS 18+ audience",
+       "placement",
+       "offer",
+       "destination",
+       "spend"
+      ],
+      "finding": "ad_206 spent $473.16 for 31 reviews ($15.26 each) with 8.96% test failures (36/402). ad_207 spent $473.16 for 42 reviews ($11.27 each) with 8.7% failures (36/414), so both meet the 12% limit. The arms differ in both footage (green-sweater discussion vs presenter at an open laptop) and CTA (“Open the starter exercise” vs “Sign Up”), so the test cannot credit either element alone."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: “Sign Up” CTA",
+       "B: “Open the starter exercise” CTA"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "held_fixed": [
+       "laptop opening shot",
+       "copy",
+       "Northeast macOS 18+ audience",
+       "placement",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch if cost per first submitted review improves and first exercise test failure rate stays <= 12% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given; results are needed by 2026-10-11 and cannot change today’s booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_207",
+      "element": "CTA label",
+      "reference": "Sign Up",
+      "proposed_change": "Test “Open the starter exercise” in place of “Sign Up” on the laptop-opening video, with the copy line “Open the assigned starter repository, run the tests, then submit your first review.” unchanged.",
+      "reason": "The earlier comparison changed footage and CTA together, so a CTA-only test shows whether the label drives the cost gap.",
+      "source_id": "ad_207"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_862",
+      "detail": "Oct 7 handoff: the work-session slot needs the opening shot with the presenter visibly at an open laptop; discussion-only framing is outside clearance."
+     },
+     {
+      "source_id": "video-segment_600",
+      "detail": "ad_207 opening window 00:00–00:00.96 shows the presenter at an open laptop; ad_206 shows a green-sweater discussion shot with no laptop."
+     },
+     {
+      "source_id": "ad-limit_861",
+      "detail": "Same Oct 7 clearance applies to ad_206, whose played footage is the discussion-only shot."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_379",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_206\", \"scope\": {\"scope_id\": \"scope_1268\"}, \"spend_usd\": 473.16, \"qualifying_outcomes\": 31, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 15.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 8.96, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_207\", \"scope\": {\"scope_id\": \"scope_1268\"}, \"spend_usd\": 473.16, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 8.7, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_207\", \"element\": \"CTA label\", \"proposed_change\": \"Test “Open the starter exercise” in place of “Sign Up” on the laptop-opening video, with the copy line “Open the assigned starter repository, run the tests, then submit your first review.” unchanged.\", \"reference\": \"Sign Up\", \"reason\": \"The earlier comparison changed footage and CTA together, so a CTA-only test shows whether the label drives the cost gap.\", \"source_id\": \"ad_207\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_379\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening video footage\", \"CTA\"], \"held_fixed\": [\"copy\", \"Northeast macOS 18+ audience\", \"placement\", \"offer\", \"destination\", \"spend\"], \"finding\": \"ad_206 spent $473.16 for 31 reviews ($15.26 each) with 8.96% test failures (36/402). ad_207 spent $473.16 for 42 reviews ($11.27 each) with 8.7% failures (36/414), so both meet the 12% limit. The arms differ in both footage (green-sweater discussion vs presenter at an open laptop) and CTA (“Open the starter exercise” vs “Sign Up”), so the test cannot credit either element alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2219\"], \"spend_usd\": 473.16, \"qualifying_outcomes\": 31, \"cost_per_outcome\": 15.26, \"secondary_rate_pct\": 8.96, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2220\"], \"spend_usd\": 473.16, \"qualifying_outcomes\": 42, \"cost_per_outcome\": 11.27, \"secondary_rate_pct\": 8.7, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: “Sign Up” CTA\", \"B: “Open the starter exercise” CTA\"], \"varied\": [\"CTA\"], \"held_fixed\": [\"laptop opening shot\", \"copy\", \"Northeast macOS 18+ audience\", \"placement\", \"offer\", \"destination\"], \"decision_rule\": \"Switch if cost per first submitted review improves and first exercise test failure rate stays <= 12% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 125, \"fits_budget\": null, \"timing_note\": \"No test prices were given; results are needed by 2026-10-11 and cannot change today’s booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_379\", \"detail\": \"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-08.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_1268\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_5248\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_206: 31 on $473.16 spend.\"}, {\"source_id\": \"secondary-report_2248\", \"detail\": \"ad_206 Northeast: first_exercise_test_failure_rate 36 of 402 (8.96%).\"}, {\"source_id\": \"ad-limit_861\", \"detail\": \"ad_206 limit in scope_1268: max $125.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5249\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_207: 42 on $473.16 spend.\"}, {\"source_id\": \"secondary-report_2249\", \"detail\": \"ad_207 Northeast: first_exercise_test_failure_rate 36 of 414 (8.7%).\"}, {\"source_id\": \"ad-limit_862\", \"detail\": \"ad_207 limit in scope_1268: max $125.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_379\", \"detail\": \"Completed comparison reported 2026-10-07 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_600\", \"detail\": \"ad_207 opening window 00:00–00:00.96 shows the presenter at an open laptop; ad_206 shows a green-sweater discussion shot with no laptop.\"}, {\"source_id\": \"ad_207\", \"detail\": \"CTA label: Sign Up\"}]",
+  "rationale": "Nothing can be booked today. ad_137 has the cheapest cost ($5.31 per review, 10.31% failures), but its West Coast scope is ineligible and has no cap. In the Northeast, ad_206 played a green-sweater discussion shot that the Oct 7 handoff rules out, and ad_207 ($11.27, 8.7%) is excluded by the request."
+ }
+}

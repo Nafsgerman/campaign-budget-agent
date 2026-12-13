@@ -1,0 +1,170 @@
+{
+ "case_id": "case_160",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_1144",
+    "scope_1145"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 890,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 143,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-15",
+    "asks_for": [
+     "peer_benchmark",
+     "propose_test",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine eligible client spend for confirmed free-gift claims using delivery_2050 reference extract; suggest one peer creative idea with supporting detail"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1144"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_1144",
+     "score": 0.12330456226880393,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_1144",
+     "score": 0.08807468733485996,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_1145",
+     "score": 0.17947950942267424,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6339,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2309,
+    "output_tokens_details": {
+     "thinking_tokens": 1536
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_21 in Greater London for the full $135, because it costs $8.11 per confirmed claim at a 4.0% rejection rate against the 8% limit. ad_23 in the same area costs $11.35, and its cheaper $5.57 West Midlands result is in a scope that is not eligible. Lindt cannot set an engagement target: its ad is a Shop Now delivery offer with no metrics in the pack, and delivery_2050 is not in the pack, so I used ad_21's delivery_2047 figures, which give about 16 claims for $135.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy",
+       "B: copy adds what happens after the scan"
+      ],
+      "varied": [
+       "copy"
+      ],
+      "held_fixed": [
+       "Greater London audience",
+       "video",
+       "Learn More CTA",
+       "offer",
+       "placement",
+       "spend"
+      ],
+      "decision_rule": "Switch to B if cost per confirmed free-gift claim improves and the rejected eligible-area claim rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test budget remains after the $135 booking and no test prices were given, so this runs only if funds are freed before the Dec 20 close."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_21",
+      "element": "closing copy line",
+      "reference": "Lindt copy: “Wrapped, ready and delivered straight to their door.”",
+      "proposed_change": "Add the line “Scan the poster code and get confirmation your free bar is on its way.” to say what happens after the scan.",
+      "reason": "Lindt's line spells out the result for the recipient, so the same clarity may help more scans end in a confirmed claim.",
+      "source_id": "ad_20"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_20",
+      "detail": "Lindt Shop Now copy: “Wrapped, ready and delivered straight to their door.” It is a purchase goal with no metrics, so it is an idea source only, not a benchmark."
+     },
+     {
+      "source_id": "delivery_2047",
+      "detail": "ad_21, scope_1144: $1,135.40 spend, 140 confirmed claims, $8.11 per claim, 19 of 475 rejected (4.0%)."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_160",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1144\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1144\"}, \"spend_usd\": 1135.4, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 4, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_1144\"}, \"spend_usd\": 1135.4, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5.77, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_21\", \"element\": \"closing copy line\", \"proposed_change\": \"Add the line “Scan the poster code and get confirmation your free bar is on its way.” to say what happens after the scan.\", \"reference\": \"Lindt copy: “Wrapped, ready and delivered straight to their door.”\", \"reason\": \"Lindt's line spells out the result for the recipient, so the same clarity may help more scans end in a confirmed claim.\", \"source_id\": \"ad_20\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy\", \"B: copy adds what happens after the scan\"], \"varied\": [\"copy\"], \"held_fixed\": [\"Greater London audience\", \"video\", \"Learn More CTA\", \"offer\", \"placement\", \"spend\"], \"decision_rule\": \"Switch to B if cost per confirmed free-gift claim improves and the rejected eligible-area claim rate stays <= 8% after both arms settle.\", \"timing_note\": \"No test budget remains after the $135 booking and no test prices were given, so this runs only if funds are freed before the Dec 20 close.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_160\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-13.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_1144\", \"detail\": \"Greater London placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_4301\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 140 on $1135.4 spend.\"}, {\"source_id\": \"secondary-report_2104\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 19 of 475 (4%).\"}, {\"source_id\": \"outcome-report_4303\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_23: 100 on $1135.4 spend.\"}, {\"source_id\": \"secondary-report_2105\", \"detail\": \"ad_23 Greater London: rejected_eligible_area_claim_rate 30 of 520 (5.77%).\"}, {\"source_id\": \"ad_20\", \"detail\": \"Lindt Shop Now copy: “Wrapped, ready and delivered straight to their door.” It is a purchase goal with no metrics, so it is an idea source only, not a benchmark.\"}, {\"source_id\": \"delivery_2047\", \"detail\": \"ad_21, scope_1144: $1,135.40 spend, 140 confirmed claims, $8.11 per claim, 19 of 475 rejected (4.0%).\"}]",
+  "rationale": "Book ad_21 in Greater London for the full $135, because it costs $8.11 per confirmed claim at a 4.0% rejection rate against the 8% limit. ad_23 in the same area costs $11.35, and its cheaper $5.57 West Midlands result is in a scope that is not eligible. Lindt cannot set an engagement target: its ad is a Shop Now delivery offer with no metrics in the pack, and delivery_2050 is not in the pack, so I used ad_21's delivery_2047 figures, which give about 16 claims for $135."
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "case_id": "case_19",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_28",
+    "scope_43",
+    "scope_72",
+    "scope_74"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 834,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 158,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-10",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Commit dollars that can be backed now from the Atlanta candidate with cheaper fulfilled basket and unfinished substitution review. Then determine whether that pending candidate would be worth revisiting if its rate cleared, given secondary constraint of substitution_rate <= 7%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_74"
+     },
+     "allocation_usd": 81
+    }
+   ],
+   "unallocated": 101.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_28",
+     "score": 0.3793103448275862,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_43",
+     "score": 0.5,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_72",
+     "score": 0.3783783783783784,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_74",
+     "score": 0.275,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_28",
+     "score": 0.31746031746031744,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_43",
+     "score": 0.46296296296296297,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_72",
+     "score": 0.3076923076923077,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_74",
+     "score": 0.2898550724637681,
+     "blocked": []
+    },
+    {
+     "ad": "ad_83",
+     "scope": "scope_28",
+     "score": 0.1794871794871795,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_83",
+     "scope": "scope_43",
+     "score": 0.4722222222222222,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_83",
+     "scope": "scope_72",
+     "score": 0.425,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_83",
+     "scope": "scope_74",
+     "score": 0.2054794520547945,
+     "blocked": []
+    },
+    {
+     "ad": "ad_84",
+     "scope": "scope_28",
+     "score": 0.2857142857142857,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_84",
+     "scope": "scope_43",
+     "score": 0.41935483870967744,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_84",
+     "scope": "scope_72",
+     "score": 0.3918918918918919,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_84",
+     "scope": "scope_74",
+     "score": 0.3148148148148148,
+     "blocked": [
+      "secondary pending"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 13987,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1441,
+    "output_tokens_details": {
+     "thinking_tokens": 972
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book $81 on ad_82 for Atlanta first-time shoppers: $3.45 per fulfilled first order with substitution at 4.76%, inside the 7% limit, and $81 is the scope cap. Ad_84 is cheaper at $3.18, but its substitution report is pending, so it cannot be booked today. If its rate cleared 7%, it would be worth revisiting: $81 buys about 25 orders versus about 23 on ad_82. Ad_81 fails at 18.52%, ad_83 costs $4.87, and Chicago has a $0 cap, so $101 stays unspent.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_82",
+      "element": "video call to action",
+      "reference": "00:02.669–00:04.838",
+      "proposed_change": "Overlay “Shop Now” with the line “See which grocery staples are available for delivery where you live.” while the bags are on the doorstep.",
+      "reason": "This window drew only 0.32 call-to-action clicks per 100 starts, so the next step is not clear to viewers.",
+      "source_id": "video-segment_206"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_206",
+      "detail": "ad_82 at 00:02.669–00:04.838: 1 call-to-action click, 0.32 per 100 starts"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_19",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_74\"}, \"allocation_usd\": 81}]",
+  "unallocated_budget_usd": 101,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_74\"}, \"spend_usd\": 69, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_28\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 18.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_28\"}, \"spend_usd\": 63, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_83\", \"scope\": {\"scope_id\": \"scope_28\"}, \"spend_usd\": 78, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_84\", \"scope\": {\"scope_id\": \"scope_28\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_74\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 18.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_83\", \"scope\": {\"scope_id\": \"scope_74\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.87, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_84\", \"scope\": {\"scope_id\": \"scope_74\"}, \"spend_usd\": 54, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_82\", \"element\": \"video call to action\", \"proposed_change\": \"Overlay “Shop Now” with the line “See which grocery staples are available for delivery where you live.” while the bags are on the doorstep.\", \"reference\": \"00:02.669–00:04.838\", \"reason\": \"This window drew only 0.32 call-to-action clicks per 100 starts, so the next step is not clear to viewers.\", \"source_id\": \"video-segment_206\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_19\", \"detail\": \"Budget $182, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 7%, cutoff 2026-07-07.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_28\", \"detail\": \"Chicago placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_618\", \"detail\": \"Chicago fulfilled_eligible_first_grocery_order report for ad_81: 22 on $58 spend.\"}, {\"source_id\": \"secondary-report_345\", \"detail\": \"ad_81 Chicago: substitution_rate 5 of 27 (18.52%).\"}, {\"source_id\": \"scope_74\", \"detail\": \"Atlanta placement, eligible=True, cap $81.\"}, {\"source_id\": \"outcome-report_602\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 22 on $80 spend.\"}, {\"source_id\": \"secondary-report_336\", \"detail\": \"ad_81 Atlanta: substitution_rate 5 of 27 (18.52%).\"}, {\"source_id\": \"outcome-report_620\", \"detail\": \"Chicago fulfilled_eligible_first_grocery_order report for ad_82: 20 on $63 spend.\"}, {\"source_id\": \"secondary-report_346\", \"detail\": \"ad_82 Chicago: substitution_rate 1 of 21 (4.76%).\"}, {\"source_id\": \"outcome-report_604\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_82: 20 on $69 spend.\"}, {\"source_id\": \"secondary-report_337\", \"detail\": \"ad_82 Atlanta: substitution_rate 1 of 21 (4.76%).\"}, {\"source_id\": \"outcome-report_624\", \"detail\": \"Chicago fulfilled_eligible_first_grocery_order report for ad_83: 14 on $78 spend.\"}, {\"source_id\": \"secondary-report_349\", \"detail\": \"ad_83 Chicago: substitution_rate 1 of 15 (6.67%).\"}, {\"source_id\": \"outcome-report_608\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_83: 15 on $73 spend.\"}, {\"source_id\": \"secondary-report_340\", \"detail\": \"ad_83 Atlanta: substitution_rate 1 of 16 (6.25%).\"}, {\"source_id\": \"outcome-report_622\", \"detail\": \"Chicago fulfilled_eligible_first_grocery_order report for ad_84: 16 on $56 spend.\"}, {\"source_id\": \"secondary-report_347\", \"detail\": \"ad_84 Chicago: substitution_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_606\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_84: 17 on $54 spend.\"}, {\"source_id\": \"secondary-report_338\", \"detail\": \"ad_84 Atlanta: substitution_rate pending at cutoff.\"}, {\"source_id\": \"video-segment_206\", \"detail\": \"ad_82 at 00:02.669–00:04.838: 1 call-to-action click, 0.32 per 100 starts\"}]",
+  "rationale": "Book $81 on ad_82 for Atlanta first-time shoppers: $3.45 per fulfilled first order with substitution at 4.76%, inside the 7% limit, and $81 is the scope cap. Ad_84 is cheaper at $3.18, but its substitution report is pending, so it cannot be booked today. If its rate cleared 7%, it would be worth revisiting: $81 buys about 25 orders versus about 23 on ad_82. Ad_81 fails at 18.52%, ad_83 costs $4.87, and Chicago has a $0 cap, so $101 stays unspent."
+ }
+}

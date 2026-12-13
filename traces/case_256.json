@@ -1,0 +1,159 @@
+{
+ "case_id": "case_256",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_800",
+    "scope_801"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 806,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-21",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_800"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_801"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_800",
+     "score": 0.17517225271516992,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_800",
+     "score": 0.2452411538012379,
+     "blocked": []
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_801",
+     "score": 0.13188262446422683,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 5275,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 466,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_86 in both scopes. It costs $4.08 per first paid delivered eligible app order in Hyderabad (scope_800) versus ad_85 at $5.71, and meets the 10% delivery failure limit at 7.14%. The fixed allocation already assigns ad_86 $60 in Hyderabad and $35 in Pune; both arms pass the secondary metric. Ad_85 is rejected because it is more expensive and no test evidence supports switching.",
+    "analyzed_findings": {
+     "scope_800_hyderabad": {
+      "varied": [
+       "creative (apparel model + copy versus pet accessory + copy)"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "offer",
+       "CTA"
+      ],
+      "finding": "Ad_86 delivered 252 first paid delivered eligible app orders at $4.08 per outcome and 7.14% delivery failure rate (120 failures / 1,680 orders). Ad_85 delivered 180 outcomes at $5.71 per outcome and 7.65% failure rate (156 / 2,040). Both meet the ≤10% secondary limit. Ad_86 is cheaper and wins the primary metric."
+     },
+     "scope_801_pune": {
+      "varied": [
+       "creative (apparel model + copy versus pet accessory + copy)"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "offer",
+       "CTA"
+      ],
+      "finding": "Ad_86 delivered 144 first paid delivered eligible app orders at $7.58 per outcome and 7.41% delivery failure rate (72 / 972). Only ad_86 has confirmed results in this scope. It meets the ≤10% secondary limit."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_256",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_800\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_801\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_800\"}, \"spend_usd\": 1027.56, \"qualifying_outcomes\": 252, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.08, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_801\"}, \"spend_usd\": 1091.88, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_800\"}, \"spend_usd\": 1027.56, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.65, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_256\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-18.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_800\", \"detail\": \"Hyderabad placement, eligible=True, cap $60.\"}, {\"source_id\": \"outcome-report_3250\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 180 on $1027.56 spend.\"}, {\"source_id\": \"secondary-report_1615\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 156 of 2040 (7.65%).\"}, {\"source_id\": \"ad-limit_231\", \"detail\": \"ad_85 limit in scope_800: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3248\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 252 on $1027.56 spend.\"}, {\"source_id\": \"secondary-report_1614\", \"detail\": \"ad_86 Hyderabad: first_order_delivery_failure_rate 120 of 1680 (7.14%).\"}, {\"source_id\": \"ad-limit_230\", \"detail\": \"ad_86 limit in scope_800: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_801\", \"detail\": \"Pune placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3252\", \"detail\": \"Pune first_paid_delivered_eligible_app_order report for ad_86: 144 on $1091.88 spend.\"}, {\"source_id\": \"secondary-report_1616\", \"detail\": \"ad_86 Pune: first_order_delivery_failure_rate 72 of 972 (7.41%).\"}]",
+  "rationale": "Fund ad_86 in both scopes. It costs $4.08 per first paid delivered eligible app order in Hyderabad (scope_800) versus ad_85 at $5.71, and meets the 10% delivery failure limit at 7.14%. The fixed allocation already assigns ad_86 $60 in Hyderabad and $35 in Pune; both arms pass the secondary metric. Ad_85 is rejected because it is more expensive and no test evidence supports switching."
+ }
+}

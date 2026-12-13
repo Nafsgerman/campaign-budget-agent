@@ -1,0 +1,173 @@
+{
+ "case_id": "case_234",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_787",
+    "scope_788",
+    "scope_789"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 216,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request mentions testing allowance of USD 300 within USD 600 total budget, but no specific test structure is prescribed in the request itself."
+    },
+    "result_needed_by": "2026-02-10",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine optimal spend allocation across eligible scopes (scope_788 with cap 145.0 USD) to maximize cost per verified first published working project, subject to post-publish verification failure rate ≤ 10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_788"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_787",
+     "score": 0.1573238387016643,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_788",
+     "score": 0.08280202036929701,
+     "blocked": []
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_789",
+     "score": 0.06831449509377717,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_787",
+     "score": 0.09108222240622671,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_788",
+     "score": 0.19044464684938311,
+     "blocked": []
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_789",
+     "score": 0.13589934680636537,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6576,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1011,
+    "output_tokens_details": {
+     "thinking_tokens": 555
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_114 in scope_788 (Northeast, web) for the full $145. It has the lowest cost at $5.25 per verified first published project, and its 6.67% verification failure rate is under the 10% limit. ad_113 in the same scope costs $12.08, and the cheaper-looking scope_787 and scope_789 rows are blocked by a $0 cap or ineligible scope. The ad-by-scope breakdown decided this: ad_114 costs $5.25 on web, $10.98 on iOS and $7.36 on Android.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_114",
+      "element": "video opening headline",
+      "reference": "On-screen line “Still sorting shifts in the group chat?”",
+      "proposed_change": "Replace it with a first-project line such as “Build your first project from the starter brief.”",
+      "reason": "The shift-scheduling headline does not match the copy or the goal of publishing a verified first project.",
+      "source_id": "ad_114"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_114",
+      "detail": "Video frame shows the headline “Still sorting shifts in the group chat?” above an “Ask Lovable...” prompt box, while the ad copy says “Start with the example brief and build a working version in Lovable.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_234",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_788\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_788\"}, \"spend_usd\": 1207.7, \"qualifying_outcomes\": 230, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.25, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_787\"}, \"spend_usd\": 1207.7, \"qualifying_outcomes\": 190, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.36, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_787\"}, \"spend_usd\": 1207.7, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.98, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_788\"}, \"spend_usd\": 1207.7, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.08, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.87, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_114\", \"element\": \"video opening headline\", \"proposed_change\": \"Replace it with a first-project line such as “Build your first project from the starter brief.”\", \"reference\": \"On-screen line “Still sorting shifts in the group chat?”\", \"reason\": \"The shift-scheduling headline does not match the copy or the goal of publishing a verified first project.\", \"source_id\": \"ad_114\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_234\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_787\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3201\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 190 on $1207.7 spend.\"}, {\"source_id\": \"secondary-report_1591\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 40 of 620 (6.45%).\"}, {\"source_id\": \"scope_788\", \"detail\": \"Northeast placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_3205\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 100 on $1207.7 spend.\"}, {\"source_id\": \"secondary-report_1593\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 70 of 890 (7.87%).\"}, {\"source_id\": \"outcome-report_3203\", \"detail\": \"Northeast verified_first_published_working_project report for ad_114: 110 on $1207.7 spend.\"}, {\"source_id\": \"secondary-report_1592\", \"detail\": \"ad_114 Northeast: post_publish_verification_failure_rate 72 of 945 (7.62%).\"}, {\"source_id\": \"outcome-report_3207\", \"detail\": \"Northeast verified_first_published_working_project report for ad_114: 230 on $1207.7 spend.\"}, {\"source_id\": \"secondary-report_1594\", \"detail\": \"ad_114 Northeast: post_publish_verification_failure_rate 30 of 450 (6.67%).\"}, {\"source_id\": \"ad_114\", \"detail\": \"Video frame shows the headline “Still sorting shifts in the group chat?” above an “Ask Lovable...” prompt box, while the ad copy says “Start with the example brief and build a working version in Lovable.”\"}]",
+  "rationale": "Book ad_114 in scope_788 (Northeast, web) for the full $145. It has the lowest cost at $5.25 per verified first published project, and its 6.67% verification failure rate is under the 10% limit. ad_113 in the same scope costs $12.08, and the cheaper-looking scope_787 and scope_789 rows are blocked by a $0 cap or ineligible scope. The ad-by-scope breakdown decided this: ad_114 costs $5.25 on web, $10.98 on iOS and $7.36 on Android."
+ }
+}

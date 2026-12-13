@@ -1,0 +1,169 @@
+{
+ "case_id": "case_624",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_1074",
+    "scope_1075",
+    "scope_1076"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 820,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 153,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-20",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which scope/breakdown (region, audience, age, OS, eligibility) drives the most efficient cost per retained Soundgear Clips order. Count paid, fulfilled orders retained through the return window. Ensure eligible_soundgear_clips_return_rate remains ≤10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1074"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1074",
+     "score": 0.16995241332426922,
+     "blocked": []
+    },
+    {
+     "ad": "ad_117",
+     "scope": "scope_1075",
+     "score": 0.06798096532970768,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_117",
+     "scope": "scope_1076",
+     "score": 0.07647533670391299,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1074",
+     "score": 0.0793111262179923,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1075",
+     "score": 0.2152730568774077,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1076",
+     "score": 0.16194817658349328,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7275,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1292,
+    "output_tokens_details": {
+     "thinking_tokens": 871
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_117 in scope_1074 (California, iOS, fit-guide shoppers, 18-24): it costs $5.88 per retained order and its 7.62% return rate is under the 10% limit. The scope's eligibility is the breakdown that decided this, since only the California iOS scope can take spend. ad_118 is $12.61 in that scope, and its cheaper web ($4.65) and Florida Android ($6.17) results are ineligible with no cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_117",
+      "element": "opening frame",
+      "reference": "Blurred motion frame with the caption “distance sister is”",
+      "proposed_change": "Replace the blurred opening with a steady close-up of the clip on the ear, matching the copy line “Take a closer look at the fit of JBL Soundgear Clips.”",
+      "reason": "The blurred frame and cut-off caption don't show the fit the copy promises.",
+      "source_id": "ad_117"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_117",
+      "detail": "Frame shows a blurred scene with the caption “distance sister is”, not a clear view of the earbuds on the ear"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_624",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1074\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1074\"}, \"spend_usd\": 1059.12, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1074\"}, \"spend_usd\": 1059.12, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.61, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 8.24, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_117\", \"element\": \"opening frame\", \"proposed_change\": \"Replace the blurred opening with a steady close-up of the clip on the ear, matching the copy line “Take a closer look at the fit of JBL Soundgear Clips.”\", \"reference\": \"Blurred motion frame with the caption “distance sister is”\", \"reason\": \"The blurred frame and cut-off caption don't show the fit the copy promises.\", \"source_id\": \"ad_117\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_624\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_1074\", \"detail\": \"California placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_4097\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 180 on $1059.12 spend.\"}, {\"source_id\": \"secondary-report_2018\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 72 of 945 (7.62%).\"}, {\"source_id\": \"outcome-report_4099\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_118: 84 on $1059.12 spend.\"}, {\"source_id\": \"secondary-report_2019\", \"detail\": \"ad_118 California: eligible_soundgear_clips_return_rate 84 of 1020 (8.24%).\"}, {\"source_id\": \"ad_117\", \"detail\": \"Frame shows a blurred scene with the caption “distance sister is”, not a clear view of the earbuds on the ear\"}]",
+  "rationale": "Book ad_117 in scope_1074 (California, iOS, fit-guide shoppers, 18-24): it costs $5.88 per retained order and its 7.62% return rate is under the 10% limit. The scope's eligibility is the breakdown that decided this, since only the California iOS scope can take spend. ad_118 is $12.61 in that scope, and its cheaper web ($4.65) and Florida Android ($6.17) results are ineligible with no cap."
+ }
+}

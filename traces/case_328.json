@@ -1,0 +1,167 @@
+{
+ "case_id": "case_328",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_1409",
+    "scope_1410"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 842,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 177,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-17",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Split $150 across two approved markets (California scope_1409 and Florida scope_1410) for retained Soundgear Clips orders. Evaluate whether proposed creative test (ear fit visibility with use case held fixed) should affect today's spend. Provide current rollout allocation and recommend comparison if it addresses the creative question."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_1410"
+     },
+     "allocation_usd": 85
+    }
+   ],
+   "unallocated": 65.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1409",
+     "score": 0.26337842691248653,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1410",
+     "score": 0.17957620016760445,
+     "blocked": []
+    },
+    {
+     "ad": "ad_121",
+     "scope": "scope_1409",
+     "score": 0.3591524003352089,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7557,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2018,
+    "output_tokens_details": {
+     "thinking_tokens": 1361
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book $85 on ad_118 in Florida: $5.57 per retained order with a 6.67% return rate, inside the 10% limit and the $85 ad limit. California ad_117 is cheaper at $3.80 and 6.45% returns, but its scope has no cap until the $150 clearance starts Jul 18, and ad_121 fails at 14.94% returns. The ear-fit test is unapproved and cannot change today's booking, so $65 stays unallocated.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current opening shot",
+       "B: ear fit shown first"
+      ],
+      "varied": [
+       "opening shot"
+      ],
+      "held_fixed": [
+       "training use case",
+       "copy",
+       "Shop now CTA",
+       "Florida audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per retained order improves and return rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given, so cost is unknown. It would be funded from the $65 unallocated and awaits approval. Retained orders count only after the return window, so results will not change today's booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_118",
+      "element": "opening shot",
+      "reference": "Opening frame with the caption “Signed up for a 5K with my runner sister... accidentally joined training camp”",
+      "proposed_change": "Open on a close-up of the clip sitting on her ear, then cut to the training scene so the use case stays the same.",
+      "reason": "The current opening shows the runner and caption, with the ear fit only a small detail. Showing the fit first answers the draft question without changing the use case.",
+      "source_id": "ad_118"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_544",
+      "detail": "California ad_117 clearance of $150 takes effect 2026-07-18, after the 2026-07-17 decision deadline"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_328",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1410\"}, \"allocation_usd\": 85}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1410\"}, \"spend_usd\": 751.77, \"qualifying_outcomes\": 135, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1409\"}, \"spend_usd\": 751.77, \"qualifying_outcomes\": 198, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_121\", \"scope\": {\"scope_id\": \"scope_1409\"}, \"spend_usd\": 751.77, \"qualifying_outcomes\": 270, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 14.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_118\", \"element\": \"opening shot\", \"proposed_change\": \"Open on a close-up of the clip sitting on her ear, then cut to the training scene so the use case stays the same.\", \"reference\": \"Opening frame with the caption “Signed up for a 5K with my runner sister... accidentally joined training camp”\", \"reason\": \"The current opening shows the runner and caption, with the ear fit only a small detail. Showing the fit first answers the draft question without changing the use case.\", \"source_id\": \"ad_118\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current opening shot\", \"B: ear fit shown first\"], \"varied\": [\"opening shot\"], \"held_fixed\": [\"training use case\", \"copy\", \"Shop now CTA\", \"Florida audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per retained order improves and return rate stays <= 10% after both arms settle.\", \"timing_note\": \"No test prices were given, so cost is unknown. It would be funded from the $65 unallocated and awaits approval. Retained orders count only after the return window, so results will not change today's booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_328\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-14.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_1409\", \"detail\": \"California placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_5062\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 198 on $751.77 spend.\"}, {\"source_id\": \"secondary-report_2424\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 18 of 279 (6.45%).\"}, {\"source_id\": \"ad-limit_542\", \"detail\": \"ad_117 limit in scope_1409: max $90.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1410\", \"detail\": \"Florida placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_5064\", \"detail\": \"Florida retained_eligible_soundgear_clips_order report for ad_118: 135 on $751.77 spend.\"}, {\"source_id\": \"secondary-report_2425\", \"detail\": \"ad_118 Florida: eligible_soundgear_clips_return_rate 27 of 405 (6.67%).\"}, {\"source_id\": \"ad-limit_543\", \"detail\": \"ad_118 limit in scope_1410: max $85.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"outcome-report_5066\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_121: 270 on $751.77 spend.\"}, {\"source_id\": \"secondary-report_2426\", \"detail\": \"ad_121 California: eligible_soundgear_clips_return_rate 91 of 609 (14.94%).\"}, {\"source_id\": \"ad-limit_544\", \"detail\": \"California ad_117 clearance of $150 takes effect 2026-07-18, after the 2026-07-17 decision deadline\"}, {\"source_id\": \"ad_118\", \"detail\": \"opening shot: Opening frame with the caption “Signed up for a 5K with my runner sister... accidentally joined training camp”\"}]",
+  "rationale": "Book $85 on ad_118 in Florida: $5.57 per retained order with a 6.67% return rate, inside the 10% limit and the $85 ad limit. California ad_117 is cheaper at $3.80 and 6.45% returns, but its scope has no cap until the $150 clearance starts Jul 18, and ad_121 fails at 14.94% returns. The ear-fit test is unapproved and cannot change today's booking, so $65 stays unallocated."
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "case_id": "case_547",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_1010",
+    "scope_1011",
+    "scope_1012"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 826,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 187,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-23",
+    "asks_for": [
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Identify which scope/breakdown (region, audience, age, OS) delivers the most efficient qualified delivery for net contribution from retained Coastal Collection orders, accounting for return rate constraint of ≤8%, using USD 155 budget against USD 42.0 per retained eligible order outcome."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1011"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1010",
+     "score": 9.979087452471482,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_1011",
+     "score": 5.487642585551331,
+     "blocked": []
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_1012",
+     "score": 3.6783104615932984,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1010",
+     "score": 5.986692015209126,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1011",
+     "score": 11.975285171102662,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1012",
+     "score": 7.982826948480845,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6383,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1189,
+    "output_tokens_details": {
+     "thinking_tokens": 714
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_124 in scope_1011 (New York, web): it has the lowest cost per retained order at $3.24, and its 5.0% return rate is under the 8% limit. ad_123 on iOS was cheaper than ad_124 on iOS ($3.83 vs $6.01), but that scope has a $0 cap, so it cannot take spend. ad_123 on web cost $6.47, and the Massachusetts Android scope is not eligible. The breakdown that mattered is OS: in New York, web was cheapest for ad_124.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "element": "repeated copy line",
+      "reference": "“Limited-edition Coastal Collection. Limited-edition Coastal Collection”",
+      "proposed_change": "Drop the duplicate line and end the copy with “Check availability before it sells out.”",
+      "reason": "The line appears twice, and the video frame already says “COASTAL LIMITED-EDITION COLLECTION”. No completed test isolates this edit, so treat it as a change to try and keep watching the return rate against the 8% limit.",
+      "source_id": "ad_124"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_124",
+      "detail": "Copy repeats “Limited-edition Coastal Collection.” twice; CTA is “Check availability”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_547",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1011\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1011\"}, \"spend_usd\": 673.28, \"qualifying_outcomes\": 208, \"primary\": {\"name\": \"net_value\", \"value\": 8062.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1010\"}, \"spend_usd\": 673.28, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"value\": 6718.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.77, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1010\"}, \"spend_usd\": 673.28, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"net_value\", \"value\": 4030.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1011\"}, \"spend_usd\": 673.28, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"net_value\", \"value\": 3694.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_124\", \"element\": \"repeated copy line\", \"proposed_change\": \"Drop the duplicate line and end the copy with “Check availability before it sells out.”\", \"reference\": \"“Limited-edition Coastal Collection. Limited-edition Coastal Collection”\", \"reason\": \"The line appears twice, and the video frame already says “COASTAL LIMITED-EDITION COLLECTION”. No completed test isolates this edit, so treat it as a change to try and keep watching the return rate against the 8% limit.\", \"source_id\": \"ad_124\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_547\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-20.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_1010\", \"detail\": \"New York placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3893\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 176 on $673.28 spend.\"}, {\"source_id\": \"secondary-report_1921\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 51 of 884 (5.77%).\"}, {\"source_id\": \"scope_1011\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_3897\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 104 on $673.28 spend.\"}, {\"source_id\": \"secondary-report_1923\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 40 of 695 (5.76%).\"}, {\"source_id\": \"outcome-report_3895\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 112 on $673.28 spend.\"}, {\"source_id\": \"secondary-report_1922\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 24 of 544 (4.41%).\"}, {\"source_id\": \"outcome-report_3899\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 208 on $673.28 spend.\"}, {\"source_id\": \"secondary-report_1924\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 16 of 320 (5%).\"}, {\"source_id\": \"ad_124\", \"detail\": \"Copy repeats “Limited-edition Coastal Collection.” twice; CTA is “Check availability”\"}]",
+  "rationale": "Book ad_124 in scope_1011 (New York, web): it has the lowest cost per retained order at $3.24, and its 5.0% return rate is under the 8% limit. ad_123 on iOS was cheaper than ad_124 on iOS ($3.83 vs $6.01), but that scope has a $0 cap, so it cannot take spend. ad_123 on web cost $6.47, and the Massachusetts Android scope is not eligible. The breakdown that mattered is OS: in New York, web was cheapest for ad_124."
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "case_id": "case_377",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_1266",
+    "scope_1267"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 901,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 174,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-08",
+    "asks_for": [
+     "propose_test",
+     "peer_benchmark",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine which client spend level still makes sense for first fulfilled orders using delivery_2218 as reference extract; suggest one peer creative idea with supporting detail; confirm cost-per-outcome feasibility within USD 130 budget for scope_1266 (Seattle, iOS 18+)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_1266"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_1266",
+     "score": 0.18095453517303778,
+     "blocked": []
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_1267",
+     "score": 0.28810141169691733,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_1266",
+     "score": 0.2261931689662972,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5694,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2767,
+    "output_tokens_details": {
+     "thinking_tokens": 1939
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Keep ad_13 in Seattle at $130: it costs $4.42 per first fulfilled order with a 6.52% uninstall rate, inside the 10% limit, and beats ad_12 at $5.53. Dunkin’ ad_17 has no results in the pack, so it cannot set an engagement target. delivery_2218 is also not in the pack, so these figures come from delivery_2215. At $4.42, $130 should yield about 29 orders.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy",
+       "B: one-line copy stacking pickup time and Rewards"
+      ],
+      "varied": [
+       "ad copy"
+      ],
+      "held_fixed": [
+       "scheduled-pickup video",
+       "Install Now CTA",
+       "Seattle iOS 18+ audience",
+       "placement",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per first fulfilled order improves and seven-day uninstall rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "No unallocated budget and no test prices are given, so this cannot run before the Jun 8 decision. Set the target from ad_13’s own $4.42 per order and 6.52% uninstalls, not from Dunkin’."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "element": "ad copy",
+      "reference": "Dunkin’ ad_17: “a bacon, egg & cheese, medium coffee, and six hash browns for $6”",
+      "proposed_change": "Replace the copy with one line that stacks the benefits: “Choose your pickup time and earn Starbucks Rewards on eligible orders, all in the app.”",
+      "reason": "Dunkin’ packs everything into one concrete line. Test whether a single stacked line lifts fulfilled orders; the peer has no results, so this is an idea only.",
+      "source_id": "ad_17"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_17",
+      "detail": "Dunkin’ copy lists the bundle in one line: “a bacon, egg & cheese, medium coffee, and six hash browns for $6”; no CTA and no metrics in the pack"
+     },
+     {
+      "source_id": "delivery_2215",
+      "detail": "ad_13 Seattle: 1,888 clicks, 320 outcomes, $4.42 per outcome, 39 of 598 uninstalls (6.52%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_377",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_1266\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_1266\"}, \"spend_usd\": 1414.72, \"qualifying_outcomes\": 320, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.42, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1266\"}, \"spend_usd\": 1414.72, \"qualifying_outcomes\": 256, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.53, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_13\", \"element\": \"ad copy\", \"proposed_change\": \"Replace the copy with one line that stacks the benefits: “Choose your pickup time and earn Starbucks Rewards on eligible orders, all in the app.”\", \"reference\": \"Dunkin’ ad_17: “a bacon, egg & cheese, medium coffee, and six hash browns for $6”\", \"reason\": \"Dunkin’ packs everything into one concrete line. Test whether a single stacked line lifts fulfilled orders; the peer has no results, so this is an idea only.\", \"source_id\": \"ad_17\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy\", \"B: one-line copy stacking pickup time and Rewards\"], \"varied\": [\"ad copy\"], \"held_fixed\": [\"scheduled-pickup video\", \"Install Now CTA\", \"Seattle iOS 18+ audience\", \"placement\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per first fulfilled order improves and seven-day uninstall rate stays at or below 10% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"No unallocated budget and no test prices are given, so this cannot run before the Jun 8 decision. Set the target from ad_13’s own $4.42 per order and 6.52% uninstalls, not from Dunkin’.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_377\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-06.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_1266\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4657\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 256 on $1414.72 spend.\"}, {\"source_id\": \"secondary-report_2246\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 60 of 780 (7.69%).\"}, {\"source_id\": \"outcome-report_4655\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 320 on $1414.72 spend.\"}, {\"source_id\": \"secondary-report_2245\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 39 of 598 (6.52%).\"}, {\"source_id\": \"ad_17\", \"detail\": \"Dunkin’ copy lists the bundle in one line: “a bacon, egg & cheese, medium coffee, and six hash browns for $6”; no CTA and no metrics in the pack\"}, {\"source_id\": \"delivery_2215\", \"detail\": \"ad_13 Seattle: 1,888 clicks, 320 outcomes, $4.42 per outcome, 39 of 598 uninstalls (6.52%)\"}]",
+  "rationale": "Keep ad_13 in Seattle at $130: it costs $4.42 per first fulfilled order with a 6.52% uninstall rate, inside the 10% limit, and beats ad_12 at $5.53. Dunkin’ ad_17 has no results in the pack, so it cannot set an engagement target. delivery_2218 is also not in the pack, so these figures come from delivery_2215. At $4.42, $130 should yield about 29 orders."
+ }
+}

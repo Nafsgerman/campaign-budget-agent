@@ -1,0 +1,159 @@
+{
+ "case_id": "case_34",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_125"
+   ],
+   "deliveries": 1,
+   "outcome_reports": 2,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 1,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 4
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 858,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 187,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-17",
+    "asks_for": [
+     "analyze_comparison",
+     "video_timestamp",
+     "propose_test",
+     "calculation"
+    ],
+    "calculation_request": "Compare CTA clicks per 100 playbacks between the opening and pickup-time selector segments of ad_13. Recommend a single opening edit with timestamp for future test. Specify evaluation method based on fulfilled first paid orders from new customers who installed after clicking the ad, accounting for seven-day uninstall rate (target ≤10%)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_13",
+     "scope": "scope_125",
+     "score": 0.16666666666666666,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5479,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2725,
+    "output_tokens_details": {
+     "thinking_tokens": 1668
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "No booking change: ad_13 in Seattle meets the uninstall limit at 7.14% and costs $6.00 per order, but its scope cap is $0 and the unallocated budget is $0. The pickup-time selector drew 5.28 CTA clicks per 100 playbacks against 0.71 in the opening, so it is the edit to test next. Results cannot settle by Jun 17.",
+    "analyzed_findings": {
+     "ad_13_segment_comparison": {
+      "varied": [
+       "video segment"
+      ],
+      "held_fixed": [
+       "same ad",
+       "same delivery",
+       "Seattle audience"
+      ],
+      "finding": "The opening (00:00–00:03) had 7 CTA clicks on 980 playbacks, or 0.71 per 100. The pickup-time selector (00:04–00:07.8, the highest-clicking later window) had 29 clicks on 549 playbacks, or 5.28 per 100, about 7 times higher. Overall ad_13 spent $54.00 for 9 orders ($6.00 each) with 7.14% uninstalls (3 of 42), which meets the 10% limit. This is a within-video view, not an A/B test, and the 549 viewers who reached 00:04 are a self-selected subset, so it cannot credit the selector scene itself or show an effect on orders."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current coffee-foam opening",
+       "B: pickup-time selector as opening"
+      ],
+      "varied": [
+       "opening scene"
+      ],
+      "held_fixed": [
+       "Seattle audience",
+       "copy",
+       "Install Now CTA",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first fulfilled attributed app order improves and seven-day uninstall rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "Judge only first paid, fulfilled orders from new customers who installed within 24 hours of the click and ordered within 48 hours of install. Each arm's orders settle about 3 days after its last install, and uninstalls need 7 more days, so nothing settles by Jun 17. No test budget is available today, so the test needs funding first. Compare cost per order and uninstalls using only settled cohorts."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "element": "video opening",
+      "reference": "00:00–00:03",
+      "proposed_change": "Replace the coffee-foam shot with the pickup-time selector and show the line “choose a pickup time at a participating store.”",
+      "reason": "The opening got 0.71 CTA clicks per 100 playbacks and lost 382 of 980 viewers before 00:03, while the selector reached 5.28. Test it up front and measure fulfilled first orders.",
+      "source_id": "video-segment_443"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_443",
+      "detail": "00:00–00:03: 980 playbacks at start, 7 CTA clicks, 0.71 per 100"
+     },
+     {
+      "source_id": "video-segment_473",
+      "detail": "00:04–00:07.8: 549 playbacks at start, 29 CTA clicks, 5.28 per 100"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_34",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_125\"}, \"spend_usd\": 54, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_13\", \"element\": \"video opening\", \"proposed_change\": \"Replace the coffee-foam shot with the pickup-time selector and show the line “choose a pickup time at a participating store.”\", \"reference\": \"00:00–00:03\", \"reason\": \"The opening got 0.71 CTA clicks per 100 playbacks and lost 382 of 980 viewers before 00:03, while the selector reached 5.28. Test it up front and measure fulfilled first orders.\", \"source_id\": \"video-segment_443\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current coffee-foam opening\", \"B: pickup-time selector as opening\"], \"varied\": [\"opening scene\"], \"held_fixed\": [\"Seattle audience\", \"copy\", \"Install Now CTA\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first fulfilled attributed app order improves and seven-day uninstall rate stays <= 10% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"Judge only first paid, fulfilled orders from new customers who installed within 24 hours of the click and ordered within 48 hours of install. Each arm's orders settle about 3 days after its last install, and uninstalls need 7 more days, so nothing settles by Jun 17. No test budget is available today, so the test needs funding first. Compare cost per order and uninstalls using only settled cohorts.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_34\", \"detail\": \"Budget $0, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-15.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_125\", \"detail\": \"Seattle placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_1040\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 9 on $54 spend.\"}, {\"source_id\": \"secondary-report_581\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 3 of 42 (7.14%).\"}, {\"source_id\": \"video-segment_443\", \"detail\": \"00:00–00:03: 980 playbacks at start, 7 CTA clicks, 0.71 per 100\"}, {\"source_id\": \"video-segment_473\", \"detail\": \"00:04–00:07.8: 549 playbacks at start, 29 CTA clicks, 5.28 per 100\"}]",
+  "rationale": "No booking change: ad_13 in Seattle meets the uninstall limit at 7.14% and costs $6.00 per order, but its scope cap is $0 and the unallocated budget is $0. The pickup-time selector drew 5.28 CTA clicks per 100 playbacks against 0.71 in the opening, so it is the edit to test next. Results cannot settle by Jun 17."
+ }
+}

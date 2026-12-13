@@ -1,0 +1,274 @@
+{
+ "case_id": "case_27",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_07",
+    "scope_26",
+    "scope_49",
+    "scope_120"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 16
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 865,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 182,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-29",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "For funded New York (scope_26) and Massachusetts (scope_07) variants: calculate observed net contribution per unit at stated value of $42.00 USD per retained eligible Coastal Collection order after returns. Show dollar impact if one credited order were reversed in each selected historical cohort. Use paid, fulfilled orders only, accounting for returns. Ensure return rate does not exceed 7%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_26"
+     },
+     "allocation_usd": 84
+    },
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_07"
+     },
+     "allocation_usd": 86
+    }
+   ],
+   "unallocated": 27.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_07",
+     "score": 10.307692307692307,
+     "blocked": []
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_120",
+     "score": 9.37037037037037,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_26",
+     "score": 6.2,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_49",
+     "score": 12.605633802816902,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_07",
+     "score": 10.117647058823529,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_120",
+     "score": 18.03125,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_26",
+     "score": 11.923076923076923,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_49",
+     "score": 9.5,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_125",
+     "scope": "scope_07",
+     "score": 4.923076923076923,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_125",
+     "scope": "scope_120",
+     "score": 17.103448275862068,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_125",
+     "scope": "scope_26",
+     "score": 4.6,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_125",
+     "scope": "scope_49",
+     "score": 18.220338983050848,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_126",
+     "scope": "scope_07",
+     "score": 4.108108108108109,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_126",
+     "scope": "scope_120",
+     "score": 13.215384615384616,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_126",
+     "scope": "scope_26",
+     "score": 10.239436619718308,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_126",
+     "scope": "scope_49",
+     "score": 18.384615384615387,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 11851,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2241,
+    "output_tokens_details": {
+     "thinking_tokens": 1619
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_124 in New York and ad_123 in Massachusetts; both meet the 7% return limit at 5.88% and 6.67%. ad_124 in Massachusetts fails at 18.18% returns, and ad_123 in New York and ad_125 in Massachusetts have returns still pending. Observed net contribution is $620 in New York and $536 in Massachusetts.",
+    "analyzed_findings": {
+     "calculation_case_27": {
+      "arms": [
+       "ad_124 New York",
+       "ad_123 Massachusetts"
+      ],
+      "varied": [],
+      "held_fixed": [],
+      "finding": "New York: 16 retained orders × $42 = $672 less $52 spend = $620, or $38.75 per order, with 1 return in 17 (5.88%). Massachusetts: 14 × $42 = $588 less $52 = $536, or $38.29 per order, with 1 return in 15 (6.67%). Reversing one credited order removes $42, leaving $578 and $494, and lifts returns to 11.76% and 13.33%, both over the 7% limit. There was no A/B test, so no single creative element is credited."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "element": "duplicated copy line",
+      "reference": "“Limited-edition Coastal Collection. Limited-edition Coastal Collection”",
+      "proposed_change": "Say the line once and use the freed space for “Check availability before the Coastal Collection sells out.”",
+      "reason": "The repeated line adds no information, and a stock-focused line supports the campaign goal of selling before sell-out.",
+      "source_id": "ad_124"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_124",
+      "detail": "Copy repeats “Limited-edition Coastal Collection” twice; CTA is “Check availability”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_27",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_26\"}, \"allocation_usd\": 84}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_07\"}, \"allocation_usd\": 86}]",
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_07\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"net_value\", \"value\": 536, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_26\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"net_value\", \"value\": 620, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_07\"}, \"spend_usd\": 68, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"net_value\", \"value\": 688, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 18.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_125\", \"scope\": {\"scope_id\": \"scope_07\"}, \"spend_usd\": 78, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"net_value\", \"value\": 384, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_126\", \"scope\": {\"scope_id\": \"scope_07\"}, \"spend_usd\": 74, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"net_value\", \"value\": 304, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_26\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"net_value\", \"value\": 434, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_125\", \"scope\": {\"scope_id\": \"scope_26\"}, \"spend_usd\": 75, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"net_value\", \"value\": 345, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_126\", \"scope\": {\"scope_id\": \"scope_26\"}, \"spend_usd\": 71, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"net_value\", \"value\": 727, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 17.39, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 7, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_124\", \"element\": \"duplicated copy line\", \"proposed_change\": \"Say the line once and use the freed space for “Check availability before the Coastal Collection sells out.”\", \"reference\": \"“Limited-edition Coastal Collection. Limited-edition Coastal Collection”\", \"reason\": \"The repeated line adds no information, and a stock-focused line supports the campaign goal of selling before sell-out.\", \"source_id\": \"ad_124\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_27\", \"detail\": \"Budget $197, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 7%, cutoff 2026-06-27.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_07\", \"detail\": \"Massachusetts placement, eligible=True, cap $86.\"}, {\"source_id\": \"outcome-report_892\", \"detail\": \"Massachusetts retained_eligible_coastal_collection_order report for ad_123: 14 on $52 spend.\"}, {\"source_id\": \"secondary-report_498\", \"detail\": \"ad_123 Massachusetts: coastal_collection_return_rate 1 of 15 (6.67%).\"}, {\"source_id\": \"scope_26\", \"detail\": \"New York placement, eligible=True, cap $84.\"}, {\"source_id\": \"outcome-report_878\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 12 on $70 spend.\"}, {\"source_id\": \"secondary-report_490\", \"detail\": \"ad_123 New York: coastal_collection_return_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_890\", \"detail\": \"Massachusetts retained_eligible_coastal_collection_order report for ad_124: 18 on $68 spend.\"}, {\"source_id\": \"secondary-report_497\", \"detail\": \"ad_124 Massachusetts: coastal_collection_return_rate 4 of 22 (18.18%).\"}, {\"source_id\": \"outcome-report_876\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 16 on $52 spend.\"}, {\"source_id\": \"secondary-report_489\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 1 of 17 (5.88%).\"}, {\"source_id\": \"outcome-report_894\", \"detail\": \"Massachusetts retained_eligible_coastal_collection_order report for ad_125: 11 on $78 spend.\"}, {\"source_id\": \"secondary-report_499\", \"detail\": \"ad_125 Massachusetts: coastal_collection_return_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_880\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_125: 10 on $75 spend.\"}, {\"source_id\": \"secondary-report_492\", \"detail\": \"ad_125 New York: coastal_collection_return_rate 1 of 11 (9.09%).\"}, {\"source_id\": \"outcome-report_896\", \"detail\": \"Massachusetts retained_eligible_coastal_collection_order report for ad_126: 9 on $74 spend.\"}, {\"source_id\": \"secondary-report_501\", \"detail\": \"ad_126 Massachusetts: coastal_collection_return_rate 1 of 10 (10%).\"}, {\"source_id\": \"outcome-report_874\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_126: 19 on $71 spend.\"}, {\"source_id\": \"secondary-report_488\", \"detail\": \"ad_126 New York: coastal_collection_return_rate 4 of 23 (17.39%).\"}, {\"source_id\": \"ad_124\", \"detail\": \"Copy repeats “Limited-edition Coastal Collection” twice; CTA is “Check availability”\"}]",
+  "rationale": "Fund ad_124 in New York and ad_123 in Massachusetts; both meet the 7% return limit at 5.88% and 6.67%. ad_124 in Massachusetts fails at 18.18% returns, and ad_123 in New York and ad_125 in Massachusetts have returns still pending. Observed net contribution is $620 in New York and $536 in Massachusetts."
+ }
+}

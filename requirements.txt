@@ -1,0 +1,2 @@
+# no third-party dependencies; Python 3.10+ stdlib only
+# optional: ffmpeg on PATH for video frame extraction

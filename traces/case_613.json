@@ -1,0 +1,159 @@
+{
+ "case_id": "case_613",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_225",
+    "scope_226"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_613"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 766,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 112,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-10",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "Identify which single creative edit drove the improvement in verified first published working projects and determine where it can be repeated"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_180",
+     "scope": {
+      "scope_id": "scope_225"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_225",
+     "score": 0.09829327137878652,
+     "blocked": []
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_226",
+     "score": 0.3153910849453322,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_180",
+     "scope": "scope_225",
+     "score": 0.2233937985881512,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6793,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1627,
+    "output_tokens_details": {
+     "thinking_tokens": 983
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_180 in scope_225 for $145. It costs $4.48 per verified first project against $10.17 for ad_113, and its 9.38% verification failure rate stays under the 10% limit. ad_114 is cheaper at $3.17 but its West Coast scope is not eligible and has no cap. The win cannot be credited to one edit because two elements changed.",
+    "analyzed_findings": {
+     "ab-test_613": {
+      "varied": [
+       "opening line",
+       "CTA label"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "body copy",
+       "arm spend"
+      ],
+      "finding": "At $783.37 spend per arm, ad_113 (control) delivered 77 projects at $10.17 with 8.8% failures (77/875). ad_180 delivered 175 at $4.48 with 9.38% failures (84/896). Both meet the 10% limit. The treatment added the line “Run the required workflow before publishing your first project.” and changed the CTA from none to “Learn More”, so the gain belongs to the combined ad, not to either edit alone. It can be repeated only as that full pairing, and only in an eligible scope; West Coast scope_226 is not eligible today."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_180",
+      "element": "on-screen opening question",
+      "reference": "Frame text “Still sorting shifts in the group chat?”",
+      "proposed_change": "Replace it with a line about publishing a first working project so the video matches the copy.",
+      "reason": "The shift-sorting question does not match the publish-and-verify message in the caption. This edit is untested and cannot be credited to any past result.",
+      "source_id": "ad_180"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_180",
+      "detail": "Copy adds “Run the required workflow before publishing your first project.” and CTA “Learn More”; ad_113 has neither."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_613",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_180\", \"scope\": {\"scope_id\": \"scope_225\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_180\", \"scope\": {\"scope_id\": \"scope_225\"}, \"spend_usd\": 783.37, \"qualifying_outcomes\": 175, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.48, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 9.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_225\"}, \"spend_usd\": 783.37, \"qualifying_outcomes\": 77, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 8.8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_180\", \"element\": \"on-screen opening question\", \"proposed_change\": \"Replace it with a line about publishing a first working project so the video matches the copy.\", \"reference\": \"Frame text “Still sorting shifts in the group chat?”\", \"reason\": \"The shift-sorting question does not match the publish-and-verify message in the caption. This edit is untested and cannot be credited to any past result.\", \"source_id\": \"ad_180\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_613\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\", \"CTA label\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"media asset\", \"body copy\", \"arm spend\"], \"finding\": \"At $783.37 spend per arm, ad_113 (control) delivered 77 projects at $10.17 with 8.8% failures (77/875). ad_180 delivered 175 at $4.48 with 9.38% failures (84/896). Both meet the 10% limit. The treatment added the line “Run the required workflow before publishing your first project.” and changed the CTA from none to “Learn More”, so the gain belongs to the combined ad, not to either edit alone. It can be repeated only as that full pairing, and only in an eligible scope; West Coast scope_226 is not eligible today.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_672\"], \"spend_usd\": 783.37, \"qualifying_outcomes\": 77, \"cost_per_outcome\": 10.17, \"secondary_rate_pct\": 8.8, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_673\"], \"spend_usd\": 783.37, \"qualifying_outcomes\": 175, \"cost_per_outcome\": 4.48, \"secondary_rate_pct\": 9.38, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_613\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_225\", \"detail\": \"Northeast placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_1400\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 77 on $783.37 spend.\"}, {\"source_id\": \"secondary-report_767\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 77 of 875 (8.8%).\"}, {\"source_id\": \"outcome-report_1402\", \"detail\": \"Northeast verified_first_published_working_project report for ad_180: 175 on $783.37 spend.\"}, {\"source_id\": \"secondary-report_768\", \"detail\": \"ad_180 Northeast: post_publish_verification_failure_rate 84 of 896 (9.38%).\"}, {\"source_id\": \"ab-test_613\", \"detail\": \"Completed comparison reported 2025-12-20 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_180\", \"detail\": \"Copy adds “Run the required workflow before publishing your first project.” and CTA “Learn More”; ad_113 has neither.\"}]",
+  "rationale": "Book ad_180 in scope_225 for $145. It costs $4.48 per verified first project against $10.17 for ad_113, and its 9.38% verification failure rate stays under the 10% limit. ad_114 is cheaper at $3.17 but its West Coast scope is not eligible and has no cap. The win cannot be credited to one edit because two elements changed."
+ }
+}

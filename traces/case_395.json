@@ -1,0 +1,163 @@
+{
+ "case_id": "case_395",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_530",
+    "scope_531"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 798,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 180,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-24",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null,
+    "constraints": {
+     "budget_usd": 120,
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": 10
+    }
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_530"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_530",
+     "score": 0.26737967914438504,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_531",
+     "score": 0.28938097634625065,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_530",
+     "score": 0.1887385970430953,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 5065,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 433,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $120 to ad_86. Ad_85 fails the 10% delivery failure cap at 11.0%, leaving only ad_86 eligible. Ad_86 meets the secondary limit at 8.0% and costs $5.30 per first paid delivered eligible app order.",
+    "analyzed_findings": {
+     "ad_85_scope_530": {
+      "varied": [
+       "creative and media"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "scope"
+      ],
+      "finding": "Ad_85 (apparel, {New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.}) spent $826.54, delivered 221 outcomes at $3.74 per order, but recorded a 11.0% delivery failure rate (143 failures of 1,300 tracked orders), exceeding the 10% limit. Result is confirmed and blocks this ad."
+     },
+     "ad_86_scope_530": {
+      "varied": [
+       "creative and media"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "scope"
+      ],
+      "finding": "Ad_86 (pet accessory, {Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.}) spent $826.54, delivered 156 outcomes at $5.30 per order, and recorded an 8.0% delivery failure rate (104 failures of 1,300 tracked orders), meeting the 10% limit. Result is confirmed and qualifies this ad for allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_395",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_530\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_530\"}, \"spend_usd\": 826.54, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_530\"}, \"spend_usd\": 826.54, \"qualifying_outcomes\": 221, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.74, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_395\", \"detail\": \"Budget $120, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_530\", \"detail\": \"Hyderabad placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_2336\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 221 on $826.54 spend.\"}, {\"source_id\": \"secondary-report_1190\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 143 of 1300 (11%).\"}, {\"source_id\": \"outcome-report_2338\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_86: 156 on $826.54 spend.\"}, {\"source_id\": \"secondary-report_1191\", \"detail\": \"ad_86 Hyderabad: first_order_delivery_failure_rate 104 of 1300 (8%).\"}]",
+  "rationale": "Allocate the $120 to ad_86. Ad_85 fails the 10% delivery failure cap at 11.0%, leaving only ad_86 eligible. Ad_86 meets the secondary limit at 8.0% and costs $5.30 per first paid delivered eligible app order."
+ }
+}

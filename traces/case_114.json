@@ -1,0 +1,128 @@
+{
+ "case_id": "case_114",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_372"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 728,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 10,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-05",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_372"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_372",
+     "score": 0.18408134642356241,
+     "blocked": []
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_372",
+     "score": 0.10518934081346423,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3092,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 335,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the $160 to ad_81. It delivered 21 confirmed first grocery orders at $5.43 per outcome and a 7.89% substitution rate, both meeting requirements. Ad_82 costs 75% more per order at $9.51 and hits its $80 ad cap, making it ineligible for the full allocation. No unproven option has 10 confirmed outcomes, so no test can launch today.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_81",
+      "primary_metric": "cost_per_outcome",
+      "chosen_value": 5.43,
+      "secondary_metric": "substitution_rate",
+      "chosen_secondary": 7.89,
+      "secondary_limit": 10.0,
+      "meets_limit": true,
+      "spend_usd": 114.08,
+      "outcomes": 21,
+      "outcome_status": "confirmed",
+      "rejected_reason": "ad_82 costs $9.51 per order (75% higher) and is capped at $80, leaving only $46 of the $160 available. Ad_81 is the only eligible option for full allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_114",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_372\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_372\"}, \"spend_usd\": 114.08, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_372\"}, \"spend_usd\": 114.08, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.53, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_114\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-01.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_372\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_1783\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 21 on $114.08 spend.\"}, {\"source_id\": \"secondary-report_949\", \"detail\": \"ad_81 Atlanta: substitution_rate 6 of 76 (7.89%).\"}, {\"source_id\": \"outcome-report_1781\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_82: 12 on $114.08 spend.\"}, {\"source_id\": \"secondary-report_950\", \"detail\": \"ad_82 Atlanta: substitution_rate 7 of 93 (7.53%).\"}, {\"source_id\": \"ad-limit_80\", \"detail\": \"ad_82 limit in scope_372: max $80.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit the $160 to ad_81. It delivered 21 confirmed first grocery orders at $5.43 per outcome and a 7.89% substitution rate, both meeting requirements. Ad_82 costs 75% more per order at $9.51 and hits its $80 ad cap, making it ineligible for the full allocation. No unproven option has 10 confirmed outcomes, so no test can launch today."
+ }
+}

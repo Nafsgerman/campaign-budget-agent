@@ -1,0 +1,151 @@
+{
+ "case_id": "case_293",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_291",
+    "scope_292"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 2
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 1082,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 279,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-04",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Maximize first fulfilled attributed app orders within $120 budget. Evaluate three fixed booking options: (1) Seattle video $60 on ad_13 → 12 orders from 20 installs, 3 uninstalls; (2) Boston text $60 on ad_12 → 8 orders from 20 installs, 1 uninstall; (3) Two-market bundle $42 Seattle ad_13 + $58 Boston ad_12 → 10 orders from 12 installs (1 uninstall) + 7 orders from 18 installs (1 uninstall). Each option buyable at most once. Bundle overlaps both standalones. Apply 10% secondary uninstall rate limit to rollout using combined projected uninstalls and installs. Determine optimal booking and report planned counts."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_291"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_292"
+     },
+     "allocation_usd": 58
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_291",
+     "score": 0.2857142857142857,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_292",
+     "score": 0.17142857142857143,
+     "blocked": []
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_291",
+     "score": 0.21904761904761905,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6567,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1688,
+    "output_tokens_details": {
+     "thinking_tokens": 1236
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Book both standalone buys: Seattle video ad_13 and Boston text ad_12. Together they project 20 first fulfilled orders from 40 installs with 4 uninstalls, exactly 10.0% against the 10% limit. The bundle gives only 17 orders (6.67%) and overlaps both standalones, while Seattle alone fails at 15%.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "element": "video opening",
+      "reference": "00:03–00:04",
+      "proposed_change": "Open with the phone shot and the on-screen line “Order ahead in the app.”",
+      "reason": "That window drew 5.31 CTA clicks per 100 starts versus 1.54 in 00:00–00:03, and 274 of 651 viewers dropped before it.",
+      "source_id": "video-segment_446"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_446",
+      "detail": "Phone shot and “Order ahead in the app” at 00:03–00:04: 20 CTA clicks, 5.31 per 100 starts"
+     },
+     {
+      "source_id": "video-segment_445",
+      "detail": "00:00–00:03: playbacks fell from 651 to 377, 10 CTA clicks, 1.54 per 100 starts"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_293",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"allocation_usd\": 62}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"allocation_usd\": 58}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"spend_usd\": 105, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 23, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_292\"}, \"spend_usd\": 105, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 18, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_291\"}, \"spend_usd\": 105, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 30, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 12.07, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_13\", \"element\": \"video opening\", \"proposed_change\": \"Open with the phone shot and the on-screen line “Order ahead in the app.”\", \"reference\": \"00:03–00:04\", \"reason\": \"That window drew 5.31 CTA clicks per 100 starts versus 1.54 in 00:00–00:03, and 274 of 651 viewers dropped before it.\", \"source_id\": \"video-segment_446\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_293\", \"detail\": \"Budget $120, objective max_confirmed_outcomes on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-02.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_291\", \"detail\": \"Seattle placement, eligible=True, cap $80.\"}, {\"source_id\": \"outcome-report_1515\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 30 on $105 spend.\"}, {\"source_id\": \"secondary-report_827\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 7 of 58 (12.07%).\"}, {\"source_id\": \"scope_292\", \"detail\": \"Boston placement, eligible=True, cap $64.\"}, {\"source_id\": \"outcome-report_1513\", \"detail\": \"Boston first_fulfilled_attributed_app_order report for ad_12: 18 on $105 spend.\"}, {\"source_id\": \"secondary-report_826\", \"detail\": \"ad_12 Boston: seven_day_uninstall_rate 4 of 48 (8.33%).\"}, {\"source_id\": \"outcome-report_1511\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: 23 on $105 spend.\"}, {\"source_id\": \"secondary-report_825\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 4 of 50 (8%).\"}, {\"source_id\": \"ad-limit_16\", \"detail\": \"ad_13 limit in scope_291: max $62.0, capacity None. Signed placement clearance for the current rollout.\"}, {\"source_id\": \"video-segment_446\", \"detail\": \"Phone shot and “Order ahead in the app” at 00:03–00:04: 20 CTA clicks, 5.31 per 100 starts\"}, {\"source_id\": \"video-segment_445\", \"detail\": \"00:00–00:03: playbacks fell from 651 to 377, 10 CTA clicks, 1.54 per 100 starts\"}]",
+  "rationale": "Book both standalone buys: Seattle video ad_13 and Boston text ad_12. Together they project 20 first fulfilled orders from 40 installs with 4 uninstalls, exactly 10.0% against the 10% limit. The bundle gives only 17 orders (6.67%) and overlaps both standalones, while Seattle alone fails at 15%."
+ }
+}

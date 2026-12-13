@@ -1,0 +1,183 @@
+{
+ "case_id": "case_41",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cadbury.md",
+   "scopes": [
+    "scope_140",
+    "scope_141"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_41"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 855,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 144,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-14",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Identify which creative edit drove the improvement in confirmed free-gift claims and determine where that edit can be repeated within the campaign scope (Greater London and West Midlands, iOS and Android eligible audiences)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_147",
+     "scope": {
+      "scope_id": "scope_140"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_147",
+     "scope": "scope_140",
+     "score": 0.2630194634402946,
+     "blocked": []
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_140",
+     "score": 0.11572856391372961,
+     "blocked": []
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_141",
+     "score": 0.37133308577794283,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7764,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2466,
+    "output_tokens_details": {
+     "thinking_tokens": 1579
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_147 in Greater London iOS: it costs $3.80 per confirmed claim against $8.64 for ad_21, and its 6.86% rejected-claim rate is under the 8% limit. ad_23 looks cheaper at $2.69, but its West Midlands Android scope is not eligible and has no cap, so it cannot be booked.",
+    "analyzed_findings": {
+     "ab-test_41": {
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "dates",
+       "video",
+       "body copy",
+       "Learn More CTA",
+       "spend"
+      ],
+      "finding": "Both arms spent $665.35. ad_21 (control) got 77 claims at $8.64 with 7.27% rejected (56/770). ad_147 (added opening line “Find a participating Secret Santa poster to start your gift claim.”) got 175 claims at $3.80 with 6.86% rejected (49/714). Both meet the 8% limit. The only change was that opening line, so it can be credited for the gain, but only for Greater London iOS Facebook feed in this one test."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current caption",
+       "B: added opening line"
+      ],
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "shushing Santa video",
+       "body copy",
+       "Learn More CTA",
+       "West Midlands Android audience",
+       "placement",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per confirmed free-gift claim improves and rejected eligible-area claim rate stays <= 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains, and the West Midlands Android scope is ineligible with no cap. This test needs both changed before it can run; it cannot affect today's booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_23",
+      "element": "caption opening line",
+      "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+      "proposed_change": "Add “Find a participating Secret Santa poster to start your gift claim.” above the existing caption.",
+      "reason": "This line was the only change when ad_147 beat ad_21 in Greater London iOS. Repeating it on ad_23 tests whether the gain carries to West Midlands Android.",
+      "source_id": "ad_147"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_41",
+      "detail": "ad_147 vs ad_21: $3.80 vs $8.64 per claim, 6.86% vs 7.27% rejected, same video, body copy, CTA and spend"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_41",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_147\", \"scope\": {\"scope_id\": \"scope_140\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_147\", \"scope\": {\"scope_id\": \"scope_140\"}, \"spend_usd\": 665.35, \"qualifying_outcomes\": 175, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 6.86, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_140\"}, \"spend_usd\": 665.35, \"qualifying_outcomes\": 77, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 7.27, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_23\", \"element\": \"caption opening line\", \"proposed_change\": \"Add “Find a participating Secret Santa poster to start your gift claim.” above the existing caption.\", \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\", \"reason\": \"This line was the only change when ad_147 beat ad_21 in Greater London iOS. Repeating it on ad_23 tests whether the gain carries to West Midlands Android.\", \"source_id\": \"ad_147\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_41\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening caption line\"], \"held_fixed\": [\"audience\", \"platform and placement\", \"dates\", \"video\", \"body copy\", \"Learn More CTA\", \"spend\"], \"finding\": \"Both arms spent $665.35. ad_21 (control) got 77 claims at $8.64 with 7.27% rejected (56/770). ad_147 (added opening line “Find a participating Secret Santa poster to start your gift claim.”) got 175 claims at $3.80 with 6.86% rejected (49/714). Both meet the 8% limit. The only change was that opening line, so it can be credited for the gain, but only for Greater London iOS Facebook feed in this one test.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_543\"], \"spend_usd\": 665.35, \"qualifying_outcomes\": 77, \"cost_per_outcome\": 8.64, \"secondary_rate_pct\": 7.27, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_544\"], \"spend_usd\": 665.35, \"qualifying_outcomes\": 175, \"cost_per_outcome\": 3.8, \"secondary_rate_pct\": 6.86, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current caption\", \"B: added opening line\"], \"varied\": [\"opening caption line\"], \"held_fixed\": [\"shushing Santa video\", \"body copy\", \"Learn More CTA\", \"West Midlands Android audience\", \"placement\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per confirmed free-gift claim improves and rejected eligible-area claim rate stays <= 8% after both arms settle.\", \"timing_note\": \"No unallocated budget remains, and the West Midlands Android scope is ineligible with no cap. This test needs both changed before it can run; it cannot affect today's booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_41\", \"detail\": \"Budget $135, objective cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12.\"}, {\"source_id\": \"campaign_04\", \"detail\": \"Campaign brief (cadbury.md).\"}, {\"source_id\": \"scope_140\", \"detail\": \"Greater London placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_1144\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_147: 175 on $665.35 spend.\"}, {\"source_id\": \"secondary-report_634\", \"detail\": \"ad_147 Greater London: rejected_eligible_area_claim_rate 49 of 714 (6.86%).\"}, {\"source_id\": \"outcome-report_1142\", \"detail\": \"Greater London confirmed_eligible_gift_claim report for ad_21: 77 on $665.35 spend.\"}, {\"source_id\": \"secondary-report_633\", \"detail\": \"ad_21 Greater London: rejected_eligible_area_claim_rate 56 of 770 (7.27%).\"}, {\"source_id\": \"ab-test_41\", \"detail\": \"Completed comparison reported 2026-12-02 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_147\", \"detail\": \"caption opening line: What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\"}]",
+  "rationale": "Book ad_147 in Greater London iOS: it costs $3.80 per confirmed claim against $8.64 for ad_21, and its 6.86% rejected-claim rate is under the 8% limit. ad_23 looks cheaper at $2.69, but its West Midlands Android scope is not eligible and has no cap, so it cannot be booked."
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "case_id": "case_261",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_804",
+    "scope_805"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 790,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-31",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_804"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_805"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_804",
+     "score": 0.22841480127912286,
+     "blocked": []
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_804",
+     "score": 0.319780721790772,
+     "blocked": []
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_805",
+     "score": 0.1719690455717971,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4274,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 896,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_05 in both approved scopes. It costs $3.13 per confirmed kit request in New York City (105 outcomes, 9.38% rejection rate), beating ad_01's $4.38 per outcome in the same scope. Both ads meet the 12% rejection-rate limit. The fixed allocation ($60 NYC, $35 Chicago) exhausts the budget; no room remains for testing.",
+    "analyzed_findings": {
+     "scope_804_nyc_ios": {
+      "varied": [
+       "creative (copy, media, and messaging tone)"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "placement",
+       "scope cap"
+      ],
+      "finding": "Ad_05 delivered 105 confirmed kit requests at $3.13 per outcome and 9.38% rejection rate (45 rejections of 480 eligibility checks). Ad_01 delivered 75 outcomes at $4.38 per outcome and 9.46% rejection rate (70 rejections of 740 checks). Both meet the ≤12% secondary limit. Ad_05 wins on primary metric and is allocated $60."
+     },
+     "scope_805_chicago_android": {
+      "varied": [],
+      "held_fixed": [
+       "creative (ad_05)",
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "placement",
+       "scope cap"
+      ],
+      "finding": "Ad_05 in Chicago delivered 60 confirmed kit requests at $5.81 per outcome and 9.73% rejection rate (55 rejections of 565 checks), meeting the ≤12% limit. This is the only tested option for this scope and is allocated $35."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_05",
+      "element": "headline and safety framing",
+      "reference": "Copy line {Anchoring furniture keeps homes safer} and {Make your home safer}",
+      "proposed_change": "Test a model-checker prompt variant: replace the safety-focused headline with {Check your IKEA dresser model before requesting the free anchoring kit} to mirror ad_01's eligibility-first messaging and measure whether it sustains or improves the $3.13 cost per outcome.",
+      "reason": "Ad_05 outperforms on cost, but ad_01's direct model-check call-to-action may appeal to a subset of the audience. A follow-up test after this rollout can isolate whether the messaging tone or the media drives the win."
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3264",
+      "detail": "Ad_05 in scope_804 (NYC, iOS, dresser owners): 105 confirmed outcomes, $328.35 spend, $3.13 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_1621",
+      "detail": "Ad_05 in scope_804: 45 rejections of 480 eligibility checks = 9.38% rejection rate, within ≤12% limit."
+     },
+     {
+      "source_id": "outcome-report_3266",
+      "detail": "Ad_05 in scope_805 (Chicago, Android, dresser owners): 60 confirmed outcomes, $348.90 spend, $5.81 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_1622",
+      "detail": "Ad_05 in scope_805: 55 rejections of 565 eligibility checks = 9.73% rejection rate, within ≤12% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_261",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_804\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_805\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_804\"}, \"spend_usd\": 328.35, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_805\"}, \"spend_usd\": 348.9, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.81, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.73, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_804\"}, \"spend_usd\": 328.35, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.38, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_05\", \"element\": \"headline and safety framing\", \"proposed_change\": \"Test a model-checker prompt variant: replace the safety-focused headline with {Check your IKEA dresser model before requesting the free anchoring kit} to mirror ad_01's eligibility-first messaging and measure whether it sustains or improves the $3.13 cost per outcome.\", \"reference\": \"Copy line {Anchoring furniture keeps homes safer} and {Make your home safer}\", \"reason\": \"Ad_05 outperforms on cost, but ad_01's direct model-check call-to-action may appeal to a subset of the audience. A follow-up test after this rollout can isolate whether the messaging tone or the media drives the win.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_261\", \"detail\": \"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-28.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_804\", \"detail\": \"New York City placement, eligible=True, cap $60.\"}, {\"source_id\": \"outcome-report_3262\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: 75 on $328.35 spend.\"}, {\"source_id\": \"secondary-report_1620\", \"detail\": \"ad_01 New York City: kit_eligibility_rejection_rate 70 of 740 (9.46%).\"}, {\"source_id\": \"ad-limit_234\", \"detail\": \"ad_01 limit in scope_804: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3264\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_05: 105 on $328.35 spend.\"}, {\"source_id\": \"secondary-report_1621\", \"detail\": \"ad_05 New York City: kit_eligibility_rejection_rate 45 of 480 (9.38%).\"}, {\"source_id\": \"ad-limit_235\", \"detail\": \"ad_05 limit in scope_804: max $60.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_805\", \"detail\": \"Chicago placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3266\", \"detail\": \"Chicago confirmed_eligible_kit_request report for ad_05: 60 on $348.9 spend.\"}, {\"source_id\": \"secondary-report_1622\", \"detail\": \"ad_05 Chicago: kit_eligibility_rejection_rate 55 of 565 (9.73%).\"}]",
+  "rationale": "Fund ad_05 in both approved scopes. It costs $3.13 per confirmed kit request in New York City (105 outcomes, 9.38% rejection rate), beating ad_01's $4.38 per outcome in the same scope. Both ads meet the 12% rejection-rate limit. The fixed allocation ($60 NYC, $35 Chicago) exhausts the budget; no room remains for testing."
+ }
+}

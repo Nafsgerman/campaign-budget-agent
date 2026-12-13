@@ -1,0 +1,149 @@
+{
+ "case_id": "case_326",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_1240",
+    "scope_1241"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 799,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-12",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1240"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1240",
+     "score": 0.20781379883624274,
+     "blocked": []
+    },
+    {
+     "ad": "ad_59",
+     "scope": "scope_1241",
+     "score": 0.2756629036492518,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_1240",
+     "score": 0.20781379883624274,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3040,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 496,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Use ad_58. It delivers 45 confirmed cross-posts at $4.81 per outcome and meets the 12% publication failure limit at 9.68%. Ad_59 is blocked (scope not eligible). Ad_61 costs the same but has fewer clicks (351 vs 419), making ad_58 the more efficient choice. The allocation of $135 is fixed and fully deployed.",
+    "analyzed_findings": {
+     "ad_58_vs_ad_61": {
+      "varied": [
+       "instruction wording"
+      ],
+      "held_fixed": [
+       "CTA",
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "spend"
+      ],
+      "finding": "Ad_58 ({Schedule a test post\nOpen on the calendar}) generated 419 clicks and 45 confirmed outcomes at $4.81 per outcome with 9.68% publication failure. Ad_61 ({Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist}) generated 351 clicks and 45 outcomes at $4.81 per outcome with 8.2% failure. Both meet the 12% limit. Ad_58 wins on click efficiency (419 vs 351) despite identical cost per outcome, indicating the calendar instruction is more compelling to the target audience."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "element": "instruction line",
+      "reference": "{Open on the calendar}",
+      "proposed_change": "Revise to {Open the scheduled post preview and check both publishing destinations} to align with placement approval requirement for preview and dual-channel visibility language.",
+      "reason": "The client's placement approval policy requires shipped creative to use scheduled-post preview wording with checklist. Ad_58's current calendar instruction does not signal the two-channel confirmation step that qualifies the outcome. This edit keeps the proven ad structure while meeting the approval requirement.",
+      "source_id": "ad_58"
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_326",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1240\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1240\"}, \"spend_usd\": 216.54, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.81, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.68, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_1240\"}, \"spend_usd\": 216.54, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.81, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 8.2, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_58\", \"element\": \"instruction line\", \"proposed_change\": \"Revise to {Open the scheduled post preview and check both publishing destinations} to align with placement approval requirement for preview and dual-channel visibility language.\", \"reference\": \"{Open on the calendar}\", \"reason\": \"The client's placement approval policy requires shipped creative to use scheduled-post preview wording with checklist. Ad_58's current calendar instruction does not signal the two-channel confirmation step that qualifies the outcome. This edit keeps the proven ad structure while meeting the approval requirement.\", \"source_id\": \"ad_58\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_326\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_1240\", \"detail\": \"US Eastern placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_4582\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 45 on $216.54 spend.\"}, {\"source_id\": \"secondary-report_2218\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 18 of 186 (9.68%).\"}, {\"source_id\": \"outcome-report_4584\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_61: 45 on $216.54 spend.\"}, {\"source_id\": \"secondary-report_2219\", \"detail\": \"ad_61 US Eastern: two_channel_publication_failure_rate 15 of 183 (8.2%).\"}, {\"source_id\": \"ad_58\", \"detail\": \"instruction line: {Open on the calendar}\"}]",
+  "rationale": "Use ad_58. It delivers 45 confirmed cross-posts at $4.81 per outcome and meets the 12% publication failure limit at 9.68%. Ad_59 is blocked (scope not eligible). Ad_61 costs the same but has fewer clicks (351 vs 419), making ad_58 the more efficient choice. The allocation of $135 is fixed and fully deployed."
+ }
+}

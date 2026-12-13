@@ -1,0 +1,146 @@
+{
+ "case_id": "case_498",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_583"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 741,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-19",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_583"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_583",
+     "score": null,
+     "blocked": [
+      "primary pending",
+      "fewer than 11 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_583",
+     "score": 0.11632068718682892,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 2927,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 425,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the $145 to ad_68. It has 13 confirmed fulfilled orders at $8.60 per outcome, meeting the 11-outcome minimum and the 8% cancellation limit at 5.41%. Ad_67 is blocked: its outcomes remain pending and cannot settle before the 2026-12-19 deadline. The $72 ad limit on ad_68 is already fixed; the remaining $73 cannot fund a new test without a priced proposal.",
+    "analyzed_findings": {
+     "ad_68_confirmed": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_68 delivered 13 confirmed fulfilled featured multipack orders on $111.76 spend, yielding $8.60 cost per outcome. Stock-related cancellation rate was 5.41% (4 of 74), meeting the 8% limit. The ad qualifies for rollout."
+     },
+     "ad_67_blocked": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_67 spent $111.76 and generated 309 clicks, but outcome qualification review remains open (outcome-report_2514). No confirmed order count is available. Secondary metric is confirmed at 6.25% (5 of 80), within limit. Cannot commit budget to an unproven option with fewer than 11 confirmed outcomes and a pending primary result."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_498",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_583\"}, \"allocation_usd\": 72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_583\"}, \"spend_usd\": 111.76, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_583\"}, \"spend_usd\": 111.76, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_498\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-16.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_583\", \"detail\": \"Greater London placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_2514\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: pending on $111.76 spend.\"}, {\"source_id\": \"secondary-report_1270\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 5 of 80 (6.25%).\"}, {\"source_id\": \"outcome-report_2513\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_68: 13 on $111.76 spend.\"}, {\"source_id\": \"secondary-report_1271\", \"detail\": \"ad_68 Greater London: stock_related_cancellation_rate 4 of 74 (5.41%).\"}, {\"source_id\": \"ad-limit_115\", \"detail\": \"ad_68 limit in scope_583: max $72.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit the $145 to ad_68. It has 13 confirmed fulfilled orders at $8.60 per outcome, meeting the 11-outcome minimum and the 8% cancellation limit at 5.41%. Ad_67 is blocked: its outcomes remain pending and cannot settle before the 2026-12-19 deadline. The $72 ad limit on ad_68 is already fixed; the remaining $73 cannot fund a new test without a priced proposal."
+ }
+}

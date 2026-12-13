@@ -1,0 +1,185 @@
+{
+ "case_id": "case_58",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_241",
+    "scope_242",
+    "scope_243"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 10,
+   "outcome_reports_after_cutoff_ignored": 2,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_58"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 825,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 156,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-31",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Reconstruct assigned-arm readout for LinkedIn sandbox ad; verify what has passed first-publication check; count one first sandbox campaign that passes publication verification per eligible marketer (scope_241: Texas, 1 eligible organization, USD 120 cap)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_241"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_241",
+     "score": 0.08930021107322618,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_242",
+     "score": 0.25787965616045844,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_184",
+     "scope": "scope_241",
+     "score": null,
+     "blocked": [
+      "primary pending"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6266,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2261,
+    "output_tokens_details": {
+     "thinking_tokens": 1433
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Keep ad_131 in Texas at $120. It costs $11.20 per verified first campaign with an 8.89% publish failure rate, inside the 10% limit. ad_184 has no confirmed outcomes because its publisher check and migration reconciliation are still open, and ad_132 is in New York, which is not an eligible scope.",
+    "analyzed_findings": {
+     "ab-test_58": {
+      "varied": [
+       "added first caption line"
+      ],
+      "held_fixed": [
+       "offer",
+       "CTA",
+       "media",
+       "body copy",
+       "Texas audience",
+       "delivery dates",
+       "assignment roster"
+      ],
+      "finding": "Control ad_131 spent $615.90 for 55 verified first campaigns, $11.20 each, with 28/315 failures (8.89%), which meets the 10% limit. Treatment ad_184 spent $615.90 and has 50/570 failures (8.77%), but its outcomes are pending and no cost per outcome exists. The test isolates the added line “Create a draft in the sandbox, then publish your first test campaign.” and cannot credit it with any gain until the publisher check closes; the pack gives no settle date."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_131 original caption",
+       "B: ad_184 added draft-then-publish line"
+      ],
+      "varied": [
+       "added first caption line"
+      ],
+      "held_fixed": [
+       "media",
+       "CTA",
+       "body copy",
+       "Texas audience",
+       "delivery dates",
+       "assignment roster"
+      ],
+      "decision_rule": "Switch to B if cost per verified first campaign improves and first sandbox publish failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "Re-score both arms by verified sandbox campaign ID, one per eligible marketer, not by browser session, once the publisher check closes. This cannot change the Aug 31 booking, and no test prices were given."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "element": "CTA button",
+      "reference": "Learn More",
+      "proposed_change": "Test the button label “Try the campaign exercise” in place of “Learn More”.",
+      "reason": "The label names the sandbox action. It is untested in Texas, since ad_132 ran in a different scope with different copy.",
+      "source_id": "ad_132"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_132",
+      "detail": "CTA “Try the campaign exercise”; New York scope is not eligible, so used for wording only"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_58",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_241\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_241\"}, \"spend_usd\": 615.9, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_184\", \"scope\": {\"scope_id\": \"scope_241\"}, \"spend_usd\": 615.9, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.77, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_131\", \"element\": \"CTA button\", \"proposed_change\": \"Test the button label “Try the campaign exercise” in place of “Learn More”.\", \"reference\": \"Learn More\", \"reason\": \"The label names the sandbox action. It is untested in Texas, since ad_132 ran in a different scope with different copy.\", \"source_id\": \"ad_132\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_58\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"added first caption line\"], \"held_fixed\": [\"offer\", \"CTA\", \"media\", \"body copy\", \"Texas audience\", \"delivery dates\", \"assignment roster\"], \"finding\": \"Control ad_131 spent $615.90 for 55 verified first campaigns, $11.20 each, with 28/315 failures (8.89%), which meets the 10% limit. Treatment ad_184 spent $615.90 and has 50/570 failures (8.77%), but its outcomes are pending and no cost per outcome exists. The test isolates the added line “Create a draft in the sandbox, then publish your first test campaign.” and cannot credit it with any gain until the publisher check closes; the pack gives no settle date.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_697\"], \"spend_usd\": 615.9, \"qualifying_outcomes\": 55, \"cost_per_outcome\": 11.2, \"secondary_rate_pct\": 8.89, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_698\", \"delivery_699\"], \"spend_usd\": 615.9, \"qualifying_outcomes\": null, \"cost_per_outcome\": null, \"secondary_rate_pct\": 8.77, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_131 original caption\", \"B: ad_184 added draft-then-publish line\"], \"varied\": [\"added first caption line\"], \"held_fixed\": [\"media\", \"CTA\", \"body copy\", \"Texas audience\", \"delivery dates\", \"assignment roster\"], \"decision_rule\": \"Switch to B if cost per verified first campaign improves and first sandbox publish failure rate stays <= 10% after both arms settle.\", \"timing_note\": \"Re-score both arms by verified sandbox campaign ID, one per eligible marketer, not by browser session, once the publisher check closes. This cannot change the Aug 31 booking, and no test prices were given.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_58\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_241\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_1450\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 55 on $615.9 spend.\"}, {\"source_id\": \"secondary-report_795\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 28 of 315 (8.89%).\"}, {\"source_id\": \"outcome-report_5213\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_184: pending on $615.9 spend.\"}, {\"source_id\": \"outcome-report_5215\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_184: pending on $615.9 spend.\"}, {\"source_id\": \"secondary-report_796\", \"detail\": \"ad_184 Texas: first_sandbox_publish_failure_rate 50 of 570 (8.77%).\"}, {\"source_id\": \"secondary-report_797\", \"detail\": \"ad_184 Texas: first_sandbox_publish_failure_rate 50 of 570 (8.77%).\"}, {\"source_id\": \"ab-test_58\", \"detail\": \"Completed comparison reported 2026-08-28 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_132\", \"detail\": \"CTA “Try the campaign exercise”; New York scope is not eligible, so used for wording only\"}]",
+  "rationale": "Keep ad_131 in Texas at $120. It costs $11.20 per verified first campaign with an 8.89% publish failure rate, inside the 10% limit. ad_184 has no confirmed outcomes because its publisher check and migration reconciliation are still open, and ad_132 is in New York, which is not an eligible scope."
+ }
+}

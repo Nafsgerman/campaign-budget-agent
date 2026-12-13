@@ -1,0 +1,156 @@
+{
+ "case_id": "case_453",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_558",
+    "scope_559"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 787,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 124,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-22",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Allocate $130 budget to creatives optimizing for cost per fulfilled first app order, subject to seven-day uninstall rate ≤ 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 130.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_558",
+     "score": 0.2573529411764706,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_559",
+     "score": 0.2647058823529412,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_558",
+     "score": 0.19607843137254904,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3676,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 534,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $130 to ad_98 in Colorado (scope_558, iOS). Ad_98 meets the 10% uninstall cap at 8.0% and costs $5.10 per order. Ad_97 in the same scope fails the uninstall limit at 11.0%. The Texas scope for ad_97 is ineligible. No other eligible scopes remain.",
+    "analyzed_findings": {
+     "ad_97_colorado_ios": {
+      "varied": [
+       "creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_97 spent $652.80 for 168 fulfilled orders at $3.89 per order, but recorded 66 uninstalls from 600 tracked users (11.0%), exceeding the 10% limit. Result is confirmed and blocks allocation."
+     },
+     "ad_98_colorado_ios": {
+      "varied": [
+       "creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age_band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_98 spent $652.80 for 128 fulfilled orders at $5.10 per order with 46 uninstalls from 575 tracked users (8.0%), meeting the 10% limit. Result is confirmed and qualifies for the $130 allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_98",
+      "element": "copy messaging",
+      "reference": "{Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.}",
+      "proposed_change": "Test a variant that emphasizes early-access exclusivity alongside the app-first message, mirroring the early-access positioning in ad_97's copy.",
+      "reason": "Ad_98 qualifies on retention but costs 31% more per order than ad_97. A follow-up test pairing ad_98's lower uninstall rate with early-access framing may recover cost efficiency without sacrificing the secondary metric."
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_453",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 130,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_558\"}, \"spend_usd\": 652.8, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.89, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_558\"}, \"spend_usd\": 652.8, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_98\", \"element\": \"copy messaging\", \"proposed_change\": \"Test a variant that emphasizes early-access exclusivity alongside the app-first message, mirroring the early-access positioning in ad_97's copy.\", \"reference\": \"{Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.}\", \"reason\": \"Ad_98 qualifies on retention but costs 31% more per order than ad_97. A follow-up test pairing ad_98's lower uninstall rate with early-access framing may recover cost efficiency without sacrificing the secondary metric.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_453\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_558\", \"detail\": \"Colorado placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2431\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 168 on $652.8 spend.\"}, {\"source_id\": \"secondary-report_1232\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 66 of 600 (11%).\"}, {\"source_id\": \"outcome-report_2433\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_98: 128 on $652.8 spend.\"}, {\"source_id\": \"secondary-report_1233\", \"detail\": \"ad_98 Colorado: seven_day_uninstall_rate 46 of 575 (8%).\"}]",
+  "rationale": "Allocate the $130 to ad_98 in Colorado (scope_558, iOS). Ad_98 meets the 10% uninstall cap at 8.0% and costs $5.10 per order. Ad_97 in the same scope fails the uninstall limit at 11.0%. The Texas scope for ad_97 is ineligible. No other eligible scopes remain."
+ }
+}

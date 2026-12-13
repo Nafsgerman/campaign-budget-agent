@@ -1,0 +1,165 @@
+{
+ "case_id": "case_213",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "fanout.md",
+   "scopes": [
+    "scope_774",
+    "scope_775",
+    "scope_776"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 804,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 134,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-13",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which scope/breakdown yields the most efficient cost per first confirmed two-channel cross-post within USD 135 spend constraint, given two-channel publication failure rate must not exceed 12%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_774"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_774",
+     "score": 0.27271422419979907,
+     "blocked": []
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_775",
+     "score": 0.14353380221042056,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_776",
+     "score": 0.11841326228537596,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_774",
+     "score": 0.1578871824314626,
+     "blocked": []
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_775",
+     "score": 0.3301277450839673,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_776",
+     "score": 0.23556231003039513,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5315,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1014,
+    "output_tokens_details": {
+     "thinking_tokens": 628
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Book ad_58 in the US Eastern scope_774 for the full $135. It costs $3.67 per confirmed two-channel cross-post (57 outcomes on $209.01 spend), and its 9.71% publication failure rate is under the 12% limit. ad_61 in the same scope costs $6.33. The cheaper $3.03 ad_61 in scope_775 and both Pacific scopes are ineligible with no cap, so scope eligibility is the breakdown that decided this.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "element": "copy line naming both channels",
+      "reference": "Open on the calendar",
+      "proposed_change": "Add the line “Open the preview and check both publishing destinations.” above the CTA so users know to confirm both channels.",
+      "reason": "ad_58’s copy never mentions the second channel, and the qualifying outcome requires confirmed publication on both. The line appears in ad_162, which has no delivery data yet, so treat it as an untested idea.",
+      "source_id": "ad_162"
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_213",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_774\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_774\"}, \"spend_usd\": 209.01, \"qualifying_outcomes\": 57, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 9.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_774\"}, \"spend_usd\": 209.01, \"qualifying_outcomes\": 33, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 10.53, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_58\", \"element\": \"copy line naming both channels\", \"proposed_change\": \"Add the line “Open the preview and check both publishing destinations.” above the CTA so users know to confirm both channels.\", \"reference\": \"Open on the calendar\", \"reason\": \"ad_58’s copy never mentions the second channel, and the qualifying outcome requires confirmed publication on both. The line appears in ad_162, which has no delivery data yet, so treat it as an untested idea.\", \"source_id\": \"ad_162\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_213\", \"detail\": \"Budget $135, objective cost_per_outcome on first_confirmed_two_channel_cross_post, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-10.\"}, {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief (fanout.md).\"}, {\"source_id\": \"scope_774\", \"detail\": \"US Eastern placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_3154\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_58: 57 on $209.01 spend.\"}, {\"source_id\": \"secondary-report_1568\", \"detail\": \"ad_58 US Eastern: two_channel_publication_failure_rate 30 of 309 (9.71%).\"}, {\"source_id\": \"outcome-report_3156\", \"detail\": \"US Eastern first_confirmed_two_channel_cross_post report for ad_61: 33 on $209.01 spend.\"}, {\"source_id\": \"secondary-report_1569\", \"detail\": \"ad_61 US Eastern: two_channel_publication_failure_rate 18 of 171 (10.53%).\"}, {\"source_id\": \"ad_162\", \"detail\": \"copy line naming both channels: Open on the calendar\"}]",
+  "rationale": "Book ad_58 in the US Eastern scope_774 for the full $135. It costs $3.67 per confirmed two-channel cross-post (57 outcomes on $209.01 spend), and its 9.71% publication failure rate is under the 12% limit. ad_61 in the same scope costs $6.33. The cheaper $3.03 ad_61 in scope_775 and both Pacific scopes are ineligible with no cap, so scope eligibility is the breakdown that decided this."
+ }
+}

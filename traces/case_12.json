@@ -1,0 +1,264 @@
+{
+ "case_id": "case_12",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_41",
+    "scope_46",
+    "scope_101",
+    "scope_102"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 885,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 169,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-18",
+    "asks_for": [
+     "allocation",
+     "calculation"
+    ],
+    "calculation_request": "Calculate net contribution per dollar of observed ad spend for each bookable winner using stated retained-order value of $26.0 USD. Rank eligible Northeast and Midwest inventory by this metric to determine reservation order. Count paid, fulfilled orders for eligible playsets retained through return window. Apply secondary constraint: playset return rate <= 13%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_53",
+     "scope": {
+      "scope_id": "scope_101"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_53",
+     "scope": {
+      "scope_id": "scope_46"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_101",
+     "score": 1.7368421052631575,
+     "blocked": []
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_102",
+     "score": 8.797101449275363,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_41",
+     "score": 5.333333333333333,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_46",
+     "score": 2.586206896551724,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_101",
+     "score": 5.157894736842105,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_102",
+     "score": 7.886075949367088,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_41",
+     "score": 8.154929577464788,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_46",
+     "score": 7.517241379310345,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_52",
+     "scope": "scope_101",
+     "score": 3.6944444444444446,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_52",
+     "scope": "scope_102",
+     "score": 6.536231884057972,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_52",
+     "scope": "scope_41",
+     "score": 8.887323943661972,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_52",
+     "scope": "scope_46",
+     "score": 2.9,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_53",
+     "scope": "scope_101",
+     "score": 5.393442622950819,
+     "blocked": []
+    },
+    {
+     "ad": "ad_53",
+     "scope": "scope_102",
+     "score": 7.53125,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_53",
+     "scope": "scope_41",
+     "score": 10.283018867924529,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_53",
+     "scope": "scope_46",
+     "score": 4.698630136986301,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 13526,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1867,
+    "output_tokens_details": {
+     "thinking_tokens": 1356
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Reserve ad_53 Midwest first ($75, $5.39 net per ad dollar), then ad_53 Northeast ($50, $4.70), using $26 per retained order. Both pass the 13% return limit at 6.25% and 5.88%. ad_51 fails the limit, ad_52's return rate is still pending, and ad_50 earns only $1.74 and $2.59 per dollar.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_53",
+      "element": "video opening and Shop Now prompt",
+      "reference": "00:00–00:03.08",
+      "proposed_change": "Show the Shop Now prompt and the delivery-cutoff reminder within the first three seconds instead of after the product reveal.",
+      "reason": "In the Northeast delivery, the opening window got 0.41 CTA clicks per 100 starts against 1.89 in the 00:03.08–00:05.12 window, so earlier action may help; this is an observation, not a tested effect.",
+      "source_id": "video-segment_141"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_141",
+      "detail": "ad_53 Northeast delivery_186: 0.41 CTA clicks per 100 starts at 00:00–00:03.08"
+     },
+     {
+      "source_id": "video-segment_142",
+      "detail": "ad_53 Northeast delivery_186: 1.89 CTA clicks per 100 starts at 00:03.08–00:05.12"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_12",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_53\", \"scope\": {\"scope_id\": \"scope_101\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_53\", \"scope\": {\"scope_id\": \"scope_46\"}, \"allocation_usd\": 50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_53\", \"scope\": {\"scope_id\": \"scope_101\"}, \"spend_usd\": 61, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"net_value\", \"value\": 329, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 13, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_53\", \"scope\": {\"scope_id\": \"scope_46\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"net_value\", \"value\": 343, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 13, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_101\"}, \"spend_usd\": 76, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"net_value\", \"value\": 132, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"value\": 11.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 13, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_101\"}, \"spend_usd\": 76, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"net_value\", \"value\": 392, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"value\": 18.18, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 13, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_52\", \"scope\": {\"scope_id\": \"scope_101\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"net_value\", \"value\": 266, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 13, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_46\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"net_value\", \"value\": 150, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"value\": 11.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 13, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_46\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"net_value\", \"value\": 436, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"value\": 17.39, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 13, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_52\", \"scope\": {\"scope_id\": \"scope_46\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"net_value\", \"value\": 232, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 13, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_53\", \"element\": \"video opening and Shop Now prompt\", \"proposed_change\": \"Show the Shop Now prompt and the delivery-cutoff reminder within the first three seconds instead of after the product reveal.\", \"reference\": \"00:00–00:03.08\", \"reason\": \"In the Northeast delivery, the opening window got 0.41 CTA clicks per 100 starts against 1.89 in the 00:03.08–00:05.12 window, so earlier action may help; this is an observation, not a tested effect.\", \"source_id\": \"video-segment_141\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_12\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, playset_return_rate <= 13%, cutoff 2026-12-16.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_101\", \"detail\": \"Midwest placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_392\", \"detail\": \"Midwest retained_eligible_playset_order report for ad_50: 8 on $76 spend.\"}, {\"source_id\": \"secondary-report_219\", \"detail\": \"ad_50 Midwest: playset_return_rate 1 of 9 (11.11%).\"}, {\"source_id\": \"scope_46\", \"detail\": \"Northeast placement, eligible=True, cap $89.\"}, {\"source_id\": \"outcome-report_376\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 8 on $58 spend.\"}, {\"source_id\": \"secondary-report_210\", \"detail\": \"ad_50 Northeast: playset_return_rate 1 of 9 (11.11%).\"}, {\"source_id\": \"outcome-report_386\", \"detail\": \"Midwest retained_eligible_playset_order report for ad_51: 18 on $76 spend.\"}, {\"source_id\": \"secondary-report_215\", \"detail\": \"ad_51 Midwest: playset_return_rate 4 of 22 (18.18%).\"}, {\"source_id\": \"outcome-report_370\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 19 on $58 spend.\"}, {\"source_id\": \"secondary-report_206\", \"detail\": \"ad_51 Northeast: playset_return_rate 4 of 23 (17.39%).\"}, {\"source_id\": \"outcome-report_390\", \"detail\": \"Midwest retained_eligible_playset_order report for ad_52: 13 on $72 spend.\"}, {\"source_id\": \"secondary-report_217\", \"detail\": \"ad_52 Midwest: playset_return_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_374\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_52: 12 on $80 spend.\"}, {\"source_id\": \"secondary-report_208\", \"detail\": \"ad_52 Northeast: playset_return_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_388\", \"detail\": \"Midwest retained_eligible_playset_order report for ad_53: 15 on $61 spend.\"}, {\"source_id\": \"secondary-report_216\", \"detail\": \"ad_53 Midwest: playset_return_rate 1 of 16 (6.25%).\"}, {\"source_id\": \"outcome-report_372\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_53: 16 on $73 spend.\"}, {\"source_id\": \"secondary-report_207\", \"detail\": \"ad_53 Northeast: playset_return_rate 1 of 17 (5.88%).\"}, {\"source_id\": \"video-segment_141\", \"detail\": \"ad_53 Northeast delivery_186: 0.41 CTA clicks per 100 starts at 00:00–00:03.08\"}, {\"source_id\": \"video-segment_142\", \"detail\": \"ad_53 Northeast delivery_186: 1.89 CTA clicks per 100 starts at 00:03.08–00:05.12\"}]",
+  "rationale": "Reserve ad_53 Midwest first ($75, $5.39 net per ad dollar), then ad_53 Northeast ($50, $4.70), using $26 per retained order. Both pass the 13% return limit at 6.25% and 5.88%. ad_51 fails the limit, ad_52's return rate is still pending, and ad_50 earns only $1.74 and $2.59 per dollar."
+ }
+}

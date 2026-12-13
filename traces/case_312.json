@@ -1,0 +1,149 @@
+{
+ "case_id": "case_312",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_838",
+    "scope_839"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 757,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 131,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-20",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "How much additional spend can be used for fulfilled featured multipack orders before the next operating cutoff, given USD 145 available budget and USD 720 total campaign budget with USD 360 testing allowance?"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 145.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_838",
+     "score": 0.2104032729398013,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_839",
+     "score": 0.1402688486265342,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3217,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 634,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The unallocated budget of USD 145 matches the ad limit for ad_67 in Greater London (scope_838), which has confirmed outcomes at USD 4.75 per fulfilled multipack order and a 5.56% stock cancellation rate well below the 8% limit. Ad_68 in West Midlands is capped at USD 72 and costs USD 7.13 per order. The full USD 145 can be deployed to ad_67 before the operating cutoff on 2026-12-21; no test is needed because both ads already meet the secondary limit and the primary metric favors ad_67.",
+    "analyzed_findings": {
+     "ad_67_greater_london": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "age_band",
+       "OS",
+       "language",
+       "region"
+      ],
+      "finding": "Ad_67 delivered 198 confirmed fulfilled multipack orders from USD 941.05 spend at USD 4.75 per order. Stock-related cancellation rate was 5.56% (44 cancellations of 792 orders), meeting the 8% limit. Ad limit allows USD 145 additional spend in scope_838."
+     },
+     "ad_68_west_midlands": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "age_band",
+       "OS",
+       "language",
+       "region"
+      ],
+      "finding": "Ad_68 delivered 132 confirmed fulfilled multipack orders from USD 941.05 spend at USD 7.13 per order. Stock-related cancellation rate was 6.35% (44 cancellations of 693 orders), meeting the 8% limit. Ad limit caps spend at USD 72 in scope_839."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_269",
+      "detail": "Ad_67 in Greater London (scope_838) has an effective ad limit of USD 145.0 as of 2026-12-16, with reason: {Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_271",
+      "detail": "Ad_68 in West Midlands (scope_839) has an effective ad limit of USD 72.0 as of 2026-12-16, with reason: {Approved local backup capacity.}"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_312",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 145,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_838\"}, \"spend_usd\": 941.05, \"qualifying_outcomes\": 198, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_839\"}, \"spend_usd\": 941.05, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 6.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_312\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-17.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_838\", \"detail\": \"Greater London placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3369\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 198 on $941.05 spend.\"}, {\"source_id\": \"secondary-report_1671\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 44 of 792 (5.56%).\"}, {\"source_id\": \"ad-limit_269\", \"detail\": \"ad_67 limit in scope_838: max $145.0, capacity None. Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_839\", \"detail\": \"West Midlands placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3371\", \"detail\": \"West Midlands fulfilled_featured_multipack_order report for ad_68: 132 on $941.05 spend.\"}, {\"source_id\": \"secondary-report_1672\", \"detail\": \"ad_68 West Midlands: stock_related_cancellation_rate 44 of 693 (6.35%).\"}, {\"source_id\": \"ad-limit_271\", \"detail\": \"ad_68 limit in scope_839: max $72.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "The unallocated budget of USD 145 matches the ad limit for ad_67 in Greater London (scope_838), which has confirmed outcomes at USD 4.75 per fulfilled multipack order and a 5.56% stock cancellation rate well below the 8% limit. Ad_68 in West Midlands is capped at USD 72 and costs USD 7.13 per order. The full USD 145 can be deployed to ad_67 before the operating cutoff on 2026-12-21; no test is needed because both ads already meet the secondary limit and the primary metric favors ad_67."
+ }
+}

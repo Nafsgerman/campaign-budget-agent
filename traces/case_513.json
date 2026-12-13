@@ -1,0 +1,162 @@
+{
+ "case_id": "case_513",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_1323",
+    "scope_1324"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 822,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 203,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request does not specify test structure or pricing breakdown"
+    },
+    "result_needed_by": "2026-07-26",
+    "asks_for": [
+     "image_detail",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Determine reservable inventory for CHAGEE pickup slot as of 2026-07-24 given USD 135 allocation, USD 480 total campaign budget, and 8% maximum paid pickup cancellation rate constraint"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_1323"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_1323",
+     "score": 0.18747962178024127,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_1323",
+     "score": 0.18747962178024127,
+     "blocked": []
+    },
+    {
+     "ad": "ad_106",
+     "scope": "scope_1324",
+     "score": 0.19905278330702175,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6742,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2424,
+    "output_tokens_details": {
+     "thinking_tokens": 1782
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Nothing can be reserved today for the matcha pickup card. ad_101 is the matching image (both matcha cups, including the green-topped one), but its cancellation rate is 8.91% (31 of 348), above the 8% limit. ad_102 passes at 5.88% but shows a single Da Hong Pao cup, which the Jul 23 limit excludes from this placement, so its $135 booking cannot fill this slot.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "element": "pickup availability line",
+      "reference": "Keep both cups and the “Silky cap” callout; add “Check which drinks your shop has available.”",
+      "proposed_change": "Keep the two-cup matcha layout and the “Silky cap” label unchanged, and add the availability line from the ad_175 copy for a later approved run.",
+      "reason": "ad_101 and ad_102 both cost $5.33 per order, so cost does not separate them; cancellations do (8.91% against 5.88%). The availability line is untested, so confirm the cancellation rate is at or below 8% before booking it.",
+      "source_id": "ad-limit_656"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_656",
+      "detail": "Jul 23: pickup card must show both matcha presentations, including the green-topped cup; single-serve oolong art excluded"
+     },
+     {
+      "source_id": "secondary-report_2499",
+      "detail": "ad_101 cancellations 31 of 348 = 8.91%, above the 8% limit"
+     },
+     {
+      "source_id": "secondary-report_2314",
+      "detail": "ad_102 cancellations 18 of 306 = 5.88%, within the 8% limit"
+     },
+     {
+      "source_id": "ad-limit_659",
+      "detail": "Jul 23: the same placement sign-off excludes ad_102's single-serve oolong artwork"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_513",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_1323\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_1323\"}, \"spend_usd\": 736.08, \"qualifying_outcomes\": 138, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_1323\"}, \"spend_usd\": 736.08, \"qualifying_outcomes\": 138, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 8.91, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_101\", \"element\": \"pickup availability line\", \"proposed_change\": \"Keep the two-cup matcha layout and the “Silky cap” label unchanged, and add the availability line from the ad_175 copy for a later approved run.\", \"reference\": \"Keep both cups and the “Silky cap” callout; add “Check which drinks your shop has available.”\", \"reason\": \"ad_101 and ad_102 both cost $5.33 per order, so cost does not separate them; cancellations do (8.91% against 5.88%). The availability line is untested, so confirm the cancellation rate is at or below 8% before booking it.\", \"source_id\": \"ad-limit_656\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_513\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_1323\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_4823\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 138 on $736.08 spend.\"}, {\"source_id\": \"secondary-report_2499\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 31 of 348 (8.91%).\"}, {\"source_id\": \"ad-limit_656\", \"detail\": \"ad_101 limit in scope_1323: max $135.0, capacity None. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.\"}, {\"source_id\": \"outcome-report_4821\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 138 on $736.08 spend.\"}, {\"source_id\": \"secondary-report_2314\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 18 of 306 (5.88%).\"}, {\"source_id\": \"ad-limit_659\", \"detail\": \"ad_102 limit in scope_1323: max $135.0, capacity None. Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.\"}]",
+  "rationale": "Nothing can be reserved today for the matcha pickup card. ad_101 is the matching image (both matcha cups, including the green-topped one), but its cancellation rate is 8.91% (31 of 348), above the 8% limit. ad_102 passes at 5.88% but shows a single Da Hong Pao cup, which the Jul 23 limit excludes from this placement, so its $135 booking cannot fill this slot."
+ }
+}

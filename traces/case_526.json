@@ -1,0 +1,163 @@
+{
+ "case_id": "case_526",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_990",
+    "scope_991"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 797,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-19",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_990"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_991"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_990",
+     "score": 0.1703784836314957,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_990",
+     "score": 0.09735913350371182,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_991",
+     "score": 0.05726720879624327,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3877,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 591,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_97 in Colorado (USD 65) and ad_98 in Texas (USD 35). Ad_97 delivers fulfilled first orders at USD 5.87 each—65% cheaper than ad_98's USD 10.27 in the same market—and meets the 10% uninstall limit at 5.88%. Ad_98 in Texas costs USD 17.46 per order but is the only eligible option for that scope; both ads pass the secondary limit there.",
+    "analyzed_findings": {
+     "colorado_early_access_ios": {
+      "varied": [
+       "creative and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "OS",
+       "age band",
+       "language"
+      ],
+      "finding": "Ad_97 (early-access lifestyle scene) cost USD 5.87 per fulfilled first order on USD 65 spend with 154 outcomes and 5.88% seven-day uninstalls. Ad_98 (exclusive-drops phone scene) cost USD 10.27 per order on the same budget with 88 outcomes and 7.91% uninstalls. Ad_97 meets the secondary limit; ad_98 also passes. Ad_97 is the clear winner on primary metric."
+     },
+     "texas_early_access_android": {
+      "varied": [
+       "creative and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "OS",
+       "age band",
+       "language"
+      ],
+      "finding": "Ad_98 (exclusive-drops phone scene) cost USD 17.46 per fulfilled first order on USD 35 spend with 55 outcomes and 6.25% seven-day uninstalls. This is the only tested option for Texas Android; it meets the secondary limit."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "element": "copy messaging",
+      "reference": "{Looking for early-access drops? Check what's available in the PUMA app before placing your first order.}",
+      "proposed_change": "Test a shorter, action-first variant: {Early-access drops are live in the PUMA app. Place your first order now.} to reduce cognitive load and emphasize urgency.",
+      "reason": "Ad_97 already outperforms on cost per order; tightening the copy may further lower friction and improve conversion velocity in Colorado."
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_526",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_990\"}, \"allocation_usd\": 65}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_991\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_990\"}, \"spend_usd\": 903.87, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.87, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_991\"}, \"spend_usd\": 960.41, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 17.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_990\"}, \"spend_usd\": 903.87, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.91, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_97\", \"element\": \"copy messaging\", \"proposed_change\": \"Test a shorter, action-first variant: {Early-access drops are live in the PUMA app. Place your first order now.} to reduce cognitive load and emphasize urgency.\", \"reference\": \"{Looking for early-access drops? Check what's available in the PUMA app before placing your first order.}\", \"reason\": \"Ad_97 already outperforms on cost per order; tightening the copy may further lower friction and improve conversion velocity in Colorado.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_526\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-15.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_990\", \"detail\": \"Colorado placement, eligible=True, cap $65.\"}, {\"source_id\": \"outcome-report_3828\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 154 on $903.87 spend.\"}, {\"source_id\": \"secondary-report_1891\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 33 of 561 (5.88%).\"}, {\"source_id\": \"ad-limit_407\", \"detail\": \"ad_97 limit in scope_990: max $65.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3826\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_98: 88 on $903.87 spend.\"}, {\"source_id\": \"secondary-report_1890\", \"detail\": \"ad_98 Colorado: seven_day_uninstall_rate 66 of 834 (7.91%).\"}, {\"source_id\": \"ad-limit_406\", \"detail\": \"ad_98 limit in scope_990: max $65.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_991\", \"detail\": \"Texas placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3830\", \"detail\": \"Texas fulfilled_first_app_order_from_new_install report for ad_98: 55 on $960.41 spend.\"}, {\"source_id\": \"secondary-report_1892\", \"detail\": \"ad_98 Texas: seven_day_uninstall_rate 22 of 352 (6.25%).\"}]",
+  "rationale": "Fund ad_97 in Colorado (USD 65) and ad_98 in Texas (USD 35). Ad_97 delivers fulfilled first orders at USD 5.87 each—65% cheaper than ad_98's USD 10.27 in the same market—and meets the 10% uninstall limit at 5.88%. Ad_98 in Texas costs USD 17.46 per order but is the only eligible option for that scope; both ads pass the secondary limit there."
+ }
+}

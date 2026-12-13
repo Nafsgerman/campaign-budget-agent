@@ -1,0 +1,169 @@
+{
+ "case_id": "case_505",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_975",
+    "scope_976"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 807,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-18",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_975"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_976"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_975",
+     "score": 0.27594665031427257,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_975",
+     "score": 0.18396443354284836,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_976",
+     "score": 0.12987012987012986,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 5061,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 725,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_117 in California (USD 75) and ad_118 in Florida (USD 35). Ad_117 delivers the lowest cost per retained order at USD 3.62 with a 7.59% return rate well below the 10% limit. Ad_118 costs USD 5.44 in California and USD 7.70 in Florida; the Florida deployment meets the secondary limit at 7.28% but costs more per outcome. The fixed allocation exhausts both scopes' caps and leaves USD 40 unallocated, insufficient for a priced test before the 2026-07-18 deadline.",
+    "analyzed_findings": {
+     "california_ad_117_vs_ad_118": {
+      "varied": [
+       "video and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_117 (getaway video, fit-focused copy) achieved 162 retained orders at USD 3.62 per outcome with 7.59% return rate. Ad_118 (training video, workout-context copy) achieved 108 retained orders at USD 5.44 per outcome with 6.67% return rate. Both meet the 10% return limit. Ad_117 is 50% cheaper per outcome and qualifies for the California USD 75 cap."
+     },
+     "florida_ad_118": {
+      "varied": [
+       "region and OS"
+      ],
+      "held_fixed": [
+       "ad_118 video and copy",
+       "audience",
+       "age band",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_118 in Florida (Android, 35–44) delivered 81 retained orders at USD 7.70 per outcome with 7.28% return rate, meeting the 10% secondary limit. This is the only eligible option for the Florida scope (USD 35 cap)."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "detail": "Ad_117 media: {media/jbl/soundgear-sisters-getaway-1148597707925628.mp4}; copy: {Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.}",
+      "source_id": "ad_117"
+     },
+     {
+      "detail": "Ad_118 media: {media/jbl/soundgear-sisters-training-1022795287549995.mp4}; copy: {Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.}",
+      "source_id": "ad_118"
+     },
+     {
+      "detail": "Unallocated budget (USD 40) is below the minimum cost of a two-arm test and does not settle before 2026-07-18.",
+      "source_id": "budget_constraint"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_505",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_975\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_976\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_975\"}, \"spend_usd\": 587.07, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.59, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_976\"}, \"spend_usd\": 623.7, \"qualifying_outcomes\": 81, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.28, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_975\"}, \"spend_usd\": 587.07, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_505\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-15.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_975\", \"detail\": \"California placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_3783\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 162 on $587.07 spend.\"}, {\"source_id\": \"secondary-report_1870\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 33 of 435 (7.59%).\"}, {\"source_id\": \"ad-limit_397\", \"detail\": \"ad_117 limit in scope_975: max $75.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3781\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_118: 108 on $587.07 spend.\"}, {\"source_id\": \"secondary-report_1869\", \"detail\": \"ad_118 California: eligible_soundgear_clips_return_rate 17 of 255 (6.67%).\"}, {\"source_id\": \"ad-limit_396\", \"detail\": \"ad_118 limit in scope_975: max $75.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_976\", \"detail\": \"Florida placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3785\", \"detail\": \"Florida retained_eligible_soundgear_clips_order report for ad_118: 81 on $623.7 spend.\"}, {\"source_id\": \"secondary-report_1871\", \"detail\": \"ad_118 Florida: eligible_soundgear_clips_return_rate 44 of 604 (7.28%).\"}, {\"source_id\": \"ad_117\", \"detail\": \"Ad_117 media: {media/jbl/soundgear-sisters-getaway-1148597707925628.mp4}; copy: {Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.}\"}, {\"source_id\": \"ad_118\", \"detail\": \"Ad_118 media: {media/jbl/soundgear-sisters-training-1022795287549995.mp4}; copy: {Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.}\"}]",
+  "rationale": "Fund ad_117 in California (USD 75) and ad_118 in Florida (USD 35). Ad_117 delivers the lowest cost per retained order at USD 3.62 with a 7.59% return rate well below the 10% limit. Ad_118 costs USD 5.44 in California and USD 7.70 in Florida; the Florida deployment meets the secondary limit at 7.28% but costs more per outcome. The fixed allocation exhausts both scopes' caps and leaves USD 40 unallocated, insufficient for a priced test before the 2026-07-18 deadline."
+ }
+}

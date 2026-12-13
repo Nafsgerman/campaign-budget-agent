@@ -1,0 +1,210 @@
+{
+ "case_id": "case_126",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_1120",
+    "scope_1121"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_126"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 877,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 132,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [
+     "ad_198",
+     "ad_199"
+    ],
+    "test_prices": null,
+    "result_needed_by": "2026-02-09",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "image_detail",
+     "copy_line",
+     "video_timestamp"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 145.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_116",
+     "scope": "scope_1121",
+     "score": 0.16870100228242532,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_198",
+     "scope": "scope_1120",
+     "score": 0.048634493078937524,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    },
+    {
+     "ad": "ad_199",
+     "scope": "scope_1120",
+     "score": 0.06609302905599201,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan_json_repair",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 1047,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1165,
+    "output_tokens_details": {
+     "thinking_tokens": 230
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "error": "Expecting ',' delimiter: line 1 column 2330 (char 2329)"
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8373,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4000,
+    "output_tokens_details": {
+     "thinking_tokens": 3048
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Nothing new is booked today: the fixed plan allocates $0, ad_116 is a West Coast scope with no cap, and ad_198 and ad_199 are excluded by the request. Of the two tested edits, only ad_199 meets the signed Feb 5 handoff, because its played footage opens on “Still sorting shifts in the group chat?”, and it cost $15.13 per verified project versus $20.56. The $145 stays available for a follow-up test on ad_199.",
+    "analyzed_findings": {
+     "ab-test_126": {
+      "varied": [
+       "footage window played",
+       "scenes shown"
+      ],
+      "held_fixed": [
+       "copy",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "delivery dates"
+      ],
+      "finding": "ad_198 played the populated schedule (00:06.3–00:11.5): $801.90 spend, 39 outcomes, $20.56 each, 7.35% failures (45/612). ad_199 played the group-chat prompt (00:00–00:05.2): $801.90 spend, 53 outcomes, $15.13 each, 6.45% failures (36/558). Both are under the 10% limit, but only ad_199 meets the Feb 5 handoff; the result applies to the full played footage, not to any single element."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "current typed-prompt ending",
+       "populated schedule ending"
+      ],
+      "varied": [
+       "ending scene"
+      ],
+      "held_fixed": [
+       "group-chat opener",
+       "copy",
+       "CTA",
+       "offer",
+       "destination",
+       "Northeast audience",
+       "placement"
+      ],
+      "decision_rule": "Switch if cost per verified first published project improves and post-publish verification failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": null
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_199",
+      "element": "closing scene",
+      "reference": "00:03.691–00:05.2",
+      "proposed_change": "Keep the group-chat headline in the opening and end on the populated schedule headed “One schedule the whole team can see.”",
+      "reason": "The schedule window drew 0.84 CTA clicks per 100 starts in ad_198 versus 0.64 for ad_199’s matching window, but the arms differed in several ways, so test this one change.",
+      "source_id": "video-segment_548"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_546",
+      "detail": "ad_199 opens at 00:00–00:01.663 with “Still sorting shifts in the group chat?”, as the Feb 5 handoff requires"
+     },
+     {
+      "source_id": "video-segment_544",
+      "detail": "ad_198 at 00:07.963–00:09.991 shows only the populated weekly schedule, with Priya Nair’s time off marked Approved, and no group-chat problem"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_126",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 145,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_198\", \"scope\": {\"scope_id\": \"scope_1120\"}, \"spend_usd\": 801.9, \"qualifying_outcomes\": 39, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 20.56, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_199\", \"scope\": {\"scope_id\": \"scope_1120\"}, \"spend_usd\": 801.9, \"qualifying_outcomes\": 53, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 15.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 6.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_199\", \"element\": \"closing scene\", \"proposed_change\": \"Keep the group-chat headline in the opening and end on the populated schedule headed “One schedule the whole team can see.”\", \"reference\": \"00:03.691–00:05.2\", \"reason\": \"The schedule window drew 0.84 CTA clicks per 100 starts in ad_198 versus 0.64 for ad_199’s matching window, but the arms differed in several ways, so test this one change.\", \"source_id\": \"video-segment_548\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_126\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"footage window played\", \"scenes shown\"], \"held_fixed\": [\"copy\", \"audience\", \"placement\", \"offer\", \"destination\", \"delivery dates\"], \"finding\": \"ad_198 played the populated schedule (00:06.3–00:11.5): $801.90 spend, 39 outcomes, $20.56 each, 7.35% failures (45/612). ad_199 played the group-chat prompt (00:00–00:05.2): $801.90 spend, 53 outcomes, $15.13 each, 6.45% failures (36/558). Both are under the 10% limit, but only ad_199 meets the Feb 5 handoff; the result applies to the full played footage, not to any single element.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2016\"], \"spend_usd\": 801.9, \"qualifying_outcomes\": 39, \"cost_per_outcome\": 20.56, \"secondary_rate_pct\": 7.35, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2015\"], \"spend_usd\": 801.9, \"qualifying_outcomes\": 53, \"cost_per_outcome\": 15.13, \"secondary_rate_pct\": 6.45, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current typed-prompt ending\", \"populated schedule ending\"], \"varied\": [\"ending scene\"], \"held_fixed\": [\"group-chat opener\", \"copy\", \"CTA\", \"offer\", \"destination\", \"Northeast audience\", \"placement\"], \"decision_rule\": \"Switch if cost per verified first published project improves and post-publish verification failure rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_126\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_1120\", \"detail\": \"Northeast placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_5231\", \"detail\": \"Northeast verified_first_published_working_project report for ad_198: 39 on $801.9 spend.\"}, {\"source_id\": \"secondary-report_2078\", \"detail\": \"ad_198 Northeast: post_publish_verification_failure_rate 45 of 612 (7.35%).\"}, {\"source_id\": \"ad-limit_808\", \"detail\": \"ad_198 limit in scope_1120: max $145.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5230\", \"detail\": \"Northeast verified_first_published_working_project report for ad_199: 53 on $801.9 spend.\"}, {\"source_id\": \"secondary-report_2077\", \"detail\": \"ad_199 Northeast: post_publish_verification_failure_rate 36 of 558 (6.45%).\"}, {\"source_id\": \"ad-limit_807\", \"detail\": \"ad_199 limit in scope_1120: max $145.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_126\", \"detail\": \"Completed comparison reported 2026-02-05 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_546\", \"detail\": \"ad_199 opens at 00:00–00:01.663 with “Still sorting shifts in the group chat?”, as the Feb 5 handoff requires\"}, {\"source_id\": \"video-segment_544\", \"detail\": \"ad_198 at 00:07.963–00:09.991 shows only the populated weekly schedule, with Priya Nair’s time off marked Approved, and no group-chat problem\"}, {\"source_id\": \"video-segment_548\", \"detail\": \"closing scene: 00:03.691–00:05.2\"}]",
+  "rationale": "Nothing new is booked today: the fixed plan allocates $0, ad_116 is a West Coast scope with no cap, and ad_198 and ad_199 are excluded by the request. Of the two tested edits, only ad_199 meets the signed Feb 5 handoff, because its played footage opens on “Still sorting shifts in the group chat?”, and it cost $15.13 per verified project versus $20.56. The $145 stays available for a follow-up test on ad_199."
+ }
+}

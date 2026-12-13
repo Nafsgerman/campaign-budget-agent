@@ -1,0 +1,155 @@
+{
+ "case_id": "case_580",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_634",
+    "scope_635"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 746,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 121,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-09",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Identify which creative earns the next $160 budget allocation while optimizing for cost per fulfilled first grocery order with substitution rate capped at 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_634"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_634",
+     "score": 0.17018720592651918,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_635",
+     "score": 0.1842063110683966,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_634",
+     "score": 0.12013214535989587,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4195,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 364,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $160 to ad_82. Ad_81 fails the 10% substitution rate cap at 11.0%, leaving only ad_82 eligible. Ad_82 meets the limit at 8.0% substitution rate and costs $8.32 per fulfilled order in the eligible Atlanta iOS scope.",
+    "analyzed_findings": {
+     "ad_81_atlanta_ios": {
+      "varied": [
+       "copy and video"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_81 spent $1,198.68, delivered 204 fulfilled orders at $5.88 per order, but substitution rate was 11.0% (121 of 1,100 orders), exceeding the 10% cap. Blocked from allocation."
+     },
+     "ad_82_atlanta_ios": {
+      "varied": [
+       "copy and video"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_82 spent $1,198.68, delivered 144 fulfilled orders at $8.32 per order, with substitution rate of 8.0% (96 of 1,200 orders), meeting the 10% limit. Eligible for the $160 allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_580",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_634\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_634\"}, \"spend_usd\": 1198.68, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_634\"}, \"spend_usd\": 1198.68, \"qualifying_outcomes\": 204, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_580\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-05.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_634\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_2693\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 204 on $1198.68 spend.\"}, {\"source_id\": \"secondary-report_1350\", \"detail\": \"ad_81 Atlanta: substitution_rate 121 of 1100 (11%).\"}, {\"source_id\": \"outcome-report_2695\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_82: 144 on $1198.68 spend.\"}, {\"source_id\": \"secondary-report_1351\", \"detail\": \"ad_82 Atlanta: substitution_rate 96 of 1200 (8%).\"}]",
+  "rationale": "Allocate the $160 to ad_82. Ad_81 fails the 10% substitution rate cap at 11.0%, leaving only ad_82 eligible. Ad_82 meets the limit at 8.0% substitution rate and costs $8.32 per fulfilled order in the eligible Atlanta iOS scope."
+ }
+}

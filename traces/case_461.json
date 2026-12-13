@@ -1,0 +1,134 @@
+{
+ "case_id": "case_461",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_560",
+    "scope_561"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 787,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 124,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-22",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Allocate $130 budget to creatives optimizing for cost per fulfilled first app order, subject to seven-day uninstall rate ≤ 10%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 130.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_560",
+     "score": 0.27082795976270313,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_561",
+     "score": 0.27858027238959965,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_560",
+     "score": 0.20634511220015475,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3670,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 296,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $130 to ad_97 in Colorado (scope_560). It delivers the lowest cost per fulfilled first app order at $3.69 versus ad_98's $4.85, and meets the 10% uninstall cap at exactly 10.0%. All other options are blocked by missing scope caps or ineligible scope.",
+    "analyzed_findings": {
+     "ad_97_colorado_ios": {
+      "varied": [
+       "creative"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "ad_97 cost $3.69 per fulfilled first order on $775.40 spend with 210 outcomes and 10.0% seven-day uninstall rate (67 uninstalls of 670 installs). ad_98 cost $4.85 per order on the same spend with 160 outcomes and 8.0% uninstall rate. ad_97 meets the 10% uninstall limit; ad_98 also passes but is 31% more expensive per order."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_461",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 130,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_560\"}, \"spend_usd\": 775.4, \"qualifying_outcomes\": 210, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_560\"}, \"spend_usd\": 775.4, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.85, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_461\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_560\", \"detail\": \"Colorado placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2437\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 210 on $775.4 spend.\"}, {\"source_id\": \"secondary-report_1235\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 67 of 670 (10%).\"}, {\"source_id\": \"outcome-report_2439\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_98: 160 on $775.4 spend.\"}, {\"source_id\": \"secondary-report_1236\", \"detail\": \"ad_98 Colorado: seven_day_uninstall_rate 40 of 500 (8%).\"}]",
+  "rationale": "Allocate the $130 to ad_97 in Colorado (scope_560). It delivers the lowest cost per fulfilled first app order at $3.69 versus ad_98's $4.85, and meets the 10% uninstall cap at exactly 10.0%. All other options are blocked by missing scope caps or ineligible scope."
+ }
+}

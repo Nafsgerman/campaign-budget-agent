@@ -1,0 +1,155 @@
+{
+ "case_id": "case_101",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_1113",
+    "scope_1114"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 811,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 109,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-26",
+    "asks_for": [
+     "image_detail",
+     "creative_edit",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_1113"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_1113",
+     "score": 0.22702595992498273,
+     "blocked": []
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_1113",
+     "score": 0.22702595992498273,
+     "blocked": []
+    },
+    {
+     "ad": "ad_106",
+     "scope": "scope_1114",
+     "score": 0.24104396974482586,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6578,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2099,
+    "output_tokens_details": {
+     "thinking_tokens": 1356
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the ad_102 image in the placement today. It shows one cocoa-topped Da Hong Pao cup with a tea inset, which the Jul 23 store note allows, and it passes the 8% cancellation limit at 5.88%. The $135 booking stays, but ad_101’s art is a two-drink matcha hero that falls outside the placement, even though it has the same $4.40 per order and 5.17% cancellations.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "element": "two-drink matcha hero image",
+      "reference": "ad_101 image: two cups labeled “tea’ramisu Matcha Latte” and “tea’ramisu Matcha Latte with Cap”",
+      "proposed_change": "Replace it with one served cocoa-topped Da Hong Pao cup and the tea-swirl inset, as in ad_102, keeping the “Silky cap & cocoa dusting” callout.",
+      "reason": "Store ops cleared only a single cocoa-topped Da Hong Pao cup, and ad_102 already shows it. ad_101 and ad_102 tie at $4.40 per order, so no image can be credited with the result.",
+      "source_id": "ad-limit_653"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_653",
+      "detail": "Jul 23 sign-off: Da Hong Pao with Cap only, a single served cocoa-topped cup, ingredient inset fine, two served drinks or any matcha hero outside the placement"
+     },
+     {
+      "source_id": "ad_102",
+      "detail": "Image shows one cocoa-topped cup, the callout “Silky cap & cocoa dusting,” and a Da Hong Pao tea inset"
+     },
+     {
+      "source_id": "outcome-report_4215",
+      "detail": "ad_101: $709.17 spend, 161 fulfilled orders, $4.40 each; cancellations 21 of 406 (5.17%)"
+     },
+     {
+      "source_id": "outcome-report_4213",
+      "detail": "ad_102: $709.17 spend, 161 fulfilled orders, $4.40 each; cancellations 21 of 357 (5.88%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_101",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_1113\"}, \"allocation_usd\": 135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_1113\"}, \"spend_usd\": 709.17, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_1113\"}, \"spend_usd\": 709.17, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_101\", \"element\": \"two-drink matcha hero image\", \"proposed_change\": \"Replace it with one served cocoa-topped Da Hong Pao cup and the tea-swirl inset, as in ad_102, keeping the “Silky cap & cocoa dusting” callout.\", \"reference\": \"ad_101 image: two cups labeled “tea’ramisu Matcha Latte” and “tea’ramisu Matcha Latte with Cap”\", \"reason\": \"Store ops cleared only a single cocoa-topped Da Hong Pao cup, and ad_102 already shows it. ad_101 and ad_102 tie at $4.40 per order, so no image can be credited with the result.\", \"source_id\": \"ad-limit_653\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_101\", \"detail\": \"Budget $135, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_1113\", \"detail\": \"Los Angeles placement, eligible=True, cap $135.\"}, {\"source_id\": \"outcome-report_4215\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 161 on $709.17 spend.\"}, {\"source_id\": \"secondary-report_2069\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 21 of 406 (5.17%).\"}, {\"source_id\": \"ad-limit_653\", \"detail\": \"ad_101 limit in scope_1113: max $135.0, capacity None. Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.\"}, {\"source_id\": \"outcome-report_4213\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 161 on $709.17 spend.\"}, {\"source_id\": \"secondary-report_2068\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 21 of 357 (5.88%).\"}, {\"source_id\": \"ad-limit_650\", \"detail\": \"ad_102 limit in scope_1113: max $135.0, capacity None. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.\"}, {\"source_id\": \"ad_102\", \"detail\": \"Image shows one cocoa-topped cup, the callout “Silky cap & cocoa dusting,” and a Da Hong Pao tea inset\"}]",
+  "rationale": "Put the ad_102 image in the placement today. It shows one cocoa-topped Da Hong Pao cup with a tea inset, which the Jul 23 store note allows, and it passes the 8% cancellation limit at 5.88%. The $135 booking stays, but ad_101’s art is a two-drink matcha hero that falls outside the placement, even though it has the same $4.40 per order and 5.17% cancellations."
+ }
+}

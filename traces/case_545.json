@@ -1,0 +1,159 @@
+{
+ "case_id": "case_545",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_608"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 763,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 9,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-18",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_608"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_608",
+     "score": null,
+     "blocked": [
+      "primary pending",
+      "fewer than 9 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_608",
+     "score": 0.09268621503201886,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 2933,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 592,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the $130 to ad_98. It has 11 confirmed fulfilled first app orders at $10.79 per outcome, meets the 10% uninstall limit at 7.95%, and exceeds the 9-outcome minimum. ad_97 is blocked: its primary metric is pending and it has zero confirmed outcomes. The $65 unallocated budget cannot fund a new test because no eligible ad has 9 confirmed outcomes yet.",
+    "analyzed_findings": {
+     "ad_98_confirmed": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "spend"
+      ],
+      "finding": "ad_98 delivered 11 fulfilled first app orders on $118.68 spend, costing $10.79 per outcome. Seven-day uninstall rate is 7.95% (7 uninstalls of 88 installs), meeting the ≤10% limit. This ad is eligible and meets all constraints."
+     },
+     "ad_97_blocked": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "media",
+       "audience",
+       "placement",
+       "spend"
+      ],
+      "finding": "ad_97 spent $118.68 and generated 207 clicks but zero confirmed outcomes; the qualification review remains open. It cannot be funded until the outcome report settles and confirms at least 9 orders."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2600",
+      "detail": "ad_98 confirmed outcomes: 11 fulfilled first app orders from 88 new installs."
+     },
+     {
+      "source_id": "secondary-report_1310",
+      "detail": "ad_98 seven-day uninstall rate: 7 uninstalls of 88 installs = 7.95%, within the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_2601",
+      "detail": "ad_97 outcome qualification review still open; no confirmed outcomes available for decision."
+     },
+     {
+      "source_id": "ad-limit_119",
+      "detail": "ad_98 has a $65 ad-level cap effective 2026-10-13, matching the remaining unallocated budget."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_545",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_608\"}, \"allocation_usd\": 65}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_608\"}, \"spend_usd\": 118.68, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.95, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_608\"}, \"spend_usd\": 118.68, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_545\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-14.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_608\", \"detail\": \"Colorado placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_2601\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: pending on $118.68 spend.\"}, {\"source_id\": \"secondary-report_1309\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 5 of 69 (7.25%).\"}, {\"source_id\": \"outcome-report_2600\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_98: 11 on $118.68 spend.\"}, {\"source_id\": \"secondary-report_1310\", \"detail\": \"ad_98 Colorado: seven_day_uninstall_rate 7 of 88 (7.95%).\"}, {\"source_id\": \"ad-limit_119\", \"detail\": \"ad_98 limit in scope_608: max $65.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit the $130 to ad_98. It has 11 confirmed fulfilled first app orders at $10.79 per outcome, meets the 10% uninstall limit at 7.95%, and exceeds the 9-outcome minimum. ad_97 is blocked: its primary metric is pending and it has zero confirmed outcomes. The $65 unallocated budget cannot fund a new test because no eligible ad has 9 confirmed outcomes yet."
+ }
+}

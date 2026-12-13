@@ -1,0 +1,259 @@
+{
+ "case_id": "case_28",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_22",
+    "scope_62",
+    "scope_81",
+    "scope_86"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 896,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 148,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-21",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": "For each booked cohort in Northeast and Midwest, test whether a second substitution inside the same reviewed sample would still meet the featured_bar_substitution_rate limit of 9%. Identify strongest eligible placements that retain featured Creme Bar after returns and substitutions."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_81"
+     },
+     "allocation_usd": 76
+    },
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_22"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 23.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_22",
+     "score": 0.359375,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_62",
+     "score": 0.3116883116883117,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_81",
+     "score": 0.37037037037037035,
+     "blocked": []
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_86",
+     "score": 0.3783783783783784,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_22",
+     "score": 0.24390243902439024,
+     "blocked": []
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_62",
+     "score": 0.6037735849056604,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_81",
+     "score": 0.2682926829268293,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_86",
+     "score": 0.40350877192982454,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_129",
+     "scope": "scope_22",
+     "score": 0.20967741935483872,
+     "blocked": []
+    },
+    {
+     "ad": "ad_129",
+     "scope": "scope_62",
+     "score": 0.410958904109589,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_129",
+     "scope": "scope_81",
+     "score": 0.2028985507246377,
+     "blocked": []
+    },
+    {
+     "ad": "ad_129",
+     "scope": "scope_86",
+     "score": 0.5818181818181818,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_130",
+     "scope": "scope_22",
+     "score": 0.22388059701492538,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_130",
+     "scope": "scope_62",
+     "score": 0.4262295081967213,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_130",
+     "scope": "scope_81",
+     "score": 0.3333333333333333,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_130",
+     "scope": "scope_86",
+     "score": 0.48148148148148145,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 13891,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1970,
+    "output_tokens_details": {
+     "thinking_tokens": 1510
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_127 in the Northeast at $2.70 per retained order and ad_128 in the Midwest at $4.10. Both cohorts sit at 4.76% substitutions (1 of 21), but a second substitution would make it 2 of 21, or 9.52%, over the 9% limit, so neither has room for another error. The other eligible options lost: ad_128 Northeast (18.52%) and ad_127 Midwest (17.86%) fail the limit, ad_129 costs more, and ad_130's substitution reports are still pending.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "element": "video opening",
+      "reference": "00:00–00:02.544",
+      "proposed_change": "Open on a close-up of the Affogato bar wrapper so the featured bar is legible before the subway scene.",
+      "reason": "In the booked Northeast cohort this window drew only 0.48 CTA clicks per 100 starts, and the bar in the frame is small and hard to read.",
+      "source_id": "video-segment_349"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_349",
+      "detail": "ad_127 Northeast delivery, 00:00–00:02.544: 622 playbacks at start, 3 CTA clicks, 0.48 per 100 starts"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_28",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_81\"}, \"allocation_usd\": 76}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_22\"}, \"allocation_usd\": 78}]",
+  "unallocated_budget_usd": 23,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_22\"}, \"spend_usd\": 82, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_81\"}, \"spend_usd\": 54, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_22\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 17.86, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_129\", \"scope\": {\"scope_id\": \"scope_22\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.77, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_130\", \"scope\": {\"scope_id\": \"scope_22\"}, \"spend_usd\": 67, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_81\"}, \"spend_usd\": 82, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.73, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 18.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_129\", \"scope\": {\"scope_id\": \"scope_81\"}, \"spend_usd\": 69, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_130\", \"scope\": {\"scope_id\": \"scope_81\"}, \"spend_usd\": 51, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_127\", \"element\": \"video opening\", \"proposed_change\": \"Open on a close-up of the Affogato bar wrapper so the featured bar is legible before the subway scene.\", \"reference\": \"00:00–00:02.544\", \"reason\": \"In the booked Northeast cohort this window drew only 0.48 CTA clicks per 100 starts, and the bar in the frame is small and hard to read.\", \"source_id\": \"video-segment_349\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_28\", \"detail\": \"Budget $177, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 9%, cutoff 2026-05-18.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_22\", \"detail\": \"Midwest placement, eligible=True, cap $78.\"}, {\"source_id\": \"outcome-report_922\", \"detail\": \"Midwest retained_order_with_featured_creme_bar report for ad_127: 23 on $64 spend.\"}, {\"source_id\": \"secondary-report_515\", \"detail\": \"ad_127 Midwest: featured_bar_substitution_rate 5 of 28 (17.86%).\"}, {\"source_id\": \"scope_81\", \"detail\": \"Northeast placement, eligible=True, cap $76.\"}, {\"source_id\": \"outcome-report_908\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 20 on $54 spend.\"}, {\"source_id\": \"secondary-report_507\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 1 of 21 (4.76%).\"}, {\"source_id\": \"outcome-report_924\", \"detail\": \"Midwest retained_order_with_featured_creme_bar report for ad_128: 20 on $82 spend.\"}, {\"source_id\": \"secondary-report_516\", \"detail\": \"ad_128 Midwest: featured_bar_substitution_rate 1 of 21 (4.76%).\"}, {\"source_id\": \"outcome-report_906\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_128: 22 on $82 spend.\"}, {\"source_id\": \"secondary-report_506\", \"detail\": \"ad_128 Northeast: featured_bar_substitution_rate 5 of 27 (18.52%).\"}, {\"source_id\": \"outcome-report_928\", \"detail\": \"Midwest retained_order_with_featured_creme_bar report for ad_129: 13 on $62 spend.\"}, {\"source_id\": \"secondary-report_519\", \"detail\": \"ad_129 Midwest: featured_bar_substitution_rate 1 of 14 (7.14%).\"}, {\"source_id\": \"outcome-report_912\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_129: 14 on $69 spend.\"}, {\"source_id\": \"secondary-report_510\", \"detail\": \"ad_129 Northeast: featured_bar_substitution_rate 1 of 15 (6.67%).\"}, {\"source_id\": \"outcome-report_926\", \"detail\": \"Midwest retained_order_with_featured_creme_bar report for ad_130: 15 on $67 spend.\"}, {\"source_id\": \"secondary-report_517\", \"detail\": \"ad_130 Midwest: featured_bar_substitution_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_910\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_130: 17 on $51 spend.\"}, {\"source_id\": \"secondary-report_508\", \"detail\": \"ad_130 Northeast: featured_bar_substitution_rate pending at cutoff.\"}, {\"source_id\": \"video-segment_349\", \"detail\": \"ad_127 Northeast delivery, 00:00–00:02.544: 622 playbacks at start, 3 CTA clicks, 0.48 per 100 starts\"}]",
+  "rationale": "Book ad_127 in the Northeast at $2.70 per retained order and ad_128 in the Midwest at $4.10. Both cohorts sit at 4.76% substitutions (1 of 21), but a second substitution would make it 2 of 21, or 9.52%, over the 9% limit, so neither has room for another error. The other eligible options lost: ad_128 Northeast (18.52%) and ad_127 Midwest (17.86%) fail the limit, ad_129 costs more, and ad_130's substitution reports are still pending."
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "case_id": "case_156",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_725",
+    "scope_726"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 837,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 153,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-20",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Allocate USD 125 budget across available scopes (scope_725: Twin Cities iOS, scope_726: Chicago Android) to maximize net fulfilled featured Apple units, subject to late_gift_fulfillment_rate <= 6%, using available room in each approved market where delivery-level results support it."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_725"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_726"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_725",
+     "score": 0.17145738779626826,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_725",
+     "score": 0.11094301563287946,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_726",
+     "score": 0.07593735168486,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4250,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 418,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_09 in Twin Cities iOS (USD 62) and ad_11 in Chicago Android (USD 35) as fixed by the solver. Ad_09 delivers 187 net units at USD 5.83 per outcome with 2.41% late fulfillment, beating ad_11's USD 9.01 cost and meeting the 6% secondary limit in both scopes. The USD 28 unallocated balance is too small to test a third arm before the 2026-12-20 deadline.",
+    "analyzed_findings": {
+     "ad_09_scope_725": {
+      "varied": [
+       "ad creative and media"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "region",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_09 (Apple Watch Series 12) in Twin Cities iOS: USD 62 spend, 187 confirmed net fulfilled units, USD 5.83 cost per outcome, 2.41% late fulfillment rate (22 late of 913 orders). Meets the 6% secondary limit."
+     },
+     "ad_11_scope_726": {
+      "varied": [
+       "ad creative and media"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "region",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_11 (AirPods Max 2) in Chicago Android: USD 35 spend, 88 confirmed net fulfilled units, USD 13.17 cost per outcome, 3.45% late fulfillment rate (22 late of 638 orders). Meets the 6% secondary limit."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_156",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_725\"}, \"allocation_usd\": 62}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_726\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_725\"}, \"spend_usd\": 1090.65, \"qualifying_outcomes\": 187, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 187, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 2.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_726\"}, \"spend_usd\": 1158.85, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 88, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_725\"}, \"spend_usd\": 1090.65, \"qualifying_outcomes\": 121, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 121, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.7, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_156\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_725\", \"detail\": \"Twin Cities placement, eligible=True, cap $62.\"}, {\"source_id\": \"outcome-report_2984\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 187 on $1090.65 spend.\"}, {\"source_id\": \"secondary-report_1486\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 22 of 913 (2.41%).\"}, {\"source_id\": \"ad-limit_186\", \"detail\": \"ad_09 limit in scope_725: max $62.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_2986\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 121 on $1090.65 spend.\"}, {\"source_id\": \"secondary-report_1487\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 52 of 1404 (3.7%).\"}, {\"source_id\": \"ad-limit_187\", \"detail\": \"ad_11 limit in scope_725: max $62.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_726\", \"detail\": \"Chicago placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_2988\", \"detail\": \"Chicago net_fulfilled_featured_apple_unit report for ad_11: 88 on $1158.85 spend.\"}, {\"source_id\": \"secondary-report_1488\", \"detail\": \"ad_11 Chicago: late_gift_fulfillment_rate 22 of 638 (3.45%).\"}]",
+  "rationale": "Fund ad_09 in Twin Cities iOS (USD 62) and ad_11 in Chicago Android (USD 35) as fixed by the solver. Ad_09 delivers 187 net units at USD 5.83 per outcome with 2.41% late fulfillment, beating ad_11's USD 9.01 cost and meeting the 6% secondary limit in both scopes. The USD 28 unallocated balance is too small to test a third arm before the 2026-12-20 deadline."
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "case_id": "case_456",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_1303",
+    "scope_1304"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_456"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 902,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 320,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request references 'two edits actually shown to switchers' and asks to 'Propose one follow-up A/B test on the rollout-ready creative.' Testing allowance is USD 310 of USD 620 total budget. Case budget is USD 160 (scope_1303 cap)."
+    },
+    "result_needed_by": "2026-03-29",
+    "asks_for": [
+     "video_timestamp",
+     "image_detail",
+     "copy_line",
+     "analyze_comparison",
+     "propose_test",
+     "calculation"
+    ],
+    "calculation_request": "Determine observed lift from current two edits shown to switchers. Calculate how much of observed lift can be used. Quantify eligible Fold8 switcher order count per household after returns window (secondary_limit: eligible_fold8_return_rate <= 10%). Identify what can go live today with specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_195",
+     "scope": {
+      "scope_id": "scope_1303"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_194",
+     "scope": "scope_1303",
+     "score": 0.08898173939956669,
+     "blocked": []
+    },
+    {
+     "ad": "ad_195",
+     "scope": "scope_1303",
+     "score": 0.11993190962550293,
+     "blocked": []
+    },
+    {
+     "ad": "ad_45",
+     "scope": "scope_1304",
+     "score": 0.191042241562301,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan_json_repair",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 86,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 83,
+    "output_tokens_details": {
+     "thinking_tokens": 79
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8854,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4000,
+    "output_tokens_details": {
+     "thinking_tokens": 3999
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {}
+  }
+ ],
+ "output": {
+  "case_id": "case_456",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_195\", \"scope\": {\"scope_id\": \"scope_1303\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_195\", \"scope\": {\"scope_id\": \"scope_1303\"}, \"spend_usd\": 775.44, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 6.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_194\", \"scope\": {\"scope_id\": \"scope_1303\"}, \"spend_usd\": 775.44, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 7.46, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_456\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"], \"held_fixed\": [\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"], \"finding\": \"arm_01 (ad_194): spend $775.44, outcomes 69, CPA 11.24, eligible_fold8_return_rate 40/536 = 7.46%; arm_02 (ad_195): spend $775.44, outcomes 93, CPA 8.34, eligible_fold8_return_rate 28/427 = 6.56%\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2269\"], \"spend_usd\": 775.44, \"qualifying_outcomes\": 69, \"cost_per_outcome\": 11.24, \"secondary_rate_pct\": 7.46, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2268\"], \"spend_usd\": 775.44, \"qualifying_outcomes\": 93, \"cost_per_outcome\": 8.34, \"secondary_rate_pct\": 6.56, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_456\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, cutoff 2026-03-26.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_1303\", \"detail\": \"California placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_5225\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_194: 69 on $775.44 spend.\"}, {\"source_id\": \"secondary-report_2294\", \"detail\": \"ad_194 California: eligible_fold8_return_rate 40 of 536 (7.46%).\"}, {\"source_id\": \"ad-limit_790\", \"detail\": \"ad_194 limit in scope_1303: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5224\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_195: 93 on $775.44 spend.\"}, {\"source_id\": \"secondary-report_2293\", \"detail\": \"ad_195 California: eligible_fold8_return_rate 28 of 427 (6.56%).\"}, {\"source_id\": \"ad-limit_789\", \"detail\": \"ad_195 limit in scope_1303: max $160.0, capacity None. Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_456\", \"detail\": \"Completed comparison reported 2026-03-25 with arms arm_01, arm_02.\"}]",
+  "rationale": "Funded only eligible placements with confirmed results that meet the eligible_fold8_return_rate limit: ad_195 in scope_1303 gets $160. $0 stays unallocated because no further eligible, limit-passing option has spend room."
+ }
+}

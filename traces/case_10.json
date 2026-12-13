@@ -1,0 +1,268 @@
+{
+ "case_id": "case_10",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "samsung.md",
+   "scopes": [
+    "scope_01",
+    "scope_36",
+    "scope_42",
+    "scope_45"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 881,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 196,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-24",
+    "asks_for": [
+     "allocation",
+     "calculation"
+    ],
+    "calculation_request": "Commit the current budget (USD 177.0) by market (California scope_42 cap 103.0 and Texas scope_36 cap 77.0). Identify which placement would have room if finance released another dollar. Apply approved return cohorts in both markets. Count one paid and fulfilled Fold8 switcher order per eligible household if kept through return window. Constraint: fold8_switcher_return_rate <= 8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_42"
+     },
+     "allocation_usd": 103
+    },
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_36"
+     },
+     "allocation_usd": 74
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_01",
+     "score": 0.32786885245901637,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_41",
+     "scope": "scope_36",
+     "score": 0.203125,
+     "blocked": []
+    },
+    {
+     "ad": "ad_41",
+     "scope": "scope_42",
+     "score": 0.21875,
+     "blocked": []
+    },
+    {
+     "ad": "ad_41",
+     "scope": "scope_45",
+     "score": 0.48214285714285715,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_01",
+     "score": 0.3148148148148148,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_36",
+     "score": 0.11864406779661017,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_42",
+     "score": 0.3269230769230769,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_45",
+     "score": 0.3103448275862069,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_43",
+     "scope": "scope_01",
+     "score": 0.3235294117647059,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_43",
+     "scope": "scope_36",
+     "score": 0.27419354838709675,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_43",
+     "scope": "scope_42",
+     "score": 0.13636363636363635,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_43",
+     "scope": "scope_45",
+     "score": 0.31746031746031744,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_45",
+     "scope": "scope_01",
+     "score": 0.4406779661016949,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_45",
+     "scope": "scope_36",
+     "score": 0.11688311688311688,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_45",
+     "scope": "scope_42",
+     "score": 0.0967741935483871,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_45",
+     "scope": "scope_45",
+     "score": 0.3283582089552239,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 14069,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1841,
+    "output_tokens_details": {
+     "thinking_tokens": 1229
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_41 in both markets: California $103 at 4.57 per retained order and 6.67% returns, Texas $74 at 4.92 and 7.14%, both under the 8% limit. ad_42 fails the limit in both markets (19.05% California, 12.5% Texas), ad_43 fails in Texas at 19.05%, and ad_45 fails in California at 14.29%. ad_43 California and ad_45 Texas have pending return data and cost more per order ($7.33, $8.56), and the pack gives no settle date. The next dollar goes to ad_41 in Texas (scope_36), the only placement with room: $74 booked against a $77 cap, so $3 is left, while California is at its $103 cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "element": "closing seconds call to action",
+      "reference": "00:03.462–00:04.963",
+      "proposed_change": "For the next version, add a closing line over the group-chat scene, such as “Keep your group chats when you switch,” with the Learn More prompt beside it.",
+      "reason": "The California delivery of this window logged 0 CTA clicks with 350 of 382 viewers still watching, while Texas logged 4 clicks. This is a future edit only; today's bookings keep the same creative.",
+      "source_id": "video-segment_110"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_110",
+      "detail": "California delivery, 00:03.462–00:04.963: 382 playbacks at start, 350 at end, 0 CTA clicks"
+     },
+     {
+      "source_id": "video-segment_126",
+      "detail": "Texas delivery, 00:03.462–00:04.963: 506 playbacks at start, 415 at end, 4 CTA clicks"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_10",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_42\"}, \"allocation_usd\": 103}, {\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_36\"}, \"allocation_usd\": 74}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_36\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"fold8_switcher_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_42\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"fold8_switcher_return_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_36\"}, \"spend_usd\": 59, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"fold8_switcher_return_rate\", \"value\": 12.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_43\", \"scope\": {\"scope_id\": \"scope_36\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.65, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"fold8_switcher_return_rate\", \"value\": 19.05, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_45\", \"scope\": {\"scope_id\": \"scope_36\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.56, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"fold8_switcher_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_42\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.06, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"fold8_switcher_return_rate\", \"value\": 19.05, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_43\", \"scope\": {\"scope_id\": \"scope_42\"}, \"spend_usd\": 66, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"fold8_switcher_return_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_45\", \"scope\": {\"scope_id\": \"scope_42\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 6, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"fold8_switcher_return_rate\", \"value\": 14.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_41\", \"element\": \"closing seconds call to action\", \"proposed_change\": \"For the next version, add a closing line over the group-chat scene, such as “Keep your group chats when you switch,” with the Learn More prompt beside it.\", \"reference\": \"00:03.462–00:04.963\", \"reason\": \"The California delivery of this window logged 0 CTA clicks with 350 of 382 viewers still watching, while Texas logged 4 clicks. This is a future edit only; today's bookings keep the same creative.\", \"source_id\": \"video-segment_110\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_10\", \"detail\": \"Budget $177, objective cost_per_outcome on retained_eligible_fold8_switcher_order, fold8_switcher_return_rate <= 8%, cutoff 2026-03-21.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign brief (samsung.md).\"}, {\"source_id\": \"scope_36\", \"detail\": \"Texas placement, eligible=True, cap $77.\"}, {\"source_id\": \"outcome-report_324\", \"detail\": \"Texas retained_eligible_fold8_switcher_order report for ad_41: 13 on $64 spend.\"}, {\"source_id\": \"secondary-report_180\", \"detail\": \"ad_41 Texas: fold8_switcher_return_rate 1 of 14 (7.14%).\"}, {\"source_id\": \"scope_42\", \"detail\": \"California placement, eligible=True, cap $103.\"}, {\"source_id\": \"outcome-report_308\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_41: 14 on $64 spend.\"}, {\"source_id\": \"secondary-report_171\", \"detail\": \"ad_41 California: fold8_switcher_return_rate 1 of 15 (6.67%).\"}, {\"source_id\": \"outcome-report_328\", \"detail\": \"Texas retained_eligible_fold8_switcher_order report for ad_42: 7 on $59 spend.\"}, {\"source_id\": \"secondary-report_183\", \"detail\": \"ad_42 Texas: fold8_switcher_return_rate 1 of 8 (12.5%).\"}, {\"source_id\": \"outcome-report_306\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_42: 17 on $52 spend.\"}, {\"source_id\": \"secondary-report_170\", \"detail\": \"ad_42 California: fold8_switcher_return_rate 4 of 21 (19.05%).\"}, {\"source_id\": \"outcome-report_322\", \"detail\": \"Texas retained_eligible_fold8_switcher_order report for ad_43: 17 on $62 spend.\"}, {\"source_id\": \"secondary-report_179\", \"detail\": \"ad_43 Texas: fold8_switcher_return_rate 4 of 21 (19.05%).\"}, {\"source_id\": \"outcome-report_310\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_43: 9 on $66 spend.\"}, {\"source_id\": \"secondary-report_172\", \"detail\": \"ad_43 California: fold8_switcher_return_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_326\", \"detail\": \"Texas retained_eligible_fold8_switcher_order report for ad_45: 9 on $77 spend.\"}, {\"source_id\": \"secondary-report_181\", \"detail\": \"ad_45 Texas: fold8_switcher_return_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_312\", \"detail\": \"California retained_eligible_fold8_switcher_order report for ad_45: 6 on $62 spend.\"}, {\"source_id\": \"secondary-report_174\", \"detail\": \"ad_45 California: fold8_switcher_return_rate 1 of 7 (14.29%).\"}, {\"source_id\": \"video-segment_110\", \"detail\": \"California delivery, 00:03.462–00:04.963: 382 playbacks at start, 350 at end, 0 CTA clicks\"}, {\"source_id\": \"video-segment_126\", \"detail\": \"Texas delivery, 00:03.462–00:04.963: 506 playbacks at start, 415 at end, 4 CTA clicks\"}]",
+  "rationale": "Book ad_41 in both markets: California $103 at 4.57 per retained order and 6.67% returns, Texas $74 at 4.92 and 7.14%, both under the 8% limit. ad_42 fails the limit in both markets (19.05% California, 12.5% Texas), ad_43 fails in Texas at 19.05%, and ad_45 fails in California at 14.29%. ad_43 California and ad_45 Texas have pending return data and cost more per order ($7.33, $8.56), and the pack gives no settle date. The next dollar goes to ad_41 in Texas (scope_36), the only placement with room: $74 booked against a $77 cap, so $3 is left, while California is at its $103 cap."
+ }
+}

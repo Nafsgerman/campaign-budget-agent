@@ -1,0 +1,151 @@
+{
+ "case_id": "case_202",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_421",
+    "scope_422"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 821,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 150,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-21",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Reconcile discrepancy between checkout starts and gross orders. Allocate $125 budget to net fulfilled featured Apple units (paid, fulfilled, minus cancellations/returns). Constraint: late_gift_fulfillment_rate <= 6%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_421"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_421",
+     "score": 0.1779510210999068,
+     "blocked": []
+    },
+    {
+     "ad": "ad_09",
+     "scope": "scope_422",
+     "score": 0.22032031183797984,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_421",
+     "score": 0.12710787221421915,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5444,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1591,
+    "output_tokens_details": {
+     "thinking_tokens": 996
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_09 in Twin Cities scope_421 for $125: it costs $5.62 per net fulfilled unit and its 3.85% late-fulfillment rate is inside the 6% limit. ad_11 is dearer at $7.87 and 4.17%, and the cheaper Monterrey scope is ineligible with no cap. The pack has no checkout-start or gross-order counts, so it cannot split that gap; it shows only 1,137 clicks against 105 confirmed net units.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "element": "opening copy line",
+      "reference": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card.",
+      "proposed_change": "Lead with “Check holiday pickup availability for this Apple Watch before you order.” (the ad_145 line), then keep the Circle Card offer.",
+      "reason": "The audience is shoppers checking stock for same-day pickup, and this line speaks to that need. It is untested, so measure net fulfilled units and the late-fulfillment rate.",
+      "source_id": "ad_145"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1952",
+      "detail": "ad_09, scope_421: 105 confirmed units, $5.62 per outcome, from 1,137 clicks"
+     },
+     {
+      "source_id": "secondary-report_1024",
+      "detail": "ad_09, scope_421: late gift fulfillment 20 of 520, 3.85%, under the 6% limit"
+     },
+     {
+      "source_id": "secondary-report_1025",
+      "detail": "ad_11, scope_421: 15 of 360, 4.17%, with 75 units at $7.87 per outcome"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_202",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_421\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_421\"}, \"spend_usd\": 590.05, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 105, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.85, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_421\"}, \"spend_usd\": 590.05, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 75, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 4.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_09\", \"element\": \"opening copy line\", \"proposed_change\": \"Lead with “Check holiday pickup availability for this Apple Watch before you order.” (the ad_145 line), then keep the Circle Card offer.\", \"reference\": \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\", \"reason\": \"The audience is shoppers checking stock for same-day pickup, and this line speaks to that need. It is untested, so measure net fulfilled units and the late-fulfillment rate.\", \"source_id\": \"ad_145\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_202\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-18.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_421\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_1952\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 105 on $590.05 spend.\"}, {\"source_id\": \"secondary-report_1024\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 20 of 520 (3.85%).\"}, {\"source_id\": \"outcome-report_1954\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 75 on $590.05 spend.\"}, {\"source_id\": \"secondary-report_1025\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 15 of 360 (4.17%).\"}, {\"source_id\": \"ad_145\", \"detail\": \"opening copy line: Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\"}]",
+  "rationale": "Book ad_09 in Twin Cities scope_421 for $125: it costs $5.62 per net fulfilled unit and its 3.85% late-fulfillment rate is inside the 6% limit. ad_11 is dearer at $7.87 and 4.17%, and the cheaper Monterrey scope is ineligible with no cap. The pack has no checkout-start or gross-order counts, so it cannot split that gap; it shows only 1,137 clicks against 105 confirmed net units."
+ }
+}

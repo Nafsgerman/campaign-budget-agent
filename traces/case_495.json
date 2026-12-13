@@ -1,0 +1,173 @@
+{
+ "case_id": "case_495",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_1433",
+    "scope_1434"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 869,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 182,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-28",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine how many dollars from the $120 remaining budget can go into next week's budget to support verified first sandbox campaigns published, given the shared cap of $120 (effective 2026-08-24) covering ad_131 and ad_132 together. Provide current rollout allocation and recommend a comparison addressing the draft-to-publish creative question."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1433"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1434"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": {
+    "ad_ids": [
+     "ad_131",
+     "ad_132"
+    ],
+    "cap_usd": 120.0,
+    "effective_on": "2026-08-24"
+   },
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_1433",
+     "score": 0.15384615384615385,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1434",
+     "score": 0.10989010989010989,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5460,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1847,
+    "output_tokens_details": {
+     "thinking_tokens": 1127
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the full $120 into next week's budget: $70 on ad_131 (Texas, $6.50 per verified first campaign, 8.33% failure) and $50 on ad_132 (New York, $9.10, 6.94%). Both meet the 10% failure limit and together use the $120 shared cap effective Aug 24; the $120 limit effective Aug 29 is not yet in force. The draft-to-publish test is awaiting approval and cannot change today's booking.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_131 current copy",
+       "B: ad_184 draft-to-publish line first"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "image",
+       "Learn More CTA",
+       "Texas audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per verified first campaign improves and first sandbox publish failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "Awaiting approval, and no unallocated budget remains after the $120 booking. Results cannot settle by the Aug 28 decision, so run it in a later window."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "element": "opening copy line",
+      "reference": "Create a draft in the sandbox, then publish your first test campaign.",
+      "proposed_change": "Lead with the draft-to-publish line before the “New to LinkedIn Campaign Manager?” benefit sentence, as ad_184 does.",
+      "reason": "This answers the client's question about step order; test it against the current copy and measure verified first campaigns published.",
+      "source_id": "ad_184"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_184",
+      "detail": "Copy opens with “Create a draft in the sandbox, then publish your first test campaign.” followed by the ad_131 copy; same image and Learn More CTA"
+     },
+     {
+      "source_id": "ad-limit_592",
+      "detail": "$120 limit for ad_131 takes effect Aug 29, after the Aug 28 decision deadline"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_495",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1433\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1434\"}, \"allocation_usd\": 50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1433\"}, \"spend_usd\": 546, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1434\"}, \"spend_usd\": 546, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 6.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_131\", \"element\": \"opening copy line\", \"proposed_change\": \"Lead with the draft-to-publish line before the “New to LinkedIn Campaign Manager?” benefit sentence, as ad_184 does.\", \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\", \"reason\": \"This answers the client's question about step order; test it against the current copy and measure verified first campaigns published.\", \"source_id\": \"ad_184\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_131 current copy\", \"B: ad_184 draft-to-publish line first\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"image\", \"Learn More CTA\", \"Texas audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per verified first campaign improves and first sandbox publish failure rate stays <= 10% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"Awaiting approval, and no unallocated budget remains after the $120 booking. Results cannot settle by the Aug 28 decision, so run it in a later window.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_495\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-25.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_1433\", \"detail\": \"Texas placement, eligible=True, cap $105.\"}, {\"source_id\": \"outcome-report_5118\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 84 on $546 spend.\"}, {\"source_id\": \"secondary-report_2452\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 20 of 240 (8.33%).\"}, {\"source_id\": \"ad-limit_590\", \"detail\": \"ad_131 limit in scope_1433: max $70.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1434\", \"detail\": \"New York placement, eligible=True, cap $85.\"}, {\"source_id\": \"outcome-report_5120\", \"detail\": \"New York verified_first_sandbox_campaign_published report for ad_132: 60 on $546 spend.\"}, {\"source_id\": \"secondary-report_2453\", \"detail\": \"ad_132 New York: first_sandbox_publish_failure_rate 20 of 288 (6.94%).\"}, {\"source_id\": \"ad-limit_591\", \"detail\": \"ad_132 limit in scope_1434: max $50.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"ad_184\", \"detail\": \"Copy opens with “Create a draft in the sandbox, then publish your first test campaign.” followed by the ad_131 copy; same image and Learn More CTA\"}, {\"source_id\": \"ad-limit_592\", \"detail\": \"$120 limit for ad_131 takes effect Aug 29, after the Aug 28 decision deadline\"}]",
+  "rationale": "Put the full $120 into next week's budget: $70 on ad_131 (Texas, $6.50 per verified first campaign, 8.33% failure) and $50 on ad_132 (New York, $9.10, 6.94%). Both meet the 10% failure limit and together use the $120 shared cap effective Aug 24; the $120 limit effective Aug 29 is not yet in force. The draft-to-publish test is awaiting approval and cannot change today's booking."
+ }
+}

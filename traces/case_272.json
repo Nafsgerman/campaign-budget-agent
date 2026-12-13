@@ -1,0 +1,151 @@
+{
+ "case_id": "case_272",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_463",
+    "scope_464"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 821,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 155,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-21",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Reconcile discrepancy between checkout starts and gross orders. Allocate $125 budget to net fulfilled featured Apple units (paid, fulfilled, minus cancellations and returns). Constraint: late_gift_fulfillment_rate must remain ≤ 6%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_463"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_463",
+     "score": 0.08320096815672037,
+     "blocked": []
+    },
+    {
+     "ad": "ad_09",
+     "scope": "scope_464",
+     "score": 0.19665683382497542,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_463",
+     "score": 0.11345586566825505,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5511,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1456,
+    "output_tokens_details": {
+     "thinking_tokens": 836
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_11 in Twin Cities scope_463 for the full $125: it costs $8.81 per net fulfilled unit against $12.02 for ad_09, and its 4.17% late-fulfillment rate is under the 6% limit. ad_09's cheaper $5.08 Monterrey row is blocked because that scope is not eligible. Clicks (3,755) sit far above the 195 confirmed units because the final count removes returned lines, excluded SKUs and missed pickup promises. The pack has no checkout-start or gross-order counts, so that gap cannot be sized.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_11",
+      "element": "delivery promise line",
+      "reference": "“Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.”",
+      "proposed_change": "Add a short line stating the promised delivery or pickup date for Twin Cities shoppers.",
+      "reason": "The ad gives no date promise, so shoppers may order without knowing whether it arrives in time. This could reduce late gifts and cancellations, but it is untested.",
+      "source_id": "ad_11"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2104",
+      "detail": "ad_11 in scope_463: 195 confirmed units at $8.81 each"
+     },
+     {
+      "source_id": "secondary-report_1089",
+      "detail": "ad_11 late gift fulfillment: 39 of 936, 4.17%, under the 6% limit"
+     },
+     {
+      "source_id": "outcome-report_2105",
+      "detail": "ad_09 in scope_463: 143 units at $12.02 each. The signed review replaces the cumulative snapshot, and exclusions include returned lines, excluded SKUs and missed pickup promises"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_272",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_463\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_463\"}, \"spend_usd\": 1718.73, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 195, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 4.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_463\"}, \"spend_usd\": 1718.73, \"qualifying_outcomes\": 143, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 143, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 3.85, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_11\", \"element\": \"delivery promise line\", \"proposed_change\": \"Add a short line stating the promised delivery or pickup date for Twin Cities shoppers.\", \"reference\": \"“Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.”\", \"reason\": \"The ad gives no date promise, so shoppers may order without knowing whether it arrives in time. This could reduce late gifts and cancellations, but it is untested.\", \"source_id\": \"ad_11\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_272\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-18.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_463\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_2105\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 143 on $1718.73 spend.\"}, {\"source_id\": \"secondary-report_1088\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 24 of 624 (3.85%).\"}, {\"source_id\": \"outcome-report_2104\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 195 on $1718.73 spend.\"}, {\"source_id\": \"secondary-report_1089\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 39 of 936 (4.17%).\"}, {\"source_id\": \"ad_11\", \"detail\": \"delivery promise line: “Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.”\"}]",
+  "rationale": "Book ad_11 in Twin Cities scope_463 for the full $125: it costs $8.81 per net fulfilled unit against $12.02 for ad_09, and its 4.17% late-fulfillment rate is under the 6% limit. ad_09's cheaper $5.08 Monterrey row is blocked because that scope is not eligible. Clicks (3,755) sit far above the 195 confirmed units because the final count removes returned lines, excluded SKUs and missed pickup promises. The pack has no checkout-start or gross-order counts, so that gap cannot be sized."
+ }
+}

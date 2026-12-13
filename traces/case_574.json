@@ -1,0 +1,138 @@
+{
+ "case_id": "case_574",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_1027",
+    "scope_1028"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 775,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 119,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-16",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Calculate additional spend available for retained eligible Stack Leatherette case orders before next operating cutoff. Count only paid, fulfilled orders retained after return window closes."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1027"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_1027",
+     "score": 0.21989393351442243,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1028",
+     "score": 0.1422843099210969,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3981,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 437,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 150 to ad_33 in Mumbai (scope_1027), which delivers 136 retained eligible Stack Leatherette orders at USD 4.55 per outcome and a 5.71% return rate, both meeting the limits. No unallocated budget remains for additional spend or testing before the 2026-05-16 deadline. The next operating cutoff (2026-05-17) falls after the decision deadline, so no further allocation is possible.",
+    "analyzed_findings": {
+     "ad_33_confirmed": {
+      "varied": [],
+      "held_fixed": [
+       "ad_33",
+       "scope_1027",
+       "Mumbai audience",
+       "Compatible iPhone owners",
+       "age 25–34",
+       "iOS",
+       "en-IN"
+      ],
+      "finding": "Ad_33 spent USD 150 (capped at scope limit) and delivered 136 confirmed retained eligible orders at USD 4.55 per outcome. Eligible case return rate was 5.71% (16 returns of 280 fulfilled orders), meeting the ≤10% secondary limit. Outcome and secondary metrics are confirmed as of 2026-05-14."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_447",
+      "detail": "Scope cap of USD 150 effective 2026-05-13 reflects updated operations approval. Availability is local and cannot be transferred to other regions."
+     },
+     {
+      "source_id": "ad-limit_448",
+      "detail": "Next release for compatible case models in serviceable pin codes is scheduled 2026-05-17, after the decision deadline of 2026-05-16."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_574",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1027\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1027\"}, \"spend_usd\": 618.48, \"qualifying_outcomes\": 136, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 5.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1028\"}, \"spend_usd\": 618.48, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.03, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_574\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-14.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_1027\", \"detail\": \"Mumbai placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_3942\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 136 on $618.48 spend.\"}, {\"source_id\": \"secondary-report_1944\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 16 of 280 (5.71%).\"}, {\"source_id\": \"ad-limit_447\", \"detail\": \"ad_33 limit in scope_1027: max $150.0, capacity None. Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_1028\", \"detail\": \"Delhi NCR placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_3944\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_34: 88 on $618.48 spend.\"}, {\"source_id\": \"secondary-report_1945\", \"detail\": \"ad_34 Delhi NCR: eligible_case_return_rate 40 of 560 (7.14%).\"}, {\"source_id\": \"ad-limit_449\", \"detail\": \"ad_34 limit in scope_1028: max $75.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_448\", \"detail\": \"Next release for compatible case models in serviceable pin codes is scheduled 2026-05-17, after the decision deadline of 2026-05-16.\"}]",
+  "rationale": "The deterministic solver has allocated USD 150 to ad_33 in Mumbai (scope_1027), which delivers 136 retained eligible Stack Leatherette orders at USD 4.55 per outcome and a 5.71% return rate, both meeting the limits. No unallocated budget remains for additional spend or testing before the 2026-05-16 deadline. The next operating cutoff (2026-05-17) falls after the decision deadline, so no further allocation is possible."
+ }
+}

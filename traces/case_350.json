@@ -1,0 +1,163 @@
+{
+ "case_id": "case_350",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amazon.md",
+   "scopes": [
+    "scope_1248",
+    "scope_1249",
+    "scope_1250"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 790,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 169,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-09",
+    "asks_for": [
+     "analyze_comparison",
+     "peer_benchmark",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2195 reference extract as benchmark for cost per fulfilled first grocery order; determine optimal spend allocation across eligible scopes (scope_1249 Atlanta iOS eligible, scope_1250 Chicago Android) subject to substitution_rate <= 10% and total budget USD 640 with testing allowance up to USD 320"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1249"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_1248",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_1249",
+     "score": 0.2842062525375558,
+     "blocked": []
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_1249",
+     "score": 0.23007172824468805,
+     "blocked": []
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_1250",
+     "score": 0.3562399448402666,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6036,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1668,
+    "output_tokens_details": {
+     "thinking_tokens": 1068
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Delivery_2195 is not a usable benchmark: it shows $907.14 spend and 3,770 clicks in ineligible scope_1248, with no confirmed orders or substitution data. Book ad_81 in Atlanta iOS (scope_1249) for the full $160, at $3.52 per fulfilled first order with 6.25% substitution against the 10% limit. ad_82 in the same scope costs more at $4.35, and its cheaper $2.81 Chicago result is blocked because scope_1250 is not eligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_81",
+      "element": "copy opening line",
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "proposed_change": "For a later flight, test leading with “Check delivery for your ZIP code” before the basket prompt, since only eligible ZIPs can produce a fulfilled order.",
+      "reason": "No completed A/B test supports this yet, so it is a hypothesis and not part of today’s booking.",
+      "source_id": "ad_81"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_4606",
+      "detail": "ad_81 in scope_1249: 273 confirmed outcomes on $960.57 spend, $3.52 each"
+     },
+     {
+      "source_id": "secondary-report_2227",
+      "detail": "ad_81 in scope_1249: substitution 26 of 416, 6.25%, within the 10% limit"
+     },
+     {
+      "source_id": "delivery_2195",
+      "detail": "ad_81 in scope_1248: $907.14 spend and 3,770 clicks, but outcomes and substitution unavailable and scope not eligible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_350",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1249\"}, \"allocation_usd\": 160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1249\"}, \"spend_usd\": 960.57, \"qualifying_outcomes\": 273, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.52, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_1249\"}, \"spend_usd\": 960.57, \"qualifying_outcomes\": 221, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.94, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_81\", \"element\": \"copy opening line\", \"proposed_change\": \"For a later flight, test leading with “Check delivery for your ZIP code” before the basket prompt, since only eligible ZIPs can produce a fulfilled order.\", \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"reason\": \"No completed A/B test supports this yet, so it is a hypothesis and not part of today’s booking.\", \"source_id\": \"ad_81\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_350\", \"detail\": \"Budget $160, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, cutoff 2026-07-05.\"}, {\"source_id\": \"campaign_18\", \"detail\": \"Campaign brief (amazon.md).\"}, {\"source_id\": \"scope_1249\", \"detail\": \"Atlanta placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_4606\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_81: 273 on $960.57 spend.\"}, {\"source_id\": \"secondary-report_2227\", \"detail\": \"ad_81 Atlanta: substitution_rate 26 of 416 (6.25%).\"}, {\"source_id\": \"outcome-report_4608\", \"detail\": \"Atlanta fulfilled_eligible_first_grocery_order report for ad_82: 221 on $960.57 spend.\"}, {\"source_id\": \"secondary-report_2228\", \"detail\": \"ad_82 Atlanta: substitution_rate 65 of 819 (7.94%).\"}, {\"source_id\": \"delivery_2195\", \"detail\": \"ad_81 in scope_1248: $907.14 spend and 3,770 clicks, but outcomes and substitution unavailable and scope not eligible\"}, {\"source_id\": \"ad_81\", \"detail\": \"copy opening line: Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\"}]",
+  "rationale": "Delivery_2195 is not a usable benchmark: it shows $907.14 spend and 3,770 clicks in ineligible scope_1248, with no confirmed orders or substitution data. Book ad_81 in Atlanta iOS (scope_1249) for the full $160, at $3.52 per fulfilled first order with 6.25% substitution against the 10% limit. ad_82 in the same scope costs more at $4.35, and its cheaper $2.81 Chicago result is blocked because scope_1250 is not eligible."
+ }
+}

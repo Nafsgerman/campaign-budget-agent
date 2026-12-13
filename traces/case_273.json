@@ -1,0 +1,166 @@
+{
+ "case_id": "case_273",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_1198",
+    "scope_1199",
+    "scope_1200"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 847,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 201,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-23",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2128 as a benchmark for this client. Identify optimal spending allocation across eligible scopes (scope_1199 capped at USD 125) to maximize net contribution from retained eligible playset orders, constrained by late_gift_delivery_rate <= 8% and total budget USD 125."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1199"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1198",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_1199",
+     "score": 2.6757775683317626,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1199",
+     "score": 1.8589381087024819,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1200",
+     "score": 3.854951650550184,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5869,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1676,
+    "output_tokens_details": {
+     "thinking_tokens": 1063
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_50 in scope_1199 for the full $125. It costs $7.07 per retained order against $9.09 for ad_51, and its 4.44% late-delivery rate is under the 8% limit. delivery_2128 is not a usable benchmark: it is ad_50 in ineligible scope_1198 with no outcome or late-delivery data, and ad_51's cheaper Midwest scope_1200 is also ineligible.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "element": "opening copy line",
+      "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+      "proposed_change": "Lead with “Check when the Cozy Cottage playset can arrive before ordering.” and keep the rest of the line.",
+      "reason": "Gift buyers are sensitive to late delivery. No completed test isolates this wording, so treat it as an untested idea for a later round.",
+      "source_id": "ad_50"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2128",
+      "detail": "ad_50, scope_1198 (not eligible): $1,924 spend, 3,200 clicks, outcomes and late-delivery rate unavailable"
+     },
+     {
+      "source_id": "outcome-report_4463",
+      "detail": "ad_50, scope_1199: 288 confirmed retained orders on $2,037.12, $7.07 each; late delivery 32 of 720 (4.44%)"
+     },
+     {
+      "source_id": "outcome-report_4465",
+      "detail": "ad_51, scope_1199: 224 confirmed retained orders on $2,037.12, $9.09 each; late delivery 48 of 736 (6.52%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_273",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1199\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1199\"}, \"spend_usd\": 2037.12, \"qualifying_outcomes\": 288, \"primary\": {\"name\": \"net_value\", \"value\": 5450.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 4.44, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1199\"}, \"spend_usd\": 2037.12, \"qualifying_outcomes\": 224, \"primary\": {\"name\": \"net_value\", \"value\": 3786.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 6.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_50\", \"element\": \"opening copy line\", \"proposed_change\": \"Lead with “Check when the Cozy Cottage playset can arrive before ordering.” and keep the rest of the line.\", \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\", \"reason\": \"Gift buyers are sensitive to late delivery. No completed test isolates this wording, so treat it as an untested idea for a later round.\", \"source_id\": \"ad_50\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_273\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-20.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_1199\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4463\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 288 on $2037.12 spend.\"}, {\"source_id\": \"secondary-report_2173\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 32 of 720 (4.44%).\"}, {\"source_id\": \"outcome-report_4465\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 224 on $2037.12 spend.\"}, {\"source_id\": \"secondary-report_2174\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 48 of 736 (6.52%).\"}, {\"source_id\": \"delivery_2128\", \"detail\": \"ad_50, scope_1198 (not eligible): $1,924 spend, 3,200 clicks, outcomes and late-delivery rate unavailable\"}, {\"source_id\": \"ad_50\", \"detail\": \"opening copy line: Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"}]",
+  "rationale": "Book ad_50 in scope_1199 for the full $125. It costs $7.07 per retained order against $9.09 for ad_51, and its 4.44% late-delivery rate is under the 8% limit. delivery_2128 is not a usable benchmark: it is ad_50 in ineligible scope_1198 with no outcome or late-delivery data, and ad_51's cheaper Midwest scope_1200 is also ineligible."
+ }
+}

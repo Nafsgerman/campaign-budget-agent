@@ -1,0 +1,124 @@
+{
+ "case_id": "case_443",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_923",
+    "scope_924"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 760,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 152,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-18",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for eligible attributed first app opens before the next operating cutoff, given total budget USD 600, testing allowance up to USD 300, and current allocation of USD 140 against two scopes (scope_923 and scope_924, each capped at USD 140)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_923"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_923",
+     "score": 0.23424428332403793,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_924",
+     "score": 0.16731734523145567,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3383,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 305,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "No additional spend is available before the operating cutoff on 2026-09-18. The fixed allocation of USD 140 to ad_63 in scope_923 exhausts that scope's cap. Scope_924 (ad_64) has a USD 70 cap, but the deterministic solver has not allocated to it; the unallocated budget of USD 0 means no funds remain to book a test or expansion. The next limit release (ad-limit_348) takes effect 2026-09-19, after the decision deadline.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_347",
+      "detail": "scope_923 cap USD 140 effective 2026-09-15; scope_924 cap USD 70 effective 2026-09-15. Both are local and non-transferable."
+     },
+     {
+      "source_id": "ad-limit_348",
+      "detail": "Next release for scope_923 is USD 140 effective 2026-09-19, after the decision deadline of 2026-09-18."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_443",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_923\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_923\"}, \"spend_usd\": 986.15, \"qualifying_outcomes\": 231, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.54, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_924\"}, \"spend_usd\": 986.15, \"qualifying_outcomes\": 165, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.98, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 1.92, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_443\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-16.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_923\", \"detail\": \"designated area A placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_3626\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 231 on $986.15 spend.\"}, {\"source_id\": \"secondary-report_1794\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 18 of 708 (2.54%).\"}, {\"source_id\": \"ad-limit_347\", \"detail\": \"ad_63 limit in scope_923: max $140.0, capacity None. Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_924\", \"detail\": \"designated area B placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_3628\", \"detail\": \"designated area B eligible_attributed_first_app_open report for ad_64: 165 on $986.15 spend.\"}, {\"source_id\": \"secondary-report_1795\", \"detail\": \"ad_64 designated area B: install_eligibility_rejection_rate 18 of 936 (1.92%).\"}, {\"source_id\": \"ad-limit_349\", \"detail\": \"ad_64 limit in scope_924: max $70.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_348\", \"detail\": \"Next release for scope_923 is USD 140 effective 2026-09-19, after the decision deadline of 2026-09-18.\"}]",
+  "rationale": "No additional spend is available before the operating cutoff on 2026-09-18. The fixed allocation of USD 140 to ad_63 in scope_923 exhausts that scope's cap. Scope_924 (ad_64) has a USD 70 cap, but the deterministic solver has not allocated to it; the unallocated budget of USD 0 means no funds remain to book a test or expansion. The next limit release (ad-limit_348) takes effect 2026-09-19, after the decision deadline."
+ }
+}

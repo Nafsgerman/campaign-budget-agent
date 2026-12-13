@@ -1,0 +1,175 @@
+{
+ "case_id": "case_371",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_1261",
+    "scope_1262"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 816,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 211,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request mentions testing allowance of USD 420 from brief, but no specific test structure is stated in the request itself."
+    },
+    "result_needed_by": "2026-04-30",
+    "asks_for": [
+     "peer_benchmark",
+     "propose_test",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine which client spend level still makes sense for attended eligible Kangoo E-Tech test drives given the USD 155 budget and cost_per_outcome objective."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_1261"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_1261",
+     "score": 0.1997070962588204,
+     "blocked": []
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_1261",
+     "score": 0.14645187058980164,
+     "blocked": []
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_1262",
+     "score": 0.28261361067148993,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5541,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2484,
+    "output_tokens_details": {
+     "thinking_tokens": 1783
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_75 at the full $155 in Greater London: it costs $5.01 per attended drive with 14.29% no-shows (limit 18%), roughly 30 drives. ad_76 costs $6.83 and its West Midlands scope is ineligible. Ford Pro UK ads have no results in the pack, so they cannot set an engagement target, and delivery_2211 is not in the pack, so delivery_2208 was used.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current closing line",
+       "B: own-route test drive line"
+      ],
+      "varied": [
+       "closing copy line"
+      ],
+      "held_fixed": [
+       "image",
+       "Learn More CTA",
+       "Greater London audience",
+       "iOS",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per attended eligible test drive improves and dealer no-show rate stays <= 18% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget today and no test prices given; results are needed by 2026-04-30."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "closing copy line",
+      "reference": "Get a closer look at the van before you book a test drive.",
+      "proposed_change": "Replace it with “Book a Kangoo E-Tech electric test drive and try it on your own route,” and name a duration only if dealers confirm it.",
+      "reason": "The Ford Pro UK ad names a concrete test-drive format (a 72-hour drive); this idea makes the drive itself the offer.",
+      "source_id": "ad_77"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_77",
+      "detail": "Ford Pro UK copy “Experience a 72-hour test drive in the Ranger Plug-In Hybrid.” (no performance data provided)"
+     },
+     {
+      "source_id": "delivery_2208",
+      "detail": "ad_75 in scope_1261: $600.88 spend, 120 outcomes, $5.01 per outcome, 25 of 175 no-shows (14.29%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_371",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1261\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1261\"}, \"spend_usd\": 600.88, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 14.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_1261\"}, \"spend_usd\": 600.88, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.83, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 14.06, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_75\", \"element\": \"closing copy line\", \"proposed_change\": \"Replace it with “Book a Kangoo E-Tech electric test drive and try it on your own route,” and name a duration only if dealers confirm it.\", \"reference\": \"Get a closer look at the van before you book a test drive.\", \"reason\": \"The Ford Pro UK ad names a concrete test-drive format (a 72-hour drive); this idea makes the drive itself the offer.\", \"source_id\": \"ad_77\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current closing line\", \"B: own-route test drive line\"], \"varied\": [\"closing copy line\"], \"held_fixed\": [\"image\", \"Learn More CTA\", \"Greater London audience\", \"iOS\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per attended eligible test drive improves and dealer no-show rate stays <= 18% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"No unallocated budget today and no test prices given; results are needed by 2026-04-30.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_371\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-26.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_1261\", \"detail\": \"Greater London placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_4640\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 120 on $600.88 spend.\"}, {\"source_id\": \"secondary-report_2239\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 25 of 175 (14.29%).\"}, {\"source_id\": \"outcome-report_4642\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 88 on $600.88 spend.\"}, {\"source_id\": \"secondary-report_2240\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 27 of 192 (14.06%).\"}, {\"source_id\": \"ad_77\", \"detail\": \"Ford Pro UK copy “Experience a 72-hour test drive in the Ranger Plug-In Hybrid.” (no performance data provided)\"}, {\"source_id\": \"delivery_2208\", \"detail\": \"ad_75 in scope_1261: $600.88 spend, 120 outcomes, $5.01 per outcome, 25 of 175 no-shows (14.29%)\"}]",
+  "rationale": "Book ad_75 at the full $155 in Greater London: it costs $5.01 per attended drive with 14.29% no-shows (limit 18%), roughly 30 drives. ad_76 costs $6.83 and its West Midlands scope is ineligible. Ford Pro UK ads have no results in the pack, so they cannot set an engagement target, and delivery_2211 is not in the pack, so delivery_2208 was used."
+ }
+}

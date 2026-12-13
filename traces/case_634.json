@@ -1,0 +1,146 @@
+{
+ "case_id": "case_634",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "apple.md",
+   "scopes": [
+    "scope_653"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 756,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 8,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-08",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 155.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_37",
+     "scope": "scope_653",
+     "score": 0.2013565069944892,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_653",
+     "score": 0.10597710894446799,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3100,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 504,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Both eligible options are blocked by missing scope caps. Ad_37 delivered 19 confirmed outcomes at $4.97 per estimate with 6.19% invalid rate, meeting the 8% secondary limit. Ad_38 hit its $77 ad cap after 10 outcomes at $9.44 each. Neither can absorb the remaining $155 without scope cap approval. Defer allocation pending scope cap data.",
+    "analyzed_findings": {
+     "ad_37_scope_653": {
+      "varied": [
+       "copy and CTA"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_37 (Android trade-in, {Check trade-in value}) spent $94.36, delivered 19 confirmed estimates at $4.97 per outcome, and achieved 6.19% invalid rate, meeting the ≤8% limit. Status: confirmed."
+     },
+     "ad_38_scope_653": {
+      "varied": [
+       "copy and CTA"
+      ],
+      "held_fixed": [
+       "region",
+       "audience",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_38 (iPhone trade-in, {Shop Now}) spent $94.36, delivered 10 confirmed estimates at $9.44 per outcome, achieved 5.49% invalid rate, and hit its $77 ad cap. Status: confirmed but capped."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_129",
+      "detail": "Ad_38 is subject to a $77 ad spend cap effective 2026-11-03, limiting further allocation to this variant."
+     },
+     {
+      "source_id": "scope_653",
+      "detail": "Both ad_37 and ad_38 are blocked from receiving the $155 unallocated budget because scope_653 has no scope cap defined. Scope cap approval is required before either ad can scale."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_634",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 155,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_653\"}, \"spend_usd\": 94.36, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.97, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 6.19, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_653\"}, \"spend_usd\": 94.36, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 5.49, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_634\", \"detail\": \"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-04.\"}, {\"source_id\": \"campaign_08\", \"detail\": \"Campaign brief (apple.md).\"}, {\"source_id\": \"scope_653\", \"detail\": \"California placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2761\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_37: 19 on $94.36 spend.\"}, {\"source_id\": \"secondary-report_1379\", \"detail\": \"ad_37 California: invalid_estimate_rate 6 of 97 (6.19%).\"}, {\"source_id\": \"outcome-report_2759\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_38: 10 on $94.36 spend.\"}, {\"source_id\": \"secondary-report_1380\", \"detail\": \"ad_38 California: invalid_estimate_rate 5 of 91 (5.49%).\"}, {\"source_id\": \"ad-limit_129\", \"detail\": \"ad_38 limit in scope_653: max $77.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Both eligible options are blocked by missing scope caps. Ad_37 delivered 19 confirmed outcomes at $4.97 per estimate with 6.19% invalid rate, meeting the 8% secondary limit. Ad_38 hit its $77 ad cap after 10 outcomes at $9.44 each. Neither can absorb the remaining $155 without scope cap approval. Defer allocation pending scope cap data."
+ }
+}

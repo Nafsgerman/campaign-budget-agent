@@ -1,0 +1,136 @@
+{
+ "case_id": "case_290",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "hersheys.md",
+   "scopes": [
+    "scope_824",
+    "scope_825"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 806,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 155,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-10",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for retained orders containing featured Creme Bar before next operating cutoff, given total budget USD 620, testing allowance up to USD 310, and current allocated spend of USD 160 across two scopes (scope_824 and scope_825 at USD 160 cap each)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_825"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_824",
+     "score": 0.18501387604070305,
+     "blocked": [
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_825",
+     "score": 0.13876040703052728,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3559,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 561,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 80 to ad_128 in scope_825 (Midwest, Android). Ad_127 in scope_824 (Northeast, iPadOS) is blocked by an ad limit of USD 0 effective 2026-05-05, which remains in force until the next retailer stock release on 2026-05-11—after the decision deadline of 2026-05-10. No additional spend can be deployed for retained orders with featured Creme Bars before the operating cutoff.",
+    "analyzed_findings": {
+     "allocation_status": {
+      "booked_ad": "ad_128",
+      "booked_scope": "scope_825",
+      "booked_spend_usd": 80,
+      "total_budget_usd": 620,
+      "testing_allowance_usd": 310,
+      "unallocated_usd": 80,
+      "finding": "Ad_127 (Northeast, iPadOS) achieved 5.41 USD cost per retained order and 6.38% substitution rate, meeting the 10% limit. However, ad limit ad-limit_253 reduced its cap to USD 0 on 2026-05-05 due to local retailer stock constraints. The cap remains USD 0 until 2026-05-11, one day after the decision deadline. Ad_128 (Midwest, Android) is booked at USD 80 with 7.21 USD cost per retained order and 7.59% substitution rate, also meeting limits. No unallocated budget can be spent on either ad before 2026-05-10."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_253",
+      "detail": "Ad_127 cap reduced to USD 0 effective 2026-05-05; reason: {Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_254",
+      "detail": "Ad_127 cap restored to USD 160 effective 2026-05-11, after decision deadline 2026-05-10."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_290",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_825\"}, \"allocation_usd\": 80}]",
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_825\"}, \"spend_usd\": 1167.48, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.59, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_824\"}, \"spend_usd\": 1167.48, \"qualifying_outcomes\": 216, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.41, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 6.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_290\", \"detail\": \"Budget $160, objective cost_per_outcome on retained_order_with_featured_creme_bar, featured_bar_substitution_rate <= 10%, cutoff 2026-05-06.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Campaign brief (hersheys.md).\"}, {\"source_id\": \"scope_824\", \"detail\": \"Northeast placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_3329\", \"detail\": \"Northeast retained_order_with_featured_creme_bar report for ad_127: 216 on $1167.48 spend.\"}, {\"source_id\": \"secondary-report_1651\", \"detail\": \"ad_127 Northeast: featured_bar_substitution_rate 27 of 423 (6.38%).\"}, {\"source_id\": \"ad-limit_253\", \"detail\": \"ad_127 limit in scope_824: max $0.0, capacity 0. Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_825\", \"detail\": \"Midwest placement, eligible=True, cap $160.\"}, {\"source_id\": \"outcome-report_3331\", \"detail\": \"Midwest retained_order_with_featured_creme_bar report for ad_128: 162 on $1167.48 spend.\"}, {\"source_id\": \"secondary-report_1652\", \"detail\": \"ad_128 Midwest: featured_bar_substitution_rate 88 of 1160 (7.59%).\"}, {\"source_id\": \"ad-limit_255\", \"detail\": \"ad_128 limit in scope_825: max $80.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_254\", \"detail\": \"Ad_127 cap restored to USD 160 effective 2026-05-11, after decision deadline 2026-05-10.\"}]",
+  "rationale": "The deterministic solver has allocated USD 80 to ad_128 in scope_825 (Midwest, Android). Ad_127 in scope_824 (Northeast, iPadOS) is blocked by an ad limit of USD 0 effective 2026-05-05, which remains in force until the next retailer stock release on 2026-05-11—after the decision deadline of 2026-05-10. No additional spend can be deployed for retained orders with featured Creme Bars before the operating cutoff."
+ }
+}

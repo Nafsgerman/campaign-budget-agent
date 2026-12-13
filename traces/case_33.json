@@ -1,0 +1,155 @@
+{
+ "case_id": "case_33",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "flipkart.md",
+   "scopes": [
+    "scope_124"
+   ],
+   "deliveries": 1,
+   "outcome_reports": 2,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 1,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 793,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 264,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 50,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Client proposes $50 test budget for delivery-message test arm alongside client-funded booking. Total campaign budget $670 with $330 testing allowance available."
+    },
+    "result_needed_by": "2026-11-21",
+    "asks_for": [
+     "analyze_comparison",
+     "peer_benchmark",
+     "propose_test",
+     "copy_line"
+    ],
+    "calculation_request": "Identify one bundled incentive from peer Meesho first-order creative; explain why peer performance cannot set fair benchmark for Hyderabad Flipkart buyer; propose approved delivery-message test structure within $50 allocation that measures first paid, delivered, eligible app order with secondary constraint on first-order delivery failure rate ≤10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_124"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_124",
+     "score": 0.25,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5744,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2269,
+    "output_tokens_details": {
+     "thinking_tokens": 1564
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Book ad_85 at $50 in Hyderabad: it costs $4.00 per first order and has a 4% delivery failure rate, inside the 10% limit. No other ad has results in the pack. The Meesho free-delivery angle can't set a benchmark, and the delivery-message test is not funded today because $0 is unallocated.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "current copy",
+       "delivery-check line added"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "image",
+       "Shop Now CTA",
+       "first-order offer",
+       "Hyderabad iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first paid delivered eligible app order improves and first-order delivery failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": 100,
+      "fits_deadline": null,
+      "timing_note": "Two arms at $50 each cost $100 against $0 unallocated, so it can't run beside today's booking. The pack gives no settlement date, so results by Nov 21 are unconfirmed."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "element": "opening delivery line",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "proposed_change": "Add “Check delivery for your PIN code before browsing the first-order offer.” above the current line, as ad_171 does, and run it only as the test arm.",
+      "reason": "It tests the delivery message alone without bundling it with other incentives, which the peer ad cannot do.",
+      "source_id": "ad_171"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_91",
+      "detail": "Meesho copy bundles “up to 35% off on your first order” with “Free Delivery,” “Cash-on-delivery” and “Easy returns”; no peer results are in the pack, and its goal, audience and measurement window are not shown to match Hyderabad iOS first-time app shoppers, so free delivery can't be credited on its own."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_33",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_124\"}, \"allocation_usd\": 50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_124\"}, \"spend_usd\": 40, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 4, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_85\", \"element\": \"opening delivery line\", \"proposed_change\": \"Add “Check delivery for your PIN code before browsing the first-order offer.” above the current line, as ad_171 does, and run it only as the test arm.\", \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"reason\": \"It tests the delivery message alone without bundling it with other incentives, which the peer ad cannot do.\", \"source_id\": \"ad_171\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current copy\", \"delivery-check line added\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"image\", \"Shop Now CTA\", \"first-order offer\", \"Hyderabad iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first paid delivered eligible app order improves and first-order delivery failure rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": 100, \"available_for_test_usd\": 0, \"fits_budget\": false, \"timing_note\": \"Two arms at $50 each cost $100 against $0 unallocated, so it can't run beside today's booking. The pack gives no settlement date, so results by Nov 21 are unconfirmed.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_33\", \"detail\": \"Budget $50, objective cost_per_outcome on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-18.\"}, {\"source_id\": \"campaign_19\", \"detail\": \"Campaign brief (flipkart.md).\"}, {\"source_id\": \"scope_124\", \"detail\": \"Hyderabad placement, eligible=True, cap $50.\"}, {\"source_id\": \"outcome-report_1038\", \"detail\": \"Hyderabad first_paid_delivered_eligible_app_order report for ad_85: 10 on $40 spend.\"}, {\"source_id\": \"secondary-report_580\", \"detail\": \"ad_85 Hyderabad: first_order_delivery_failure_rate 2 of 50 (4%).\"}, {\"source_id\": \"ad_91\", \"detail\": \"Meesho copy bundles “up to 35% off on your first order” with “Free Delivery,” “Cash-on-delivery” and “Easy returns”; no peer results are in the pack, and its goal, audience and measurement window are not shown to match Hyderabad iOS first-time app shoppers, so free delivery can't be credited on its \"}, {\"source_id\": \"ad_171\", \"detail\": \"opening delivery line: New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"}]",
+  "rationale": "Book ad_85 at $50 in Hyderabad: it costs $4.00 per first order and has a 4% delivery failure rate, inside the 10% limit. No other ad has results in the pack. The Meesho free-delivery angle can't set a benchmark, and the delivery-message test is not funded today because $0 is unallocated."
+ }
+}

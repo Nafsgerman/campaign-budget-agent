@@ -1,0 +1,274 @@
+{
+ "case_id": "case_29",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_47",
+    "scope_55",
+    "scope_80",
+    "scope_95"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 855,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 157,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-10",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Identify the highest verified-publish count in the archive. Explain why that scope cannot receive the requested budget. Identify which Texas delivery scope both earns outcomes and can accept the next reservation. Count each eligible organization once when its first campaign is verified as published in the sandbox."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_55"
+     },
+     "allocation_usd": 96
+    }
+   ],
+   "unallocated": 49.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_47",
+     "score": 0.13114754098360656,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_55",
+     "score": 0.19230769230769232,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_80",
+     "score": 0.25316455696202533,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_95",
+     "score": 0.24675324675324675,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_47",
+     "score": 0.29411764705882354,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_55",
+     "score": 0.25,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_80",
+     "score": 0.37681159420289856,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_95",
+     "score": 0.28,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_133",
+     "scope": "scope_47",
+     "score": 0.19642857142857142,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_133",
+     "scope": "scope_55",
+     "score": 0.3333333333333333,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_133",
+     "scope": "scope_80",
+     "score": 0.29310344827586204,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_133",
+     "scope": "scope_95",
+     "score": 0.4909090909090909,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_134",
+     "scope": "scope_47",
+     "score": 0.2,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_134",
+     "scope": "scope_55",
+     "score": 0.0958904109589041,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_134",
+     "scope": "scope_80",
+     "score": 0.423728813559322,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_134",
+     "scope": "scope_95",
+     "score": 0.42857142857142855,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 9546,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1939,
+    "output_tokens_details": {
+     "thinking_tokens": 1311
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_132 in Texas (scope_55): 15 verified first publishes at $4.00 each, with 93.75% verification against the 90% limit. The archive high is 27 publishes (ad_133, Mexico City), but that scope is not eligible, has no cap, and verifies only 81.82%. The other Texas ads lost: ad_133 fails at 80.95%, ad_134 fails at 87.5% and costs $10.43, and ad_131 is still pending verification.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_132",
+      "element": "closing line of the copy",
+      "reference": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+      "proposed_change": "Replace “LinkedIn Ads” with “Publish your first campaign in the sandbox.” so the copy names the outcome being measured.",
+      "reason": "The success event is a verified sandbox publish, and the current copy never mentions it.",
+      "source_id": "ad_132"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_962",
+      "detail": "ad_133, Mexico City (scope_95): 27 outcomes, the archive high; scope not eligible, no cap"
+     },
+     {
+      "source_id": "secondary-report_538",
+      "detail": "ad_133, Mexico City: 17 of 21 style check fails; actual 27 of 33 = 81.82%, below the 90% limit"
+     },
+     {
+      "source_id": "outcome-report_940",
+      "detail": "ad_132, Texas (scope_55): 15 outcomes on $60 spend = $4.00 per verified publish"
+     },
+     {
+      "source_id": "secondary-report_525",
+      "detail": "ad_132, Texas: 15 of 16 = 93.75% verification, meets the 90% limit; scope cap $96"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_29",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_55\"}, \"allocation_usd\": 96}]",
+  "unallocated_budget_usd": 49,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_55\"}, \"spend_usd\": 60, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 93.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_47\"}, \"spend_usd\": 61, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 88.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_47\"}, \"spend_usd\": 51, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 93.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_133\", \"scope\": {\"scope_id\": \"scope_47\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.09, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \">=\", \"limit\": 90, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_134\", \"scope\": {\"scope_id\": \"scope_47\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 80, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_55\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \">=\", \"limit\": 90, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_133\", \"scope\": {\"scope_id\": \"scope_55\"}, \"spend_usd\": 51, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 80.95, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_134\", \"scope\": {\"scope_id\": \"scope_55\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"value\": 87.5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \">=\", \"limit\": 90, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_132\", \"element\": \"closing line of the copy\", \"proposed_change\": \"Replace “LinkedIn Ads” with “Publish your first campaign in the sandbox.” so the copy names the outcome being measured.\", \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\", \"reason\": \"The success event is a verified sandbox publish, and the current copy never mentions it.\", \"source_id\": \"ad_132\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_29\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_sandbox_campaign_published, sandbox_publish_verification_rate >= 90%, cutoff 2026-09-08.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_47\", \"detail\": \"New York placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_960\", \"detail\": \"New York verified_first_sandbox_campaign_published report for ad_131: 8 on $61 spend.\"}, {\"source_id\": \"secondary-report_537\", \"detail\": \"ad_131 New York: sandbox_publish_verification_rate 8 of 9 (88.89%).\"}, {\"source_id\": \"scope_55\", \"detail\": \"Texas placement, eligible=True, cap $96.\"}, {\"source_id\": \"outcome-report_942\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 10 on $52 spend.\"}, {\"source_id\": \"secondary-report_526\", \"detail\": \"ad_131 Texas: sandbox_publish_verification_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_956\", \"detail\": \"New York verified_first_sandbox_campaign_published report for ad_132: 15 on $51 spend.\"}, {\"source_id\": \"secondary-report_534\", \"detail\": \"ad_132 New York: sandbox_publish_verification_rate 15 of 16 (93.75%).\"}, {\"source_id\": \"outcome-report_940\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_132: 15 on $60 spend.\"}, {\"source_id\": \"secondary-report_525\", \"detail\": \"ad_132 Texas: sandbox_publish_verification_rate 15 of 16 (93.75%).\"}, {\"source_id\": \"outcome-report_958\", \"detail\": \"New York verified_first_sandbox_campaign_published report for ad_133: 11 on $56 spend.\"}, {\"source_id\": \"secondary-report_535\", \"detail\": \"ad_133 New York: sandbox_publish_verification_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_938\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_133: 17 on $51 spend.\"}, {\"source_id\": \"secondary-report_524\", \"detail\": \"ad_133 Texas: sandbox_publish_verification_rate 17 of 21 (80.95%).\"}, {\"source_id\": \"outcome-report_954\", \"detail\": \"New York verified_first_sandbox_campaign_published report for ad_134: 16 on $80 spend.\"}, {\"source_id\": \"secondary-report_533\", \"detail\": \"ad_134 New York: sandbox_publish_verification_rate 16 of 20 (80%).\"}, {\"source_id\": \"outcome-report_944\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_134: 7 on $73 spend.\"}, {\"source_id\": \"secondary-report_528\", \"detail\": \"ad_134 Texas: sandbox_publish_verification_rate 7 of 8 (87.5%).\"}, {\"source_id\": \"outcome-report_962\", \"detail\": \"ad_133, Mexico City (scope_95): 27 outcomes, the archive high; scope not eligible, no cap\"}, {\"source_id\": \"secondary-report_538\", \"detail\": \"ad_133, Mexico City: 17 of 21 style check fails; actual 27 of 33 = 81.82%, below the 90% limit\"}, {\"source_id\": \"ad_132\", \"detail\": \"closing line of the copy: 3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"}]",
+  "rationale": "Book ad_132 in Texas (scope_55): 15 verified first publishes at $4.00 each, with 93.75% verification against the 90% limit. The archive high is 27 publishes (ad_133, Mexico City), but that scope is not eligible, has no cap, and verifies only 81.82%. The other Texas ads lost: ad_133 fails at 80.95%, ad_134 fails at 87.5% and costs $10.43, and ad_131 is still pending verification."
+ }
+}

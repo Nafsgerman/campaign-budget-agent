@@ -1,0 +1,148 @@
+{
+ "case_id": "case_267",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_1194",
+    "scope_1195"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 777,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 170,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request mentions testing allowance of USD 400 from campaign brief, but no specific test structure is defined in the request itself."
+    },
+    "result_needed_by": "2026-08-24",
+    "asks_for": [
+     "allocation",
+     "creative_edit",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1194"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1194",
+     "score": 0.2580423189403062,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1194",
+     "score": 0.2580423189403062,
+     "blocked": []
+    },
+    {
+     "ad": "ad_49",
+     "scope": "scope_1195",
+     "score": 0.31944021904472164,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6055,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1993,
+    "output_tokens_details": {
+     "thinking_tokens": 1479
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_46 at $120 in scope_1194: it costs $3.88 per confirmed download and its 5.0% failed delivery rate is inside the 8% limit. ad_47 ties on cost but its failure rate is higher at 6.12%, and ad_49 is blocked because its West Coast Android scope is ineligible. ad_46’s current copy lacks the cost and capacity message the placement review requires, so edit it before shipping.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_46",
+      "element": "copy message and audience",
+      "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+      "proposed_change": "Replace it with “Infrastructure architects: download the NVIDIA DGX guide to size the cost and capacity of your AI factory.”",
+      "reason": "Placement approval needs the cost and capacity sizing message, and naming the audience makes it explicit; ad_47’s copy already carries the message, but ad_46’s results do not prove the edited wording will perform the same.",
+      "source_id": "ad_47"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_47",
+      "detail": "Copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.” is the only ad copy with the cost and capacity message"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_267",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1194\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1194\"}, \"spend_usd\": 174.39, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_1194\"}, \"spend_usd\": 174.39, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_46\", \"element\": \"copy message and audience\", \"proposed_change\": \"Replace it with “Infrastructure architects: download the NVIDIA DGX guide to size the cost and capacity of your AI factory.”\", \"reference\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\", \"reason\": \"Placement approval needs the cost and capacity sizing message, and naming the audience makes it explicit; ad_47’s copy already carries the message, but ad_46’s results do not prove the edited wording will perform the same.\", \"source_id\": \"ad_47\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_267\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-21.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_1194\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4451\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 45 on $174.39 spend.\"}, {\"source_id\": \"secondary-report_2167\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 9 of 180 (5%).\"}, {\"source_id\": \"outcome-report_4453\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 45 on $174.39 spend.\"}, {\"source_id\": \"secondary-report_2168\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 9 of 147 (6.12%).\"}, {\"source_id\": \"ad_47\", \"detail\": \"Copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.” is the only ad copy with the cost and capacity message\"}]",
+  "rationale": "Fund ad_46 at $120 in scope_1194: it costs $3.88 per confirmed download and its 5.0% failed delivery rate is inside the 8% limit. ad_47 ties on cost but its failure rate is higher at 6.12%, and ad_49 is blocked because its West Coast Android scope is ineligible. ad_46’s current copy lacks the cost and capacity message the placement review requires, so edit it before shipping."
+ }
+}

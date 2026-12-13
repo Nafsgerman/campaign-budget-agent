@@ -1,0 +1,157 @@
+{
+ "case_id": "case_629",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_1077",
+    "scope_1078"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 142,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-27",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Calculate additional spend available for attended eligible Kangoo E-Tech test drives before next operating cutoff, given total budget USD 810, testing allowance up to USD 420, and current spend of USD 155 as of 2026-04-23"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_1078"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_1077",
+     "score": 0.3024470717624416,
+     "blocked": [
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_1078",
+     "score": 0.21996150673632117,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4205,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 758,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 77 to ad_76 (Kangoo E-Tech, West Midlands, Android, 55+) because it meets the 18% no-show limit at 15.07% and qualifies under the current ad cap. Ad_75 is blocked: its ad limit dropped to USD 0 on 2026-04-22 due to local dealer appointment availability constraints and cannot be reactivated until 2026-04-28, after the decision deadline. Unallocated budget of USD 78 cannot be deployed before cutoff because no other eligible ad–scope pair is available and testing allowance does not change the binding constraint.",
+    "analyzed_findings": {
+     "ad_76_west_midlands": {
+      "varied": [
+       "ad variant and region"
+      ],
+      "held_fixed": [
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "success event definition"
+      ],
+      "finding": "Ad_76 spent USD 290.96 to deliver 64 attended eligible test drives at USD 4.55 per outcome, with a 15.07% no-show rate (44 no-shows of 292 scheduled). This meets the 18% secondary limit. The current allocation of USD 77 is within the USD 130 scope cap for West Midlands."
+     },
+     "ad_75_greater_london": {
+      "varied": [
+       "ad variant and region"
+      ],
+      "held_fixed": [
+       "audience",
+       "age band",
+       "OS",
+       "language",
+       "success event definition"
+      ],
+      "finding": "Ad_75 spent USD 290.96 to deliver 88 attended eligible test drives at USD 3.31 per outcome, with a 15.62% no-show rate (60 no-shows of 384 scheduled). It meets the 18% secondary limit and is cheaper per outcome, but the ad limit was reduced to USD 0 on 2026-04-22 and remains blocked until 2026-04-28, after the 2026-04-27 decision deadline."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_484",
+      "detail": "Ad_75 ad limit set to USD 0 effective 2026-04-22 with reason: {Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_485",
+      "detail": "Ad_75 ad limit will reset to USD 155 effective 2026-04-28, one day after the decision deadline of 2026-04-27."
+     },
+     {
+      "source_id": "budget_calculation",
+      "detail": "Total budget USD 810 minus testing allowance USD 420 equals USD 390 operational spend capacity. Current spend USD 155 plus fixed allocation USD 77 equals USD 232 deployed. Remaining unallocated budget USD 78 cannot be assigned to any eligible ad–scope pair before cutoff because ad_75 is blocked and no other options qualify."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_629",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_1078\"}, \"allocation_usd\": 77}]",
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_1078\"}, \"spend_usd\": 290.96, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.07, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1077\"}, \"spend_usd\": 290.96, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.62, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_629\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-23.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_1077\", \"detail\": \"Greater London placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4109\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 88 on $290.96 spend.\"}, {\"source_id\": \"secondary-report_2024\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 60 of 384 (15.62%).\"}, {\"source_id\": \"ad-limit_484\", \"detail\": \"ad_75 limit in scope_1077: max $0.0, capacity 0. Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_1078\", \"detail\": \"West Midlands placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4111\", \"detail\": \"West Midlands attended_eligible_kangoo_e_tech_test_drive report for ad_76: 64 on $290.96 spend.\"}, {\"source_id\": \"secondary-report_2025\", \"detail\": \"ad_76 West Midlands: dealer_no_show_rate 44 of 292 (15.07%).\"}, {\"source_id\": \"ad-limit_486\", \"detail\": \"ad_76 limit in scope_1078: max $77.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_485\", \"detail\": \"Ad_75 ad limit will reset to USD 155 effective 2026-04-28, one day after the decision deadline of 2026-04-27.\"}]",
+  "rationale": "The deterministic solver has allocated USD 77 to ad_76 (Kangoo E-Tech, West Midlands, Android, 55+) because it meets the 18% no-show limit at 15.07% and qualifies under the current ad cap. Ad_75 is blocked: its ad limit dropped to USD 0 on 2026-04-22 due to local dealer appointment availability constraints and cannot be reactivated until 2026-04-28, after the decision deadline. Unallocated budget of USD 78 cannot be deployed before cutoff because no other eligible ad–scope pair is available and testing allowance does not change the binding constraint."
+ }
+}

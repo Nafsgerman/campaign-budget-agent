@@ -1,0 +1,159 @@
+{
+ "case_id": "case_168",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "att.md",
+   "scopes": [
+    "scope_404",
+    "scope_405"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 890,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 120,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-03-15",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether to proceed with follow-up creative test for ad_28 conditional on current cohort settled count equals zero"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 145.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_404",
+     "score": null,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_405",
+     "score": 0.04248990864669641,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_404",
+     "score": 0.10734412738169782,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5730,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1849,
+    "output_tokens_details": {
+     "thinking_tokens": 1184
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book nothing today: the Dallas–Fort Worth scope has no cap, so the $145 stays unallocated and available for a test. ad_28 produced 0 qualifying households on $470.70 and 1,047 clicks, so the account note's zero-count condition is met and a follow-up creative test is justified. ad_29 had 60 households at $9.32, but it is blocked by the same missing scope cap and cannot be booked.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_28 current copy",
+       "B: ad_28 plus device-check opening line"
+      ],
+      "varied": [
+       "opening copy line"
+      ],
+      "held_fixed": [
+       "still image",
+       "Shop Now CTA",
+       "Dallas–Fort Worth iOS audience",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per household with four lines active improves and number transfer failure stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "No test prices were provided, so cost is unknown and must stay within $145. Outcomes settle seven days after the last click, so results cannot arrive by 2026-03-15."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "element": "opening copy line",
+      "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+      "proposed_change": "Add “Check all four devices before you start switching your household.” as the first line, keeping the image and Shop Now CTA unchanged.",
+      "reason": "ad_28 has 0 qualifying households from 1,047 clicks, so test a prompt that asks households to check all four phones before they click.",
+      "source_id": "ad_151"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_151",
+      "detail": "Same still and Shop Now CTA as ad_28, with the added first line “Check all four devices before you start switching your household.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_168",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 145,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_404\"}, \"spend_usd\": 470.7, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.87, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_404\"}, \"spend_usd\": 558.95, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_28\", \"element\": \"opening copy line\", \"proposed_change\": \"Add “Check all four devices before you start switching your household.” as the first line, keeping the image and Shop Now CTA unchanged.\", \"reference\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\", \"reason\": \"ad_28 has 0 qualifying households from 1,047 clicks, so test a prompt that asks households to check all four phones before they click.\", \"source_id\": \"ad_151\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_28 current copy\", \"B: ad_28 plus device-check opening line\"], \"varied\": [\"opening copy line\"], \"held_fixed\": [\"still image\", \"Shop Now CTA\", \"Dallas–Fort Worth iOS audience\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per household with four lines active improves and number transfer failure stays <= 10% after both arms settle.\", \"fits_deadline\": false, \"timing_note\": \"No test prices were provided, so cost is unknown and must stay within $145. Outcomes settle seven days after the last click, so results cannot arrive by 2026-03-15.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_168\", \"detail\": \"Budget $145, objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, number_transfer_failure_rate <= 10%, cutoff 2026-03-11.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Campaign brief (att.md).\"}, {\"source_id\": \"scope_404\", \"detail\": \"Dallas–Fort Worth placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_1895\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_28: 0 on $470.7 spend.\"}, {\"source_id\": \"secondary-report_998\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 20 of 254 (7.87%).\"}, {\"source_id\": \"outcome-report_1893\", \"detail\": \"Dallas–Fort Worth four_distinct_lines_active_and_ports_complete report for ad_29: 60 on $558.95 spend.\"}, {\"source_id\": \"secondary-report_999\", \"detail\": \"ad_29 Dallas–Fort Worth: number_transfer_failure_rate 24 of 318 (7.55%).\"}, {\"source_id\": \"ad-limit_87\", \"detail\": \"ad_29 limit in scope_404: max $72.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"ad_151\", \"detail\": \"Same still and Shop Now CTA as ad_28, with the added first line “Check all four devices before you start switching your household.”\"}]",
+  "rationale": "Book nothing today: the Dallas–Fort Worth scope has no cap, so the $145 stays unallocated and available for a test. ad_28 produced 0 qualifying households on $470.70 and 1,047 clicks, so the account note's zero-count condition is met and a follow-up creative test is justified. ad_29 had 60 households at $9.32, but it is blocked by the same missing scope cap and cannot be booked."
+ }
+}

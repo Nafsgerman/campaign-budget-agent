@@ -1,0 +1,161 @@
+{
+ "case_id": "case_226",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_433",
+    "scope_434"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 788,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-04-30",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Which creative earns the next $155 when optimizing for attended eligible Kangoo E-Tech test drives with dealer no-show rate capped at 18%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_433"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_433",
+     "score": 0.22678074425316977,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_434",
+     "score": 0.23090879102754414,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_433",
+     "score": 0.175239666013813,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4032,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 508,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $155 to ad_76. Ad_75 fails the 18% dealer no-show cap at 19.0%, so it is blocked. Ad_76 meets the cap at 16.0% and costs $5.71 per attended test drive, qualifying it for the eligible scope in Greater London.",
+    "analyzed_findings": {
+     "ad_75_scope_433": {
+      "varied": [
+       "creative and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_75 spent $485.05 and delivered 110 attended test drives at $4.41 per outcome, but the dealer no-show rate was 19.0% (95 no-shows of 500 test drive bookings), exceeding the 18% limit. Result is confirmed and blocks this ad."
+     },
+     "ad_76_scope_433": {
+      "varied": [
+       "creative and copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_76 spent $485.05 and delivered 85 attended test drives at $5.71 per outcome. The dealer no-show rate was 16.0% (68 no-shows of 425 bookings), meeting the 18% cap. Result is confirmed and qualifies for allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_76",
+      "element": "CTA button text",
+      "reference": "{Book Now}",
+      "proposed_change": "Test {Book a Test Drive} to reinforce the specific action and reduce ambiguity about what the booking entails.",
+      "reason": "Ad_76's CTA is direct and action-oriented, which may contribute to its lower no-show rate (16%) versus ad_75 (19%). Clarifying the booking type could further reduce dealer friction and no-shows in future campaigns."
+     }
+    ],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_226",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_433\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_433\"}, \"spend_usd\": 485.05, \"qualifying_outcomes\": 85, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 16, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_433\"}, \"spend_usd\": 485.05, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.41, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 19, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_76\", \"element\": \"CTA button text\", \"proposed_change\": \"Test {Book a Test Drive} to reinforce the specific action and reduce ambiguity about what the booking entails.\", \"reference\": \"{Book Now}\", \"reason\": \"Ad_76's CTA is direct and action-oriented, which may contribute to its lower no-show rate (16%) versus ad_75 (19%). Clarifying the booking type could further reduce dealer friction and no-shows in future campaigns.\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_226\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-26.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_433\", \"detail\": \"Greater London placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_1992\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: 110 on $485.05 spend.\"}, {\"source_id\": \"secondary-report_1041\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 95 of 500 (19%).\"}, {\"source_id\": \"outcome-report_1994\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 85 on $485.05 spend.\"}, {\"source_id\": \"secondary-report_1042\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 68 of 425 (16%).\"}]",
+  "rationale": "Allocate the $155 to ad_76. Ad_75 fails the 18% dealer no-show cap at 19.0%, so it is blocked. Ad_76 meets the cap at 16.0% and costs $5.71 per attended test drive, qualifying it for the eligible scope in Greater London."
+ }
+}

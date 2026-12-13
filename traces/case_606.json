@@ -1,0 +1,158 @@
+{
+ "case_id": "case_606",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_1363",
+    "scope_1364",
+    "scope_1365"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 847,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 174,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-23",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2352 as a benchmark for this client. Identify where to allocate budget for net contribution from retained eligible playset orders (paid, fulfilled orders kept through return window)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1364"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1363",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_1364",
+     "score": 2.544112078758046,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1364",
+     "score": 1.756531616811814,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1365",
+     "score": 3.6810699588477362,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5830,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1464,
+    "output_tokens_details": {
+     "thinking_tokens": 988
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book all $125 on ad_50 in scope_1364: it costs $7.34 per retained playset order and late delivery is 4.44%, inside the 8% limit. ad_51 also passes at 6.52% but costs $9.43 per order. delivery_2352 is not a usable benchmark: it shows $1,247.20 spend and 2,130 clicks but no confirmed orders or late-delivery rate, and its scope is ineligible. The $5.55 ad_51 Midwest Android report is also ineligible and covers a different region and OS.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "element": "delivery line in copy",
+      "reference": "“check delivery before you order”",
+      "proposed_change": "Replace it with “Check the delivery date for your address before you order,” so the line names the exact check gift shoppers need.",
+      "reason": "Late gift delivery is the limiting metric, so the copy should prompt a delivery-date check. No completed test isolates this edit, so treat it as unproven.",
+      "source_id": "ad_50"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2352",
+      "detail": "ad_50 in scope_1363 (Northeast, iOS): $1,247.20 spend and 2,130 clicks, but outcomes and late-delivery rate unavailable and scope not eligible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_606",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1364\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1364\"}, \"spend_usd\": 1320.5, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"net_value\", \"value\": 3359.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 4.44, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1364\"}, \"spend_usd\": 1320.5, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"net_value\", \"value\": 2319.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 6.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_50\", \"element\": \"delivery line in copy\", \"proposed_change\": \"Replace it with “Check the delivery date for your address before you order,” so the line names the exact check gift shoppers need.\", \"reference\": \"“check delivery before you order”\", \"reason\": \"Late gift delivery is the limiting metric, so the copy should prompt a delivery-date check. No completed test isolates this edit, so treat it as unproven.\", \"source_id\": \"ad_50\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_606\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-20.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_1364\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4933\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 180 on $1320.5 spend.\"}, {\"source_id\": \"secondary-report_2362\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 12 of 270 (4.44%).\"}, {\"source_id\": \"outcome-report_4935\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 140 on $1320.5 spend.\"}, {\"source_id\": \"secondary-report_2363\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 27 of 414 (6.52%).\"}, {\"source_id\": \"delivery_2352\", \"detail\": \"ad_50 in scope_1363 (Northeast, iOS): $1,247.20 spend and 2,130 clicks, but outcomes and late-delivery rate unavailable and scope not eligible\"}, {\"source_id\": \"ad_50\", \"detail\": \"delivery line in copy: “check delivery before you order”\"}]",
+  "rationale": "Book all $125 on ad_50 in scope_1364: it costs $7.34 per retained playset order and late delivery is 4.44%, inside the 8% limit. ad_51 also passes at 6.52% but costs $9.43 per order. delivery_2352 is not a usable benchmark: it shows $1,247.20 spend and 2,130 clicks but no confirmed orders or late-delivery rate, and its scope is ineligible. The $5.55 ad_51 Midwest Android report is also ineligible and covers a different region and OS."
+ }
+}

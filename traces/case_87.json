@@ -1,0 +1,143 @@
+{
+ "case_id": "case_87",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "starbucks.md",
+   "scopes": [
+    "scope_360"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 849,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-04",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_360"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_360",
+     "score": 0.1669449081803005,
+     "blocked": []
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_360",
+     "score": null,
+     "blocked": [
+      "primary pending",
+      "fewer than 11 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3356,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 450,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the $130 to ad_12. It has 13 confirmed first fulfilled orders at $5.99 each and a 7.84% uninstall rate, both meeting limits. Ad_13 is blocked: its outcomes are pending and fall below the 11-outcome minimum for funding unproven options. The $65 unallocated budget cannot fund a new test within the decision deadline.",
+    "analyzed_findings": {
+     "ad_12_seattle": {
+      "varied": [],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "placement",
+       "region",
+       "age band"
+      ],
+      "finding": "Ad_12 delivered 13 confirmed first fulfilled orders on $77.87 spend, yielding $5.99 cost per outcome. Seven-day uninstall rate was 7.84% (8 uninstalls of 102 installs), meeting the 10% limit. Outcome and secondary metrics are confirmed as of 2026-06-02."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1737",
+      "detail": "Ad_12 confirmed outcomes: 13 first fulfilled attributed app orders from 300 clicks, cohort attribution and fulfillment windows settled."
+     },
+     {
+      "source_id": "secondary-report_931",
+      "detail": "Ad_12 confirmed secondary: 8 seven-day uninstalls of 102 attributed installs = 7.84%, within 10% limit."
+     },
+     {
+      "source_id": "outcome-report_1738",
+      "detail": "Ad_13 outcomes pending: qualification review still open for this cohort; cannot count toward the 11-outcome minimum."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_87",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_360\"}, \"allocation_usd\": 65}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_360\"}, \"spend_usd\": 77.87, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.99, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_360\"}, \"spend_usd\": 77.87, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_87\", \"detail\": \"Budget $130, objective cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, cutoff 2026-06-02.\"}, {\"source_id\": \"campaign_03\", \"detail\": \"Campaign brief (starbucks.md).\"}, {\"source_id\": \"scope_360\", \"detail\": \"Seattle placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1737\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_12: 13 on $77.87 spend.\"}, {\"source_id\": \"secondary-report_931\", \"detail\": \"ad_12 Seattle: seven_day_uninstall_rate 8 of 102 (7.84%).\"}, {\"source_id\": \"ad-limit_77\", \"detail\": \"ad_12 limit in scope_360: max $65.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"outcome-report_1738\", \"detail\": \"Seattle first_fulfilled_attributed_app_order report for ad_13: pending on $77.87 spend.\"}, {\"source_id\": \"secondary-report_930\", \"detail\": \"ad_13 Seattle: seven_day_uninstall_rate 9 of 122 (7.38%).\"}]",
+  "rationale": "Commit the $130 to ad_12. It has 13 confirmed first fulfilled orders at $5.99 each and a 7.84% uninstall rate, both meeting limits. Ad_13 is blocked: its outcomes are pending and fall below the 11-outcome minimum for funding unproven options. The $65 unallocated budget cannot fund a new test within the decision deadline."
+ }
+}

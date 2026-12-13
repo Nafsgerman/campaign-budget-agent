@@ -1,0 +1,158 @@
+{
+ "case_id": "case_485",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nvidia.md",
+   "scopes": [
+    "scope_1314",
+    "scope_1315",
+    "scope_1316"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 803,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 170,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-08-26",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2286 as a benchmark for this campaign. Determine optimal spend allocation across eligible scopes (scope_1315 primary) to achieve cost_per_outcome objective for unique confirmed AI factory guide downloads, with failed_guide_delivery_rate constraint of ≤8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1315"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1314",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_1315",
+     "score": 0.20846362309776945,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1315",
+     "score": 0.16677089847821555,
+     "blocked": []
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1316",
+     "score": 0.26548672566371684,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5940,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1392,
+    "output_tokens_details": {
+     "thinking_tokens": 847
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book all $120 on ad_46 in scope_1315: it costs $4.80 per confirmed download with 4.08% failed delivery, under the 8% limit. ad_47 also passes at 6.12% failed delivery but costs $6.00. The delivery_2286 report is not a usable benchmark because it shows $362.44 spend and 776 clicks but no confirmed downloads or failure rate. The stronger $3.77 ad_47 West Coast Android figure sits in an ineligible scope with a different region and OS.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2286",
+      "detail": "ad_46 in scope_1314 (Northeast iOS, not eligible): $362.44 spend, 776 clicks, outcomes and failed-delivery rate unavailable"
+     },
+     {
+      "source_id": "outcome-report_4795",
+      "detail": "ad_46 in scope_1315: 80 confirmed downloads on $383.76 spend, $4.80 each; 6 of 147 failed deliveries (4.08%)"
+     },
+     {
+      "source_id": "outcome-report_4797",
+      "detail": "ad_47 in scope_1315: 64 confirmed downloads on $383.76 spend, $6.00 each; 12 of 196 failed deliveries (6.12%)"
+     },
+     {
+      "source_id": "outcome-report_4799",
+      "detail": "ad_47 in scope_1316 (West Coast Android, not eligible): 120 downloads, $3.77 each, 5.51% failed; not a matching benchmark"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_485",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1315\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1315\"}, \"spend_usd\": 383.76, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 4.08, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_1315\"}, \"spend_usd\": 383.76, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 6.12, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_485\", \"detail\": \"Budget $120, objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-08-23.\"}, {\"source_id\": \"campaign_10\", \"detail\": \"Campaign brief (nvidia.md).\"}, {\"source_id\": \"scope_1315\", \"detail\": \"Northeast placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_4795\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_46: 80 on $383.76 spend.\"}, {\"source_id\": \"secondary-report_2305\", \"detail\": \"ad_46 Northeast: failed_guide_delivery_rate 6 of 147 (4.08%).\"}, {\"source_id\": \"outcome-report_4797\", \"detail\": \"Northeast unique_confirmed_ai_factory_guide_download report for ad_47: 64 on $383.76 spend.\"}, {\"source_id\": \"secondary-report_2306\", \"detail\": \"ad_47 Northeast: failed_guide_delivery_rate 12 of 196 (6.12%).\"}, {\"source_id\": \"delivery_2286\", \"detail\": \"ad_46 in scope_1314 (Northeast iOS, not eligible): $362.44 spend, 776 clicks, outcomes and failed-delivery rate unavailable\"}, {\"source_id\": \"outcome-report_4799\", \"detail\": \"ad_47 in scope_1316 (West Coast Android, not eligible): 120 downloads, $3.77 each, 5.51% failed; not a matching benchmark\"}]",
+  "rationale": "Book all $120 on ad_46 in scope_1315: it costs $4.80 per confirmed download with 4.08% failed delivery, under the 8% limit. ad_47 also passes at 6.12% failed delivery but costs $6.00. The delivery_2286 report is not a usable benchmark because it shows $362.44 spend and 776 clicks but no confirmed downloads or failure rate. The stronger $3.77 ad_47 West Coast Android figure sits in an ineligible scope with a different region and OS."
+ }
+}

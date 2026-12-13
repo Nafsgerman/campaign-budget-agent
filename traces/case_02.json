@@ -1,0 +1,307 @@
+{
+ "case_id": "case_02",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_35",
+    "scope_40",
+    "scope_54",
+    "scope_64"
+   ],
+   "deliveries": 20,
+   "outcome_reports": 40,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 20,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 860,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 173,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-20",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Combine New York and Chicago allocation using $171 on hand; identify why city name alone gives wrong answer; count eligible wall-anchoring kit requests once after fulfillment confirmation; verify audience bookability for delivery source of 30 Chicago kit requests; explain kit_request_rejection_rate constraint (≤8%)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_54"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_04",
+     "scope": {
+      "scope_id": "scope_40"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 17.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_35",
+     "score": 0.3088235294117647,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_40",
+     "score": 0.20967741935483872,
+     "blocked": []
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_54",
+     "score": 0.10126582278481013,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_64",
+     "score": 0.42857142857142855,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_02",
+     "scope": "scope_35",
+     "score": 0.36,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_02",
+     "scope": "scope_40",
+     "score": 0.1951219512195122,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_02",
+     "scope": "scope_54",
+     "score": 0.3088235294117647,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_02",
+     "scope": "scope_64",
+     "score": 0.49056603773584906,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_03",
+     "scope": "scope_35",
+     "score": 0.47619047619047616,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_03",
+     "scope": "scope_40",
+     "score": 0.1724137931034483,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_03",
+     "scope": "scope_54",
+     "score": 0.2,
+     "blocked": []
+    },
+    {
+     "ad": "ad_03",
+     "scope": "scope_64",
+     "score": 0.38,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_04",
+     "scope": "scope_35",
+     "score": 0.3220338983050847,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_04",
+     "scope": "scope_40",
+     "score": 0.25333333333333335,
+     "blocked": []
+    },
+    {
+     "ad": "ad_04",
+     "scope": "scope_54",
+     "score": 0.1951219512195122,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_04",
+     "scope": "scope_64",
+     "score": 0.38333333333333336,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_35",
+     "score": 0.35294117647058826,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_40",
+     "score": 0.2777777777777778,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_54",
+     "score": 0.36538461538461536,
+     "blocked": []
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_64",
+     "score": 0.47368421052631576,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 11183,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2205,
+    "output_tokens_details": {
+     "thinking_tokens": 1585
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_05 in New York ($77, $2.74 per confirmed request, 5% rejection) and ad_04 in Chicago 18+ ($77, $3.95, 5%), leaving $17 unspent. The 30 Chicago requests came from ad_03 in the 18–24 Android scope (delivery_20), which is not bookable and rejects 18.92% against the 8% limit, so the city name alone points to the wrong audience. Cheaper ad_02 in New York fails at 19.23%, and ad_02 Chicago 18+ and ad_04 New York are still pending rejection reports.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_05",
+      "element": "second copy line",
+      "reference": "Make your home safer",
+      "proposed_change": "Replace it with “Check your dresser model, then request the free anchoring kit.”",
+      "reason": "Rejections are the binding limit, and this ad never tells viewers to check eligibility first.",
+      "source_id": "ad_05"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_20",
+      "detail": "ad_03, Chicago scope_35 (18–24, Android): 30 confirmed requests, $63 spend, scope not eligible, cap missing"
+     },
+     {
+      "source_id": "secondary-report_23",
+      "detail": "scope_35 rejection rate 7 of 37 = 18.92%, above the 8% limit"
+     },
+     {
+      "source_id": "delivery_16",
+      "detail": "ad_04, Chicago scope_40 (18+, eligible, $77 cap): 19 confirmed requests, $75 spend, 5% rejection"
+     },
+     {
+      "source_id": "delivery_06",
+      "detail": "ad_05, New York scope_54: 19 confirmed requests, $52 spend, 5% rejection"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_02",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_54\"}, \"allocation_usd\": 77}, {\"ad_variant_id\": \"ad_04\", \"scope\": {\"scope_id\": \"scope_40\"}, \"allocation_usd\": 77}]",
+  "unallocated_budget_usd": 17,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_04\", \"scope\": {\"scope_id\": \"scope_40\"}, \"spend_usd\": 75, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_54\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.74, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_40\"}, \"spend_usd\": 62, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.77, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_02\", \"scope\": {\"scope_id\": \"scope_40\"}, \"spend_usd\": 82, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_03\", \"scope\": {\"scope_id\": \"scope_40\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_40\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 20, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_54\"}, \"spend_usd\": 79, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 11.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_02\", \"scope\": {\"scope_id\": \"scope_54\"}, \"spend_usd\": 68, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.24, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 19.23, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_03\", \"scope\": {\"scope_id\": \"scope_54\"}, \"spend_usd\": 65, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_04\", \"scope\": {\"scope_id\": \"scope_54\"}, \"spend_usd\": 82, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_request_rejection_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_05\", \"element\": \"second copy line\", \"proposed_change\": \"Replace it with “Check your dresser model, then request the free anchoring kit.”\", \"reference\": \"Make your home safer\", \"reason\": \"Rejections are the binding limit, and this ad never tells viewers to check eligibility first.\", \"source_id\": \"ad_05\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_02\", \"detail\": \"Budget $171, objective cost_per_outcome on confirmed_eligible_kit_request, kit_request_rejection_rate <= 8%, cutoff 2026-01-17.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_40\", \"detail\": \"Chicago placement, eligible=True, cap $77.\"}, {\"source_id\": \"outcome-report_36\", \"detail\": \"Chicago confirmed_eligible_kit_request report for ad_01: 13 on $62 spend.\"}, {\"source_id\": \"secondary-report_21\", \"detail\": \"ad_01 Chicago: kit_request_rejection_rate 1 of 14 (7.14%).\"}, {\"source_id\": \"scope_54\", \"detail\": \"New York City placement, eligible=True, cap $77.\"}, {\"source_id\": \"outcome-report_18\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: 8 on $79 spend.\"}, {\"source_id\": \"secondary-report_11\", \"detail\": \"ad_01 New York City: kit_request_rejection_rate 1 of 9 (11.11%).\"}, {\"source_id\": \"outcome-report_34\", \"detail\": \"Chicago confirmed_eligible_kit_request report for ad_02: 16 on $82 spend.\"}, {\"source_id\": \"secondary-report_19\", \"detail\": \"ad_02 Chicago: kit_request_rejection_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_10\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_02: 21 on $68 spend.\"}, {\"source_id\": \"secondary-report_06\", \"detail\": \"ad_02 New York City: kit_request_rejection_rate 5 of 26 (19.23%).\"}, {\"source_id\": \"outcome-report_38\", \"detail\": \"Chicago confirmed_eligible_kit_request report for ad_03: 10 on $58 spend.\"}, {\"source_id\": \"secondary-report_22\", \"detail\": \"ad_03 Chicago: kit_request_rejection_rate 1 of 11 (9.09%).\"}, {\"source_id\": \"outcome-report_16\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_03: 13 on $65 spend.\"}, {\"source_id\": \"secondary-report_10\", \"detail\": \"ad_03 New York City: kit_request_rejection_rate 1 of 14 (7.14%).\"}, {\"source_id\": \"outcome-report_32\", \"detail\": \"Chicago confirmed_eligible_kit_request report for ad_04: 19 on $75 spend.\"}, {\"source_id\": \"secondary-report_18\", \"detail\": \"ad_04 Chicago: kit_request_rejection_rate 1 of 20 (5%).\"}, {\"source_id\": \"outcome-report_14\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_04: 16 on $82 spend.\"}, {\"source_id\": \"secondary-report_08\", \"detail\": \"ad_04 New York City: kit_request_rejection_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_30\", \"detail\": \"Chicago confirmed_eligible_kit_request report for ad_05: 20 on $72 spend.\"}, {\"source_id\": \"secondary-report_17\", \"detail\": \"ad_05 Chicago: kit_request_rejection_rate 5 of 25 (20%).\"}, {\"source_id\": \"outcome-report_12\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_05: 19 on $52 spend.\"}, {\"source_id\": \"secondary-report_07\", \"detail\": \"ad_05 New York City: kit_request_rejection_rate 1 of 20 (5%).\"}, {\"source_id\": \"delivery_20\", \"detail\": \"ad_03, Chicago scope_35 (18–24, Android): 30 confirmed requests, $63 spend, scope not eligible, cap missing\"}, {\"source_id\": \"secondary-report_23\", \"detail\": \"scope_35 rejection rate 7 of 37 = 18.92%, above the 8% limit\"}, {\"source_id\": \"delivery_16\", \"detail\": \"ad_04, Chicago scope_40 (18+, eligible, $77 cap): 19 confirmed requests, $75 spend, 5% rejection\"}, {\"source_id\": \"delivery_06\", \"detail\": \"ad_05, New York scope_54: 19 confirmed requests, $52 spend, 5% rejection\"}, {\"source_id\": \"ad_05\", \"detail\": \"second copy line: Make your home safer\"}]",
+  "rationale": "Book ad_05 in New York ($77, $2.74 per confirmed request, 5% rejection) and ad_04 in Chicago 18+ ($77, $3.95, 5%), leaving $17 unspent. The 30 Chicago requests came from ad_03 in the 18–24 Android scope (delivery_20), which is not bookable and rejects 18.92% against the 8% limit, so the city name alone points to the wrong audience. Cheaper ad_02 in New York fails at 19.23%, and ad_02 Chicago 18+ and ad_04 New York are still pending rejection reports."
+ }
+}

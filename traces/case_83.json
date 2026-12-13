@@ -1,0 +1,153 @@
+{
+ "case_id": "case_83",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "renault.md",
+   "scopes": [
+    "scope_356",
+    "scope_357"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 827,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 152,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Follow-up creative test for ad_75 only if current cohort has settled count of zero"
+    },
+    "result_needed_by": "2026-04-26",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_356"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_356",
+     "score": null,
+     "blocked": [
+      "primary pending"
+     ]
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_357",
+     "score": 0.03727171077152441,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_356",
+     "score": 0.08631512868801004,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5598,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1333,
+    "output_tokens_details": {
+     "thinking_tokens": 837
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_76 at $77 in Greater London: it costs $11.59 per attended test drive with a 15.93% dealer no-show rate, inside the 18% limit. ad_75 has no settled count because its qualification review is still open (outcome-report_1724), so it cannot be booked and the follow-up test is not triggered. The $78 test money stays unspent until ad_75 settles.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "element": "image headline",
+      "reference": "Image headline “RENAULT KANGOO VAN”",
+      "proposed_change": "Change the headline to “RENAULT KANGOO E-TECH ELECTRIC” so the image names the featured trim, as ad_76’s image does.",
+      "reason": "The qualifying outcome is an E-Tech test drive, but ad_75’s image names only the generic van. This is a revision for the next creative, not a tested result, and no completed comparison isolates it.",
+      "source_id": "ad_75"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1724",
+      "detail": "Qualification review still open for the ad_75 Greater London cohort, so its outcomes are pending."
+     },
+     {
+      "source_id": "ad_76",
+      "detail": "Image headline reads “RENAULT KANGOO E-TECH ELECTRIC”; ad_75 reads “RENAULT KANGOO VAN”."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_83",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_356\"}, \"allocation_usd\": 77}]",
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_356\"}, \"spend_usd\": 764.64, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.93, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_356\"}, \"spend_usd\": 643.86, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.57, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 18, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_75\", \"element\": \"image headline\", \"proposed_change\": \"Change the headline to “RENAULT KANGOO E-TECH ELECTRIC” so the image names the featured trim, as ad_76’s image does.\", \"reference\": \"Image headline “RENAULT KANGOO VAN”\", \"reason\": \"The qualifying outcome is an E-Tech test drive, but ad_75’s image names only the generic van. This is a revision for the next creative, not a tested result, and no completed comparison isolates it.\", \"source_id\": \"ad_75\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_83\", \"detail\": \"Budget $155, objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-22.\"}, {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief (renault.md).\"}, {\"source_id\": \"scope_356\", \"detail\": \"Greater London placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_1724\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_75: pending on $643.86 spend.\"}, {\"source_id\": \"secondary-report_924\", \"detail\": \"ad_75 Greater London: dealer_no_show_rate 19 of 122 (15.57%).\"}, {\"source_id\": \"outcome-report_1723\", \"detail\": \"Greater London attended_eligible_kangoo_e_tech_test_drive report for ad_76: 66 on $764.64 spend.\"}, {\"source_id\": \"secondary-report_925\", \"detail\": \"ad_76 Greater London: dealer_no_show_rate 72 of 452 (15.93%).\"}, {\"source_id\": \"ad-limit_76\", \"detail\": \"ad_76 limit in scope_356: max $77.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"ad_76\", \"detail\": \"Image headline reads “RENAULT KANGOO E-TECH ELECTRIC”; ad_75 reads “RENAULT KANGOO VAN”.\"}, {\"source_id\": \"ad_75\", \"detail\": \"image headline: Image headline “RENAULT KANGOO VAN”\"}]",
+  "rationale": "Book ad_76 at $77 in Greater London: it costs $11.59 per attended test drive with a 15.93% dealer no-show rate, inside the 18% limit. ad_75 has no settled count because its qualification review is still open (outcome-report_1724), so it cannot be booked and the follow-up test is not triggered. The $78 test money stays unspent until ad_75 settles."
+ }
+}

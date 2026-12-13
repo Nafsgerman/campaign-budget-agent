@@ -1,0 +1,165 @@
+{
+ "case_id": "case_416",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "stripe.md",
+   "scopes": [
+    "scope_1429",
+    "scope_1430"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 868,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 266,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Client asks how to test second variant; draft creative question concerns test-mode display timing before first payment interaction. Testing allowance is up to $310 of $620 total budget."
+    },
+    "result_needed_by": "2026-10-24",
+    "asks_for": [
+     "allocation",
+     "propose_test",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "How many dollars from the $140 remaining budget can go into next week's budget to support first completed assigned test-mode checkouts? Current shared cap for ad_107 and ad_108 is $125 (effective 2026-10-20). What is the current rollout allocation and does a proposed comparison address the creative question about test-mode display timing?"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 140.0,
+   "fixed_booking": null,
+   "shared_cap": {
+    "ad_ids": [
+     "ad_107",
+     "ad_108"
+    ],
+    "cap_usd": 125.0,
+    "effective_on": "2026-10-20"
+   },
+   "options": [
+    {
+     "ad": "ad_107",
+     "scope": "scope_1429",
+     "score": 0.27645692801061594,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_108",
+     "scope": "scope_1430",
+     "score": 0.2101072652880681,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6835,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1989,
+    "output_tokens_details": {
+     "thinking_tokens": 1329
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book $0 today: ad_107 ($3.62 per test checkout, 0% misrouting) and ad_108 ($4.76, 0%) both meet the 2% limit, but neither has a scope cap, so the $140 stays unallocated. The ad_107 limit of $140 starts Oct 25 and sits above the $125 shared cap, so $125 is the most that could go to ad_107 and ad_108 together next week once a scope cap exists. The test is awaiting approval and cannot change today's booking.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_107 current copy",
+       "B: ad_177 test-mode line first"
+      ],
+      "varied": [
+       "test-mode line before checkout"
+      ],
+      "held_fixed": [
+       "video",
+       "Sign Up CTA",
+       "rest of copy",
+       "audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per first completed assigned test-mode checkout improves and live-mode misrouting stays <= 2% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "Awaiting approval and no arm prices are given, so cost is unknown. Results need settled test-mode events and cannot change today's booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_107",
+      "element": "opening line of the copy",
+      "reference": "Try the Payment Link workflow in test mode.",
+      "proposed_change": "Put “Open the assigned Payment Link in test mode before starting checkout.” before that line, as in ad_177.",
+      "reason": "ad_177 differs from ad_107 only by that added line, so it directly tests showing test mode before the first payment interaction.",
+      "source_id": "ad_177"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_177",
+      "detail": "Same copy, CTA and video as ad_107 plus the line “Open the assigned Payment Link in test mode before starting checkout.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_416",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 140,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1429\"}, \"spend_usd\": 361.72, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_1430\"}, \"spend_usd\": 361.72, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_107\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Put “Open the assigned Payment Link in test mode before starting checkout.” before that line, as in ad_177.\", \"reference\": \"Try the Payment Link workflow in test mode.\", \"reason\": \"ad_177 differs from ad_107 only by that added line, so it directly tests showing test mode before the first payment interaction.\", \"source_id\": \"ad_177\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_107 current copy\", \"B: ad_177 test-mode line first\"], \"varied\": [\"test-mode line before checkout\"], \"held_fixed\": [\"video\", \"Sign Up CTA\", \"rest of copy\", \"audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per first completed assigned test-mode checkout improves and live-mode misrouting stays <= 2% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 140, \"fits_budget\": null, \"timing_note\": \"Awaiting approval and no arm prices are given, so cost is unknown. Results need settled test-mode events and cannot change today's booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_416\", \"detail\": \"Budget $140, objective cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-21.\"}, {\"source_id\": \"campaign_23\", \"detail\": \"Campaign brief (stripe.md).\"}, {\"source_id\": \"scope_1429\", \"detail\": \"US Eastern placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_5108\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_107: 100 on $361.72 spend.\"}, {\"source_id\": \"secondary-report_2447\", \"detail\": \"ad_107 US Eastern: live_mode_misrouting_rate 0 of 497 (0%).\"}, {\"source_id\": \"ad-limit_582\", \"detail\": \"ad_107 limit in scope_1429: max $80.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1430\", \"detail\": \"US Pacific placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_5110\", \"detail\": \"US Pacific first_completed_assigned_test_mode_checkout report for ad_108: 76 on $361.72 spend.\"}, {\"source_id\": \"secondary-report_2448\", \"detail\": \"ad_108 US Pacific: live_mode_misrouting_rate 0 of 416 (0%).\"}, {\"source_id\": \"ad-limit_583\", \"detail\": \"ad_108 limit in scope_1430: max $60.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"ad_177\", \"detail\": \"Same copy, CTA and video as ad_107 plus the line “Open the assigned Payment Link in test mode before starting checkout.”\"}]",
+  "rationale": "Book $0 today: ad_107 ($3.62 per test checkout, 0% misrouting) and ad_108 ($4.76, 0%) both meet the 2% limit, but neither has a scope cap, so the $140 stays unallocated. The ad_107 limit of $140 starts Oct 25 and sits above the $125 shared cap, so $125 is the most that could go to ad_107 and ad_108 together next week once a scope cap exists. The test is awaiting approval and cannot change today's booking."
+ }
+}

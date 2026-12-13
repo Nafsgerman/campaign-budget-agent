@@ -1,0 +1,171 @@
+{
+ "case_id": "case_460",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_935",
+    "scope_936",
+    "scope_937"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 823,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 248,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-23",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Identify which scope/breakdown (region, audience, age, OS) delivers the most efficient qualified delivery for net contribution from retained Coastal Collection orders, accounting for returns and the 8% return rate limit constraint. Evaluate scope_935 (New York, iOS, 35-54, cap $155) and scope_936 (New York, web, 35-54, cap $0) as eligible; scope_937 is ineligible. Calculate net contribution per dollar spent after deducting the $155 budget and $42 per retained order outcome value."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_935"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_935",
+     "score": 8.57910014513788,
+     "blocked": []
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_936",
+     "score": 4.660377358490566,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_937",
+     "score": 3.0816326530612246,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_935",
+     "score": 5.095791001451379,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_936",
+     "score": 10.320754716981131,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_937",
+     "score": 6.8371110257395316,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6461,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1606,
+    "output_tokens_details": {
+     "thinking_tokens": 1160
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_123 in New York iOS (scope_935) for $155: it costs $4.38 per retained order with a 5.77% return rate, under the 8% limit. At that rate $155 buys about 35 orders worth $1,486, so net contribution is about $1,331, or $8.59 per ad dollar. The breakdown that matters is OS within New York: web (scope_936) has a $0 cap, Massachusetts Android (scope_937) is ineligible, and ad_124 on iOS costs more at $6.89 per order.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_123",
+      "element": "image headline",
+      "reference": "“Flex a cool hue”",
+      "proposed_change": "Add “Coastal Collection” to the image so the limited-edition link is visible without reading the copy.",
+      "reason": "The image never names the collection, so the limited-edition cue appears only in the copy; this edit is untested, and the booking stays as fixed.",
+      "source_id": "ad_123"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_3668",
+      "detail": "ad_123 in scope_935: 286 confirmed outcomes at $4.38 each; return rate 5.77% (63 of 1,092), against the 8% limit"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_460",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_935\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_935\"}, \"spend_usd\": 1253.98, \"qualifying_outcomes\": 286, \"primary\": {\"name\": \"net_value\", \"value\": 10758.02, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.77, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_935\"}, \"spend_usd\": 1253.98, \"qualifying_outcomes\": 182, \"primary\": {\"name\": \"net_value\", \"value\": 6390.02, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_936\"}, \"spend_usd\": 1253.98, \"qualifying_outcomes\": 169, \"primary\": {\"name\": \"net_value\", \"value\": 5844.02, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_936\"}, \"spend_usd\": 1253.98, \"qualifying_outcomes\": 338, \"primary\": {\"name\": \"net_value\", \"value\": 12942.02, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_123\", \"element\": \"image headline\", \"proposed_change\": \"Add “Coastal Collection” to the image so the limited-edition link is visible without reading the copy.\", \"reference\": \"“Flex a cool hue”\", \"reason\": \"The image never names the collection, so the limited-edition cue appears only in the copy; this edit is untested, and the booking stays as fixed.\", \"source_id\": \"ad_123\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_460\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-20.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_935\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_3668\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 286 on $1253.98 spend.\"}, {\"source_id\": \"secondary-report_1814\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 63 of 1092 (5.77%).\"}, {\"source_id\": \"scope_936\", \"detail\": \"New York placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3672\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 169 on $1253.98 spend.\"}, {\"source_id\": \"secondary-report_1816\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 48 of 834 (5.76%).\"}, {\"source_id\": \"outcome-report_3670\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 182 on $1253.98 spend.\"}, {\"source_id\": \"secondary-report_1815\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 36 of 816 (4.41%).\"}, {\"source_id\": \"outcome-report_3674\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 338 on $1253.98 spend.\"}, {\"source_id\": \"secondary-report_1817\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 24 of 480 (5%).\"}, {\"source_id\": \"ad_123\", \"detail\": \"image headline: “Flex a cool hue”\"}]",
+  "rationale": "Book ad_123 in New York iOS (scope_935) for $155: it costs $4.38 per retained order with a 5.77% return rate, under the 8% limit. At that rate $155 buys about 35 orders worth $1,486, so net contribution is about $1,331, or $8.59 per ad dollar. The breakdown that matters is OS within New York: web (scope_936) has a $0 cap, Massachusetts Android (scope_937) is ineligible, and ad_124 on iOS costs more at $6.89 per order."
+ }
+}

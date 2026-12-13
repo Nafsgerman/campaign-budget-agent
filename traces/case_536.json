@@ -1,0 +1,205 @@
+{
+ "case_id": "case_536",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "stripe.md",
+   "scopes": [
+    "scope_1333",
+    "scope_1334"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_536"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 864,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 289,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request asks for A/B test comparison and follow-up controlled test; total budget USD 140 allocated to scope_1333 (US Eastern only, scope_1334 ineligible)"
+    },
+    "result_needed_by": "2026-10-26",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "video_timestamp",
+     "image_detail",
+     "copy_line",
+     "calculation"
+    ],
+    "calculation_request": "Compare video viewers received across current A/B arms; isolate single-element effect from A/B result; identify what can go live today with specific timestamp, image detail, or line of copy; report both completed arms and actual changes; propose one follow-up A/B test with single variable change while keeping approved cue, audience, placement, offer, destination, and CTA fixed"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_205",
+     "scope": {
+      "scope_id": "scope_1333"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_178",
+     "scope": "scope_1334",
+     "score": 0.2103049421661409,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_204",
+     "scope": "scope_1333",
+     "score": 0.09387078961899503,
+     "blocked": []
+    },
+    {
+     "ad": "ad_205",
+     "scope": "scope_1333",
+     "score": 0.12700165654334622,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 9732,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3615,
+    "output_tokens_details": {
+     "thinking_tokens": 2580
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_205 in US Eastern at $140: it cost $7.87 per first test checkout versus $10.65 for ad_204, and both had 0% live-mode misrouting against the 2% limit. ad_178 is blocked because the Pacific scope is ineligible. Signed handoff ad-limit_849 requires a readable purple title card, but ad_205 plays a checkout capture, so confirm clearance before launch.",
+    "analyzed_findings": {
+     "ab-test_536": {
+      "varied": [
+       "video",
+       "CTA"
+      ],
+      "held_fixed": [
+       "copy",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "spend",
+       "dates"
+      ],
+      "finding": "ad_204 (purple title card, Learn More) spent $362.20 for 34 checkouts at $10.65 with 0/275 (0.0%) misrouting. ad_205 (checkout capture, Sign Up) spent $362.20 for 46 checkouts at $7.87 with 0/220 (0.0%). Both meet the 2% limit. Video and CTA changed together, so the gap belongs to the full ads, not to either element alone."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current “LOCAL” pill position",
+       "B: “LOCAL” pill moved off the redirect text and button"
+      ],
+      "varied": [
+       "“LOCAL” label position"
+      ],
+      "held_fixed": [
+       "Sign Up CTA",
+       "copy",
+       "US Eastern audience",
+       "placement",
+       "offer",
+       "destination",
+       "checkout capture"
+      ],
+      "decision_rule": "Switch if cost per first completed test checkout improves and live-mode misrouting stays <= 2% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given and the $140 booking leaves $0 unallocated, so the test needs separate funding. Settled results are needed by 2026-10-26."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_205",
+      "element": "“LOCAL” label placement",
+      "reference": "“LOCAL” pill covering the Alipay redirect text and the “Continue with Alipay” button",
+      "proposed_change": "Move the “LOCAL” pill above the payment-method list so the redirect line and button label stay readable.",
+      "reason": "The pill hides the next step a merchant must click, and the handoff requires a readable example checkout.",
+      "source_id": "ad_205"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_205",
+      "detail": "Frame shows the checkout capture with the payment-method list and a “LOCAL” pill over the “Continue with Alipay” button"
+     },
+     {
+      "source_id": "ad_204",
+      "detail": "Frame shows the purple title card “Start selling in minutes with payment links”"
+     },
+     {
+      "source_id": "ad-limit_849",
+      "detail": "Reminder placement requires the purple Payment Links title card to be readable; a checkout capture cannot fill this slot"
+     },
+     {
+      "source_id": "video-segment_590",
+      "detail": "ad_205 final window 00:24.433–00:25.8 had the highest CTA rate at 0.52 per 100 starts"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_536",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_205\", \"scope\": {\"scope_id\": \"scope_1333\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_205\", \"scope\": {\"scope_id\": \"scope_1333\"}, \"spend_usd\": 362.2, \"qualifying_outcomes\": 46, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.87, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_204\", \"scope\": {\"scope_id\": \"scope_1333\"}, \"spend_usd\": 362.2, \"qualifying_outcomes\": 34, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.65, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_205\", \"element\": \"“LOCAL” label placement\", \"proposed_change\": \"Move the “LOCAL” pill above the payment-method list so the redirect line and button label stay readable.\", \"reference\": \"“LOCAL” pill covering the Alipay redirect text and the “Continue with Alipay” button\", \"reason\": \"The pill hides the next step a merchant must click, and the handoff requires a readable example checkout.\", \"source_id\": \"ad_205\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_536\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"video\", \"CTA\"], \"held_fixed\": [\"copy\", \"audience\", \"placement\", \"offer\", \"destination\", \"spend\", \"dates\"], \"finding\": \"ad_204 (purple title card, Learn More) spent $362.20 for 34 checkouts at $10.65 with 0/275 (0.0%) misrouting. ad_205 (checkout capture, Sign Up) spent $362.20 for 46 checkouts at $7.87 with 0/220 (0.0%). Both meet the 2% limit. Video and CTA changed together, so the gap belongs to the full ads, not to either element alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2310\"], \"spend_usd\": 362.2, \"qualifying_outcomes\": 34, \"cost_per_outcome\": 10.65, \"secondary_rate_pct\": 0.0, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2309\"], \"spend_usd\": 362.2, \"qualifying_outcomes\": 46, \"cost_per_outcome\": 7.87, \"secondary_rate_pct\": 0.0, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current “LOCAL” pill position\", \"B: “LOCAL” pill moved off the redirect text and button\"], \"varied\": [\"“LOCAL” label position\"], \"held_fixed\": [\"Sign Up CTA\", \"copy\", \"US Eastern audience\", \"placement\", \"offer\", \"destination\", \"checkout capture\"], \"decision_rule\": \"Switch if cost per first completed test checkout improves and live-mode misrouting stays <= 2% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"No test prices were given and the $140 booking leaves $0 unallocated, so the test needs separate funding. Settled results are needed by 2026-10-26.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_536\", \"detail\": \"Budget $140, objective cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-23.\"}, {\"source_id\": \"campaign_23\", \"detail\": \"Campaign brief (stripe.md).\"}, {\"source_id\": \"scope_1333\", \"detail\": \"US Eastern placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_5245\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_204: 34 on $362.2 spend.\"}, {\"source_id\": \"secondary-report_2327\", \"detail\": \"ad_204 US Eastern: live_mode_misrouting_rate 0 of 275 (0%).\"}, {\"source_id\": \"ad-limit_850\", \"detail\": \"ad_204 limit in scope_1333: max $140.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5244\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_205: 46 on $362.2 spend.\"}, {\"source_id\": \"secondary-report_2326\", \"detail\": \"ad_205 US Eastern: live_mode_misrouting_rate 0 of 220 (0%).\"}, {\"source_id\": \"ad-limit_849\", \"detail\": \"ad_205 limit in scope_1333: max $140.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_536\", \"detail\": \"Completed comparison reported 2026-10-22 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_205\", \"detail\": \"Frame shows the checkout capture with the payment-method list and a “LOCAL” pill over the “Continue with Alipay” button\"}, {\"source_id\": \"ad_204\", \"detail\": \"Frame shows the purple title card “Start selling in minutes with payment links”\"}, {\"source_id\": \"video-segment_590\", \"detail\": \"ad_205 final window 00:24.433–00:25.8 had the highest CTA rate at 0.52 per 100 starts\"}]",
+  "rationale": "Book ad_205 in US Eastern at $140: it cost $7.87 per first test checkout versus $10.65 for ad_204, and both had 0% live-mode misrouting against the 2% limit. ad_178 is blocked because the Pacific scope is ineligible. Signed handoff ad-limit_849 requires a readable purple title card, but ad_205 plays a checkout capture, so confirm clearance before launch."
+ }
+}

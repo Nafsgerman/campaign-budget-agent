@@ -1,0 +1,193 @@
+{
+ "case_id": "case_579",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "postman.md",
+   "scopes": [
+    "scope_1342",
+    "scope_1343"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_579"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 926,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 192,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-23",
+    "asks_for": [
+     "analyze_comparison",
+     "image_detail",
+     "propose_test",
+     "creative_edit",
+     "calculation"
+    ],
+    "calculation_request": "Calculate cost per unique confirmed intended guide download (primary metric: ad spend ÷ confirmed downloads per cohort). Ensure secondary metric (failed_guide_delivery_rate) ≤ 8%. Report both completed test arms, what changed between them, and propose one follow-up A/B test with single variable change only."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_210",
+     "scope": {
+      "scope_id": "scope_1342"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_210",
+     "scope": "scope_1342",
+     "score": 0.16473874583676537,
+     "blocked": []
+    },
+    {
+     "ad": "ad_211",
+     "scope": "scope_1342",
+     "score": 0.12176342083587006,
+     "blocked": []
+    },
+    {
+     "ad": "ad_26",
+     "scope": "scope_1343",
+     "score": 0.26815402767349567,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8197,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2578,
+    "output_tokens_details": {
+     "thinking_tokens": 1612
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_210 at $140 in the US iOS scope. It cost $6.07 per confirmed download against $8.21 for ad_211, and its 5.88% failed delivery is under the 8% limit. ad_211 shows the general cover, which the Feb 19 signed handoff does not clear. ad_26 is a Canada scope with no cap, so it is not eligible.",
+    "analyzed_findings": {
+     "ab-test_579": {
+      "varied": [
+       "guide edition",
+       "cover title",
+       "PDF destination"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "copy",
+       "Download CTA"
+      ],
+      "finding": "ad_210 (FinServ cover) spent $558.46 for 92 confirmed downloads, $6.07 each, with 5.88% failed delivery (17/289). ad_211 (general cover) spent $558.46 for 68 downloads, $8.21 each, with 5.56% failed delivery (20/360). Both arms meet the 8% limit. The arms differ in cover title, PDF edition and destination together, so the result credits the whole edition package, not the cover art alone."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current generic copy on the FinServ cover",
+       "B: FinServ-specific copy on the FinServ cover"
+      ],
+      "varied": [
+       "ad copy"
+      ],
+      "held_fixed": [
+       "FinServ cover",
+       "US engineering manager audience",
+       "placement",
+       "Download CTA",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch to B if cost per unique confirmed guide download improves and failed guide delivery rate stays ≤ 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains after the $140 booking, and the pack gives no settlement date, so the test cannot start today."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_210",
+      "element": "ad copy line",
+      "reference": "Download the assigned Postman guide to managing API sprawl.",
+      "proposed_change": "Replace it with “Building APIs in financial services? Get the FinServ edition of Postman’s guide to managing API sprawl.” so the message matches the FinServ cover.",
+      "reason": "The current line never mentions financial services, even though the cover and PDF are the FinServ edition.",
+      "source_id": "ad_210"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_210",
+      "detail": "Cover reads “Platform Engineering for Financial Services: From API Sprawl to Governed by Default”"
+     },
+     {
+      "source_id": "ad_211",
+      "detail": "Cover reads “API Platform Engineering: From API Sprawl to Governed by Default” with no financial-services label"
+     },
+     {
+      "source_id": "ad-limit_886",
+      "detail": "Feb 19 signed handoff clears only the financial-services PDF and matching cover, with the edition name visible"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_579",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_210\", \"scope\": {\"scope_id\": \"scope_1342\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_210\", \"scope\": {\"scope_id\": \"scope_1342\"}, \"spend_usd\": 558.46, \"qualifying_outcomes\": 92, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_211\", \"scope\": {\"scope_id\": \"scope_1342\"}, \"spend_usd\": 558.46, \"qualifying_outcomes\": 68, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_210\", \"element\": \"ad copy line\", \"proposed_change\": \"Replace it with “Building APIs in financial services? Get the FinServ edition of Postman’s guide to managing API sprawl.” so the message matches the FinServ cover.\", \"reference\": \"Download the assigned Postman guide to managing API sprawl.\", \"reason\": \"The current line never mentions financial services, even though the cover and PDF are the FinServ edition.\", \"source_id\": \"ad_210\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_579\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"guide edition\", \"cover title\", \"PDF destination\"], \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"copy\", \"Download CTA\"], \"finding\": \"ad_210 (FinServ cover) spent $558.46 for 92 confirmed downloads, $6.07 each, with 5.88% failed delivery (17/289). ad_211 (general cover) spent $558.46 for 68 downloads, $8.21 each, with 5.56% failed delivery (20/360). Both arms meet the 8% limit. The arms differ in cover title, PDF edition and destination together, so the result credits the whole edition package, not the cover art alone.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2322\"], \"spend_usd\": 558.46, \"qualifying_outcomes\": 68, \"cost_per_outcome\": 8.21, \"secondary_rate_pct\": 5.56, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2323\"], \"spend_usd\": 558.46, \"qualifying_outcomes\": 92, \"cost_per_outcome\": 6.07, \"secondary_rate_pct\": 5.88, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current generic copy on the FinServ cover\", \"B: FinServ-specific copy on the FinServ cover\"], \"varied\": [\"ad copy\"], \"held_fixed\": [\"FinServ cover\", \"US engineering manager audience\", \"placement\", \"Download CTA\", \"offer\", \"destination\"], \"decision_rule\": \"Switch to B if cost per unique confirmed guide download improves and failed guide delivery rate stays ≤ 8% after both arms settle.\", \"timing_note\": \"No unallocated budget remains after the $140 booking, and the pack gives no settlement date, so the test cannot start today.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_579\", \"detail\": \"Budget $140, objective cost_per_outcome on unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-20.\"}, {\"source_id\": \"campaign_05\", \"detail\": \"Campaign brief (postman.md).\"}, {\"source_id\": \"scope_1342\", \"detail\": \"United States placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_5257\", \"detail\": \"United States unique_confirmed_intended_guide_download report for ad_210: 92 on $558.46 spend.\"}, {\"source_id\": \"secondary-report_2339\", \"detail\": \"ad_210 United States: failed_guide_delivery_rate 17 of 289 (5.88%).\"}, {\"source_id\": \"ad-limit_886\", \"detail\": \"ad_210 limit in scope_1342: max $140.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, {\"source_id\": \"outcome-report_5256\", \"detail\": \"United States unique_confirmed_intended_guide_download report for ad_211: 68 on $558.46 spend.\"}, {\"source_id\": \"secondary-report_2338\", \"detail\": \"ad_211 United States: failed_guide_delivery_rate 20 of 360 (5.56%).\"}, {\"source_id\": \"ad-limit_885\", \"detail\": \"ad_211 limit in scope_1342: max $140.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, {\"source_id\": \"ab-test_579\", \"detail\": \"Completed comparison reported 2026-02-19 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_210\", \"detail\": \"Cover reads “Platform Engineering for Financial Services: From API Sprawl to Governed by Default”\"}, {\"source_id\": \"ad_211\", \"detail\": \"Cover reads “API Platform Engineering: From API Sprawl to Governed by Default” with no financial-services label\"}]",
+  "rationale": "Book ad_210 at $140 in the US iOS scope. It cost $6.07 per confirmed download against $8.21 for ad_211, and its 5.88% failed delivery is under the 8% limit. ad_211 shows the general cover, which the Feb 19 signed handoff does not clear. ad_26 is a Canada scope with no cap, so it is not eligible."
+ }
+}

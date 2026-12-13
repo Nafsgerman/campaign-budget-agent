@@ -1,0 +1,145 @@
+{
+ "case_id": "case_427",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_244",
+    "scope_245"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_427"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 89,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-12",
+    "asks_for": [
+     "analyze_comparison"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_185",
+     "scope": {
+      "scope_id": "scope_244"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_244",
+     "score": 0.16941973739940702,
+     "blocked": []
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_245",
+     "score": 0.5148646404251785,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_185",
+     "scope": "scope_244",
+     "score": 0.36707609769871524,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7235,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1306,
+    "output_tokens_details": {
+     "thinking_tokens": 906
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_185 in the Northeast for $125. It cost $2.72 per first submitted review against $5.90 for ad_135, and its 10.87% first-test failure rate is under the 12% limit. ad_136 looks cheaper at $1.94 but is blocked because the West Coast scope is ineligible with no cap.",
+    "analyzed_findings": {
+     "ab-test_427": {
+      "varied": [
+       "opening line of copy"
+      ],
+      "held_fixed": [
+       "video",
+       "body copy",
+       "CTA",
+       "audience",
+       "LinkedIn feed placement",
+       "dates",
+       "spend"
+      ],
+      "finding": "Both arms spent $212.49. The control ad_135 got 36 reviews at $5.90 with 10.68% failures (33/309). The treatment ad_185, with the added opening line “Run the starter tests before submitting your first agent-change review.”, got 78 reviews at $2.72 with 10.87% failures (30/276). Both meet the 12% limit, and since only that line changed, the gain can be credited to it, but only for Northeast developers on the LinkedIn feed; the West Coast was not tested."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_427",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_185\", \"scope\": {\"scope_id\": \"scope_244\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_185\", \"scope\": {\"scope_id\": \"scope_244\"}, \"spend_usd\": 212.49, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.87, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_244\"}, \"spend_usd\": 212.49, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.68, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_427\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line of copy\"], \"held_fixed\": [\"video\", \"body copy\", \"CTA\", \"audience\", \"LinkedIn feed placement\", \"dates\", \"spend\"], \"finding\": \"Both arms spent $212.49. The control ad_135 got 36 reviews at $5.90 with 10.68% failures (33/309). The treatment ad_185, with the added opening line “Run the starter tests before submitting your first agent-change review.”, got 78 reviews at $2.72 with 10.87% failures (30/276). Both meet the 12% limit, and since only that line changed, the gain can be credited to it, but only for Northeast developers on the LinkedIn feed; the West Coast was not tested.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_701\"], \"spend_usd\": 212.49, \"qualifying_outcomes\": 36, \"cost_per_outcome\": 5.9, \"secondary_rate_pct\": 10.68, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_702\"], \"spend_usd\": 212.49, \"qualifying_outcomes\": 78, \"cost_per_outcome\": 2.72, \"secondary_rate_pct\": 10.87, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_427\", \"detail\": \"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_244\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_1458\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 36 on $212.49 spend.\"}, {\"source_id\": \"secondary-report_799\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 33 of 309 (10.68%).\"}, {\"source_id\": \"outcome-report_1460\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_185: 78 on $212.49 spend.\"}, {\"source_id\": \"secondary-report_800\", \"detail\": \"ad_185 Northeast: first_exercise_test_failure_rate 30 of 276 (10.87%).\"}, {\"source_id\": \"ab-test_427\", \"detail\": \"Completed comparison reported 2026-08-08 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_185 in the Northeast for $125. It cost $2.72 per first submitted review against $5.90 for ad_135, and its 10.87% first-test failure rate is under the 12% limit. ad_136 looks cheaper at $1.94 but is blocked because the West Coast scope is ineligible with no cap."
+ }
+}

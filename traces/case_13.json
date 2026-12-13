@@ -1,0 +1,276 @@
+{
+ "case_id": "case_13",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ramp.md",
+   "scopes": [
+    "scope_25",
+    "scope_60",
+    "scope_105",
+    "scope_112"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 17,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 855,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 200,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-22",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "allocation",
+     "calculation"
+    ],
+    "calculation_request": "Identify blocking constraints for Northeast (scope_60, scope_105) and West Coast (scope_25, scope_112). Find one pending Northeast candidate to revisit before 2026-01-22 deadline and state clearance requirements. Calculate amount committable today against USD 200.0 budget with cost_per_outcome objective and qualified_demo_no_show_rate <= 15% secondary constraint."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 200.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_105",
+     "score": 0.11666666666666667,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_112",
+     "score": 0.423728813559322,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_25",
+     "score": 0.17721518987341772,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_60",
+     "score": 0.2987012987012987,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_105",
+     "score": 0.16883116883116883,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_112",
+     "score": 0.24390243902439024,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_25",
+     "score": 0.1518987341772152,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_60",
+     "score": 0.2833333333333333,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_56",
+     "scope": "scope_105",
+     "score": 0.12307692307692308,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_56",
+     "scope": "scope_112",
+     "score": 0.35384615384615387,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_56",
+     "scope": "scope_25",
+     "score": 0.125,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_56",
+     "scope": "scope_60",
+     "score": 0.43333333333333335,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_57",
+     "scope": "scope_105",
+     "score": 0.21333333333333335,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_57",
+     "scope": "scope_112",
+     "score": 0.18292682926829268,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_57",
+     "scope": "scope_25",
+     "score": 0.12727272727272726,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_57",
+     "scope": "scope_60",
+     "score": 0.2631578947368421,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 9911,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2646,
+    "output_tokens_details": {
+     "thinking_tokens": 1962
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Commit $0 today. Northeast: scope_105 is the only eligible scope, and ad_54 (25%), ad_55 (28.57%) and ad_57 (25%) all miss the 15% no-show limit, while scope_60 passes but has no eligible cap. West Coast: scope_25 is eligible but all four ads have pending no-show results, and scope_112 passes but is ineligible. Revisit ad_56 in scope_105 ($8.12 per attended demo): it needs a confirmed no-show rate of 15% or less and must stay within the $69 scope cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current ad_56 copy",
+       "B: ad_56 copy plus a live-demo line"
+      ],
+      "varied": [
+       "copy"
+      ],
+      "held_fixed": [
+       "image",
+       "Learn More CTA",
+       "Northeast audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per attended qualified demo improves and qualified demo no-show rate stays <= 15% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No settle date is in the pack, so attendance results cannot change today's booking and may not land by Jan 22."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_56",
+      "element": "closing copy line",
+      "reference": "Ramp Token Spend Management helps teams investigate cost by team, project or key where available.",
+      "proposed_change": "Add the sentence “Book a time to see it live.” so viewers know they are signing up for a demo.",
+      "reason": "ad_56 never mentions a demo, and Northeast no-show rates are above 15% on the other ads, so this is a hypothesis to test, not a proven fix.",
+      "source_id": "ad_56"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "secondary-report_226",
+      "detail": "ad_56 in scope_105: $65 spend, 8 attended demos, $8.12 per demo, no-show result pending"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_13",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 200,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_105\"}, \"spend_usd\": 60, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 15, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_105\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 28.57, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 15, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_56\", \"scope\": {\"scope_id\": \"scope_105\"}, \"spend_usd\": 65, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 15, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_57\", \"scope\": {\"scope_id\": \"scope_105\"}, \"spend_usd\": 75, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 15, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_25\"}, \"spend_usd\": 79, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 15, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_25\"}, \"spend_usd\": 79, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 15, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_56\", \"scope\": {\"scope_id\": \"scope_25\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 15, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_57\", \"scope\": {\"scope_id\": \"scope_25\"}, \"spend_usd\": 55, \"qualifying_outcomes\": 7, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 15, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_56\", \"element\": \"closing copy line\", \"proposed_change\": \"Add the sentence “Book a time to see it live.” so viewers know they are signing up for a demo.\", \"reference\": \"Ramp Token Spend Management helps teams investigate cost by team, project or key where available.\", \"reason\": \"ad_56 never mentions a demo, and Northeast no-show rates are above 15% on the other ads, so this is a hypothesis to test, not a proven fix.\", \"source_id\": \"ad_56\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_56 copy\", \"B: ad_56 copy plus a live-demo line\"], \"varied\": [\"copy\"], \"held_fixed\": [\"image\", \"Learn More CTA\", \"Northeast audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per attended qualified demo improves and qualified demo no-show rate stays <= 15% after both arms settle.\", \"timing_note\": \"No settle date is in the pack, so attendance results cannot change today's booking and may not land by Jan 22.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_13\", \"detail\": \"Budget $200, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 15%, cutoff 2026-01-19.\"}, {\"source_id\": \"campaign_12\", \"detail\": \"Campaign brief (ramp.md).\"}, {\"source_id\": \"scope_105\", \"detail\": \"Northeast placement, eligible=True, cap $69.\"}, {\"source_id\": \"outcome-report_408\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_54: 7 on $60 spend.\"}, {\"source_id\": \"secondary-report_228\", \"detail\": \"ad_54 Northeast: qualified_demo_no_show_rate 2 of 8 (25%).\"}, {\"source_id\": \"scope_25\", \"detail\": \"West Coast placement, eligible=True, cap $85.\"}, {\"source_id\": \"outcome-report_418\", \"detail\": \"West Coast attended_qualified_token_spend_demo report for ad_54: 14 on $79 spend.\"}, {\"source_id\": \"secondary-report_233\", \"detail\": \"ad_54 West Coast: qualified_demo_no_show_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_404\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_55: 13 on $77 spend.\"}, {\"source_id\": \"secondary-report_225\", \"detail\": \"ad_55 Northeast: qualified_demo_no_show_rate 4 of 14 (28.57%).\"}, {\"source_id\": \"outcome-report_420\", \"detail\": \"West Coast attended_qualified_token_spend_demo report for ad_55: 12 on $79 spend.\"}, {\"source_id\": \"secondary-report_234\", \"detail\": \"ad_55 West Coast: qualified_demo_no_show_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_406\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_56: 8 on $65 spend.\"}, {\"source_id\": \"secondary-report_226\", \"detail\": \"ad_56 Northeast: qualified_demo_no_show_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_422\", \"detail\": \"West Coast attended_qualified_token_spend_demo report for ad_56: 9 on $72 spend.\"}, {\"source_id\": \"secondary-report_235\", \"detail\": \"ad_56 West Coast: qualified_demo_no_show_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_402\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_57: 16 on $75 spend.\"}, {\"source_id\": \"secondary-report_224\", \"detail\": \"ad_57 Northeast: qualified_demo_no_show_rate 5 of 20 (25%).\"}, {\"source_id\": \"outcome-report_424\", \"detail\": \"West Coast attended_qualified_token_spend_demo report for ad_57: 7 on $55 spend.\"}, {\"source_id\": \"secondary-report_237\", \"detail\": \"ad_57 West Coast: qualified_demo_no_show_rate pending at cutoff.\"}, {\"source_id\": \"ad_56\", \"detail\": \"closing copy line: Ramp Token Spend Management helps teams investigate cost by team, project or key where available.\"}]",
+  "rationale": "Commit $0 today. Northeast: scope_105 is the only eligible scope, and ad_54 (25%), ad_55 (28.57%) and ad_57 (25%) all miss the 15% no-show limit, while scope_60 passes but has no eligible cap. West Coast: scope_25 is eligible but all four ads have pending no-show results, and scope_112 passes but is ineligible. Revisit ad_56 in scope_105 ($8.12 per attended demo): it needs a confirmed no-show rate of 15% or less and must stay within the $69 scope cap."
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "case_id": "case_78",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nike.md",
+   "scopes": [
+    "scope_1104",
+    "scope_1105"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_78"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 885,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 266,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 1,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Request asks for A/B test proposal on rollout-ready creative with one proposed change; no specific per-arm budget stated"
+    },
+    "result_needed_by": "2026-09-28",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test",
+     "creative_edit",
+     "image_detail",
+     "copy_line",
+     "video_timestamp",
+     "calculation"
+    ],
+    "calculation_request": "Verify current handoff matches actual Air Monarch IV shoe inventory; count one paid and fulfilled eligible order retained after returns window; determine what can go live today with specific timestamp and creative detail; report both completed test arms and actual changes; propose one A/B test preserving approved SKU presentation with single variable change"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_219",
+     "scope": {
+      "scope_id": "scope_1104"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_173",
+     "scope": "scope_1105",
+     "score": 0.28154594317890963,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_218",
+     "scope": "scope_1104",
+     "score": 0.13316864167985487,
+     "blocked": []
+    },
+    {
+     "ad": "ad_219",
+     "scope": "scope_1104",
+     "score": 0.17948816922067395,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8103,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2692,
+    "output_tokens_details": {
+     "thinking_tokens": 1640
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_219 at $125 in California: its still shows the white shoe with a light upper and navy Swoosh that the Sep 24 signed handoff requires. It cost $5.57 per retained order with 7.02% returns against the 10% limit. ad_218 shows the all-black shoe, so it fails the handoff despite meeting the limit at 7.14%. ad_173 is cheaper at $3.55, but its New York scope is ineligible with no cap.",
+    "analyzed_findings": {
+     "ab-test_78": {
+      "varied": [
+       "shoe still (black versus white)"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "offer",
+       "destination",
+       "audience",
+       "placement",
+       "delivery dates"
+      ],
+      "finding": "ad_218 (black shoe) spent $518.14 for 69 retained orders, $7.51 each, with returns at 7.14% (23/322). ad_219 (white shoe) spent $518.14 for 93 orders, $5.57 each, with returns at 7.02% (28/399). Both meet the 10% limit, but only the white still is approved for this placement. The test credits the whole still (a different shoe colourway and image file), not the Swoosh or any single detail within it."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy",
+       "B: field tagline added before the sizes line"
+      ],
+      "varied": [
+       "copy opening line"
+      ],
+      "held_fixed": [
+       "white shoe still",
+       "Shop Now CTA",
+       "offer",
+       "destination",
+       "California iOS audience",
+       "placement"
+      ],
+      "decision_rule": "Switch to B if cost per retained order improves and the return rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": false,
+      "timing_note": "No unallocated budget remains after the $125 booking. Retained orders also need the returns window to pass, so results cannot settle by Sep 28."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_219",
+      "element": "copy opening line",
+      "reference": "See available sizes for the Nike Air Monarch IV before ordering.",
+      "proposed_change": "Lead with “A trainer for days on and off the field.” and keep the sizes line second, leaving the approved white still unchanged.",
+      "reason": "The tagline matches the on-and-off-field theme of the white still. Changing only the copy keeps the approved SKU presentation intact and leaves the test with one variable.",
+      "source_id": "ad_219"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_927",
+      "detail": "Sep 24 signed handoff: the white SKU is the only approved presentation, with a visible light upper and contrasting Swoosh. It supersedes the Sep 22 black-SKU spec (ad-limit_923, ad-limit_925)."
+     },
+     {
+      "source_id": "ad_219",
+      "detail": "Served still shows a white shoe with a light upper and a navy Swoosh with a silver inner. Copy: “See available sizes for the Nike Air Monarch IV before ordering.”"
+     },
+     {
+      "source_id": "ad_218",
+      "detail": "Served still shows an all-black shoe with a black Swoosh, which does not match the approved white SKU."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_78",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_219\", \"scope\": {\"scope_id\": \"scope_1104\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_219\", \"scope\": {\"scope_id\": \"scope_1104\"}, \"spend_usd\": 518.14, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.02, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_218\", \"scope\": {\"scope_id\": \"scope_1104\"}, \"spend_usd\": 518.14, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_219\", \"element\": \"copy opening line\", \"proposed_change\": \"Lead with “A trainer for days on and off the field.” and keep the sizes line second, leaving the approved white still unchanged.\", \"reference\": \"See available sizes for the Nike Air Monarch IV before ordering.\", \"reason\": \"The tagline matches the on-and-off-field theme of the white still. Changing only the copy keeps the approved SKU presentation intact and leaves the test with one variable.\", \"source_id\": \"ad_219\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_78\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"shoe still (black versus white)\"], \"held_fixed\": [\"copy\", \"CTA\", \"offer\", \"destination\", \"audience\", \"placement\", \"delivery dates\"], \"finding\": \"ad_218 (black shoe) spent $518.14 for 69 retained orders, $7.51 each, with returns at 7.14% (23/322). ad_219 (white shoe) spent $518.14 for 93 orders, $5.57 each, with returns at 7.02% (28/399). Both meet the 10% limit, but only the white still is approved for this placement. The test credits the whole still (a different shoe colourway and image file), not the Swoosh or any single detail within it.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_1993\"], \"spend_usd\": 518.14, \"qualifying_outcomes\": 69, \"cost_per_outcome\": 7.51, \"secondary_rate_pct\": 7.14, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_1992\"], \"spend_usd\": 518.14, \"qualifying_outcomes\": 93, \"cost_per_outcome\": 5.57, \"secondary_rate_pct\": 7.02, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy\", \"B: field tagline added before the sizes line\"], \"varied\": [\"copy opening line\"], \"held_fixed\": [\"white shoe still\", \"Shop Now CTA\", \"offer\", \"destination\", \"California iOS audience\", \"placement\"], \"decision_rule\": \"Switch to B if cost per retained order improves and the return rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"fits_deadline\": false, \"timing_note\": \"No unallocated budget remains after the $125 booking. Retained orders also need the returns window to pass, so results cannot settle by Sep 28.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_78\", \"detail\": \"Budget $125, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25.\"}, {\"source_id\": \"campaign_20\", \"detail\": \"Campaign brief (nike.md).\"}, {\"source_id\": \"scope_1104\", \"detail\": \"California placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_5271\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_218: 69 on $518.14 spend.\"}, {\"source_id\": \"secondary-report_2057\", \"detail\": \"ad_218 California: eligible_air_monarch_iv_return_rate 23 of 322 (7.14%).\"}, {\"source_id\": \"ad-limit_928\", \"detail\": \"ad_218 limit in scope_1104: max $125.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, {\"source_id\": \"outcome-report_5270\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_219: 93 on $518.14 spend.\"}, {\"source_id\": \"secondary-report_2056\", \"detail\": \"ad_219 California: eligible_air_monarch_iv_return_rate 28 of 399 (7.02%).\"}, {\"source_id\": \"ad-limit_927\", \"detail\": \"ad_219 limit in scope_1104: max $125.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, {\"source_id\": \"ab-test_78\", \"detail\": \"Completed comparison reported 2026-09-24 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_219\", \"detail\": \"Served still shows a white shoe with a light upper and a navy Swoosh with a silver inner. Copy: “See available sizes for the Nike Air Monarch IV before ordering.”\"}, {\"source_id\": \"ad_218\", \"detail\": \"Served still shows an all-black shoe with a black Swoosh, which does not match the approved white SKU.\"}]",
+  "rationale": "Book ad_219 at $125 in California: its still shows the white shoe with a light upper and navy Swoosh that the Sep 24 signed handoff requires. It cost $5.57 per retained order with 7.02% returns against the 10% limit. ad_218 shows the all-black shoe, so it fails the handoff despite meeting the limit at 7.14%. ad_173 is cheaper at $3.55, but its New York scope is ineligible with no cap."
+ }
+}

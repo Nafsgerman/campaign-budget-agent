@@ -1,0 +1,127 @@
+{
+ "case_id": "case_81",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_355"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 769,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 139,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 10,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-20",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Verify net contribution from $155 budget against retained Coastal Collection orders with return rate capped at 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_355"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_355",
+     "score": 8.174121073434575,
+     "blocked": []
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_355",
+     "score": 4.242354899105471,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3003,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 362,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the final $155 to ad_123. It delivered 21 confirmed retained orders at $4.58 per outcome, well above the 10-outcome minimum, with a 5.56% return rate that meets the 8% limit. Ad_124 has only 12 outcomes and costs $8.01 per order; although it also meets the return limit at 5.83%, the lower volume and higher cost make it the weaker choice. No budget remains for a follow-up test.",
+    "analyzed_findings": {
+     "allocation_decision": {
+      "ad_selected": "ad_123",
+      "spend_usd": 96.14,
+      "outcomes_confirmed": 21,
+      "cost_per_outcome_usd": 4.58,
+      "secondary_rate_pct": 5.56,
+      "meets_secondary_limit": true,
+      "finding": "Ad_123 exceeds the 10-outcome threshold with 21 retained Coastal Collection orders and achieves a 5.56% return rate, staying well within the 8% cap. At $4.58 per outcome, it delivers stronger unit economics than ad_124 (12 outcomes, $8.01 per outcome, 5.83% return rate). Both ads pass the secondary limit; ad_123's higher volume and lower cost justify the allocation."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_81",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_355\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_355\"}, \"spend_usd\": 96.14, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"net_value\", \"value\": 785.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.56, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_355\"}, \"spend_usd\": 96.14, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"net_value\", \"value\": 407.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.83, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_81\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-17.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_355\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_1720\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 21 on $96.14 spend.\"}, {\"source_id\": \"secondary-report_922\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 4 of 72 (5.56%).\"}, {\"source_id\": \"outcome-report_1718\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 12 on $96.14 spend.\"}, {\"source_id\": \"secondary-report_923\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 6 of 103 (5.83%).\"}, {\"source_id\": \"ad-limit_75\", \"detail\": \"ad_124 limit in scope_355: max $77.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Allocate the final $155 to ad_123. It delivered 21 confirmed retained orders at $4.58 per outcome, well above the 10-outcome minimum, with a 5.56% return rate that meets the 8% limit. Ad_124 has only 12 outcomes and costs $8.01 per order; although it also meets the return limit at 5.83%, the lower volume and higher cost make it the weaker choice. No budget remains for a follow-up test."
+ }
+}

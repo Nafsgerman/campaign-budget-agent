@@ -1,0 +1,159 @@
+{
+ "case_id": "case_99",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_1110",
+    "scope_1111",
+    "scope_1112"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 9,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 806,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 146,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-23",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Evaluate delivery_2004 reference extract as benchmark for campaign_15. Determine optimal spend allocation across eligible scopes for fulfilled featured multipack orders. Apply secondary constraint: stock_related_cancellation_rate <= 8%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1111"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_1110",
+     "score": null,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary unavailable",
+      "primary unavailable"
+     ]
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_1111",
+     "score": 0.17914012738853502,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1111",
+     "score": 0.1393312101910828,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1112",
+     "score": 0.23662638384179838,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5873,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1550,
+    "output_tokens_details": {
+     "thinking_tokens": 1029
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_67 in scope_1111 at the $145 scope cap: it costs $5.58 per fulfilled order and stock cancellations are 4.44%, under the 8% limit. ad_68 in the same scope costs $7.18, and its cheaper $4.23 West Midlands run is in an ineligible scope. The delivery_2004 report is not a usable benchmark because its scope is ineligible and it has no order or cancellation data.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "element": "copy’s stock prompt",
+      "reference": "Look for the featured Red Bull multipack at a participating retailer.",
+      "proposed_change": "Replace it with “Check stock of the featured Red Bull multipack at a participating retailer before you order.”",
+      "reason": "No completed A/B test isolates copy, so this is an untested idea aimed at keeping stock-related cancellations under 8%.",
+      "source_id": "ad_67"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "delivery_2004",
+      "detail": "ad_67 in scope_1110 (Greater London iOS): scope not eligible, cap missing, outcomes and cancellation data unavailable, so no cost per order can be benchmarked"
+     },
+     {
+      "source_id": "outcome-report_4204",
+      "detail": "ad_67 in scope_1111: 252 confirmed fulfilled orders, $5.58 per order, with 28 of 630 stock-related cancellations (4.44%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_99",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1111\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1111\"}, \"spend_usd\": 1406.72, \"qualifying_outcomes\": 252, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 4.44, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1111\"}, \"spend_usd\": 1406.72, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 6.38, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_67\", \"element\": \"copy’s stock prompt\", \"proposed_change\": \"Replace it with “Check stock of the featured Red Bull multipack at a participating retailer before you order.”\", \"reference\": \"Look for the featured Red Bull multipack at a participating retailer.\", \"reason\": \"No completed A/B test isolates copy, so this is an untested idea aimed at keeping stock-related cancellations under 8%.\", \"source_id\": \"ad_67\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_99\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-20.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_1111\", \"detail\": \"Greater London placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_4204\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 252 on $1406.72 spend.\"}, {\"source_id\": \"secondary-report_2065\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 28 of 630 (4.44%).\"}, {\"source_id\": \"outcome-report_4206\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_68: 196 on $1406.72 spend.\"}, {\"source_id\": \"secondary-report_2066\", \"detail\": \"ad_68 Greater London: stock_related_cancellation_rate 42 of 658 (6.38%).\"}, {\"source_id\": \"delivery_2004\", \"detail\": \"ad_67 in scope_1110 (Greater London iOS): scope not eligible, cap missing, outcomes and cancellation data unavailable, so no cost per order can be benchmarked\"}, {\"source_id\": \"ad_67\", \"detail\": \"copy’s stock prompt: Look for the featured Red Bull multipack at a participating retailer.\"}]",
+  "rationale": "Book ad_67 in scope_1111 at the $145 scope cap: it costs $5.58 per fulfilled order and stock cancellations are 4.44%, under the 8% limit. ad_68 in the same scope costs $7.18, and its cheaper $4.23 West Midlands run is in an ineligible scope. The delivery_2004 report is not a usable benchmark because its scope is ineligible and it has no order or cancellation data."
+ }
+}

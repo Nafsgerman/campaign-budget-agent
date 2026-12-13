@@ -1,0 +1,129 @@
+{
+ "case_id": "case_238",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_444"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 763,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 9,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-18",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_444"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_444",
+     "score": 0.1664863065012903,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_444",
+     "score": 0.09156746857570965,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 2921,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 324,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the final $130 to ad_97. It delivers 20 confirmed fulfilled first orders at $6.01 per outcome, beating ad_98's $10.92 cost per order. Ad_97 also meets the 10% uninstall limit at 7.25%, while both ads exceed the 9-outcome minimum. No budget remains for a follow-up test.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "Colorado audience",
+       "early-access subscribers with no prior app purchase",
+       "age 35–44",
+       "iOS",
+       "en-US",
+       "scope_444"
+      ],
+      "finding": "Ad_97 spent $120.13 and achieved 20 confirmed fulfilled first orders at $6.01 per outcome with a 7.25% seven-day uninstall rate, meeting the 10% limit. Ad_98 spent $120.13 but delivered only 11 outcomes at $10.92 per order and 7.95% uninstalls, also within limit but 81% more expensive. Both exceed the 9-outcome threshold; ad_97 is the clear winner on primary metric."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_238",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_444\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_444\"}, \"spend_usd\": 120.13, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_444\"}, \"spend_usd\": 120.13, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.95, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_238\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-14.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_444\", \"detail\": \"Colorado placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_2035\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 20 on $120.13 spend.\"}, {\"source_id\": \"secondary-report_1058\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 5 of 69 (7.25%).\"}, {\"source_id\": \"outcome-report_2033\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_98: 11 on $120.13 spend.\"}, {\"source_id\": \"secondary-report_1059\", \"detail\": \"ad_98 Colorado: seven_day_uninstall_rate 7 of 88 (7.95%).\"}, {\"source_id\": \"ad-limit_95\", \"detail\": \"ad_98 limit in scope_444: max $65.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Allocate the final $130 to ad_97. It delivers 20 confirmed fulfilled first orders at $6.01 per outcome, beating ad_98's $10.92 cost per order. Ad_97 also meets the 10% uninstall limit at 7.25%, while both ads exceed the 9-outcome minimum. No budget remains for a follow-up test."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "case_id": "case_638",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_1453",
+    "scope_1454"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_638"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 879,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 165,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 1,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-24",
+    "asks_for": [
+     "creative_edit",
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Verify store address in asset against Panchvati production rule; confirm creative eligibility (top 76% crop with unchanged copy/CTA); count verified eligible in-store purchases per campaign code; measure invalid_campaign_code_rate against 10% threshold"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_188",
+     "scope": {
+      "scope_id": "scope_1453"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_188",
+     "scope": "scope_1453",
+     "score": 0.233523611831863,
+     "blocked": []
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_1453",
+     "score": 0.13838436256702993,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1454",
+     "score": 0.32563345883789563,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 7079,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1725,
+    "output_tokens_details": {
+     "thinking_tokens": 998
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_188 at $150, but only with the signed top-76% crop, because the full image shows a Sambhajinagar address instead of Panchvati. ad_188 cost $4.28 per verified purchase against $7.23 for ad_71, with invalid codes at 8.41%, under the 10% limit. ad_72 is Parbhani and has no eligible scope.",
+    "analyzed_findings": {
+     "ab-test_638": {
+      "varied": [
+       "copy language"
+      ],
+      "held_fixed": [
+       "image",
+       "CTA",
+       "offer",
+       "audience",
+       "placement",
+       "spend"
+      ],
+      "finding": "Marathi copy (ad_188) got 27 verified purchases at $4.28 on $115.62, with 8.41% invalid codes (9/107). English copy (ad_71) got 16 at $7.23 on $115.62, with 9.17% (10/109). Both meet the 10% limit. The test credits only the copy language, and both arms used the uncropped image with the wrong address, so it says nothing about the cropped version."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_188",
+      "element": "image placement crop",
+      "reference": "Bottom address block: “PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136”",
+      "proposed_change": "Display only the top 76% of the image so the address is cropped out, and keep the Marathi copy and “Learn more” CTA unchanged.",
+      "reason": "The visible address is not the Panchvati store, so the full image fails the production rule; the crop leaves no store address.",
+      "source_id": "ad_188"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_188",
+      "detail": "Marathi Panchvati copy “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” with an image showing a Sambhajinagar address in the bottom block"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_638",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_188\", \"scope\": {\"scope_id\": \"scope_1453\"}, \"allocation_usd\": 150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_188\", \"scope\": {\"scope_id\": \"scope_1453\"}, \"spend_usd\": 115.62, \"qualifying_outcomes\": 27, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1453\"}, \"spend_usd\": 115.62, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 9.17, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_188\", \"element\": \"image placement crop\", \"proposed_change\": \"Display only the top 76% of the image so the address is cropped out, and keep the Marathi copy and “Learn more” CTA unchanged.\", \"reference\": \"Bottom address block: “PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136”\", \"reason\": \"The visible address is not the Panchvati store, so the full image fails the production rule; the crop leaves no store address.\", \"source_id\": \"ad_188\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_638\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"copy language\"], \"held_fixed\": [\"image\", \"CTA\", \"offer\", \"audience\", \"placement\", \"spend\"], \"finding\": \"Marathi copy (ad_188) got 27 verified purchases at $4.28 on $115.62, with 8.41% invalid codes (9/107). English copy (ad_71) got 16 at $7.23 on $115.62, with 9.17% (10/109). Both meet the 10% limit. The test credits only the copy language, and both arms used the uncropped image with the wrong address, so it says nothing about the cropped version.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2468\"], \"spend_usd\": 115.62, \"qualifying_outcomes\": 16, \"cost_per_outcome\": 7.23, \"secondary_rate_pct\": 9.17, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2469\", \"delivery_2470\"], \"spend_usd\": 115.62, \"qualifying_outcomes\": 27, \"cost_per_outcome\": 4.28, \"secondary_rate_pct\": 8.41, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_638\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_1453\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_5174\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_188: 27 on $115.62 spend.\"}, {\"source_id\": \"outcome-report_5176\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_188: 27 on $115.62 spend.\"}, {\"source_id\": \"secondary-report_2480\", \"detail\": \"ad_188 Nashik: invalid_campaign_code_rate 9 of 107 (8.41%).\"}, {\"source_id\": \"secondary-report_2481\", \"detail\": \"ad_188 Nashik: invalid_campaign_code_rate 9 of 107 (8.41%).\"}, {\"source_id\": \"outcome-report_5172\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 16 on $115.62 spend.\"}, {\"source_id\": \"secondary-report_2479\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 10 of 109 (9.17%).\"}, {\"source_id\": \"ab-test_638\", \"detail\": \"Completed comparison reported 2026-05-20 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_188\", \"detail\": \"Marathi Panchvati copy “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” with an image showing a Sambhajinagar address in the bottom block\"}]",
+  "rationale": "Book ad_188 at $150, but only with the signed top-76% crop, because the full image shows a Sambhajinagar address instead of Panchvati. ad_188 cost $4.28 per verified purchase against $7.23 for ad_71, with invalid codes at 8.41%, under the 10% limit. ad_72 is Parbhani and has no eligible scope."
+ }
+}

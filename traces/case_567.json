@@ -1,0 +1,120 @@
+{
+ "case_id": "case_567",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "apple.md",
+   "scopes": [
+    "scope_1025",
+    "scope_1026"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 763,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 151,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-11-09",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for first completed eligible trade-in estimates given: total budget USD 780, testing allowance up to USD 390, current spend USD 155, decision deadline 2026-11-09, and objective of cost per outcome with secondary constraint of invalid estimate rate <= 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 155.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_37",
+     "scope": "scope_1025",
+     "score": 0.1200892091267799,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_1026",
+     "score": 0.0686224052153028,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3436,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 305,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The unallocated budget of USD 155 matches the ad cap for ad_37 (California, iOS, Android-to-iPhone trade-in). Ad_37 delivers the lower cost per outcome at USD 8.33 versus ad_38's USD 14.57, and both meet the 8% invalid estimate rate limit. However, both options are blocked because their scope caps are USD 0 or missing, preventing any spend allocation. No additional spend can be deployed before the 2026-11-09 deadline without scope cap approval.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_443",
+      "detail": "Ad_37 (California iOS) holds a USD 155 cap effective 2026-11-04, but scope_1025 has no scope_cap value, blocking deployment."
+     },
+     {
+      "source_id": "ad-limit_445",
+      "detail": "Ad_38 (New York Android) holds a USD 77 cap effective 2026-11-04, but scope_1026 has no scope_cap value, blocking deployment."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_567",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 155,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1025\"}, \"spend_usd\": 1049.22, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 4.6, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_1026\"}, \"spend_usd\": 1049.22, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 14.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_567\", \"detail\": \"Budget $155, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, cutoff 2026-11-05.\"}, {\"source_id\": \"campaign_08\", \"detail\": \"Campaign brief (apple.md).\"}, {\"source_id\": \"scope_1025\", \"detail\": \"California placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3938\", \"detail\": \"California first_completed_eligible_trade_in_estimate report for ad_37: 126 on $1049.22 spend.\"}, {\"source_id\": \"secondary-report_1942\", \"detail\": \"ad_37 California: invalid_estimate_rate 36 of 783 (4.6%).\"}, {\"source_id\": \"ad-limit_443\", \"detail\": \"ad_37 limit in scope_1025: max $155.0, capacity None. Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_1026\", \"detail\": \"New York placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_3940\", \"detail\": \"New York first_completed_eligible_trade_in_estimate report for ad_38: 72 on $1049.22 spend.\"}, {\"source_id\": \"secondary-report_1943\", \"detail\": \"ad_38 New York: invalid_estimate_rate 45 of 855 (5.26%).\"}, {\"source_id\": \"ad-limit_445\", \"detail\": \"ad_38 limit in scope_1026: max $77.0, capacity None. Approved local backup capacity.\"}]",
+  "rationale": "The unallocated budget of USD 155 matches the ad cap for ad_37 (California, iOS, Android-to-iPhone trade-in). Ad_37 delivers the lower cost per outcome at USD 8.33 versus ad_38's USD 14.57, and both meet the 8% invalid estimate rate limit. However, both options are blocked because their scope caps are USD 0 or missing, preventing any spend allocation. No additional spend can be deployed before the 2026-11-09 deadline without scope cap approval."
+ }
+}

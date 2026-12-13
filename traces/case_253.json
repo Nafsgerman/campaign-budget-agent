@@ -1,0 +1,128 @@
+{
+ "case_id": "case_253",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_453"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 741,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-19",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_453"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_453",
+     "score": 0.2106270943034945,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_453",
+     "score": 0.12446146481570129,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 2917,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 382,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Commit the full $145 to ad_67. It delivered 22 confirmed fulfilled orders at $4.75 per outcome, beating ad_68's $8.03 cost per order. Ad_67 also meets the 8% stock cancellation limit at 6.25%, while ad_68 passes at 5.41%. Both ads exceed the 11-outcome minimum, but ad_67's lower cost per outcome and proven performance make it the clear choice for the remaining budget.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_67",
+      "varied": [
+       "copy and media"
+      ],
+      "held_fixed": [
+       "scope (Greater London, age 35–44, iOS, en-GB)",
+       "audience (holiday hosts)",
+       "CTA",
+       "placement"
+      ],
+      "finding": "Ad_67 spent $104.45 to deliver 22 confirmed fulfilled multipack orders at $4.75 per outcome and 6.25% stock cancellation rate. Ad_68 spent $104.45 to deliver 13 confirmed orders at $8.03 per outcome and 5.41% cancellation rate. Both meet the 8% secondary limit. Ad_67 exceeds the 11-outcome threshold and offers 41% lower cost per order. Ad_68 is capped at $72 spend and would require a second allocation to use the full $145; ad_67 has no cap and can absorb the full amount."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_253",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_453\"}, \"allocation_usd\": 145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_453\"}, \"spend_usd\": 104.45, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_453\"}, \"spend_usd\": 104.45, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.03, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 5.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_253\", \"detail\": \"Budget $145, objective cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-16.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_453\", \"detail\": \"Greater London placement, eligible=True, cap $145.\"}, {\"source_id\": \"outcome-report_2066\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 22 on $104.45 spend.\"}, {\"source_id\": \"secondary-report_1072\", \"detail\": \"ad_67 Greater London: stock_related_cancellation_rate 6 of 96 (6.25%).\"}, {\"source_id\": \"outcome-report_2064\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_68: 13 on $104.45 spend.\"}, {\"source_id\": \"secondary-report_1073\", \"detail\": \"ad_68 Greater London: stock_related_cancellation_rate 4 of 74 (5.41%).\"}, {\"source_id\": \"ad-limit_96\", \"detail\": \"ad_68 limit in scope_453: max $72.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Commit the full $145 to ad_67. It delivered 22 confirmed fulfilled orders at $4.75 per outcome, beating ad_68's $8.03 cost per order. Ad_67 also meets the 8% stock cancellation limit at 6.25%, while ad_68 passes at 5.41%. Both ads exceed the 11-outcome minimum, but ad_67's lower cost per outcome and proven performance make it the clear choice for the remaining budget."
+ }
+}

@@ -1,0 +1,307 @@
+{
+ "case_id": "case_23",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "chagee.md",
+   "scopes": [
+    "scope_06",
+    "scope_59",
+    "scope_79",
+    "scope_98"
+   ],
+   "deliveries": 20,
+   "outcome_reports": 40,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 20,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 886,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 148,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-20",
+    "asks_for": [
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Compare cancellation rates between the apparent Orange County volume winner (which lost customers post-order) and the recommended ad. Determine how much of the $137 budget can be allocated to the available pickup window, given a maximum paid pickup cancellation rate of 9%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_103",
+     "scope": {
+      "scope_id": "scope_59"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 60.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_06",
+     "score": 0.3088235294117647,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_59",
+     "score": 0.17333333333333334,
+     "blocked": []
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_79",
+     "score": 0.1875,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_98",
+     "score": 0.3291139240506329,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_06",
+     "score": 0.36,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_59",
+     "score": 0.3333333333333333,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_79",
+     "score": 0.2857142857142857,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_98",
+     "score": 0.32857142857142857,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_103",
+     "scope": "scope_06",
+     "score": 0.3333333333333333,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_103",
+     "scope": "scope_59",
+     "score": 0.2876712328767123,
+     "blocked": []
+    },
+    {
+     "ad": "ad_103",
+     "scope": "scope_79",
+     "score": 0.20253164556962025,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_103",
+     "scope": "scope_98",
+     "score": 0.46153846153846156,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_104",
+     "scope": "scope_06",
+     "score": 0.4074074074074074,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_104",
+     "scope": "scope_59",
+     "score": 0.2698412698412698,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_104",
+     "scope": "scope_79",
+     "score": 0.4339622641509434,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_104",
+     "scope": "scope_98",
+     "score": 0.44594594594594594,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_106",
+     "scope": "scope_06",
+     "score": 0.4246575342465753,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_106",
+     "scope": "scope_59",
+     "score": 0.18518518518518517,
+     "blocked": []
+    },
+    {
+     "ad": "ad_106",
+     "scope": "scope_79",
+     "score": 0.37254901960784315,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_106",
+     "scope": "scope_98",
+     "score": 0.5294117647058824,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 11412,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1986,
+    "output_tokens_details": {
+     "thinking_tokens": 1290
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_103 in Orange County for $77, the full scope_59 cap, at $3.48 per fulfilled order and a 4.55% cancellation rate. Ad_102 has more orders (25 vs 21) but 19.35% cancellations, well over the 9% limit. Los Angeles has a $0 cap, so the other $60 of the $137 cannot go into the pickup window today.",
+    "analyzed_findings": {
+     "scope_59_ad_102_vs_ad_103": {
+      "varied": [
+       "image set"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "Orange County audience"
+      ],
+      "finding": "Ad_102 (one image) spent $75 for 25 orders at $3.00 each, but 6 of 31 paid pickups cancelled (19.35%), which misses the 9% limit. Ad_103 (three images) spent $73 for 21 orders at $3.48 each, with 1 of 22 cancelled (4.55%), which passes. This is not a clean A/B test: the image set differs, so the result applies to the full ads and cannot be credited to any single image."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_103",
+      "element": "call to action",
+      "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "proposed_change": "Add a pickup-focused CTA button, since the ad currently has none, and measure it against fulfilled orders and cancellations.",
+      "reason": "The copy asks a question but gives no next step; the effect is untested, so keep the copy and creative otherwise unchanged.",
+      "source_id": "ad_103"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "secondary-report_423",
+      "detail": "ad_102 Orange County scope_59: 6 of 31 paid pickups cancelled (19.35%)"
+     },
+     {
+      "source_id": "secondary-report_424",
+      "detail": "ad_103 Orange County scope_59: 1 of 22 paid pickups cancelled (4.55%)"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_23",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_103\", \"scope\": {\"scope_id\": \"scope_59\"}, \"allocation_usd\": 77}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_103\", \"scope\": {\"scope_id\": \"scope_59\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.48, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 4.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_59\"}, \"spend_usd\": 75, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.77, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_59\"}, \"spend_usd\": 75, \"qualifying_outcomes\": 25, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 19.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_104\", \"scope\": {\"scope_id\": \"scope_59\"}, \"spend_usd\": 63, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_106\", \"scope\": {\"scope_id\": \"scope_59\"}, \"spend_usd\": 81, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 6.25, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_79\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_79\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 4.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_103\", \"scope\": {\"scope_id\": \"scope_79\"}, \"spend_usd\": 79, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.94, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_104\", \"scope\": {\"scope_id\": \"scope_79\"}, \"spend_usd\": 53, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.3, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 17.86, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_106\", \"scope\": {\"scope_id\": \"scope_79\"}, \"spend_usd\": 51, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 9, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_103\", \"element\": \"call to action\", \"proposed_change\": \"Add a pickup-focused CTA button, since the ad currently has none, and measure it against fulfilled orders and cancellations.\", \"reference\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"reason\": \"The copy asks a question but gives no next step; the effect is untested, so keep the copy and creative otherwise unchanged.\", \"source_id\": \"ad_103\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_23\", \"detail\": \"Budget $137, objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 9%, cutoff 2026-07-19.\"}, {\"source_id\": \"campaign_22\", \"detail\": \"Campaign brief (chagee.md).\"}, {\"source_id\": \"scope_59\", \"detail\": \"Orange County placement, eligible=True, cap $77.\"}, {\"source_id\": \"outcome-report_766\", \"detail\": \"Orange County fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 13 on $75 spend.\"}, {\"source_id\": \"secondary-report_428\", \"detail\": \"ad_101 Orange County: paid_pickup_cancellation_rate 1 of 14 (7.14%).\"}, {\"source_id\": \"scope_79\", \"detail\": \"Los Angeles placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_746\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_101: 12 on $64 spend.\"}, {\"source_id\": \"secondary-report_417\", \"detail\": \"ad_101 Los Angeles: paid_pickup_cancellation_rate 1 of 13 (7.69%).\"}, {\"source_id\": \"outcome-report_758\", \"detail\": \"Orange County fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 25 on $75 spend.\"}, {\"source_id\": \"secondary-report_423\", \"detail\": \"ad_102 Orange County: paid_pickup_cancellation_rate 6 of 31 (19.35%).\"}, {\"source_id\": \"outcome-report_740\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_102: 22 on $77 spend.\"}, {\"source_id\": \"secondary-report_413\", \"detail\": \"ad_102 Los Angeles: paid_pickup_cancellation_rate 1 of 23 (4.35%).\"}, {\"source_id\": \"outcome-report_760\", \"detail\": \"Orange County fulfilled_paid_featured_tiramisu_drink_order report for ad_103: 21 on $73 spend.\"}, {\"source_id\": \"secondary-report_424\", \"detail\": \"ad_103 Orange County: paid_pickup_cancellation_rate 1 of 22 (4.55%).\"}, {\"source_id\": \"outcome-report_744\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_103: 16 on $79 spend.\"}, {\"source_id\": \"secondary-report_416\", \"detail\": \"ad_103 Los Angeles: paid_pickup_cancellation_rate 1 of 17 (5.88%).\"}, {\"source_id\": \"outcome-report_762\", \"detail\": \"Orange County fulfilled_paid_featured_tiramisu_drink_order report for ad_104: 17 on $63 spend.\"}, {\"source_id\": \"secondary-report_425\", \"detail\": \"ad_104 Orange County: paid_pickup_cancellation_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_738\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_104: 23 on $53 spend.\"}, {\"source_id\": \"secondary-report_412\", \"detail\": \"ad_104 Los Angeles: paid_pickup_cancellation_rate 5 of 28 (17.86%).\"}, {\"source_id\": \"outcome-report_764\", \"detail\": \"Orange County fulfilled_paid_featured_tiramisu_drink_order report for ad_106: 15 on $81 spend.\"}, {\"source_id\": \"secondary-report_427\", \"detail\": \"ad_106 Orange County: paid_pickup_cancellation_rate 1 of 16 (6.25%).\"}, {\"source_id\": \"outcome-report_742\", \"detail\": \"Los Angeles fulfilled_paid_featured_tiramisu_drink_order report for ad_106: 19 on $51 spend.\"}, {\"source_id\": \"secondary-report_414\", \"detail\": \"ad_106 Los Angeles: paid_pickup_cancellation_rate pending at cutoff.\"}, {\"source_id\": \"ad_103\", \"detail\": \"call to action: Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"}]",
+  "rationale": "Book ad_103 in Orange County for $77, the full scope_59 cap, at $3.48 per fulfilled order and a 4.55% cancellation rate. Ad_102 has more orders (25 vs 21) but 19.35% cancellations, well over the 9% limit. Los Angeles has a $0 cap, so the other $60 of the $137 cannot go into the pickup window today."
+ }
+}

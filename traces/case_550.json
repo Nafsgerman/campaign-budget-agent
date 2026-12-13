@@ -1,0 +1,160 @@
+{
+ "case_id": "case_550",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_131",
+    "scope_132"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_550"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 821,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 147,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-22",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": "Count individual featured Apple units that were paid for and fulfilled in Twin Cities scope (scope_131), with canceled or returned units deducted, subject to budget cap of USD 125 and late_gift_fulfillment_rate <= 6%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_145",
+     "scope": {
+      "scope_id": "scope_131"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_131",
+     "score": 0.1052461139896373,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_132",
+     "score": 0.2571428571428571,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_145",
+     "scope": "scope_131",
+     "score": 0.17810880829015543,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6600,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1663,
+    "output_tokens_details": {
+     "thinking_tokens": 1059
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Yes, apply the edit: book ad_145 in Twin Cities with the $125 cap. It cost $5.61 per net fulfilled unit against $9.50 for ad_09, and its 5.36% late-fulfillment rate is within the 6% limit. ad_11 is blocked because Chicago is not an eligible scope.",
+    "analyzed_findings": {
+     "ab-test_550": {
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "offer",
+       "CTA",
+       "spend",
+       "delivery dates"
+      ],
+      "finding": "With $864.64 spent per arm, the control (ad_09) got 91 units at $9.50 each with 5.49% late fulfillment (35/637). The edited ad_145 got 154 units at $5.61 each with 5.36% late fulfillment (42/784). Both arms meet the 6% limit. Only the added opening line differed, so the lift can be credited to it for this Apple Watch ad in Twin Cities."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_145",
+      "element": "caption opening line",
+      "reference": "“Check holiday pickup availability for this Apple Watch before you order.”",
+      "proposed_change": "Use this opening line, which ad_09 lacks, on the Twin Cities Apple Watch ad in the next flight.",
+      "reason": "It cut cost per net fulfilled unit from $9.50 to $5.61 while late fulfillment stayed under the 6% limit.",
+      "source_id": "ab-test_550"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_145",
+      "detail": "Copy opens “Check holiday pickup availability for this Apple Watch before you order.” with the “Shop Now” button and the same image as ad_09"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_550",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_145\", \"scope\": {\"scope_id\": \"scope_131\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_145\", \"scope\": {\"scope_id\": \"scope_131\"}, \"spend_usd\": 864.64, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 154, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 5.36, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_131\"}, \"spend_usd\": 864.64, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 91, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 5.49, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_145\", \"element\": \"caption opening line\", \"proposed_change\": \"Use this opening line, which ad_09 lacks, on the Twin Cities Apple Watch ad in the next flight.\", \"reference\": \"“Check holiday pickup availability for this Apple Watch before you order.”\", \"reason\": \"It cut cost per net fulfilled unit from $9.50 to $5.61 while late fulfillment stayed under the 6% limit.\", \"source_id\": \"ab-test_550\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_550\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening caption line\"], \"held_fixed\": [\"audience\", \"placement\", \"media asset\", \"offer\", \"CTA\", \"spend\", \"delivery dates\"], \"finding\": \"With $864.64 spent per arm, the control (ad_09) got 91 units at $9.50 each with 5.49% late fulfillment (35/637). The edited ad_145 got 154 units at $5.61 each with 5.36% late fulfillment (42/784). Both arms meet the 6% limit. Only the added opening line differed, so the lift can be credited to it for this Apple Watch ad in Twin Cities.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_529\"], \"spend_usd\": 864.64, \"qualifying_outcomes\": 91, \"cost_per_outcome\": 9.5, \"secondary_rate_pct\": 5.49, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_530\"], \"spend_usd\": 864.64, \"qualifying_outcomes\": 154, \"cost_per_outcome\": 5.61, \"secondary_rate_pct\": 5.36, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_550\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-19.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_131\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_1114\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 91 on $864.64 spend.\"}, {\"source_id\": \"secondary-report_618\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 35 of 637 (5.49%).\"}, {\"source_id\": \"outcome-report_1116\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_145: 154 on $864.64 spend.\"}, {\"source_id\": \"secondary-report_619\", \"detail\": \"ad_145 Twin Cities: late_gift_fulfillment_rate 42 of 784 (5.36%).\"}, {\"source_id\": \"ab-test_550\", \"detail\": \"Completed comparison reported 2026-12-16 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_145\", \"detail\": \"Copy opens “Check holiday pickup availability for this Apple Watch before you order.” with the “Shop Now” button and the same image as ad_09\"}]",
+  "rationale": "Yes, apply the edit: book ad_145 in Twin Cities with the $125 cap. It cost $5.61 per net fulfilled unit against $9.50 for ad_09, and its 5.36% late-fulfillment rate is within the 6% limit. ad_11 is blocked because Chicago is not an eligible scope."
+ }
+}

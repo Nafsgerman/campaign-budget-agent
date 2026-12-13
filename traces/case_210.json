@@ -1,0 +1,139 @@
+{
+ "case_id": "case_210",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_427",
+    "scope_428"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 1,
+   "secondary_reports": 3,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 810,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 206,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request mentions follow-up creative test for ad_135 only if current cohort has settled count of zero. Testing allowance up to USD 330 available from total USD 660 budget."
+    },
+    "result_needed_by": "2026-10-09",
+    "asks_for": [
+     "propose_test",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine whether current cohort for ad_135 has settled count of zero to trigger follow-up creative test eligibility"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 125.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_427",
+     "score": null,
+     "blocked": [
+      "scope cap is $0 or missing",
+      "primary pending"
+     ]
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_428",
+     "score": 0.03402517863218782,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_427",
+     "score": 0.078790917556049,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6030,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 940,
+    "output_tokens_details": {
+     "thinking_tokens": 554
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book nothing today: no scope has a cap, so the fixed allocation is $0 and the $125 stays unspent. ad_135 Northeast has no settled count, because outcome-report_1975 says its qualification review is still open. Its 10.16% first-exercise failure rate is under the 12% limit, so a zero cannot be assumed. Because the count is pending rather than settled at zero, the ad_135 follow-up test is not triggered. ad_136 reached $12.69 per review at 10.47% failures, but it has no scope cap.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1975",
+      "detail": "Qualification review still open for the ad_135 Northeast cohort (scope_427), so its outcome count is pending, not zero. The pack gives no settle date."
+     },
+     {
+      "source_id": "outcome-report_1978",
+      "detail": "ad_135 West Coast (scope_428) shows 10 confirmed reviews at $29.39 each, but that scope is not eligible, so it cannot be booked or used as the settled count."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_210",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_427\"}, \"spend_usd\": 587.85, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": null, \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.16, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_427\"}, \"spend_usd\": 698.05, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 12.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.47, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_210\", \"detail\": \"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_427\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_1975\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: pending on $587.85 spend.\"}, {\"source_id\": \"secondary-report_1033\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 65 of 640 (10.16%).\"}, {\"source_id\": \"outcome-report_1974\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_136: 55 on $698.05 spend.\"}, {\"source_id\": \"secondary-report_1034\", \"detail\": \"ad_136 Northeast: first_exercise_test_failure_rate 45 of 430 (10.47%).\"}, {\"source_id\": \"ad-limit_90\", \"detail\": \"ad_136 limit in scope_427: max $62.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"outcome-report_1978\", \"detail\": \"ad_135 West Coast (scope_428) shows 10 confirmed reviews at $29.39 each, but that scope is not eligible, so it cannot be booked or used as the settled count.\"}]",
+  "rationale": "Book nothing today: no scope has a cap, so the fixed allocation is $0 and the $125 stays unspent. ad_135 Northeast has no settled count, because outcome-report_1975 says its qualification review is still open. Its 10.16% first-exercise failure rate is under the 12% limit, so a zero cannot be assumed. Because the count is pending rather than settled at zero, the ad_135 follow-up test is not triggered. ad_136 reached $12.69 per review at 10.47% failures, but it has no scope cap."
+ }
+}

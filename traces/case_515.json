@@ -1,0 +1,170 @@
+{
+ "case_id": "case_515",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "amul.md",
+   "scopes": [
+    "scope_1437",
+    "scope_1438"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 877,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 247,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": 2,
+     "notes": "Draft creative test awaiting approval: 'would showing the correct parlour name first reduce location errors?' Secondary metric constraint: invalid_campaign_code_rate <= 10%"
+    },
+    "result_needed_by": "2026-05-21",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Current rollout allocation for ad_71 and ad_72 under shared cap of $150 (effective 2026-05-18); recommend comparison variant to test parlour name ordering hypothesis against primary metric (cost_per_outcome) and secondary metric (invalid_campaign_code_rate <= 10%)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1438"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 85.0,
+   "fixed_booking": null,
+   "shared_cap": {
+    "ad_ids": [
+     "ad_72",
+     "ad_71"
+    ],
+    "cap_usd": 150.0,
+    "effective_on": "2026-05-18"
+   },
+   "options": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_1438",
+     "score": 0.15040986688726782,
+     "blocked": []
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1437",
+     "score": 0.19553282695344815,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5984,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2330,
+    "output_tokens_details": {
+     "thinking_tokens": 1626
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book $65 on ad_71 for next week, with a $6.65 cost per verified purchase and a 9.09% invalid-code rate, inside the 10% limit. ad_72 is cheaper at $5.11 and 8.0%, but its scope cap is missing, so it cannot be booked until its $150 window opens May 22. The shared cap fell from $158 to $150 on May 18, and the parlour-name test stays unbooked while it awaits approval.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_71 current opening line",
+       "B: ad_167 parlour line first"
+      ],
+      "varied": [
+       "opening line of copy"
+      ],
+      "held_fixed": [
+       "image",
+       "second copy line",
+       "Learn more CTA",
+       "Nashik direction-search audience",
+       "Android",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per verified in-store purchase improves and invalid campaign code rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "Awaiting approval and no test prices or settle dates are in the pack, so results by May 21 cannot be promised; up to $85 is unallocated for it."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_71",
+      "element": "opening line of copy",
+      "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+      "proposed_change": "Open with “Visit the Panchvati parlour in Nashik for this campaign.” before the current line, as in ad_167.",
+      "reason": "Naming the parlour first speaks directly to the location-error question, and ad_167 differs from ad_71 only by this added line.",
+      "source_id": "ad_167"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_71",
+      "detail": "Image address line reads “Waluj Mahanagar, Sambhajinagar, Maharashtra-431136”, while the copy says Panchvati, Nashik; this mismatch could drive location errors and is not isolated by the test."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_515",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1438\"}, \"allocation_usd\": 65}]",
+  "unallocated_budget_usd": 85,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1438\"}, \"spend_usd\": 531.88, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.65, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 9.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1437\"}, \"spend_usd\": 531.88, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.11, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_71\", \"element\": \"opening line of copy\", \"proposed_change\": \"Open with “Visit the Panchvati parlour in Nashik for this campaign.” before the current line, as in ad_167.\", \"reference\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"reason\": \"Naming the parlour first speaks directly to the location-error question, and ad_167 differs from ad_71 only by this added line.\", \"source_id\": \"ad_167\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_71 current opening line\", \"B: ad_167 parlour line first\"], \"varied\": [\"opening line of copy\"], \"held_fixed\": [\"image\", \"second copy line\", \"Learn more CTA\", \"Nashik direction-search audience\", \"Android\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per verified in-store purchase improves and invalid campaign code rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 85, \"fits_budget\": null, \"timing_note\": \"Awaiting approval and no test prices or settle dates are in the pack, so results by May 21 cannot be promised; up to $85 is unallocated for it.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_515\", \"detail\": \"Budget $150, objective cost_per_outcome on verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, cutoff 2026-05-19.\"}, {\"source_id\": \"campaign_16\", \"detail\": \"Campaign brief (amul.md).\"}, {\"source_id\": \"scope_1438\", \"detail\": \"Nashik placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_5128\", \"detail\": \"Nashik verified_eligible_in_store_purchase report for ad_71: 80 on $531.88 spend.\"}, {\"source_id\": \"secondary-report_2457\", \"detail\": \"ad_71 Nashik: invalid_campaign_code_rate 12 of 132 (9.09%).\"}, {\"source_id\": \"ad-limit_599\", \"detail\": \"ad_71 limit in scope_1438: max $65.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1437\", \"detail\": \"Parbhani placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_5126\", \"detail\": \"Parbhani verified_eligible_in_store_purchase report for ad_72: 104 on $531.88 spend.\"}, {\"source_id\": \"secondary-report_2456\", \"detail\": \"ad_72 Parbhani: invalid_campaign_code_rate 24 of 300 (8%).\"}, {\"source_id\": \"ad-limit_598\", \"detail\": \"ad_72 limit in scope_1437: max $85.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"ad_71\", \"detail\": \"Image address line reads “Waluj Mahanagar, Sambhajinagar, Maharashtra-431136”, while the copy says Panchvati, Nashik; this mismatch could drive location errors and is not isolated by the test.\"}, {\"source_id\": \"ad_167\", \"detail\": \"opening line of copy: In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\"}]",
+  "rationale": "Book $65 on ad_71 for next week, with a $6.65 cost per verified purchase and a 9.09% invalid-code rate, inside the 10% limit. ad_72 is cheaper at $5.11 and 8.0%, but its scope cap is missing, so it cannot be booked until its $150 window opens May 22. The shared cap fell from $158 to $150 on May 18, and the parlour-name test stays unbooked while it awaits approval."
+ }
+}

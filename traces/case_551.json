@@ -1,0 +1,154 @@
+{
+ "case_id": "case_551",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_613",
+    "scope_614"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 780,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 132,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 1,
+    "value_per_outcome_usd": {
+     "ad_135": 125,
+     "ad_136": 125
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-13",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Which creative earns the next $125 given a 12% cap on first exercise test failure rate"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_613"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_613",
+     "score": 0.21446675765256384,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_614",
+     "score": 0.21837466853844953,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_613",
+     "score": 0.1657243127315266,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4425,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 323,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $125 to ad_136. Ad_135 fails the 12% test failure cap at 13.0%, making it ineligible. Ad_136 meets the limit at 10.0% and costs $6.03 per review, the only compliant option for this scope.",
+    "analyzed_findings": {
+     "ad_135_scope_613": {
+      "varied": [
+       "creative (copy, CTA, video)"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "age 25–34",
+       "Linux",
+       "en-US"
+      ],
+      "finding": "Spend $307.74, 66 outcomes, $4.66 per review, 13.0% test failure rate. Fails the 12% secondary limit."
+     },
+     "ad_136_scope_613": {
+      "varied": [
+       "creative (copy, CTA, video)"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "age 25–34",
+       "Linux",
+       "en-US"
+      ],
+      "finding": "Spend $307.74, 51 outcomes, $6.03 per review, 10.0% test failure rate. Meets the 12% secondary limit."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_551",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_613\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_613\"}, \"spend_usd\": 307.74, \"qualifying_outcomes\": 51, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.03, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_613\"}, \"spend_usd\": 307.74, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_551\", \"detail\": \"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_613\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_2618\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 66 on $307.74 spend.\"}, {\"source_id\": \"secondary-report_1317\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 26 of 200 (13%).\"}, {\"source_id\": \"outcome-report_2620\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_136: 51 on $307.74 spend.\"}, {\"source_id\": \"secondary-report_1318\", \"detail\": \"ad_136 Northeast: first_exercise_test_failure_rate 26 of 260 (10%).\"}]",
+  "rationale": "Allocate the $125 to ad_136. Ad_135 fails the 12% test failure cap at 13.0%, making it ineligible. Ad_136 meets the limit at 10.0% and costs $6.03 per review, the only compliant option for this scope."
+ }
+}

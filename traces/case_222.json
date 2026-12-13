@@ -1,0 +1,165 @@
+{
+ "case_id": "case_222",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_171",
+    "scope_172"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_222"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 813,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 171,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_159": 26.0,
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-22",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": "Review A/B report for net contribution from retained eligible playsets. Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_171"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_159",
+     "scope": "scope_171",
+     "score": 3.831542376989577,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_171",
+     "score": 1.9409388381675687,
+     "blocked": []
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_172",
+     "score": 5.919494344644045,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6590,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1575,
+    "output_tokens_details": {
+     "thinking_tokens": 971
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_50 at $125 in Northeast. ad_159 is cheaper at $5.38 per retained order versus $8.84, but its late-delivery rate is still pending, so it cannot be cleared against the 8% limit today. ad_51 is blocked because its Midwest scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_222": {
+      "varied": [
+       "opening line of copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media asset",
+       "CTA",
+       "body copy",
+       "spend"
+      ],
+      "finding": "Each arm spent $742.62. Control ad_50 got 84 retained orders at $8.84 each with 7.14% late delivery (18/252), which meets the 8% limit. Treatment ad_159, which adds the opening line, got 138 orders at $5.38 but its late-delivery rate is pending. Only the opening line changed, so the cost gain is credited to that line, but the edit cannot be applied until the late-delivery report settles; the pack gives no settle date."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "element": "opening line of caption",
+      "reference": "Check when the Cozy Cottage playset can arrive before ordering.",
+      "proposed_change": "Add this line ahead of the existing body copy, but only after ad_159's late-delivery rate settles at or below 8%.",
+      "reason": "The line lowered cost per retained order from $8.84 to $5.38 with everything else held fixed.",
+      "source_id": "ab-test_222"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_222",
+      "detail": "Arm B opening line “Check when the Cozy Cottage playset can arrive before ordering.” with 138 outcomes at $5.38 and late-delivery rate pending"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_222",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_171\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_171\"}, \"spend_usd\": 742.62, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"net_value\", \"value\": 1441.38, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_159\", \"scope\": {\"scope_id\": \"scope_171\"}, \"spend_usd\": 742.62, \"qualifying_outcomes\": 138, \"primary\": {\"name\": \"net_value\", \"value\": 2845.38, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_50\", \"element\": \"opening line of caption\", \"proposed_change\": \"Add this line ahead of the existing body copy, but only after ad_159's late-delivery rate settles at or below 8%.\", \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\", \"reason\": \"The line lowered cost per retained order from $8.84 to $5.38 with everything else held fixed.\", \"source_id\": \"ab-test_222\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_222\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line of copy\"], \"held_fixed\": [\"audience\", \"placement\", \"media asset\", \"CTA\", \"body copy\", \"spend\"], \"finding\": \"Each arm spent $742.62. Control ad_50 got 84 retained orders at $8.84 each with 7.14% late delivery (18/252), which meets the 8% limit. Treatment ad_159, which adds the opening line, got 138 orders at $5.38 but its late-delivery rate is pending. Only the opening line changed, so the cost gain is credited to that line, but the edit cannot be applied until the late-delivery report settles; the pack gives no settle date.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_590\"], \"spend_usd\": 742.62, \"qualifying_outcomes\": 84, \"cost_per_outcome\": 8.84, \"secondary_rate_pct\": 7.14, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_591\"], \"spend_usd\": 742.62, \"qualifying_outcomes\": 138, \"cost_per_outcome\": 5.38, \"secondary_rate_pct\": null, \"meets_limit\": null}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_222\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-19.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_171\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_1238\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_159: 138 on $742.62 spend.\"}, {\"source_id\": \"secondary-report_682\", \"detail\": \"ad_159 Northeast: late_gift_delivery_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_1236\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 84 on $742.62 spend.\"}, {\"source_id\": \"secondary-report_681\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 18 of 252 (7.14%).\"}, {\"source_id\": \"ab-test_222\", \"detail\": \"Completed comparison reported 2026-12-17 with arms arm_01, arm_02.\"}]",
+  "rationale": "Book ad_50 at $125 in Northeast. ad_159 is cheaper at $5.38 per retained order versus $8.84, but its late-delivery rate is still pending, so it cannot be cleared against the 8% limit today. ad_51 is blocked because its Midwest scope is not eligible."
+ }
+}

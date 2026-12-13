@@ -1,0 +1,175 @@
+{
+ "case_id": "case_611",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "cursor.md",
+   "scopes": [
+    "scope_1058",
+    "scope_1059",
+    "scope_1060"
+   ],
+   "deliveries": 6,
+   "outcome_reports": 12,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 6,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 813,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 170,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-12",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine optimal spend allocation across scope_1058 (Northeast, iOS, eligible=1, cap=125.0) and scope_1059 (Northeast, web, eligible=1, cap=0.0) to maximize cost-per-outcome efficiency for first submitted reviews of passing agent changes, subject to secondary constraint: first_exercise_test_failure_rate <= 12%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1058"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_1058",
+     "score": 0.26921523758244714,
+     "blocked": []
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_1059",
+     "score": 0.14806838067034592,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_1060",
+     "score": 0.11609711776285901,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_1058",
+     "score": 0.1615291425494683,
+     "blocked": []
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_1059",
+     "score": 0.3230582850989366,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_1060",
+     "score": 0.22805017103762829,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 5175,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 560,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the full $125 budget to ad_135 in scope_1058 (Northeast iOS). Ad_135 delivers the lowest cost per first submitted review at $3.71, beating ad_136 at $6.19 on the same scope. The secondary metric (test failure rate) is 10.34%, well within the 12% limit. Scope_1059 (web) is blocked by a $0 cap; scope_1060 (West Coast) is ineligible.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_135",
+      "chosen_scope": "scope_1058 (Northeast, iOS)",
+      "spend_usd": 125,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 3.71,
+      "secondary_rate_pct": 10.34,
+      "secondary_limit_pct": 12,
+      "meets_limit": true,
+      "finding": "Ad_135 on scope_1058 achieves $3.71 per first submitted review of a passing agent change, with a 10.34% test failure rate that satisfies the ≤12% constraint. This is the only eligible scope with a non-zero cap; ad_136 on the same scope costs $6.19 per outcome and is rejected on efficiency grounds."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_4049",
+      "detail": "Ad_135 on scope_1058: 80 confirmed outcomes from 416 clicks, $297.16 spend in test window, extrapolated to $125 allocation."
+     },
+     {
+      "source_id": "secondary-report_1995",
+      "detail": "Ad_135 on scope_1058: 12 test failures out of 116 exercise runs = 10.34% failure rate, confirmed."
+     },
+     {
+      "source_id": "outcome-report_4051",
+      "detail": "Ad_136 on scope_1058: 48 confirmed outcomes from 972 clicks, cost per outcome $6.19, rejected as less efficient."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_611",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1058\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1058\"}, \"spend_usd\": 297.16, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.34, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_1058\"}, \"spend_usd\": 297.16, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.19, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 9.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1059\"}, \"spend_usd\": 297.16, \"qualifying_outcomes\": 44, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 9.84, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_1059\"}, \"spend_usd\": 297.16, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 9.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_611\", \"detail\": \"Budget $125, objective cost_per_outcome on first_submitted_review_of_passing_agent_change, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09.\"}, {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief (cursor.md).\"}, {\"source_id\": \"scope_1058\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4049\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 80 on $297.16 spend.\"}, {\"source_id\": \"secondary-report_1995\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 12 of 116 (10.34%).\"}, {\"source_id\": \"scope_1059\", \"detail\": \"Northeast placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_4053\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_135: 44 on $297.16 spend.\"}, {\"source_id\": \"secondary-report_1997\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 24 of 244 (9.84%).\"}, {\"source_id\": \"outcome-report_4051\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_136: 48 on $297.16 spend.\"}, {\"source_id\": \"secondary-report_1996\", \"detail\": \"ad_136 Northeast: first_exercise_test_failure_rate 32 of 336 (9.52%).\"}, {\"source_id\": \"outcome-report_4055\", \"detail\": \"Northeast first_submitted_review_of_passing_agent_change report for ad_136: 96 on $297.16 spend.\"}, {\"source_id\": \"secondary-report_1998\", \"detail\": \"ad_136 Northeast: first_exercise_test_failure_rate 32 of 340 (9.41%).\"}]",
+  "rationale": "Allocate the full $125 budget to ad_135 in scope_1058 (Northeast iOS). Ad_135 delivers the lowest cost per first submitted review at $3.71, beating ad_136 at $6.19 on the same scope. The secondary metric (test failure rate) is 10.34%, well within the 12% limit. Scope_1059 (web) is blocked by a $0 cap; scope_1060 (West Coast) is ineligible."
+ }
+}

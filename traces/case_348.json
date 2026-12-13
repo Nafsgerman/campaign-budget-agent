@@ -1,0 +1,142 @@
+{
+ "case_id": "case_348",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_506"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 759,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 127,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 11,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-15",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Determine if $150 remaining budget can be committed today given the requirement for at least 11 confirmed retained eligible Stack Leatherette case orders before funding an unproven option"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 150.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_506",
+     "score": 0.16222992404689918,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_506",
+     "score": 0.09586313693680407,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3694,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 584,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Cannot commit the $150 today. Ad_33 qualifies with 22 confirmed retained orders and 7.41% return rate, but scope_506 has no cap defined—the deterministic solver cannot allocate against an undefined constraint. Ad_34 is blocked by the same missing scope cap and also falls short at 13 outcomes, below the 11-minimum threshold for unproven options. Defer until scope_506 cap is set or a new eligible scope opens.",
+    "analyzed_findings": {
+     "ad_33_scope_506": {
+      "varied": [
+       "ad creative and media count"
+      ],
+      "held_fixed": [
+       "audience: iPhone owners comparing case sizes, age 25–44, iOS, en-IN",
+       "region: Mumbai",
+       "measurement window: post-return settlement"
+      ],
+      "finding": "Ad_33 delivered 22 confirmed retained eligible Stack Leatherette orders at $6.16 per outcome and 7.41% return rate, meeting the 10% secondary limit. However, scope_506 lacks a defined spend cap, blocking allocation by the solver."
+     },
+     "ad_34_scope_506": {
+      "varied": [
+       "ad creative and media count"
+      ],
+      "held_fixed": [
+       "audience: iPhone owners comparing case sizes, age 25–44, iOS, en-IN",
+       "region: Mumbai",
+       "measurement window: post-return settlement"
+      ],
+      "finding": "Ad_34 delivered 13 confirmed retained orders at $10.43 per outcome and 8.0% return rate, meeting the secondary limit. Ad-level cap is $75.00, but scope_506 cap is undefined. 13 outcomes meet the 11-minimum threshold for proven options only if scope cap is set."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_105",
+      "detail": "Ad_34 has an ad-level cap of $75.00 effective 2026-05-12, but scope_506 cap is null, preventing solver allocation."
+     },
+     {
+      "source_id": "options_considered",
+      "detail": "Both ad_33 and ad_34 are blocked with reason 'scope cap is $0 or missing'. Scope_506 must have a defined cap before either ad can be booked against the $150 unallocated budget."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_348",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 150,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_506\"}, \"spend_usd\": 135.61, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_506\"}, \"spend_usd\": 135.61, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.43, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 8, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_348\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-13.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_506\", \"detail\": \"Mumbai placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2254\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 22 on $135.61 spend.\"}, {\"source_id\": \"secondary-report_1153\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 8 of 108 (7.41%).\"}, {\"source_id\": \"outcome-report_2252\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_34: 13 on $135.61 spend.\"}, {\"source_id\": \"secondary-report_1154\", \"detail\": \"ad_34 Mumbai: eligible_case_return_rate 8 of 100 (8%).\"}, {\"source_id\": \"ad-limit_105\", \"detail\": \"ad_34 limit in scope_506: max $75.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Cannot commit the $150 today. Ad_33 qualifies with 22 confirmed retained orders and 7.41% return rate, but scope_506 has no cap defined—the deterministic solver cannot allocate against an undefined constraint. Ad_34 is blocked by the same missing scope cap and also falls short at 13 outcomes, below the 11-minimum threshold for unproven options. Defer until scope_506 cap is set or a new eligible scope opens."
+ }
+}

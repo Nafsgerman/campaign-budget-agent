@@ -1,0 +1,181 @@
+{
+ "case_id": "case_121",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "nike.md",
+   "scopes": [
+    "scope_319",
+    "scope_320"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 854,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 299,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": 27,
+     "fees_usd": 6,
+     "arms": 2,
+     "notes": "Comparison test requires at least $27 media per arm plus $6 one-time setup fee. Total test cost: $60 minimum for two-arm comparison."
+    },
+    "result_needed_by": "2026-09-26",
+    "asks_for": [
+     "propose_test",
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Allocate rollout placements in California (cap 91.0) and New York (cap 70.0) from mature evidence budget. Use remaining balance after rollout allocations to fund separate test slot in California. Determine if $184 total budget and 2026-09-26 decision deadline support the proposed two-arm test with $27/arm + $6 setup. Specify comparison design, switching criteria, and secondary constraint (eligible Air Monarch IV return rate ≤ 10%)."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_319"
+     },
+     "allocation_usd": 52
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_320"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 62.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_319",
+     "score": 0.2826086956521739,
+     "blocked": []
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_319",
+     "score": 0.358695652173913,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_320",
+     "score": 0.20652173913043478,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6254,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1923,
+    "output_tokens_details": {
+     "thinking_tokens": 1161
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_92 in California at $52 and ad_93 in New York at $70. ad_92 has a 7.55% return rate at $3.54 per retained order, while ad_93 in California is cheaper at $2.79 but fails the 10% limit at 13.11%. ad_92 is held to $52 by the signed Sep 22 clearance. The $62 balance covers the $60 test, but its returns will not settle by Sep 26.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_92 current copy",
+       "B: size-check line added first (ad_173)"
+      ],
+      "varied": [
+       "opening size cue line"
+      ],
+      "held_fixed": [
+       "image",
+       "Shop Now CTA",
+       "California iOS audience",
+       "second copy sentence",
+       "dates",
+       "$27 media per arm"
+      ],
+      "decision_rule": "Switch to B if cost per retained Air Monarch IV order improves and the eligible Air Monarch IV return rate stays ≤ 10% after both arms settle.",
+      "estimated_cost_usd": 60,
+      "fits_deadline": false,
+      "timing_note": "Budget fits: $60 against $62 left after the $122 rollout. Retention needs the return window to close, and the pack gives no window shorter than the three days to Sep 26, so the result is unlikely to settle by the deadline. Today's booking stays unchanged."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "element": "opening size cue line",
+      "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+      "proposed_change": "Put “Check available Air Monarch IV sizes before ordering.” above the current line so buyers see the size cue first.",
+      "reason": "A size cue before the order may cut size-related returns. The test measures this against the 10% return limit.",
+      "source_id": "ad_173"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_173",
+      "detail": "Copy opens “Check available Air Monarch IV sizes before ordering.” and keeps the ad_92 line, image and Shop Now CTA"
+     },
+     {
+      "source_id": "ad-limit_58",
+      "detail": "Signed Sep 22 clearance caps ad_92 in scope_319 at $52, replacing the provisional $83"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_121",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_319\"}, \"allocation_usd\": 52}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_320\"}, \"allocation_usd\": 70}]",
+  "unallocated_budget_usd": 62,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_319\"}, \"spend_usd\": 92, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_320\"}, \"spend_usd\": 92, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.84, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 8.16, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_319\"}, \"spend_usd\": 92, \"qualifying_outcomes\": 33, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 13.11, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_92\", \"element\": \"opening size cue line\", \"proposed_change\": \"Put “Check available Air Monarch IV sizes before ordering.” above the current line so buyers see the size cue first.\", \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\", \"reason\": \"A size cue before the order may cut size-related returns. The test measures this against the 10% return limit.\", \"source_id\": \"ad_173\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_92 current copy\", \"B: size-check line added first (ad_173)\"], \"varied\": [\"opening size cue line\"], \"held_fixed\": [\"image\", \"Shop Now CTA\", \"California iOS audience\", \"second copy sentence\", \"dates\", \"$27 media per arm\"], \"decision_rule\": \"Switch to B if cost per retained Air Monarch IV order improves and the eligible Air Monarch IV return rate stays ≤ 10% after both arms settle.\", \"estimated_cost_usd\": 60, \"available_for_test_usd\": 62, \"fits_budget\": true, \"fits_deadline\": false, \"timing_note\": \"Budget fits: $60 against $62 left after the $122 rollout. Retention needs the return window to close, and the pack gives no window shorter than the three days to Sep 26, so the result is unlikely to settle by the deadline. Today's booking stays unchanged.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_121\", \"detail\": \"Budget $184, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-23.\"}, {\"source_id\": \"campaign_20\", \"detail\": \"Campaign brief (nike.md).\"}, {\"source_id\": \"scope_319\", \"detail\": \"California placement, eligible=True, cap $91.\"}, {\"source_id\": \"outcome-report_1595\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_92: 26 on $92 spend.\"}, {\"source_id\": \"secondary-report_867\", \"detail\": \"ad_92 California: eligible_air_monarch_iv_return_rate 4 of 53 (7.55%).\"}, {\"source_id\": \"ad-limit_58\", \"detail\": \"ad_92 limit in scope_319: max $52.0, capacity None. Signed placement clearance for the current rollout.\"}, {\"source_id\": \"outcome-report_1599\", \"detail\": \"California retained_eligible_air_monarch_iv_order report for ad_93: 33 on $92 spend.\"}, {\"source_id\": \"secondary-report_869\", \"detail\": \"ad_93 California: eligible_air_monarch_iv_return_rate 8 of 61 (13.11%).\"}, {\"source_id\": \"scope_320\", \"detail\": \"New York placement, eligible=True, cap $70.\"}, {\"source_id\": \"outcome-report_1597\", \"detail\": \"New York retained_eligible_air_monarch_iv_order report for ad_93: 19 on $92 spend.\"}, {\"source_id\": \"secondary-report_868\", \"detail\": \"ad_93 New York: eligible_air_monarch_iv_return_rate 4 of 49 (8.16%).\"}, {\"source_id\": \"ad_173\", \"detail\": \"Copy opens “Check available Air Monarch IV sizes before ordering.” and keeps the ad_92 line, image and Shop Now CTA\"}]",
+  "rationale": "Book ad_92 in California at $52 and ad_93 in New York at $70. ad_92 has a 7.55% return rate at $3.54 per retained order, while ad_93 in California is cheaper at $2.79 but fails the 10% limit at 13.11%. ad_92 is held to $52 by the signed Sep 22 clearance. The $62 balance covers the $60 test, but its returns will not settle by Sep 26."
+ }
+}

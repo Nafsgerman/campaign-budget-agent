@@ -1,0 +1,145 @@
+{
+ "case_id": "case_199",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "barnes-and-noble.md",
+   "scopes": [
+    "scope_419",
+    "scope_420"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 795,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 175,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-21",
+    "asks_for": [
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Reconcile discrepancy between playset cart counts and paid fulfilled orders retained through return window. Allocate $125 budget to eligible playsets (scope_419: Northeast, iOS, 45-54 age) with $26 net value per retained order."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_419"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_419",
+     "score": 3.5739417262231994,
+     "blocked": []
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_420",
+     "score": 7.86201209455745,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_419",
+     "score": 4.7174271577789995,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5532,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1123,
+    "output_tokens_details": {
+     "thinking_tokens": 693
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the $125 on ad_51 in scope_419. It costs $4.55 per retained order with 5.33% late deliveries, inside the 8% limit, while ad_50 costs $5.68 at 5.34%. ad_50's cheaper Toronto Android result is not eligible. The pack has no cart counts, so carts versus final orders cannot be reconciled. The counted orders are paid, fulfilled and kept through the return window, so returns and wrong-SKU fulfilments are excluded.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "element": "delivery line in copy",
+      "reference": "See what comes in the set at Barnes & Noble.",
+      "proposed_change": "Replace it with “See what comes in the set and check delivery before you order.”",
+      "reason": "Late gift delivery is the limiting metric, and ad_50's copy already carries a delivery check. No comparison isolates this line, so the effect is unproven.",
+      "source_id": "ad_51"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1948",
+      "detail": "Signed review for ad_50 excludes returned playsets and wrong-SKU fulfilments from counted outcomes"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_199",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_419\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_419\"}, \"spend_usd\": 909.5, \"qualifying_outcomes\": 200, \"primary\": {\"name\": \"net_value\", \"value\": 4290.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_419\"}, \"spend_usd\": 909.5, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"net_value\", \"value\": 3250.5, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 5.34, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_51\", \"element\": \"delivery line in copy\", \"proposed_change\": \"Replace it with “See what comes in the set and check delivery before you order.”\", \"reference\": \"See what comes in the set at Barnes & Noble.\", \"reason\": \"Late gift delivery is the limiting metric, and ad_50's copy already carries a delivery check. No comparison isolates this line, so the effect is unproven.\", \"source_id\": \"ad_51\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_199\", \"detail\": \"Budget $125, objective net_value on retained_eligible_playset_order, late_gift_delivery_rate <= 8%, cutoff 2026-12-18.\"}, {\"source_id\": \"campaign_11\", \"detail\": \"Campaign brief (barnes-and-noble.md).\"}, {\"source_id\": \"scope_419\", \"detail\": \"Northeast placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_1948\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_50: 160 on $909.5 spend.\"}, {\"source_id\": \"secondary-report_1021\", \"detail\": \"ad_50 Northeast: late_gift_delivery_rate 42 of 786 (5.34%).\"}, {\"source_id\": \"outcome-report_1947\", \"detail\": \"Northeast retained_eligible_playset_order report for ad_51: 200 on $909.5 spend.\"}, {\"source_id\": \"secondary-report_1022\", \"detail\": \"ad_51 Northeast: late_gift_delivery_rate 36 of 675 (5.33%).\"}, {\"source_id\": \"ad_51\", \"detail\": \"delivery line in copy: See what comes in the set at Barnes & Noble.\"}]",
+  "rationale": "Put the $125 on ad_51 in scope_419. It costs $4.55 per retained order with 5.33% late deliveries, inside the 8% limit, while ad_50 costs $5.68 at 5.34%. ad_50's cheaper Toronto Android result is not eligible. The pack has no cart counts, so carts versus final orders cannot be reconciled. The counted orders are paid, fulfilled and kept through the return window, so returns and wrong-SKU fulfilments are excluded."
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "case_id": "case_528",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_211",
+    "scope_212"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_528"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 786,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 94,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-21",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_174",
+     "scope": {
+      "scope_id": "scope_211"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_174",
+     "scope": "scope_211",
+     "score": 0.30189764232317423,
+     "blocked": []
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_211",
+     "score": 0.17251293847038526,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_212",
+     "score": 0.43970911550820224,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5991,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1663,
+    "output_tokens_details": {
+     "thinking_tokens": 1015
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_174 in Colorado at $130. It cost $3.31 per fulfilled first order against $5.80 for ad_97, and its 8.85% uninstall rate is under the 10% limit. ad_98 is out because its Texas scope is not eligible. The new opening line can go into the Colorado flight.",
+    "analyzed_findings": {
+     "ab-test_528": {
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "image",
+       "offer",
+       "body copy",
+       "Install Now CTA",
+       "dates",
+       "spend"
+      ],
+      "finding": "The arm with the added line (ad_174) had 147 fulfilled first orders on $486.92 ($3.31 each) and 70/791 uninstalls (8.85%). The control (ad_97) had 84 orders on $486.92 ($5.80 each) and 63/665 uninstalls (9.47%). Both arms meet the 10% limit. Only the opening line “Check the PUMA app for products you can order during the drop.” changed, so the gain is credited to that line. The result covers Colorado iOS 25-34 on Instagram feed only."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_174",
+      "element": "caption opening line",
+      "reference": "“Check the PUMA app for products you can order during the drop.”",
+      "proposed_change": "Run this line as the first caption line in the Colorado flight in place of the control caption that starts with “Looking for early-access drops?”.",
+      "reason": "It was the only change in ab-test_528, and it cut cost per fulfilled first order from $5.80 to $3.31 with uninstalls still under 10%.",
+      "source_id": "ab-test_528"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_174",
+      "detail": "Copy opens with “Check the PUMA app for products you can order during the drop.” followed by the original early-access line; CTA Install Now"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_528",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_174\", \"scope\": {\"scope_id\": \"scope_211\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_174\", \"scope\": {\"scope_id\": \"scope_211\"}, \"spend_usd\": 486.92, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.85, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_211\"}, \"spend_usd\": 486.92, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 9.47, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_174\", \"element\": \"caption opening line\", \"proposed_change\": \"Run this line as the first caption line in the Colorado flight in place of the control caption that starts with “Looking for early-access drops?”.\", \"reference\": \"“Check the PUMA app for products you can order during the drop.”\", \"reason\": \"It was the only change in ab-test_528, and it cut cost per fulfilled first order from $5.80 to $3.31 with uninstalls still under 10%.\", \"source_id\": \"ab-test_528\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_528\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening caption line\"], \"held_fixed\": [\"audience\", \"platform and placement\", \"image\", \"offer\", \"body copy\", \"Install Now CTA\", \"dates\", \"spend\"], \"finding\": \"The arm with the added line (ad_174) had 147 fulfilled first orders on $486.92 ($3.31 each) and 70/791 uninstalls (8.85%). The control (ad_97) had 84 orders on $486.92 ($5.80 each) and 63/665 uninstalls (9.47%). Both arms meet the 10% limit. Only the opening line “Check the PUMA app for products you can order during the drop.” changed, so the gain is credited to that line. The result covers Colorado iOS 25-34 on Instagram feed only.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_651\"], \"spend_usd\": 486.92, \"qualifying_outcomes\": 84, \"cost_per_outcome\": 5.8, \"secondary_rate_pct\": 9.47, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_652\"], \"spend_usd\": 486.92, \"qualifying_outcomes\": 147, \"cost_per_outcome\": 3.31, \"secondary_rate_pct\": 8.85, \"meets_limit\": true}]}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_528\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-17.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_211\", \"detail\": \"Colorado placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1360\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_174: 147 on $486.92 spend.\"}, {\"source_id\": \"secondary-report_746\", \"detail\": \"ad_174 Colorado: seven_day_uninstall_rate 70 of 791 (8.85%).\"}, {\"source_id\": \"outcome-report_1358\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 84 on $486.92 spend.\"}, {\"source_id\": \"secondary-report_745\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 63 of 665 (9.47%).\"}, {\"source_id\": \"ab-test_528\", \"detail\": \"Completed comparison reported 2026-09-13 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_174\", \"detail\": \"Copy opens with “Check the PUMA app for products you can order during the drop.” followed by the original early-access line; CTA Install Now\"}]",
+  "rationale": "Book ad_174 in Colorado at $130. It cost $3.31 per fulfilled first order against $5.80 for ad_97, and its 8.85% uninstall rate is under the 10% limit. ad_98 is out because its Texas scope is not eligible. The new opening line can go into the Colorado flight."
+ }
+}

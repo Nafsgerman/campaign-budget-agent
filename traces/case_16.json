@@ -1,0 +1,270 @@
+{
+ "case_id": "case_16",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "red-bull.md",
+   "scopes": [
+    "scope_30",
+    "scope_77",
+    "scope_93",
+    "scope_121"
+   ],
+   "deliveries": 16,
+   "outcome_reports": 32,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 16,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 32
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 862,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 144,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-12-19",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine the order of placement for: (1) ad-specific London top-up, (2) West Midlands buy, (3) other London booking. Reconcile remaining budget after all three placements. Count each paid, fulfilled featured multipack order once."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_69",
+     "scope": {
+      "scope_id": "scope_93"
+     },
+     "allocation_usd": 30
+    },
+    {
+     "ad_variant_id": "ad_70",
+     "scope": {
+      "scope_id": "scope_121"
+     },
+     "allocation_usd": 89
+    },
+    {
+     "ad_variant_id": "ad_70",
+     "scope": {
+      "scope_id": "scope_93"
+     },
+     "allocation_usd": 45
+    }
+   ],
+   "unallocated": 36.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_121",
+     "score": 0.3389830508474576,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_30",
+     "score": 0.4142857142857143,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_77",
+     "score": 0.3728813559322034,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_93",
+     "score": 0.25,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_121",
+     "score": 0.15789473684210525,
+     "blocked": []
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_30",
+     "score": 0.3684210526315789,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_77",
+     "score": 0.4423076923076923,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_93",
+     "score": 0.29850746268656714,
+     "blocked": [
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_69",
+     "scope": "scope_121",
+     "score": 0.22950819672131148,
+     "blocked": [
+      "secondary pending"
+     ]
+    },
+    {
+     "ad": "ad_69",
+     "scope": "scope_30",
+     "score": 0.35,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_69",
+     "scope": "scope_77",
+     "score": 0.5576923076923077,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing",
+      "secondary confirmed fails limit"
+     ]
+    },
+    {
+     "ad": "ad_69",
+     "scope": "scope_93",
+     "score": 0.27586206896551724,
+     "blocked": []
+    },
+    {
+     "ad": "ad_70",
+     "scope": "scope_121",
+     "score": 0.21951219512195122,
+     "blocked": []
+    },
+    {
+     "ad": "ad_70",
+     "scope": "scope_30",
+     "score": 0.3246753246753247,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_70",
+     "scope": "scope_77",
+     "score": 0.375,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_70",
+     "scope": "scope_93",
+     "score": 0.1506849315068493,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 14141,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1948,
+    "output_tokens_details": {
+     "thinking_tokens": 1359
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Place ad_69's $30 London top-up first, since its ad limit is the tightest and it is the cheapest qualifying London ad at $3.62 per order with 5.88% cancellations. Next place ad_70 in the West Midlands for $89, the full scope cap, at $4.56 per order and 5.26% cancellations. ad_67 fails the 10% limit there at 20%, and ad_68 costs more at $6.33. Then place ad_70 in London for $45, the $75 scope cap minus the $30 top-up, at $6.64 per order and 8.33%. ad_67 is pending and ad_68 fails at 20%. That totals $164 of the $200, leaving $36 unallocated.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_70",
+      "element": "copy closing line",
+      "reference": "Red Bull gives you wiiings to do it all and make the most of every festive moment.",
+      "proposed_change": "Add “Look for the featured Red Bull multipack at a participating retailer.” after that line so the ad names the product being counted.",
+      "reason": "In London, ad_70 drew only 1 CTA click in each video window, and its copy never mentions the multipack. This is an untested suggestion, not a measured result.",
+      "source_id": "video-segment_177"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "video-segment_177",
+      "detail": "ad_70 London iOS, 00:00–00:02.68: 1 CTA click, 0.24 per 100 starts"
+     },
+     {
+      "source_id": "video-segment_178",
+      "detail": "ad_70 London iOS, 00:02.68–00:04.26: 1 CTA click, 0.38 per 100 starts"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_16",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_69\", \"scope\": {\"scope_id\": \"scope_93\"}, \"allocation_usd\": 30}, {\"ad_variant_id\": \"ad_70\", \"scope\": {\"scope_id\": \"scope_121\"}, \"allocation_usd\": 89}, {\"ad_variant_id\": \"ad_70\", \"scope\": {\"scope_id\": \"scope_93\"}, \"allocation_usd\": 45}]",
+  "unallocated_budget_usd": 36,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_70\", \"scope\": {\"scope_id\": \"scope_121\"}, \"spend_usd\": 82, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.56, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"value\": 5.26, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_69\", \"scope\": {\"scope_id\": \"scope_93\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"value\": 5.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_70\", \"scope\": {\"scope_id\": \"scope_93\"}, \"spend_usd\": 73, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"value\": 8.33, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_121\"}, \"spend_usd\": 59, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"value\": 20, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_121\"}, \"spend_usd\": 76, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_69\", \"scope\": {\"scope_id\": \"scope_121\"}, \"spend_usd\": 61, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.36, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_93\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"value\": null, \"unit\": \"percent\", \"status\": \"pending\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": null}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_93\"}, \"spend_usd\": 67, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"value\": 20, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_70\", \"element\": \"copy closing line\", \"proposed_change\": \"Add “Look for the featured Red Bull multipack at a participating retailer.” after that line so the ad names the product being counted.\", \"reference\": \"Red Bull gives you wiiings to do it all and make the most of every festive moment.\", \"reason\": \"In London, ad_70 drew only 1 CTA click in each video window, and its copy never mentions the multipack. This is an untested suggestion, not a measured result.\", \"source_id\": \"video-segment_177\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_16\", \"detail\": \"Budget $200, objective cost_per_outcome on fulfilled_featured_multipack_order, multipack_stock_cancellation_rate <= 10%, cutoff 2026-12-17.\"}, {\"source_id\": \"campaign_15\", \"detail\": \"Campaign brief (red-bull.md).\"}, {\"source_id\": \"scope_121\", \"detail\": \"West Midlands placement, eligible=True, cap $89.\"}, {\"source_id\": \"outcome-report_522\", \"detail\": \"West Midlands fulfilled_featured_multipack_order report for ad_67: 20 on $59 spend.\"}, {\"source_id\": \"secondary-report_291\", \"detail\": \"ad_67 West Midlands: multipack_stock_cancellation_rate 5 of 25 (20%).\"}, {\"source_id\": \"scope_93\", \"detail\": \"Greater London placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_510\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_67: 13 on $52 spend.\"}, {\"source_id\": \"secondary-report_284\", \"detail\": \"ad_67 Greater London: multipack_stock_cancellation_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_528\", \"detail\": \"West Midlands fulfilled_featured_multipack_order report for ad_68: 12 on $76 spend.\"}, {\"source_id\": \"secondary-report_295\", \"detail\": \"ad_68 West Midlands: multipack_stock_cancellation_rate 1 of 13 (7.69%).\"}, {\"source_id\": \"outcome-report_506\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_68: 20 on $67 spend.\"}, {\"source_id\": \"secondary-report_282\", \"detail\": \"ad_68 Greater London: multipack_stock_cancellation_rate 5 of 25 (20%).\"}, {\"source_id\": \"outcome-report_526\", \"detail\": \"West Midlands fulfilled_featured_multipack_order report for ad_69: 14 on $61 spend.\"}, {\"source_id\": \"secondary-report_293\", \"detail\": \"ad_69 West Midlands: multipack_stock_cancellation_rate pending at cutoff.\"}, {\"source_id\": \"outcome-report_508\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_69: 16 on $58 spend.\"}, {\"source_id\": \"secondary-report_283\", \"detail\": \"ad_69 Greater London: multipack_stock_cancellation_rate 1 of 17 (5.88%).\"}, {\"source_id\": \"ad-limit_05\", \"detail\": \"ad_69 limit in scope_93: max $30.0, capacity None. The available stock supports only $30 of additional spend for this version in the scope.\"}, {\"source_id\": \"outcome-report_524\", \"detail\": \"West Midlands fulfilled_featured_multipack_order report for ad_70: 18 on $82 spend.\"}, {\"source_id\": \"secondary-report_292\", \"detail\": \"ad_70 West Midlands: multipack_stock_cancellation_rate 1 of 19 (5.26%).\"}, {\"source_id\": \"outcome-report_512\", \"detail\": \"Greater London fulfilled_featured_multipack_order report for ad_70: 11 on $73 spend.\"}, {\"source_id\": \"secondary-report_286\", \"detail\": \"ad_70 Greater London: multipack_stock_cancellation_rate 1 of 12 (8.33%).\"}, {\"source_id\": \"video-segment_177\", \"detail\": \"ad_70 London iOS, 00:00–00:02.68: 1 CTA click, 0.24 per 100 starts\"}, {\"source_id\": \"video-segment_178\", \"detail\": \"ad_70 London iOS, 00:02.68–00:04.26: 1 CTA click, 0.38 per 100 starts\"}]",
+  "rationale": "Place ad_69's $30 London top-up first, since its ad limit is the tightest and it is the cheapest qualifying London ad at $3.62 per order with 5.88% cancellations. Next place ad_70 in the West Midlands for $89, the full scope cap, at $4.56 per order and 5.26% cancellations. ad_67 fails the 10% limit there at 20%, and ad_68 costs more at $6.33. Then place ad_70 in London for $45, the $75 scope cap minus the $30 top-up, at $6.64 per order and 8.33%. ad_67 is pending and ad_68 fails at 20%. That totals $164 of the $200, leaving $36 unallocated."
+ }
+}

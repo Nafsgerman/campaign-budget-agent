@@ -1,0 +1,186 @@
+{
+ "case_id": "case_565",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "linkedin.md",
+   "scopes": [
+    "scope_239",
+    "scope_240"
+   ],
+   "deliveries": 4,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 4,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_565"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 792,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 230,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request asks for decision on whether to finance LinkedIn sandbox ad; testing allowance of USD 250 available from USD 510 total budget, but no specific test structure is proposed"
+    },
+    "result_needed_by": "2026-08-31",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Verify which first sandbox campaigns have passed publication verification; reconstruct assigned-arm readout; determine revision path or wait condition if edit is not ready; count one first sandbox campaign per eligible marketer (scope_239 Texas only, cap 120.0)"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_184",
+     "scope": {
+      "scope_id": "scope_239"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_239",
+     "score": 0.08930021107322618,
+     "blocked": []
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_240",
+     "score": 0.26447252424331474,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_184",
+     "scope": "scope_239",
+     "score": 0.17860042214645236,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6295,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2049,
+    "output_tokens_details": {
+     "thinking_tokens": 1221
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Finance ad_184 in Texas with the $120 cap. It costs $5.60 per verified first campaign against $11.20 for ad_131, and its 8.77% publish failure rate is within the 10% limit. ad_132 is cheaper but its New York scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_565": {
+      "varied": [
+       "added opening sentence"
+      ],
+      "held_fixed": [
+       "offer",
+       "CTA",
+       "image",
+       "body copy",
+       "market",
+       "delivery dates",
+       "assignment roster"
+      ],
+      "finding": "The control, ad_131, spent $615.90 for 55 confirmed first campaigns at $11.20 each, with 8.89% publish failures (28/315). The treatment, ad_184, spent $615.90 for 110 confirmed campaigns at $5.60 each, with 8.77% failures (50/570). Both arms meet the 10% limit, and the gain can be credited to the added line “Create a draft in the sandbox, then publish your first test campaign.” because nothing else changed."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current “Learn More” CTA",
+       "B: “Try the campaign exercise” CTA"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "held_fixed": [
+       "two-line caption",
+       "image",
+       "Texas audience",
+       "delivery dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per verified first campaign falls below $5.60 and first sandbox publish failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget today and no test prices given, so this cannot change the Aug 31 booking. Run it only if funds are released from the $250 testing allowance."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_184",
+      "element": "call-to-action button",
+      "reference": "CTA “Learn More”",
+      "proposed_change": "Test “Try the campaign exercise” in place of “Learn More” so the button names the sandbox action.",
+      "reason": "The caption already won by naming the draft-then-publish steps, but the button is still generic. The CTA was held fixed in ab-test_565, so its effect is untested.",
+      "source_id": "ad_184"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_132",
+      "detail": "Uses the CTA “Try the campaign exercise”; it is a New York ad with different copy and image, so it is a wording source only, not a performance benchmark"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_565",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_184\", \"scope\": {\"scope_id\": \"scope_239\"}, \"allocation_usd\": 120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_184\", \"scope\": {\"scope_id\": \"scope_239\"}, \"spend_usd\": 615.9, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.77, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_239\"}, \"spend_usd\": 615.9, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.89, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_184\", \"element\": \"call-to-action button\", \"proposed_change\": \"Test “Try the campaign exercise” in place of “Learn More” so the button names the sandbox action.\", \"reference\": \"CTA “Learn More”\", \"reason\": \"The caption already won by naming the draft-then-publish steps, but the button is still generic. The CTA was held fixed in ab-test_565, so its effect is untested.\", \"source_id\": \"ad_184\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_565\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"added opening sentence\"], \"held_fixed\": [\"offer\", \"CTA\", \"image\", \"body copy\", \"market\", \"delivery dates\", \"assignment roster\"], \"finding\": \"The control, ad_131, spent $615.90 for 55 confirmed first campaigns at $11.20 each, with 8.89% publish failures (28/315). The treatment, ad_184, spent $615.90 for 110 confirmed campaigns at $5.60 each, with 8.77% failures (50/570). Both arms meet the 10% limit, and the gain can be credited to the added line “Create a draft in the sandbox, then publish your first test campaign.” because nothing else changed.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_693\"], \"spend_usd\": 615.9, \"qualifying_outcomes\": 55, \"cost_per_outcome\": 11.2, \"secondary_rate_pct\": 8.89, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_694\", \"delivery_695\"], \"spend_usd\": 615.9, \"qualifying_outcomes\": 110, \"cost_per_outcome\": 5.6, \"secondary_rate_pct\": 8.77, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current “Learn More” CTA\", \"B: “Try the campaign exercise” CTA\"], \"varied\": [\"CTA\"], \"held_fixed\": [\"two-line caption\", \"image\", \"Texas audience\", \"delivery dates\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per verified first campaign falls below $5.60 and first sandbox publish failure rate stays <= 10% after both arms settle.\", \"estimated_cost_usd\": null, \"available_for_test_usd\": 0, \"fits_budget\": null, \"timing_note\": \"No unallocated budget today and no test prices given, so this cannot change the Aug 31 booking. Run it only if funds are released from the $250 testing allowance.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_565\", \"detail\": \"Budget $120, objective cost_per_outcome on verified_first_sandbox_campaign_published, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28.\"}, {\"source_id\": \"campaign_28\", \"detail\": \"Campaign brief (linkedin.md).\"}, {\"source_id\": \"scope_239\", \"detail\": \"Texas placement, eligible=True, cap $120.\"}, {\"source_id\": \"outcome-report_1442\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_131: 55 on $615.9 spend.\"}, {\"source_id\": \"secondary-report_791\", \"detail\": \"ad_131 Texas: first_sandbox_publish_failure_rate 28 of 315 (8.89%).\"}, {\"source_id\": \"outcome-report_1444\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_184: 110 on $615.9 spend.\"}, {\"source_id\": \"outcome-report_1446\", \"detail\": \"Texas verified_first_sandbox_campaign_published report for ad_184: 110 on $615.9 spend.\"}, {\"source_id\": \"secondary-report_792\", \"detail\": \"ad_184 Texas: first_sandbox_publish_failure_rate 50 of 570 (8.77%).\"}, {\"source_id\": \"secondary-report_793\", \"detail\": \"ad_184 Texas: first_sandbox_publish_failure_rate 50 of 570 (8.77%).\"}, {\"source_id\": \"ab-test_565\", \"detail\": \"Completed comparison reported 2026-08-28 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_132\", \"detail\": \"Uses the CTA “Try the campaign exercise”; it is a New York ad with different copy and image, so it is a wording source only, not a performance benchmark\"}, {\"source_id\": \"ad_184\", \"detail\": \"call-to-action button: CTA “Learn More”\"}]",
+  "rationale": "Finance ad_184 in Texas with the $120 cap. It costs $5.60 per verified first campaign against $11.20 for ad_131, and its 8.77% publish failure rate is within the 10% limit. ad_132 is cheaper but its New York scope is not eligible."
+ }
+}

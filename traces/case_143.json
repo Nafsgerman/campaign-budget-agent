@@ -1,0 +1,170 @@
+{
+ "case_id": "case_143",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "lovable.md",
+   "scopes": [
+    "scope_1385",
+    "scope_1386"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 869,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 180,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-02-07",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Determine allocation of $145 remaining budget for next week to support verified first published working projects. Ad_113 and ad_114 share a cap of $145 (effective 2026-02-03). Provide current rollout allocation and recommend a comparison test addressing the creative question: 'when should the workflow check appear in the ad?'"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1385"
+     },
+     "allocation_usd": 82
+    },
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_1386"
+     },
+     "allocation_usd": 63
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": {
+    "ad_ids": [
+     "ad_113",
+     "ad_114"
+    ],
+    "cap_usd": 145.0,
+    "effective_on": "2026-02-03"
+   },
+   "options": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_1385",
+     "score": 0.1644259599574427,
+     "blocked": []
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_1386",
+     "score": 0.10639326820775703,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5934,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1617,
+    "output_tokens_details": {
+     "thinking_tokens": 1032
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book $82 on ad_113 and $63 on ad_114, which uses the full $145 shared cap. ad_113 is cheaper at $6.08 per verified project against $9.40 for ad_114, and both pass the 10% limit (7.69% and 7.45%). ad_113 cannot take more because its signed clearance is $82 until the $145 window opens Feb 8.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: check in closing line",
+       "B: check as opening line"
+      ],
+      "varied": [
+       "workflow check position"
+      ],
+      "held_fixed": [
+       "video",
+       "CTA",
+       "offer",
+       "Northeast iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per verified first published project improves and post-publish verification failure rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "Awaiting approval. No unallocated budget this week, so run it after the Feb 8 window opens; results will not be in by Feb 7."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_113",
+      "element": "workflow check placement in copy",
+      "reference": "Verify that the required workflow works, then publish it and check the URL.",
+      "proposed_change": "Open the copy with “Run the required workflow before publishing your first project.” and keep the current sentence second.",
+      "reason": "This moves the check to the front, which is the timing the draft question asks about, and the test will measure its effect.",
+      "source_id": "ad_179"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_179",
+      "detail": "Copy opens with “Run the required workflow before publishing your first project.” before the ad_113 sentence"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_143",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1385\"}, \"allocation_usd\": 82}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_1386\"}, \"allocation_usd\": 63}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1385\"}, \"spend_usd\": 516.95, \"qualifying_outcomes\": 85, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.08, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.69, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_1386\"}, \"spend_usd\": 516.95, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.45, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_113\", \"element\": \"workflow check placement in copy\", \"proposed_change\": \"Open the copy with “Run the required workflow before publishing your first project.” and keep the current sentence second.\", \"reference\": \"Verify that the required workflow works, then publish it and check the URL.\", \"reason\": \"This moves the check to the front, which is the timing the draft question asks about, and the test will measure its effect.\", \"source_id\": \"ad_179\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: check in closing line\", \"B: check as opening line\"], \"varied\": [\"workflow check position\"], \"held_fixed\": [\"video\", \"CTA\", \"offer\", \"Northeast iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per verified first published project improves and post-publish verification failure rate stays <= 10% after both arms settle.\", \"timing_note\": \"Awaiting approval. No unallocated budget this week, so run it after the Feb 8 window opens; results will not be in by Feb 7.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_143\", \"detail\": \"Budget $145, objective cost_per_outcome on verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief (lovable.md).\"}, {\"source_id\": \"scope_1385\", \"detail\": \"Northeast placement, eligible=True, cap $110.\"}, {\"source_id\": \"outcome-report_4998\", \"detail\": \"Northeast verified_first_published_working_project report for ad_113: 85 on $516.95 spend.\"}, {\"source_id\": \"secondary-report_2392\", \"detail\": \"ad_113 Northeast: post_publish_verification_failure_rate 34 of 442 (7.69%).\"}, {\"source_id\": \"ad-limit_498\", \"detail\": \"ad_113 limit in scope_1385: max $82.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"scope_1386\", \"detail\": \"West Coast placement, eligible=True, cap $90.\"}, {\"source_id\": \"outcome-report_5000\", \"detail\": \"West Coast verified_first_published_working_project report for ad_114: 55 on $516.95 spend.\"}, {\"source_id\": \"secondary-report_2393\", \"detail\": \"ad_114 West Coast: post_publish_verification_failure_rate 35 of 470 (7.45%).\"}, {\"source_id\": \"ad-limit_499\", \"detail\": \"ad_114 limit in scope_1386: max $63.0, capacity None. Current signed spend clearance for this placement.\"}, {\"source_id\": \"ad_179\", \"detail\": \"Copy opens with “Run the required workflow before publishing your first project.” before the ad_113 sentence\"}]",
+  "rationale": "Book $82 on ad_113 and $63 on ad_114, which uses the full $145 shared cap. ad_113 is cheaper at $6.08 per verified project against $9.40 for ad_114, and both pass the 10% limit (7.69% and 7.45%). ad_113 cannot take more because its signed clearance is $82 until the $145 window opens Feb 8."
+ }
+}

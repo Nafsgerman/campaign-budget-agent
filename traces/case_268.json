@@ -1,0 +1,195 @@
+{
+ "case_id": "case_268",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "github.md",
+   "scopes": [
+    "scope_1196",
+    "scope_1197"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 8,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 4,
+   "ab_tests": [
+    "ab-test_268"
+   ],
+   "video_segments": 6
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 870,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 127,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [
+     "ad_203"
+    ],
+    "test_prices": null,
+    "result_needed_by": "2026-11-16",
+    "asks_for": [
+     "analyze_comparison",
+     "creative_edit",
+     "propose_test",
+     "image_detail",
+     "copy_line"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_202",
+     "scope": {
+      "scope_id": "scope_1196"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_141",
+     "scope": "scope_1197",
+     "score": 0.20990245709346833,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_202",
+     "scope": "scope_1196",
+     "score": 0.11204882467934965,
+     "blocked": []
+    },
+    {
+     "ad": "ad_203",
+     "scope": "scope_1196",
+     "score": 0.15257712296762505,
+     "blocked": [
+      "ad excluded by request"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 8430,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2972,
+    "output_tokens_details": {
+     "thinking_tokens": 1932
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_202: its “New automation” dialog with the Trigger fields fills the live onboarding slot, at $8.92 per verified workflow and 8.2% verification failures against the 12% limit. ad_203 is cheaper at $6.55, but it is excluded and shows only the generated Highlights draft, which the 11-12 handoff says cannot fill the slot. ad_141 is blocked because its scope is not eligible.",
+    "analyzed_findings": {
+     "ab-test_268": {
+      "varied": [
+       "played footage window",
+       "setup dialog vs generated draft"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "placement",
+       "offer",
+       "destination",
+       "delivery dates"
+      ],
+      "finding": "ad_203 (generated draft shown, 00:08.7–00:11.6) spent $419.46 for 64 outcomes, $6.55 each, with 8.16% (24/294) verification failures. ad_202 (setup dialog shown, 00:02.7–00:06.2) spent $419.46 for 47 outcomes, $8.92 each, with 8.2% (25/305) failures. Both arms meet the 12% limit. The test credits the whole played segment, not one element inside it, and only ad_202 matches the live slot."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_202 as booked",
+       "B: ad_202 with Trigger row highlighted"
+      ],
+      "varied": [
+       "Trigger row highlight"
+      ],
+      "held_fixed": [
+       "setup dialog screen",
+       "copy",
+       "Download CTA",
+       "Northeast iOS audience",
+       "placement",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Switch to B if cost per first verified workflow improves and workflow verification failure rate stays <= 12% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No unallocated budget remains after the $130 ad_202 booking, so this test needs extra funds. It cannot change today’s booking or settle before the Nov 16 decision."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_202",
+      "element": "Trigger row emphasis",
+      "reference": "00:02.7–00:03.819, Trigger fields Weekly, 10:00 AM, Friday in the “New automation” dialog",
+      "proposed_change": "Highlight the Trigger row in this window, which has the weakest CTA rate at 0.39 per 100 starts, and keep the full setup dialog on screen.",
+      "reason": "The slot needs the setup dialog and its trigger fields, and this window drew the fewest CTA clicks, so it has the most room to improve.",
+      "source_id": "video-segment_570"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_831",
+      "detail": "11-12 handoff: slot needs the actual automation setup dialog and trigger fields; generated notes alone cannot fill it"
+     },
+     {
+      "source_id": "video-segment_570",
+      "detail": "ad_202 window 00:02.7–00:03.819 had 0.39 CTA clicks per 100 starts, versus 0.84 and 0.85 in the next two windows"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_268",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_202\", \"scope\": {\"scope_id\": \"scope_1196\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_202\", \"scope\": {\"scope_id\": \"scope_1196\"}, \"spend_usd\": 419.46, \"qualifying_outcomes\": 47, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 8.2, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_203\", \"scope\": {\"scope_id\": \"scope_1196\"}, \"spend_usd\": 419.46, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 8.16, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_202\", \"element\": \"Trigger row emphasis\", \"proposed_change\": \"Highlight the Trigger row in this window, which has the weakest CTA rate at 0.39 per 100 starts, and keep the full setup dialog on screen.\", \"reference\": \"00:02.7–00:03.819, Trigger fields Weekly, 10:00 AM, Friday in the “New automation” dialog\", \"reason\": \"The slot needs the setup dialog and its trigger fields, and this window drew the fewest CTA clicks, so it has the most room to improve.\", \"source_id\": \"video-segment_570\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_268\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"played footage window\", \"setup dialog vs generated draft\"], \"held_fixed\": [\"copy\", \"CTA\", \"audience\", \"placement\", \"offer\", \"destination\", \"delivery dates\"], \"finding\": \"ad_203 (generated draft shown, 00:08.7–00:11.6) spent $419.46 for 64 outcomes, $6.55 each, with 8.16% (24/294) verification failures. ad_202 (setup dialog shown, 00:02.7–00:06.2) spent $419.46 for 47 outcomes, $8.92 each, with 8.2% (25/305) failures. Both arms meet the 12% limit. The test credits the whole played segment, not one element inside it, and only ad_202 matches the live slot.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2123\"], \"spend_usd\": 419.46, \"qualifying_outcomes\": 64, \"cost_per_outcome\": 6.55, \"secondary_rate_pct\": 8.16, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_2122\"], \"spend_usd\": 419.46, \"qualifying_outcomes\": 47, \"cost_per_outcome\": 8.92, \"secondary_rate_pct\": 8.2, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_202 as booked\", \"B: ad_202 with Trigger row highlighted\"], \"varied\": [\"Trigger row highlight\"], \"held_fixed\": [\"setup dialog screen\", \"copy\", \"Download CTA\", \"Northeast iOS audience\", \"placement\", \"offer\", \"destination\"], \"decision_rule\": \"Switch to B if cost per first verified workflow improves and workflow verification failure rate stays <= 12% after both arms settle.\", \"timing_note\": \"No unallocated budget remains after the $130 ad_202 booking, so this test needs extra funds. It cannot change today’s booking or settle before the Nov 16 decision.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_268\", \"detail\": \"Budget $130, objective cost_per_outcome on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, cutoff 2026-11-13.\"}, {\"source_id\": \"campaign_30\", \"detail\": \"Campaign brief (github.md).\"}, {\"source_id\": \"scope_1196\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_5238\", \"detail\": \"Northeast first_verified_assigned_workflow_after_install report for ad_202: 47 on $419.46 spend.\"}, {\"source_id\": \"secondary-report_2170\", \"detail\": \"ad_202 Northeast: workflow_verification_failure_rate 25 of 305 (8.2%).\"}, {\"source_id\": \"ad-limit_831\", \"detail\": \"ad_202 limit in scope_1196: max $130.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"outcome-report_5239\", \"detail\": \"Northeast first_verified_assigned_workflow_after_install report for ad_203: 64 on $419.46 spend.\"}, {\"source_id\": \"secondary-report_2171\", \"detail\": \"ad_203 Northeast: workflow_verification_failure_rate 24 of 294 (8.16%).\"}, {\"source_id\": \"ad-limit_832\", \"detail\": \"ad_203 limit in scope_1196: max $130.0, capacity None. Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, {\"source_id\": \"ab-test_268\", \"detail\": \"Completed comparison reported 2026-11-12 with arms arm_01, arm_02.\"}, {\"source_id\": \"video-segment_570\", \"detail\": \"ad_202 window 00:02.7–00:03.819 had 0.39 CTA clicks per 100 starts, versus 0.84 and 0.85 in the next two windows\"}]",
+  "rationale": "Book ad_202: its “New automation” dialog with the Trigger fields fills the live onboarding slot, at $8.92 per verified workflow and 8.2% verification failures against the 12% limit. ad_203 is cheaper at $6.55, but it is excluded and shows only the generated Highlights draft, which the 11-12 handoff says cannot fill the slot. ad_141 is blocked because its scope is not eligible."
+ }
+}

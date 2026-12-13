@@ -1,0 +1,187 @@
+{
+ "case_id": "case_250",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ramp.md",
+   "scopes": [
+    "scope_175",
+    "scope_176"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [
+    "ab-test_250"
+   ],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 777,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 130,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-20",
+    "asks_for": [
+     "analyze_comparison",
+     "propose_test"
+    ],
+    "calculation_request": "Identify which creative edit drove the improvement in attended qualified demos and determine where that edit can be repeated across scopes and ad placements."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_161",
+     "scope": {
+      "scope_id": "scope_175"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_161",
+     "scope": "scope_175",
+     "score": 0.25767882910740053,
+     "blocked": []
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_175",
+     "score": 0.11337868480725624,
+     "blocked": []
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_176",
+     "score": 0.3637686431429611,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 6684,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1916,
+    "output_tokens_details": {
+     "thinking_tokens": 1048
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Book ad_161 in Northeast for $130. It cost $3.88 per attended qualified demo against $8.82 for ad_54, with a 19.09% no-show rate inside the 20% limit. ad_55 is cheaper at $2.75 but its West Coast scope is ineligible with no cap, so it cannot be booked.",
+    "analyzed_findings": {
+     "ab-test_250": {
+      "varied": [
+       "opening line",
+       "CTA"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "image",
+       "dates",
+       "original body copy",
+       "arm spend"
+      ],
+      "finding": "At $291.06 each, ad_161 got 75 attended demos at $3.88 and 19.09% no-show (21/110). ad_54 got 33 at $8.82 and 18.75% (39/208). Both meet the 20% limit. Two things changed (the added line “See which team owns a charge before your next AI-spend review.” and the CTA “Learn More” to “See Details”), so the gain belongs to the full ad_161, not to a single edit."
+     }
+    },
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: opening line + “See Details”",
+       "B: opening line + “Learn More”"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "held_fixed": [
+       "opening line",
+       "body copy",
+       "image",
+       "Northeast audience",
+       "LinkedIn feed placement",
+       "dates",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch if cost per attended qualified demo improves and qualified demo no-show rate stays <= 20% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test prices were given, so cost is not estimated. Results need attendance records settled by 2026-01-20 and cannot change today's booking."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_55",
+      "element": "opening line of the copy",
+      "reference": "“See which team owns a charge before your next AI-spend review.”",
+      "proposed_change": "Add this line above the existing copy as a West Coast test, only if that scope becomes eligible.",
+      "reason": "The line is untested on its own and untested on the West Coast. The test above must separate it from the CTA first.",
+      "source_id": "ad_161"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ab-test_250",
+      "detail": "ad_161 vs ad_54: 75 vs 33 attended demos at equal $291.06 spend; opening line and CTA both changed"
+     },
+     {
+      "source_id": "ad_160",
+      "detail": "Same opening line and image as ad_161 but with the “Learn More” CTA, which makes it the control for a CTA-only test"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_250",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_161\", \"scope\": {\"scope_id\": \"scope_175\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_161\", \"scope\": {\"scope_id\": \"scope_175\"}, \"spend_usd\": 291.06, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 19.09, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_175\"}, \"spend_usd\": 291.06, \"qualifying_outcomes\": 33, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.82, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"value\": 18.75, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 20, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_55\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Add this line above the existing copy as a West Coast test, only if that scope becomes eligible.\", \"reference\": \"“See which team owns a charge before your next AI-spend review.”\", \"reason\": \"The line is untested on its own and untested on the West Coast. The test above must separate it from the CTA first.\", \"source_id\": \"ad_161\"}]",
+  "comparisons_json": "[{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_250\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"opening line\", \"CTA\"], \"held_fixed\": [\"audience\", \"placement\", \"image\", \"dates\", \"original body copy\", \"arm spend\"], \"finding\": \"At $291.06 each, ad_161 got 75 attended demos at $3.88 and 19.09% no-show (21/110). ad_54 got 33 at $8.82 and 18.75% (39/208). Both meet the 20% limit. Two things changed (the added line “See which team owns a charge before your next AI-spend review.” and the CTA “Learn More” to “See Details”), so the gain belongs to the full ad_161, not to a single edit.\", \"arm_results\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_596\"], \"spend_usd\": 291.06, \"qualifying_outcomes\": 33, \"cost_per_outcome\": 8.82, \"secondary_rate_pct\": 18.75, \"meets_limit\": true}, {\"arm_id\": \"arm_02\", \"delivery_ids\": [\"delivery_597\"], \"spend_usd\": 291.06, \"qualifying_outcomes\": 75, \"cost_per_outcome\": 3.88, \"secondary_rate_pct\": 19.09, \"meets_limit\": true}]}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: opening line + “See Details”\", \"B: opening line + “Learn More”\"], \"varied\": [\"CTA\"], \"held_fixed\": [\"opening line\", \"body copy\", \"image\", \"Northeast audience\", \"LinkedIn feed placement\", \"dates\", \"spend per arm\"], \"decision_rule\": \"Switch if cost per attended qualified demo improves and qualified demo no-show rate stays <= 20% after both arms settle.\", \"timing_note\": \"No test prices were given, so cost is not estimated. Results need attendance records settled by 2026-01-20 and cannot change today's booking.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_250\", \"detail\": \"Budget $130, objective cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-16.\"}, {\"source_id\": \"campaign_12\", \"detail\": \"Campaign brief (ramp.md).\"}, {\"source_id\": \"scope_175\", \"detail\": \"Northeast placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_1250\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_161: 75 on $291.06 spend.\"}, {\"source_id\": \"secondary-report_689\", \"detail\": \"ad_161 Northeast: qualified_demo_no_show_rate 21 of 110 (19.09%).\"}, {\"source_id\": \"outcome-report_1248\", \"detail\": \"Northeast attended_qualified_token_spend_demo report for ad_54: 33 on $291.06 spend.\"}, {\"source_id\": \"secondary-report_688\", \"detail\": \"ad_54 Northeast: qualified_demo_no_show_rate 39 of 208 (18.75%).\"}, {\"source_id\": \"ab-test_250\", \"detail\": \"Completed comparison reported 2025-10-12 with arms arm_01, arm_02.\"}, {\"source_id\": \"ad_160\", \"detail\": \"Same opening line and image as ad_161 but with the “Learn More” CTA, which makes it the control for a CTA-only test\"}, {\"source_id\": \"ad_161\", \"detail\": \"opening line of the copy: “See which team owns a charge before your next AI-spend review.”\"}]",
+  "rationale": "Book ad_161 in Northeast for $130. It cost $3.88 per attended qualified demo against $8.82 for ad_54, with a 19.09% no-show rate inside the 20% limit. ad_55 is cheaper at $2.75 but its West Coast scope is ineligible with no cap, so it cannot be booked."
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "case_id": "case_265",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_808",
+    "scope_809"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 801,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 153,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-16",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": "Allocate USD 150 across approved markets (Mumbai scope_808, Delhi NCR scope_809) using available room in each market where delivery-level results support it. Optimize for cost per retained eligible Stack Leatherette case order. Constrain eligible case return rate to ≤10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_808"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_809"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_808",
+     "score": 0.32456994482310936,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_808",
+     "score": 0.22719896137617654,
+     "blocked": []
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_809",
+     "score": 0.16801588513823124,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4531,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 524,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 1,
+   "raw": {
+    "rationale": "Fund ad_33 in Mumbai (scope_808) at USD 75 and ad_34 in Delhi NCR (scope_809) at USD 35 as fixed by the solver. Ad_33 delivers the lowest cost per retained eligible order at USD 3.08 with a 7.55% return rate well within the 10% limit. Ad_34 costs USD 4.40 in Mumbai and USD 5.95 in Delhi NCR, both higher; the Delhi NCR allocation uses available room because the 7.76% return rate meets the constraint. Allocate the remaining USD 40 to ad_33 in Mumbai to maximize the cheaper performer within its scope cap.",
+    "analyzed_findings": {
+     "ad_33_mumbai": {
+      "varied": "ad_33 (eight-image carousel) versus ad_34 (single image)",
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "placement",
+       "age band",
+       "language",
+       "OS"
+      ],
+      "finding": "Ad_33 achieved 180 retained eligible orders at USD 3.08 per outcome and 7.55% return rate (108 returns of 1,431 orders). Ad_34 in the same scope cost USD 4.40 per outcome with 8.51% return rate (36 returns of 423 orders). Both meet the 10% return limit. Ad_33 is 30% cheaper and qualifies for full allocation."
+     },
+     "ad_34_delhi_ncr": {
+      "varied": "ad_34 (single image) in Delhi NCR scope",
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "placement",
+       "age band",
+       "language",
+       "OS"
+      ],
+      "finding": "Ad_34 delivered 99 retained eligible orders at USD 5.95 per outcome and 7.76% return rate (162 returns of 2,088 orders). Return rate meets the 10% limit. This is the only approved variant for Delhi NCR scope; allocation of USD 35 uses available room."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_265",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_808\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_809\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_808\"}, \"spend_usd\": 554.58, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.08, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.55, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_809\"}, \"spend_usd\": 589.23, \"qualifying_outcomes\": 99, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_808\"}, \"spend_usd\": 554.58, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 8.51, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_265\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-14.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_808\", \"detail\": \"Mumbai placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_3278\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 180 on $554.58 spend.\"}, {\"source_id\": \"secondary-report_1627\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 108 of 1431 (7.55%).\"}, {\"source_id\": \"ad-limit_239\", \"detail\": \"ad_33 limit in scope_808: max $75.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3276\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_34: 126 on $554.58 spend.\"}, {\"source_id\": \"secondary-report_1626\", \"detail\": \"ad_34 Mumbai: eligible_case_return_rate 36 of 423 (8.51%).\"}, {\"source_id\": \"ad-limit_238\", \"detail\": \"ad_34 limit in scope_808: max $75.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_809\", \"detail\": \"Delhi NCR placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3280\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_34: 99 on $589.23 spend.\"}, {\"source_id\": \"secondary-report_1628\", \"detail\": \"ad_34 Delhi NCR: eligible_case_return_rate 162 of 2088 (7.76%).\"}]",
+  "rationale": "Fund ad_33 in Mumbai (scope_808) at USD 75 and ad_34 in Delhi NCR (scope_809) at USD 35 as fixed by the solver. Ad_33 delivers the lowest cost per retained eligible order at USD 3.08 with a 7.55% return rate well within the 10% limit. Ad_34 costs USD 4.40 in Mumbai and USD 5.95 in Delhi NCR, both higher; the Delhi NCR allocation uses available room because the 7.76% return rate meets the constraint. Allocate the remaining USD 40 to ad_33 in Mumbai to maximize the cheaper performer within its scope cap."
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "case_id": "case_242",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "puma.md",
+   "scopes": [
+    "scope_1188",
+    "scope_1189"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 818,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 169,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-20",
+    "asks_for": [
+     "allocation",
+     "analyze_comparison"
+    ],
+    "calculation_request": "Determine which existing ad (ad_97, ad_98, or ad_99) can be funded under placement review with early-access drop wording and visual requirement. Analyze whether moving the first-order cue earlier reduces low-intent installs while maintaining seven_day_uninstall_rate <= 10%."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1188"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1188",
+     "score": 0.23430755950178814,
+     "blocked": []
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1188",
+     "score": 0.23430755950178814,
+     "blocked": []
+    },
+    {
+     "ad": "ad_99",
+     "scope": "scope_1189",
+     "score": 0.2531389226407452,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5338,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1776,
+    "output_tokens_details": {
+     "thinking_tokens": 1130
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 3,
+   "raw": {
+    "rationale": "Fund ad_97 at $130 in Colorado. It costs $4.27 per fulfilled first order with 7.41% seven-day uninstalls, inside the 10% limit, and it is the only eligible ad with early-access wording and visual. ad_98 ties on cost but lacks the early-access wording and visual, and ad_99 is in an ineligible Texas scope. No completed test shows whether an earlier first-order cue cuts low-intent installs.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: current copy, cue last",
+       "B: first-order cue in opening line"
+      ],
+      "varied": [
+       "copy order"
+      ],
+      "held_fixed": [
+       "early-access image",
+       "early-access wording",
+       "Install Now CTA",
+       "Colorado iOS audience",
+       "placement",
+       "spend per arm"
+      ],
+      "decision_rule": "Switch to B if cost per fulfilled first app order improves and seven-day uninstall rate stays <= 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "fits_deadline": null,
+      "timing_note": "No test price is given and no budget is unallocated, so this cannot be booked today."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "element": "copy order",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "proposed_change": "Open with “Place your first order in the PUMA app.” and follow with the early-access drops line, keeping the same image.",
+      "reason": "The first-order cue currently comes last. Moving it first tests whether it filters out low-intent installs while keeping the early-access wording and visual that placement approval requires.",
+      "source_id": "ad_97"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_97",
+      "detail": "Copy “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” with the early-access image"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_242",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1188\"}, \"allocation_usd\": 130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1188\"}, \"spend_usd\": 567.63, \"qualifying_outcomes\": 133, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.41, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_1188\"}, \"spend_usd\": 567.63, \"qualifying_outcomes\": 133, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 7.02, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_97\", \"element\": \"copy order\", \"proposed_change\": \"Open with “Place your first order in the PUMA app.” and follow with the early-access drops line, keeping the same image.\", \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\", \"reason\": \"The first-order cue currently comes last. Moving it first tests whether it filters out low-intent installs while keeping the early-access wording and visual that placement approval requires.\", \"source_id\": \"ad_97\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current copy, cue last\", \"B: first-order cue in opening line\"], \"varied\": [\"copy order\"], \"held_fixed\": [\"early-access image\", \"early-access wording\", \"Install Now CTA\", \"Colorado iOS audience\", \"placement\", \"spend per arm\"], \"decision_rule\": \"Switch to B if cost per fulfilled first app order improves and seven-day uninstall rate stays <= 10% after both arms settle.\", \"timing_note\": \"No test price is given and no budget is unallocated, so this cannot be booked today.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_242\", \"detail\": \"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-16.\"}, {\"source_id\": \"campaign_21\", \"detail\": \"Campaign brief (puma.md).\"}, {\"source_id\": \"scope_1188\", \"detail\": \"Colorado placement, eligible=True, cap $130.\"}, {\"source_id\": \"outcome-report_4433\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_97: 133 on $567.63 spend.\"}, {\"source_id\": \"secondary-report_2158\", \"detail\": \"ad_97 Colorado: seven_day_uninstall_rate 28 of 378 (7.41%).\"}, {\"source_id\": \"outcome-report_4435\", \"detail\": \"Colorado fulfilled_first_app_order_from_new_install report for ad_98: 133 on $567.63 spend.\"}, {\"source_id\": \"secondary-report_2159\", \"detail\": \"ad_98 Colorado: seven_day_uninstall_rate 24 of 342 (7.02%).\"}, {\"source_id\": \"ad_97\", \"detail\": \"Copy “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” with the early-access image\"}]",
+  "rationale": "Fund ad_97 at $130 in Colorado. It costs $4.27 per fulfilled first order with 7.41% seven-day uninstalls, inside the 10% limit, and it is the only eligible ad with early-access wording and visual. ad_98 ties on cost but lacks the early-access wording and visual, and ad_99 is in an ineligible Texas scope. No completed test shows whether an earlier first-order cue cuts low-intent installs."
+ }
+}

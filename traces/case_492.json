@@ -1,0 +1,133 @@
+{
+ "case_id": "case_492",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_966",
+    "scope_967"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 782,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 151,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-21",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Calculate additional spend available for net contribution from retained Coastal Collection orders using scope_966 budget cap (155 USD) after accounting for 8% return rate limit on secondary metric"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_967"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_966",
+     "score": 11.288512911843275,
+     "blocked": [
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_967",
+     "score": 8.082813891362422,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3289,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 356,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The fixed allocation assigns USD 77 to ad_124 in scope_967 (Massachusetts). Ad_123 is blocked by a USD 0 ad limit effective 2026-06-17, which remains in force until the next release on 2026-06-22—after the decision deadline of 2026-06-21. No additional spend can be deployed before cutoff because ad_123 cannot run and ad_124's allocation is already set. The unallocated USD 78 cannot be used for net contribution within the deadline.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_387",
+      "detail": "Ad_123 in scope_966 capped at USD 0.00 effective 2026-06-17 due to local stock and contribution constraints. Limit remains active through decision deadline 2026-06-21."
+     },
+     {
+      "source_id": "ad-limit_388",
+      "detail": "Ad_123 limit resets to USD 155.00 on 2026-06-22, one day after the decision deadline."
+     },
+     {
+      "source_id": "fixed_booking_choice",
+      "detail": "Ad_124 allocation of USD 77.00 to scope_967 is locked and cannot be reallocated."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_492",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_967\"}, \"allocation_usd\": 77}]",
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_967\"}, \"spend_usd\": 943.32, \"qualifying_outcomes\": 204, \"primary\": {\"name\": \"net_value\", \"value\": 7624.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.35, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_966\"}, \"spend_usd\": 943.32, \"qualifying_outcomes\": 276, \"primary\": {\"name\": \"net_value\", \"value\": 10648.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 4.76, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_492\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-18.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_966\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_3754\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 276 on $943.32 spend.\"}, {\"source_id\": \"secondary-report_1856\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 24 of 504 (4.76%).\"}, {\"source_id\": \"ad-limit_387\", \"detail\": \"ad_123 limit in scope_966: max $0.0, capacity 0. Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_967\", \"detail\": \"Massachusetts placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_3756\", \"detail\": \"Massachusetts retained_eligible_coastal_collection_order report for ad_124: 204 on $943.32 spend.\"}, {\"source_id\": \"secondary-report_1857\", \"detail\": \"ad_124 Massachusetts: coastal_collection_return_rate 12 of 276 (4.35%).\"}, {\"source_id\": \"ad-limit_389\", \"detail\": \"ad_124 limit in scope_967: max $77.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_388\", \"detail\": \"Ad_123 limit resets to USD 155.00 on 2026-06-22, one day after the decision deadline.\"}]",
+  "rationale": "The fixed allocation assigns USD 77 to ad_124 in scope_967 (Massachusetts). Ad_123 is blocked by a USD 0 ad limit effective 2026-06-17, which remains in force until the next release on 2026-06-22—after the decision deadline of 2026-06-21. No additional spend can be deployed before cutoff because ad_123 cannot run and ad_124's allocation is already set. The unallocated USD 78 cannot be used for net contribution within the deadline."
+ }
+}

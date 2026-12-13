@@ -1,0 +1,157 @@
+{
+ "case_id": "case_585",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "jbl.md",
+   "scopes": [
+    "scope_1035",
+    "scope_1036"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 2,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 809,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-07-18",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_1035"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_1036"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1035",
+     "score": 0.18613308515588645,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1035",
+     "score": 0.27919962773382967,
+     "blocked": []
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1036",
+     "score": 0.13138686131386862,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 5068,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 437,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Fund ad_118 in both scopes. It costs $3.58 per retained order in California (scope_1035) versus ad_117's $5.37, and meets the 10% return-rate limit at 6.67%. The solver has already locked ad_118 at $75 in California and $35 in Florida; both allocations pass the secondary metric. Ad_117 is blocked from scope_1035 by the ad limit and loses on primary cost.",
+    "analyzed_findings": {
+     "scope_1035_california_ios": {
+      "varied": [
+       "ad creative and media"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_118 delivered 234 retained orders at $3.58 per outcome and 6.67% return rate (22 returns of 330 eligible orders). Ad_117 delivered 156 retained orders at $5.37 per outcome and 7.59% return rate (55 returns of 725 eligible orders). Both meet the ≤10% secondary limit. Ad_118 wins on cost per outcome and is allocated $75."
+     },
+     "scope_1036_florida_android": {
+      "varied": [
+       "ad creative and media"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language",
+       "placement"
+      ],
+      "finding": "Ad_118 delivered 117 retained orders at $7.61 per outcome and 7.28% return rate (55 returns of 755 eligible orders). This is the only eligible option for scope_1036 and meets the secondary limit. Allocated $35."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_585",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1035\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1036\"}, \"allocation_usd\": 35}]",
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1035\"}, \"spend_usd\": 838.11, \"qualifying_outcomes\": 234, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.67, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1036\"}, \"spend_usd\": 890.5, \"qualifying_outcomes\": 117, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.61, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.28, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1035\"}, \"spend_usd\": 838.11, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.37, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.59, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_585\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-15.\"}, {\"source_id\": \"campaign_25\", \"detail\": \"Campaign brief (jbl.md).\"}, {\"source_id\": \"scope_1035\", \"detail\": \"California placement, eligible=True, cap $75.\"}, {\"source_id\": \"outcome-report_3966\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_117: 156 on $838.11 spend.\"}, {\"source_id\": \"secondary-report_1955\", \"detail\": \"ad_117 California: eligible_soundgear_clips_return_rate 55 of 725 (7.59%).\"}, {\"source_id\": \"ad-limit_459\", \"detail\": \"ad_117 limit in scope_1035: max $75.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"outcome-report_3964\", \"detail\": \"California retained_eligible_soundgear_clips_order report for ad_118: 234 on $838.11 spend.\"}, {\"source_id\": \"secondary-report_1954\", \"detail\": \"ad_118 California: eligible_soundgear_clips_return_rate 22 of 330 (6.67%).\"}, {\"source_id\": \"ad-limit_458\", \"detail\": \"ad_118 limit in scope_1035: max $75.0, capacity None. Placement approval for this variant and segment.\"}, {\"source_id\": \"scope_1036\", \"detail\": \"Florida placement, eligible=True, cap $35.\"}, {\"source_id\": \"outcome-report_3968\", \"detail\": \"Florida retained_eligible_soundgear_clips_order report for ad_118: 117 on $890.5 spend.\"}, {\"source_id\": \"secondary-report_1956\", \"detail\": \"ad_118 Florida: eligible_soundgear_clips_return_rate 55 of 755 (7.28%).\"}]",
+  "rationale": "Fund ad_118 in both scopes. It costs $3.58 per retained order in California (scope_1035) versus ad_117's $5.37, and meets the 10% return-rate limit at 6.67%. The solver has already locked ad_118 at $75 in California and $35 in Florida; both allocations pass the secondary metric. Ad_117 is blocked from scope_1035 by the ad limit and loses on primary cost."
+ }
+}

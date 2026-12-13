@@ -1,0 +1,155 @@
+{
+ "case_id": "case_422",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "ikea.md",
+   "scopes": [
+    "scope_547"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 751,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 9,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-01-30",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 120.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_547",
+     "score": 0.23943493355680592,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_547",
+     "score": 0.13168921345624326,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3262,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 689,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Both eligible ads are blocked by missing scope caps. Ad_01 delivered 20 confirmed kit requests at $4.18 per outcome with 9.52% rejection rate, meeting the 12% limit. Ad_05 cost $7.59 per outcome and hit its $60 ad cap. Neither can absorb the remaining $120 within the fixed allocation rules. Recommend deferring spend until scope caps are set or testing a new creative variant if the client approves a priced test.",
+    "analyzed_findings": {},
+    "proposed_tests": [
+     {
+      "arms": [
+       "A: ad_01 copy (model-checker focus)",
+       "B: ad_212 copy (model-check instruction only)"
+      ],
+      "varied": [
+       "copy length and specificity"
+      ],
+      "held_fixed": [
+       "New York City audience",
+       "dresser owners",
+       "45–54 age band",
+       "iOS",
+       "en-US",
+       "Learn More CTA",
+       "scope_547"
+      ],
+      "decision_rule": "Switch to ad_212 if cost per confirmed eligible kit request improves and kit eligibility rejection rate stays at or below 12% after both arms settle.",
+      "estimated_cost_usd": 120,
+      "fits_deadline": true,
+      "timing_note": "Results will settle by 2026-01-30 if launched immediately."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_212",
+      "element": "copy",
+      "reference": "{Check your dresser model before you request IKEA's free wall-anchoring kit.}",
+      "proposed_change": "Test this shorter, action-first copy against ad_01's longer model-checker narrative to isolate whether brevity improves cost per outcome.",
+      "reason": "Ad_01 achieved $4.18 per outcome; ad_212 removes the eligibility explanation and leads with the check step. Shorter copy may reduce friction and lower cost per request.",
+      "source_id": "ad_212"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_2393",
+      "detail": "Ad_01 confirmed 20 unique eligible kit requests after fulfillment reconciliation."
+     },
+     {
+      "source_id": "secondary-report_1215",
+      "detail": "Ad_01 rejection rate 9.52% (10 rejections / 105 requests) meets the 12% limit."
+     },
+     {
+      "source_id": "ad-limit_111",
+      "detail": "Ad_05 capped at $60 spend; remaining capacity not reported as of 2026-01-26."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_422",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 120,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_547\"}, \"spend_usd\": 83.53, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.52, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_547\"}, \"spend_usd\": 83.53, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 9.88, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 12, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_212\", \"element\": \"copy\", \"proposed_change\": \"Test this shorter, action-first copy against ad_01's longer model-checker narrative to isolate whether brevity improves cost per outcome.\", \"reference\": \"{Check your dresser model before you request IKEA's free wall-anchoring kit.}\", \"reason\": \"Ad_01 achieved $4.18 per outcome; ad_212 removes the eligibility explanation and leads with the check step. Shorter copy may reduce friction and lower cost per request.\", \"source_id\": \"ad_212\"}]",
+  "comparisons_json": "[{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: ad_01 copy (model-checker focus)\", \"B: ad_212 copy (model-check instruction only)\"], \"varied\": [\"copy length and specificity\"], \"held_fixed\": [\"New York City audience\", \"dresser owners\", \"45–54 age band\", \"iOS\", \"en-US\", \"Learn More CTA\", \"scope_547\"], \"decision_rule\": \"Switch to ad_212 if cost per confirmed eligible kit request improves and kit eligibility rejection rate stays at or below 12% after both arms settle.\", \"estimated_cost_usd\": 120, \"available_for_test_usd\": 120, \"fits_budget\": true, \"fits_deadline\": true, \"timing_note\": \"Results will settle by 2026-01-30 if launched immediately.\"}]",
+  "evidence_refs_json": "[{\"source_id\": \"case_422\", \"detail\": \"Budget $120, objective cost_per_outcome on confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-27.\"}, {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief (ikea.md).\"}, {\"source_id\": \"scope_547\", \"detail\": \"New York City placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2393\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_01: 20 on $83.53 spend.\"}, {\"source_id\": \"secondary-report_1215\", \"detail\": \"ad_01 New York City: kit_eligibility_rejection_rate 10 of 105 (9.52%).\"}, {\"source_id\": \"outcome-report_2391\", \"detail\": \"New York City confirmed_eligible_kit_request report for ad_05: 11 on $83.53 spend.\"}, {\"source_id\": \"secondary-report_1216\", \"detail\": \"ad_05 New York City: kit_eligibility_rejection_rate 8 of 81 (9.88%).\"}, {\"source_id\": \"ad-limit_111\", \"detail\": \"ad_05 limit in scope_547: max $60.0, capacity None. Current approved ceiling for this delivery line.\"}, {\"source_id\": \"ad_212\", \"detail\": \"copy: {Check your dresser model before you request IKEA's free wall-anchoring kit.}\"}]",
+  "rationale": "Both eligible ads are blocked by missing scope caps. Ad_01 delivered 20 confirmed kit requests at $4.18 per outcome with 9.52% rejection rate, meeting the 12% limit. Ad_05 cost $7.59 per outcome and hit its $60 ad cap. Neither can absorb the remaining $120 within the fixed allocation rules. Recommend deferring spend until scope caps are set or testing a new creative variant if the client approves a priced test."
+ }
+}

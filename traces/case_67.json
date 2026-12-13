@@ -1,0 +1,145 @@
+{
+ "case_id": "case_67",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "bose.md",
+   "scopes": [
+    "scope_349",
+    "scope_350"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 773,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 164,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {
+     "ad_123": 42.0,
+     "ad_124": 42.0
+    },
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-06-22",
+    "asks_for": [
+     "analyze_comparison",
+     "allocation"
+    ],
+    "calculation_request": "Determine allocation of $155 budget to paid, fulfilled Coastal Collection orders after accounting for returns, targeting net_value objective with return rate constraint ≤ 8%"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_349"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_349",
+     "score": 2.507014028056112,
+     "blocked": []
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_350",
+     "score": 7.76753507014028,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_349",
+     "score": 3.909819639278557,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5405,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1069,
+    "output_tokens_details": {
+     "thinking_tokens": 624
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Put the $155 on ad_124 in New York (scope_349). It leads on confirmed outcomes: 112 retained orders at $8.55 each, with a 6.32% return rate under the 8% limit. ad_123 also passes at 5.74% but costs $11.98 per order with 80 orders, and its Osaka scope is ineligible. The placed-versus-final gap comes from the signed review for ad_123, which replaced the cumulative snapshot and drops returned, unfulfilled and other-SKU orders.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "element": "repeated copy line",
+      "reference": "Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+      "proposed_change": "Cut the duplicate and end the copy with “Check availability for QuietComfort Headphones in the Coastal Collection.”",
+      "reason": "The line repeats word for word, so the second use adds nothing. Stating the availability check matches the CTA.",
+      "source_id": "ad_124"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "outcome-report_1696",
+      "detail": "Signed review replacing the cumulative snapshot; excludes returned, unfulfilled, or different-SKU orders"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_67",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_349\"}, \"allocation_usd\": 155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_349\"}, \"spend_usd\": 958.08, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"net_value\", \"value\": 3745.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.32, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_349\"}, \"spend_usd\": 958.08, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"net_value\", \"value\": 2401.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.74, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_124\", \"element\": \"repeated copy line\", \"proposed_change\": \"Cut the duplicate and end the copy with “Check availability for QuietComfort Headphones in the Coastal Collection.”\", \"reference\": \"Limited-edition Coastal Collection. Limited-edition Coastal Collection\", \"reason\": \"The line repeats word for word, so the second use adds nothing. Stating the availability check matches the CTA.\", \"source_id\": \"ad_124\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_67\", \"detail\": \"Budget $155, objective net_value on retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, cutoff 2026-06-19.\"}, {\"source_id\": \"campaign_26\", \"detail\": \"Campaign brief (bose.md).\"}, {\"source_id\": \"scope_349\", \"detail\": \"New York placement, eligible=True, cap $155.\"}, {\"source_id\": \"outcome-report_1696\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_123: 80 on $958.08 spend.\"}, {\"source_id\": \"secondary-report_912\", \"detail\": \"ad_123 New York: coastal_collection_return_rate 28 of 488 (5.74%).\"}, {\"source_id\": \"outcome-report_1695\", \"detail\": \"New York retained_eligible_coastal_collection_order report for ad_124: 112 on $958.08 spend.\"}, {\"source_id\": \"secondary-report_913\", \"detail\": \"ad_124 New York: coastal_collection_return_rate 12 of 190 (6.32%).\"}, {\"source_id\": \"ad_124\", \"detail\": \"repeated copy line: Limited-edition Coastal Collection. Limited-edition Coastal Collection\"}]",
+  "rationale": "Put the $155 on ad_124 in New York (scope_349). It leads on confirmed outcomes: 112 retained orders at $8.55 each, with a 6.32% return rate under the 8% limit. ad_123 also passes at 5.74% but costs $11.98 per order with 80 orders, and its Osaka scope is ineligible. The placed-versus-final gap comes from the signed review for ad_123, which replaced the cumulative snapshot and drops returned, unfulfilled and other-SKU orders."
+ }
+}

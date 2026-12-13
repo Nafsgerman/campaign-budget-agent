@@ -1,0 +1,148 @@
+{
+ "case_id": "case_494",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "target.md",
+   "scopes": [
+    "scope_1318",
+    "scope_1319"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 7,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 845,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 196,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": {
+     "per_arm_usd": null,
+     "fees_usd": null,
+     "arms": null,
+     "notes": "Request asks about engagement target setting and client spend feasibility, not a structured test budget allocation"
+    },
+    "result_needed_by": "2026-12-23",
+    "asks_for": [
+     "peer_benchmark",
+     "analyze_comparison",
+     "calculation"
+    ],
+    "calculation_request": "Count individual featured Apple units that were paid for and fulfilled through Target, with canceled or returned units deducted, using delivery_2290 as reference extract"
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_1318"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1318",
+     "score": 0.2677017802168385,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1318",
+     "score": 0.21416142417347078,
+     "blocked": []
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1319",
+     "score": 0.34094783498124787,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-sonnet-5-5",
+   "routed": "hard",
+   "usage": {
+    "input_tokens": 5529,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1609,
+    "output_tokens_details": {
+     "thinking_tokens": 1142
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Book ad_09 in Twin Cities for $125: it costs $3.74 per confirmed outcome with 2.7% late gifts, inside the 6% limit. ad_11 costs $4.67 per outcome, and its Chicago scope is not eligible. The Best Buy ad has no metrics in the pack, so it cannot set an engagement target. delivery_2290 is also missing, so the roughly 33-unit estimate at $3.74 uses delivery_2287 instead.",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "element": "opening copy line",
+      "reference": "Best Buy copy: “When you give a Garmin, they get new ways to track their health and wellness.”",
+      "proposed_change": "Lead with the recipient benefit, for example “Give Apple Watch Series 12 and they get new ways to track their heart health,” before the Circle Card offer.",
+      "reason": "The Best Buy line frames the watch from the receiver's side. It is an idea source only, since the pack has no Best Buy results or matching audience and window.",
+      "source_id": "ad_10"
+     }
+    ],
+    "extra_evidence": [
+     {
+      "source_id": "ad_10",
+      "detail": "Best Buy copy “When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy.”"
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_494",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1318\"}, \"allocation_usd\": 125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1318\"}, \"spend_usd\": 1195.36, \"qualifying_outcomes\": 320, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 320, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 2.7, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_1318\"}, \"spend_usd\": 1195.36, \"qualifying_outcomes\": 256, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 256, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"value\": 4, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 6, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\": \"ad_09\", \"element\": \"opening copy line\", \"proposed_change\": \"Lead with the recipient benefit, for example “Give Apple Watch Series 12 and they get new ways to track their heart health,” before the Circle Card offer.\", \"reference\": \"Best Buy copy: “When you give a Garmin, they get new ways to track their health and wellness.”\", \"reason\": \"The Best Buy line frames the watch from the receiver's side. It is an idea source only, since the pack has no Best Buy results or matching audience and window.\", \"source_id\": \"ad_10\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_494\", \"detail\": \"Budget $125, objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20.\"}, {\"source_id\": \"campaign_02\", \"detail\": \"Campaign brief (target.md).\"}, {\"source_id\": \"scope_1318\", \"detail\": \"Twin Cities placement, eligible=True, cap $125.\"}, {\"source_id\": \"outcome-report_4803\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_09: 320 on $1195.36 spend.\"}, {\"source_id\": \"secondary-report_2308\", \"detail\": \"ad_09 Twin Cities: late_gift_fulfillment_rate 16 of 592 (2.7%).\"}, {\"source_id\": \"outcome-report_4805\", \"detail\": \"Twin Cities net_fulfilled_featured_apple_unit report for ad_11: 256 on $1195.36 spend.\"}, {\"source_id\": \"secondary-report_2309\", \"detail\": \"ad_11 Twin Cities: late_gift_fulfillment_rate 32 of 800 (4%).\"}, {\"source_id\": \"ad_10\", \"detail\": \"Best Buy copy “When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy.”\"}]",
+  "rationale": "Book ad_09 in Twin Cities for $125: it costs $3.74 per confirmed outcome with 2.7% late gifts, inside the 6% limit. ad_11 costs $4.67 per outcome, and its Chicago scope is not eligible. The Best Buy ad has no metrics in the pack, so it cannot set an engagement target. delivery_2290 is also missing, so the roughly 33-unit estimate at $3.74 uses delivery_2287 instead."
+ }
+}

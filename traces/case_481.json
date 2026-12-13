@@ -1,0 +1,147 @@
+{
+ "case_id": "case_481",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "stripe.md",
+   "scopes": [
+    "scope_572",
+    "scope_573"
+   ],
+   "deliveries": 3,
+   "outcome_reports": 6,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 3,
+   "ad_limits": 0,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 780,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-10-28",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 140.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_107",
+     "scope": "scope_572",
+     "score": 0.268361581920904,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_107",
+     "scope": "scope_573",
+     "score": 0.28251779862131315,
+     "blocked": [
+      "scope not eligible",
+      "scope cap is $0 or missing"
+     ]
+    },
+    {
+     "ad": "ad_108",
+     "scope": "scope_572",
+     "score": 0.1977401129943503,
+     "blocked": [
+      "scope cap is $0 or missing"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 4858,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 409,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 2,
+   "raw": {
+    "rationale": "Allocate the $140 to ad_107 in scope_572 (US Eastern). Ad_107 costs $3.73 per completed checkout and meets the 2% misrouting cap at exactly 2.0%, while ad_108 costs $5.06 per outcome—35% more expensive. Both scopes lack published caps, blocking further allocation; the solver has fixed the budget.",
+    "analyzed_findings": {
+     "ad_107_scope_572": {
+      "varied": [
+       "creative (video and copy)"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_107 spent $283.20 across 729 clicks to earn 76 confirmed test checkouts at $3.73 each. Live-mode misrouting rate was 2.0% (7 misroutes of 350 events), meeting the 2% limit exactly. Secondary metric is confirmed."
+     },
+     "ad_108_scope_572": {
+      "varied": [
+       "creative (video and copy)"
+      ],
+      "held_fixed": [
+       "audience",
+       "region",
+       "age band",
+       "OS",
+       "language"
+      ],
+      "finding": "Ad_108 spent $283.20 across 1,677 clicks to earn 56 confirmed test checkouts at $5.06 each. Live-mode misrouting rate was 0.0% (0 misroutes of 400 events), well below the 2% limit. Ad_108 is 36% more expensive per outcome despite higher click volume."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_481",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 140,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_572\"}, \"spend_usd\": 283.2, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.73, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 2, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_572\"}, \"spend_usd\": 283.2, \"qualifying_outcomes\": 56, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.06, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 2, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_481\", \"detail\": \"Budget $140, objective cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-25.\"}, {\"source_id\": \"campaign_23\", \"detail\": \"Campaign brief (stripe.md).\"}, {\"source_id\": \"scope_572\", \"detail\": \"US Eastern placement, eligible=True, cap $0.\"}, {\"source_id\": \"outcome-report_2475\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_107: 76 on $283.2 spend.\"}, {\"source_id\": \"secondary-report_1253\", \"detail\": \"ad_107 US Eastern: live_mode_misrouting_rate 7 of 350 (2%).\"}, {\"source_id\": \"outcome-report_2477\", \"detail\": \"US Eastern first_completed_assigned_test_mode_checkout report for ad_108: 56 on $283.2 spend.\"}, {\"source_id\": \"secondary-report_1254\", \"detail\": \"ad_108 US Eastern: live_mode_misrouting_rate 0 of 400 (0%).\"}]",
+  "rationale": "Allocate the $140 to ad_107 in scope_572 (US Eastern). Ad_107 costs $3.73 per completed checkout and meets the 2% misrouting cap at exactly 2.0%, while ad_108 costs $5.06 per outcome—35% more expensive. Both scopes lack published caps, blocking further allocation; the solver has fixed the budget."
+ }
+}

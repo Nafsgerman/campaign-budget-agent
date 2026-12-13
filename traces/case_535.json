@@ -1,0 +1,131 @@
+{
+ "case_id": "case_535",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "draftkings.md",
+   "scopes": [
+    "scope_605"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 5,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 1,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 746,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 88,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": 10,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-09-17",
+    "asks_for": [
+     "allocation"
+    ],
+    "calculation_request": null
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_605"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_605",
+     "score": 0.2117789431222267,
+     "blocked": []
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_605",
+     "score": 0.12101653892698669,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3058,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 354,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "Allocate the final $140 to ad_63. It delivered 21 confirmed first app opens at $4.72 per outcome, well below ad_64's $8.26 cost. Ad_63 also meets the 5% install eligibility rejection limit at 2.31%, while ad_64 passes at 2.0%. The deterministic solver has already fixed this allocation; no test budget remains.",
+    "analyzed_findings": {
+     "allocation_choice": {
+      "chosen_ad": "ad_63",
+      "varied": [
+       "ad creative and copy"
+      ],
+      "held_fixed": [
+       "scope (designated area A)",
+       "audience (eligible first-time app users following football)",
+       "age band (18+)",
+       "OS (iOS)",
+       "language (en-US)",
+       "placement",
+       "spend ($140 total)"
+      ],
+      "finding": "Ad_63 achieved 21 confirmed eligible first app opens on $99.16 spend at $4.72 per outcome and 2.31% install eligibility rejection rate, both meeting limits. Ad_64 delivered 12 outcomes at $8.26 per outcome (75% higher cost) and 2.0% rejection rate, but is capped at $70 and does not improve the primary metric. Ad_63 exceeds the 10-outcome minimum and is the lower-cost, proven performer."
+     }
+    },
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": []
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_535",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_605\"}, \"allocation_usd\": 140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_605\"}, \"spend_usd\": 99.16, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2.31, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_605\"}, \"spend_usd\": 99.16, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"value\": 2, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 5, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_535\", \"detail\": \"Budget $140, objective cost_per_outcome on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15.\"}, {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief (draftkings.md).\"}, {\"source_id\": \"scope_605\", \"detail\": \"designated area A placement, eligible=True, cap $140.\"}, {\"source_id\": \"outcome-report_2591\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_63: 21 on $99.16 spend.\"}, {\"source_id\": \"secondary-report_1304\", \"detail\": \"ad_63 designated area A: install_eligibility_rejection_rate 3 of 130 (2.31%).\"}, {\"source_id\": \"outcome-report_2589\", \"detail\": \"designated area A eligible_attributed_first_app_open report for ad_64: 12 on $99.16 spend.\"}, {\"source_id\": \"secondary-report_1305\", \"detail\": \"ad_64 designated area A: install_eligibility_rejection_rate 2 of 100 (2%).\"}, {\"source_id\": \"ad-limit_118\", \"detail\": \"ad_64 limit in scope_605: max $70.0, capacity None. Current approved ceiling for this delivery line.\"}]",
+  "rationale": "Allocate the final $140 to ad_63. It delivered 21 confirmed first app opens at $4.72 per outcome, well below ad_64's $8.26 cost. Ad_63 also meets the 5% install eligibility rejection limit at 2.31%, while ad_64 passes at 2.0%. The deterministic solver has already fixed this allocation; no test budget remains."
+ }
+}

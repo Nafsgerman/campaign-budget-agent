@@ -1,0 +1,130 @@
+{
+ "case_id": "case_335",
+ "steps": [
+  {
+   "step": "retrieve",
+   "brief": "dailyobjects.md",
+   "scopes": [
+    "scope_852",
+    "scope_853"
+   ],
+   "deliveries": 2,
+   "outcome_reports": 4,
+   "outcome_reports_after_cutoff_ignored": 0,
+   "secondary_reports": 2,
+   "ad_limits": 4,
+   "ab_tests": [],
+   "video_segments": 0
+  },
+  {
+   "step": "policy",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "usage": {
+    "input_tokens": 773,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 120,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "policy": {
+    "min_outcomes": null,
+    "value_per_outcome_usd": {},
+    "excluded_ad_ids": [],
+    "test_prices": null,
+    "result_needed_by": "2026-05-16",
+    "asks_for": [
+     "calculation"
+    ],
+    "calculation_request": "Determine additional spend available for retained eligible Stack Leatherette case orders before next operating cutoff. Count only paid, fulfilled orders kept after return window closes."
+   }
+  },
+  {
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_853"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75.0,
+   "fixed_booking": null,
+   "shared_cap": null,
+   "options": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_852",
+     "score": 0.2242152466367713,
+     "blocked": [
+      "ad limit is $0"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_853",
+     "score": 0.14508045370614614,
+     "blocked": []
+    }
+   ]
+  },
+  {
+   "step": "plan",
+   "mode": "llm",
+   "model": "claude-haiku-4-5",
+   "routed": "simple",
+   "usage": {
+    "input_tokens": 3982,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 403,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+   },
+   "images": 0,
+   "raw": {
+    "rationale": "The deterministic solver has allocated USD 75 to ad_34 in scope_853 (Delhi NCR), which is the only eligible booking before the next operating cutoff on 2026-05-16. Ad_33 in scope_852 (Mumbai) is blocked by an ad limit of USD 0 effective 2026-05-13; that limit lifts on 2026-05-17, after the decision deadline. The USD 75 unallocated budget cannot be deployed to ad_33 before cutoff. Ad_34 meets both the primary metric (cost per retained order USD 6.89) and the secondary limit (return rate 7.14%, within the 10% cap).",
+    "analyzed_findings": {},
+    "proposed_tests": [],
+    "creative_recommendations": [],
+    "extra_evidence": [
+     {
+      "source_id": "ad-limit_283",
+      "detail": "Ad_33 (Mumbai) capped at USD 0 effective 2026-05-13; reason: {Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.}"
+     },
+     {
+      "source_id": "ad-limit_284",
+      "detail": "Ad_33 (Mumbai) capacity of USD 150 resumes 2026-05-17, one day after the decision deadline of 2026-05-16."
+     },
+     {
+      "source_id": "ad-limit_285",
+      "detail": "Ad_34 (Delhi NCR) approved local backup capacity of USD 75 effective 2026-05-13."
+     }
+    ]
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_335",
+  "allocations_json": "[{\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_853\"}, \"allocation_usd\": 75}]",
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": "[{\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_853\"}, \"spend_usd\": 530.74, \"qualifying_outcomes\": 77, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.89, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 7.14, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}, {\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_852\"}, \"spend_usd\": 530.74, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"value\": 5.71, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 10, \"meets_limit\": true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\": \"case_335\", \"detail\": \"Budget $150, objective cost_per_outcome on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, cutoff 2026-05-14.\"}, {\"source_id\": \"campaign_07\", \"detail\": \"Campaign brief (dailyobjects.md).\"}, {\"source_id\": \"scope_852\", \"detail\": \"Mumbai placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_3406\", \"detail\": \"Mumbai retained_eligible_stack_case_order report for ad_33: 119 on $530.74 spend.\"}, {\"source_id\": \"secondary-report_1688\", \"detail\": \"ad_33 Mumbai: eligible_case_return_rate 14 of 245 (5.71%).\"}, {\"source_id\": \"ad-limit_283\", \"detail\": \"ad_33 limit in scope_852: max $0.0, capacity 0. Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.\"}, {\"source_id\": \"scope_853\", \"detail\": \"Delhi NCR placement, eligible=True, cap $150.\"}, {\"source_id\": \"outcome-report_3408\", \"detail\": \"Delhi NCR retained_eligible_stack_case_order report for ad_34: 77 on $530.74 spend.\"}, {\"source_id\": \"secondary-report_1689\", \"detail\": \"ad_34 Delhi NCR: eligible_case_return_rate 35 of 490 (7.14%).\"}, {\"source_id\": \"ad-limit_285\", \"detail\": \"ad_34 limit in scope_853: max $75.0, capacity None. Approved local backup capacity.\"}, {\"source_id\": \"ad-limit_284\", \"detail\": \"Ad_33 (Mumbai) capacity of USD 150 resumes 2026-05-17, one day after the decision deadline of 2026-05-16.\"}]",
+  "rationale": "The deterministic solver has allocated USD 75 to ad_34 in scope_853 (Delhi NCR), which is the only eligible booking before the next operating cutoff on 2026-05-16. Ad_33 in scope_852 (Mumbai) is blocked by an ad limit of USD 0 effective 2026-05-13; that limit lifts on 2026-05-17, after the decision deadline. The USD 75 unallocated budget cannot be deployed to ad_33 before cutoff. Ad_34 meets both the primary metric (cost per retained order USD 6.89) and the secondary limit (return rate 7.14%, within the 10% cap)."
+ }
+}
