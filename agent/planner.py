@@ -16,7 +16,7 @@ from .evidence import build_pack, passes
 from .solver import solve
 
 POLICY_MODEL = os.environ.get("POLICY_MODEL", "claude-haiku-4-5")
-PLAN_MODEL = os.environ.get("PLAN_MODEL", "claude-sonnet-4-5")
+PLAN_MODEL = os.environ.get("PLAN_MODEL", "claude-sonnet-5-5")
 TRACE_DIR = Path(os.environ.get("TRACE_DIR", Path(__file__).resolve().parents[1] / "traces"))
 COLUMNS = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
            "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]

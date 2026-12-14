@@ -49,7 +49,7 @@ python3 code/main.py                              # scored run -> output.csv, tr
 EVAL_LLM=1 python3 code/evaluation/main.py        # verdict per case -> evaluation/evaluation.md
 ```
 
-Env: `POLICY_MODEL` (default `claude-haiku-4-5`), `PLAN_MODEL` (default `claude-sonnet-4-5`), `JUDGE_MODEL`,
+Env: `POLICY_MODEL` (default `claude-haiku-4-5`), `PLAN_MODEL` (default `claude-sonnet-5-5`), `JUDGE_MODEL`,
 `WORKERS` (default 8), `NO_LLM=1` for the deterministic fallback, `VIDEO_FRAMES=0` to skip frame extraction.
 
 ## Reproducibility
